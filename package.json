@@ -16,7 +16,7 @@
     "lint": "eslint packages apps/cli && pnpm --filter @astrogear/site run lint",
     "typecheck": "tsc --noEmit -p tsconfig.json && pnpm --filter @astrogear/site run typecheck",
     "test": "vitest run",
-    "build": "pnpm --filter @astrogear/build run build",
+    "build": "pnpm --filter @astrogear/site run build && pnpm wiki verify",
     "site:build": "pnpm --filter @astrogear/site run build",
     "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
   },
