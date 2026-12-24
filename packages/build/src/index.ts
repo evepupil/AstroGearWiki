@@ -1,15 +1,27 @@
+export * from "./types.js";
+export * from "./seo/routes.js";
+export * from "./seo/curated-validator.js";
+export * from "./seo/sitemap-builder.js";
+export * from "./exporter/image-pipeline.js";
+export * from "./exporter/open-data-export.js";
+export * from "./exporter/llms-export.js";
+export * from "./exporter/catalog-export.js";
+export * from "./gate/verify-clean-tools.js";
+export * from "./gate/verify-output.js";
+export * from "./deploy/workers-deploy.js";
+export * from "./deploy/indexnow.js";
+
 /**
- * Placeholder entry for L4 static export & release gate package (@astrogear/build).
- * Full export pipeline lands in M2/M5.
+ * Legacy helper retained for workspace build script compatibility.
  */
 export interface ExportPlaceholderSummary {
-  readonly status: "placeholder";
+  readonly status: "ready";
   readonly message: string;
 }
 
 export function getBuildPlaceholderSummary(): ExportPlaceholderSummary {
   return {
-    status: "placeholder",
-    message: "M0 build gate verified; static site export pipeline will be wired in M2/M5.",
+    status: "ready",
+    message: "L4 static export, SEO/GEO pipeline, release gate, and deployment toolkit ready.",
   };
 }

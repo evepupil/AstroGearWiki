@@ -1,0 +1,76 @@
+import { relative, resolve } from "node:path";
+import { verifyStaticOutput } from "@astrogear/build";
+import { WORKSPACE_ROOT } from "../lib/inbox-loader.js";
+
+function readFlagValue(args: readonly string[], flag: string): string | undefined {
+  const idx = args.indexOf(flag);
+  if (idx === -1) {
+    return undefined;
+  }
+  return args[idx + 1];
+}
+
+export async function runVerifyCommand(args: readonly string[] = []): Promise<number> {
+  const outDir = resolve(readFlagValue(args, "--out") ?? resolve(WORKSPACE_ROOT, "apps", "site", "out"));
+  const catalogCorePath = resolve(
+    readFlagValue(args, "--catalog-core") ??
+      resolve(WORKSPACE_ROOT, "apps", "site", "src", "generated", "catalog-core.json"),
+  );
+  const siteOrigin = readFlagValue(args, "--origin");
+  const allowMissingTools = args.includes("--allow-missing-tools");
+
+  const report = await verifyStaticOutput({
+    outDir,
+    catalogCorePath,
+    ...(siteOrigin !== undefined ? { siteOrigin } : {}),
+    requireAllToolPages: !allowMissingTools,
+  });
+
+  console.log(`[verify] Static release gate for ${relative(WORKSPACE_ROOT, report.outDir) || report.outDir}`);
+  console.log(
+    `  Files             : ${String(report.totalFiles)} / ${String(report.maxFiles)} (HTML: ${String(report.htmlFileCount)})`,
+  );
+  if (report.catalogCoreBytes !== null) {
+    console.log(
+      `  catalog-core.json : ${(report.catalogCoreBytes / 1024).toFixed(1)} KB / ${(report.maxCatalogCoreBytes / 1024).toFixed(1)} KB`,
+    );
+  }
+  console.log(
+    `  _headers noindex  : exists=${String(report.headersCheck.exists)}, workers.dev_noindex=${String(report.headersCheck.hasWorkersDevNoindex)}`,
+  );
+  console.log(`  Broken links      : ${String(report.brokenLinks.length)}`);
+  console.log(`  Hreflang issues   : ${String(report.hreflangIssues.length)}`);
+  console.log(`  Legacy sponsored  : ${String(report.legacySponsoredIssues.length)}`);
+  console.log(
+    `  Clean tools gate  : passed=${String(report.cleanTools.passed)} (checked=${String(report.cleanTools.checkedFiles.length)}, missing=${String(report.cleanTools.missingFiles.length)}, violations=${String(report.cleanTools.violations.length)})`,
+  );
+
+  for (const broken of report.brokenLinks.slice(0, 15)) {
+    console.error(`  [dead-link] ${broken.sourceFile} -> ${broken.href} (missing ${broken.resolvedCandidate})`);
+  }
+  for (const hreflangIssue of report.hreflangIssues.slice(0, 15)) {
+    console.error(`  [hreflang:${hreflangIssue.code}] ${hreflangIssue.sourceFile}: ${hreflangIssue.detail}`);
+  }
+  for (const legacy of report.legacySponsoredIssues.slice(0, 15)) {
+    console.error(`  [legacy-sponsored] ${legacy.sourceFile} (${legacy.slug}): ${legacy.match}`);
+  }
+  for (const violation of report.cleanTools.violations.slice(0, 15)) {
+    console.error(
+      `  [clean-tools:${violation.rule}] ${violation.relativePath}:${String(violation.line)}:${String(violation.column)} matched "${violation.match}"`,
+    );
+  }
+  for (const missing of report.cleanTools.missingFiles.slice(0, 12)) {
+    console.error(`  [clean-tools:missing] ${missing}`);
+  }
+
+  if (!report.passed) {
+    console.error(`[verify] FAILED (${String(report.errors.length)} gate error(s)):`);
+    for (const err of report.errors) {
+      console.error(`  - ${err}`);
+    }
+    return 1;
+  }
+
+  console.log("[verify] PASSED all release gates.");
+  return 0;
+}

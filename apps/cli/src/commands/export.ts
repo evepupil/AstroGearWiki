@@ -1,7 +1,68 @@
-import { getBuildPlaceholderSummary } from "@astrogear/build";
+import { relative, resolve } from "node:path";
+import { runCatalogExport } from "@astrogear/build";
+import { CONTENT_DIR, DEFAULT_DB_PATH, WORKSPACE_ROOT } from "../lib/inbox-loader.js";
 
-export function runExportCommand(): number {
-  const summary = getBuildPlaceholderSummary();
-  console.log(`[export] ${summary.status}: ${summary.message}`);
-  return 0;
+function readFlagValue(args: readonly string[], flag: string): string | undefined {
+  const idx = args.indexOf(flag);
+  if (idx === -1) {
+    return undefined;
+  }
+  return args[idx + 1];
+}
+
+function formatKb(bytes: number): string {
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+export async function runExportCommand(args: readonly string[] = []): Promise<number> {
+  const dbPath = readFlagValue(args, "--db") ?? DEFAULT_DB_PATH;
+  const contentDir = readFlagValue(args, "--content") ?? CONTENT_DIR;
+  const generatedDir =
+    readFlagValue(args, "--generated") ?? resolve(WORKSPACE_ROOT, "apps", "site", "src", "generated");
+  const publicDir = readFlagValue(args, "--public") ?? resolve(WORKSPACE_ROOT, "apps", "site", "public");
+  const skipTargetImages = args.includes("--skip-images");
+
+  try {
+    const report = await runCatalogExport({
+      workspaceRoot: WORKSPACE_ROOT,
+      dbPath,
+      contentDir,
+      generatedDir,
+      publicDir,
+      skipTargetImages,
+    });
+
+    const budgetPct = ((report.catalogCoreBytes / report.catalogCoreLimitBytes) * 100).toFixed(1);
+    console.log(`[export] Exported AstroGearWiki static bundle (${report.generatedAt})`);
+    console.log(
+      `  catalog-core.json : ${relative(WORKSPACE_ROOT, report.catalogCorePath)} (${formatKb(report.catalogCoreBytes)} / ${formatKb(report.catalogCoreLimitBytes)}, ${budgetPct}%)`,
+    );
+    console.log(
+      `  Catalog counts    : brands=${String(report.counts.brands)}, items=${String(report.counts.items)}, ports=${String(report.counts.interfacePorts)}, overrides=${String(report.counts.ruleOverrides)}`,
+    );
+    console.log(
+      `  Editorial counts  : vs=${String(report.counts.curatedVs)}, backfocus=${String(report.counts.curatedBackfocus)}, glossary=${String(report.counts.glossary)}, guides=${String(report.counts.guides)}`,
+    );
+    console.log(
+      `  Locale bundles    : ${String(report.i18nFiles.length)} i18n-<locale>.json + ${String(report.editorialFiles.length)} editorial-<locale>.json`,
+    );
+    console.log(
+      `  Open Data         : ${String(report.openData.summary.files.length)} files in ${relative(WORKSPACE_ROOT, report.openData.outputDir)} (${report.openData.summary.license})`,
+    );
+    if (report.targetImages !== null) {
+      console.log(
+        `  Target WebP imgs  : ${String(report.targetImages.files.length)} files (${formatKb(report.targetImages.totalBytes)}) in ${relative(WORKSPACE_ROOT, report.targetImages.outputDir)}`,
+      );
+    }
+    console.log(
+      `  GEO & Crawlers    : llms.txt (${formatKb(report.llms.sizesBytes.llmsTxt)}), llms-full.txt (${formatKb(report.llms.sizesBytes.llmsFullTxt)}), robots.txt, _headers`,
+    );
+    console.log(
+      `  Sitemaps          : sitemap.xml + ${String(report.sitemaps.shards.length)} shards (${String(report.sitemaps.totalLogicalRoutes)} logical routes -> ${String(report.sitemaps.totalUrlEntries)} localized URLs)`,
+    );
+    return 0;
+  } catch (error) {
+    console.error(`[export] Failed: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
 }

@@ -1,0 +1,79 @@
+# AstroGearWiki
+
+> Neutral, six-language astrophotography equipment encyclopedia covering 190 verified hardware items across 23 brands, paired with a dual-track FOV simulator, mount payload calculator, and backfocus spacer solver.
+
+- Canonical Origin: https://astrogearwiki.com/
+- Languages: en, de, fr, es, ja, zh (English at root, localized prefixes /de/, /fr/, /es/, /ja/, /zh/)
+- Open Dataset License: CC-BY-4.0 (strictly affiliate-free)
+- Generated At: 2026-12-24T03:42:41.261Z
+
+## Interactive Engineering Workbenches (Zero-Affiliate Community Tools)
+- [Dual-Track FOV Simulator](https://astrogearwiki.com/fov-simulator/): Compare smart telescope native & mosaic FOV or OTA + camera sampling and vignetting over calibrated deep-sky targets (M31, M42, M45, NGC 7000, NGC 2244, Full Moon, IC 1805, M51).
+- [Rig Payload & Backfocus Builder](https://astrogearwiki.com/rig-builder/): Check traditional worm-gear vs harmonic mount payload limits, thread pitch compatibility (M42×0.75 vs M42×1.0), filter optical shift (+t/3), and optimal spacer stacks.
+
+## Equipment Directories
+- [Smart Telescopes](https://astrogearwiki.com/smart-telescopes/)
+- [Telescopes (OTAs)](https://astrogearwiki.com/telescopes/)
+- [Mounts](https://astrogearwiki.com/mounts/)
+- [Cameras](https://astrogearwiki.com/cameras/)
+- [Optical Accessories & Filters](https://astrogearwiki.com/accessories/)
+- [Dynamic Gear Comparison](https://astrogearwiki.com/compare/)
+- [Brands Directory](https://astrogearwiki.com/brands/)
+- [Country of Origin Directory](https://astrogearwiki.com/countries/)
+
+## Curated Comparisons
+- [Seestar S50 vs DWARF 3](https://astrogearwiki.com/vs/seestar-s50-vs-dwarf-3/): Seestar S50 delivers greater 50mm aperture reach for compact nebulae, while DWARF 3 weighs half as much and captures a far wider M31-friendly native FOV.
+- [Seestar S50 vs Seestar S30](https://astrogearwiki.com/vs/seestar-s50-vs-seestar-s30/): Seestar S50 gathers 2.8× more light for fainter deep-sky targets; Seestar S30 trades aperture for wide-field framing and travel portability.
+- [Seestar S50 Pro vs DWARF 3](https://astrogearwiki.com/vs/seestar-s50-pro-vs-dwarf-3/): Seestar S50 Pro expands aperture and sensor headroom over S50 for serious deep-sky imaging, whereas DWARF 3 remains the lighter dual-lens travel pick.
+- [Seestar S30 Pro vs DWARF 3](https://astrogearwiki.com/vs/seestar-s30-pro-vs-dwarf-3/): Both target wide-field portable imaging; compare native sensor FOV, dual-band filter convenience, and EQ-mode ergonomics side by side.
+- [Seestar S50 vs Vespera II](https://astrogearwiki.com/vs/seestar-s50-vs-vespera-ii/): Both share 50mm f/5 optics, but Vespera II uses a much larger IMX585 sensor (2.5°×1.4° native FOV) at roughly triple the price of the value-driven Seestar S50.
+- [Seestar S50 Pro vs Vespera Pro](https://astrogearwiki.com/vs/seestar-s50-pro-vs-vespera-pro/): Vespera Pro prioritizes high-resolution mosaic output and extended battery runtime, while Seestar S50 Pro delivers strong value and flexible EQ shooting.
+- [DWARF 3 vs Unistellar Odyssey](https://astrogearwiki.com/vs/dwarf-3-vs-unistellar-odyssey/): Unistellar Odyssey offers 85mm reflector aperture and zero-collimation convenience for deeper objects, whereas DWARF 3 costs far less and fits inside a backpack.
+- [Vespera II vs Vespera Pro](https://astrogearwiki.com/vs/vespera-ii-vs-vespera-pro/): Vespera Pro upgrades sensor resolution, internal storage, humidity/dew control, and battery duration over the standard Vespera II on the same 50mm lens.
+- [Unistellar Odyssey vs eVscope 2](https://astrogearwiki.com/vs/unistellar-odyssey-vs-evscope-2/): eVscope 2 delivers larger 114mm aperture and a Nikon electronic eyepiece for immersive viewing; Odyssey cuts weight and eliminates manual collimation.
+- [Celestron Origin vs Vespera Pro](https://astrogearwiki.com/vs/celestron-origin-vs-vespera-pro/): Celestron Origin uses fast 6-inch f/2.2 RASA optics for rapid light gathering, whereas Vespera Pro is dramatically more portable and supports sleek mosaic automation.
+- [ZWO AM5N vs Sky-Watcher Wave 150i](https://astrogearwiki.com/vs/zwo-am5n-vs-sky-watcher-wave-150i/): Both carry 15 kg counterweight-free, while Wave 150i expands to 25 kg with counterweight versus AM5N's 20 kg and tight ASIAIR ecosystem integration.
+- [ZWO AM3 vs Sky-Watcher Wave 100i](https://astrogearwiki.com/vs/zwo-am3-vs-sky-watcher-wave-100i/): Wave 100i offers higher rated payload margins in the compact strain-wave class, while AM3 excels in ultralight travel builds and ASIAIR pairing.
+- [Sky-Watcher EQ6-R Pro vs ZWO AM5N](https://astrogearwiki.com/vs/sky-watcher-eq6-r-pro-vs-zwo-am5n/): EQ6-R Pro provides rock-solid worm stability for permanent piers at lower head cost, while AM5N cuts mount head weight by 68% and works without counterweights.
+- [ZWO AM5N vs iOptron HEM27](https://astrogearwiki.com/vs/zwo-am5n-vs-ioptron-hem27/): AM5N runs strain-wave gears on both axes for higher load capacity; HEM27 pairs a harmonic RA axis with a worm Dec axis to trim head weight.
+- [Sky-Watcher Wave 150i vs iOptron HAE43](https://astrogearwiki.com/vs/sky-watcher-wave-150i-vs-ioptron-hae43/): Both serve mid-heavy harmonic imaging setups; evaluate counterweight-free vs counterweight-assisted limits alongside saddle hardware and software control.
+
+## Curated Backfocus Guides
+- [RedCat 51 WIFD + ASI2600MC Pro Backfocus](https://astrogearwiki.com/backfocus/redcat-51-with-zwo-asi2600mc-pro/): Petzval design: no rigid 55mm spacing required—just attach M48-to-M42 adapter and reach focus.
+- [RedCat 51 + ASI2600MC Pro + L-eXtreme 2"](https://astrogearwiki.com/backfocus/redcat-51-with-zwo-asi2600mc-pro-l-extreme/): 2mm dual-band filter shifts focus ~0.67mm rearward, easily absorbed by RedCat 51 Petzval focus travel.
+- [RedCat 51 WIFD + ASI533MC Pro Backfocus](https://astrogearwiki.com/backfocus/redcat-51-with-zwo-asi533mc-pro/): Petzval exempt from fixed backfocus; compact 16mm IMX533 sensor sits deep inside RedCat 51's 45mm circle.
+- [RedCat 51 + Poseidon-C Pro Backfocus](https://astrogearwiki.com/backfocus/redcat-51-with-player-one-poseidon-c-pro/): No fixed backfocus required; pair M48 threads directly and fine-tune focus with the integrated WIFD helical.
+- [RedCat 51 WIFD + Canon EF (44mm Flange)](https://astrogearwiki.com/backfocus/redcat-51-with-canon-eos-r6-ef/): Add a standard 11mm M48-to-Canon EF T-ring to reach convenient travel focus on full-frame 43.3mm bodies.
+- [RedCat 51 WIFD + Sony E (18mm Flange)](https://astrogearwiki.com/backfocus/redcat-51-with-sony-a7-iv-e/): Sony E-mount leaves 37mm margin below 55mm; pair an M48-to-E T-ring with convenient spacer thickness.
+- [Askar FRA400 (Native f/5.6) + ASI2600MC Pro](https://astrogearwiki.com/backfocus/askar-fra400-native-with-zwo-asi2600mc-pro/): Native Petzval mode exempts strict backfocus; 400mm flat field illuminates 44mm circle effortlessly.
+- [Askar FRA400 + 0.7x Reducer + ASI2600MC Pro (55mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-zwo-asi2600mc-pro/): Attaching the 0.7x reducer activates strict 55.0mm backfocus; use 16.5mm + 21mm extenders with 17.5mm camera.
+- [FRA400 + 0.7x + ASI2600MC Pro + L-eXtreme 2" (55.67mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-zwo-asi2600mc-pro-l-extreme/): 2.0mm L-eXtreme glass shifts target to 55.67mm (+0.67mm); add a 0.5–0.7mm fine shim to 55mm stack.
+- [FRA400 + 0.7x + ASI2600MM (No Tilt) + Chroma 3mm (56mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-zwo-asi2600mm-pro-chroma-3mm/): Removing tilt plate gives 12.5mm flange; 3mm Chroma raises target to 56.0mm leaving 43.5mm for EFW/OAG/spacers.
+- [FRA400 + 0.7x Reducer + ASI533MC Pro (55mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-zwo-asi533mc-pro/): Strict 55.0mm target achieved with 16.5mm + 21mm extenders and ASI533MC Pro's 17.5mm factory flange.
+- [FRA400 + 0.7x Reducer + QHY268C (55mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-qhy-268c/): Requires M48-to-M54 conversion and spacer stack totaling 55.0mm from the 0.7x reducer rear shoulder.
+- [FRA400 + 0.7x Reducer + Canon EF (55mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-canon-eos-r6-ef/): Standard 11mm M48-to-Canon EF T-ring + 44.0mm body flange achieves exact 55.0mm spacing.
+- [FRA400 + 0.7x Reducer + Sony E (55mm)](https://astrogearwiki.com/backfocus/askar-fra400-07x-with-sony-a7-iv-e/): Sony E 18.0mm flange leaves 37.0mm to fill with an M48-to-E adapter plus spacer rings.
+- [Askar FRA300 Pro + ASI2600MC Pro Backfocus](https://astrogearwiki.com/backfocus/askar-fra300-pro-with-zwo-asi2600mc-pro/): Quintuplet Petzval optics exempt strict backfocus; connect via M48 adapter and focus directly.
+
+## Technical Guides & Glossary
+- [Smart Telescope Buying & M31/M42 Framing Guide](https://astrogearwiki.com/guides/smart-telescope-fov-buying-guide/): Compare aperture, native sensor FOV, 2×2 mosaic modes, portability, and EQ support before choosing between Seestar, DWARF 3, Vespera II, and Unistellar.
+- [Harmonic vs German Equatorial Mount Payload Safety Guide](https://astrogearwiki.com/guides/harmonic-vs-german-equatorial-payload-guide/): Why the 50%–60% worm-mount imaging rule breaks on strain-wave harmonic mounts, and how to account for counterweight rods, moment arm, and tripod tip risk.
+- [55mm Backfocus, Petzval Exemptions & Filter +t/3 Guide](https://astrogearwiki.com/guides/backfocus-55mm-and-filter-offset-guide/): Master native Petzval exemptions, conditional reducers like the FRA400 + 0.7x, removable camera tilt plates, SCT 133.35/105/146.05mm rules, and glass filter thickness math.
+- [Astronomy Thread Pitch Checklist: M42×0.75 vs M42×1.0 & M68×1.0](https://astrogearwiki.com/guides/astro-thread-pitch-m42-m48-m54-m68-checklist/): Avoid stripped aluminum threads by verifying diameter, pitch, and male/female orientation across T2, M48, M54, M68, and SCT rear cells.
+- [Telescope & Astrophotography Brands by Country (CN, JP, US, FR, DE, TW)](https://astrogearwiki.com/guides/telescope-brands-by-country-origin-guide/): Overview of where major smart telescopes, APO refractors, harmonic mounts, cooled CMOS cameras, and precision adapters are headquartered and engineered.
+- [Orion & Meade Archived Gear: Synta Compatibility & Replacements](https://astrogearwiki.com/guides/orion-meade-legacy-synta-compatibility-guide/): Keep legacy Orion Sirius/Atlas mounts and Meade ACF tubes running with active Synta/Sky-Watcher hardware, standard SCT adapters, and reliable replacement models.
+- [Astrophotography Glossary](https://astrogearwiki.com/glossary/): 16 optical and mechanical definitions.
+
+## Open Data & Full Machine Summary
+- [Open Data Hub (open-astro-gear-db)](https://astrogearwiki.com/data/): Download affiliate-free JSON and CSV hardware tables under CC-BY-4.0.
+- [catalog.json](https://astrogearwiki.com/data/open-astro-gear-db/catalog.json) (json, 190 rows)
+- [smart-telescopes.csv](https://astrogearwiki.com/data/open-astro-gear-db/smart-telescopes.csv) (csv, 18 rows)
+- [otas.csv](https://astrogearwiki.com/data/open-astro-gear-db/otas.csv) (csv, 52 rows)
+- [mounts.csv](https://astrogearwiki.com/data/open-astro-gear-db/mounts.csv) (csv, 31 rows)
+- [cameras.csv](https://astrogearwiki.com/data/open-astro-gear-db/cameras.csv) (csv, 33 rows)
+- [accessories.csv](https://astrogearwiki.com/data/open-astro-gear-db/accessories.csv) (csv, 46 rows)
+- [filters.csv](https://astrogearwiki.com/data/open-astro-gear-db/filters.csv) (csv, 10 rows)
+- [schema.json](https://astrogearwiki.com/data/open-astro-gear-db/schema.json) (json-schema, 1 rows)
+- [LICENSE-CC-BY-4.0.txt](https://astrogearwiki.com/data/open-astro-gear-db/LICENSE-CC-BY-4.0.txt) (text, 1 rows)
+- [manifest.json](https://astrogearwiki.com/data/open-astro-gear-db/manifest.json) (json, 9 rows)
+- [Full Catalog & Pre-Computed Backfocus Dump](https://astrogearwiki.com/llms-full.txt)

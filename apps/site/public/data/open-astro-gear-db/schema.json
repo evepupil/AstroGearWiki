@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://astrogearwiki.com/data/open-astro-gear-db/schema.json",
+  "title": "open-astro-gear-db",
+  "description": "Affiliate-free open astrophotography equipment dataset published under CC-BY-4.0 by AstroGearWiki. Contains manufacturer specifications, mechanical thread standards, and optical rule overrides.",
+  "type": "object",
+  "required": [
+    "dataset",
+    "version",
+    "license",
+    "generatedAt",
+    "brands",
+    "interfacePorts",
+    "ruleOverrides",
+    "items"
+  ],
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "const": "open-astro-gear-db"
+    },
+    "version": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "countryCode",
+          "lifecycleStatus"
+        ]
+      }
+    },
+    "interfacePorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "threadStandard",
+          "gender"
+        ]
+      }
+    },
+    "ruleOverrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "otaSlug",
+          "overrideType",
+          "reason",
+          "provenance"
+        ]
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "slug",
+          "brandId",
+          "category",
+          "name",
+          "lifecycleStatus",
+          "specs",
+          "provenance"
+        ]
+      }
+    }
+  }
+}

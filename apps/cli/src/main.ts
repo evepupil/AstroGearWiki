@@ -1,9 +1,11 @@
 import { runBackupCommand } from "./commands/backup.js";
 import { runCheckCommand } from "./commands/check.js";
+import { runDeployCommand } from "./commands/deploy.js";
 import { runExportCommand } from "./commands/export.js";
 import { runHtmlFetchCommand } from "./commands/html-fetch.js";
 import { runIngestCommand } from "./commands/ingest.js";
 import { runStatusCommand } from "./commands/status.js";
+import { runVerifyCommand } from "./commands/verify.js";
 import { runZwoFetchCommand } from "./commands/zwo-fetch.js";
 
 function printHelp(): void {
@@ -16,7 +18,9 @@ Commands:
   backup      Create and verify an online hot backup in workspace-data/backups/
   zwo-fetch   Fetch Track 1 products from zwoastro.com WooCommerce Store API
   html-fetch  Polite read-only fetch for allowed Track 2 public HTML hosts
-  export      Placeholder export command (full L4 static export lands in M2/M5)
+  export      Export catalog-core.json, 6-locale i18n/editorial packs, target WebPs, open data, llms.txt & sitemaps
+  verify      Run full static output release gate (dead links, hreflang, file budget, clean tools, legacy pages)
+  deploy      Deploy static output to Cloudflare Workers & submit IndexNow (--dry-run default, --live to execute)
 `);
 }
 
@@ -50,7 +54,13 @@ async function main(): Promise<void> {
       exitCode = await runHtmlFetchCommand(args);
       break;
     case "export":
-      exitCode = runExportCommand();
+      exitCode = await runExportCommand(args);
+      break;
+    case "verify":
+      exitCode = await runVerifyCommand(args);
+      break;
+    case "deploy":
+      exitCode = await runDeployCommand(args);
       break;
     default:
       console.error(`Unknown command: ${command}`);

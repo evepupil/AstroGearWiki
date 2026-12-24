@@ -1,0 +1,233 @@
+/* AstroGearWiki Design Tokens — Direction A: Optical Blueprint White Cards + Tri-State (Light / Dark / Red Night) */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 1.1 Base Surfaces & Text */
+  --background: #f5f5f5;
+  --card: #ffffff;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --tile: #ffffff;
+  --sky-canvas: #0b101b;
+
+  --foreground: #1f2937;
+  --primary: #1f2937;
+  --primary-foreground: #ffffff;
+  --muted-foreground: #64748b;
+
+  --border: #e5e7eb;
+  --input: #d1d5db;
+  --input-hover: #94a3b8;
+  --secondary: #eef1f5;
+  --secondary-foreground: #1f2937;
+  --muted: #eef1f5;
+  --accent: #eef1f5;
+  --accent-foreground: #1f2937;
+
+  /* Brand Indigo & Focus Ring */
+  --brand: #1d4ed8;
+  --brand-foreground: #ffffff;
+  --ring: #1d4ed8;
+
+  /* 1.2 Optical Diagnostics & Payload Semantic Tokens */
+  --status-safe-fg: #166534;
+  --status-safe-bg: #dcfce7;
+  --status-safe-stroke: #16a34a;
+
+  --status-caution-fg: #92400e;
+  --status-caution-bg: #fef3c7;
+  --status-caution-stroke: #d97706;
+
+  --status-adapter-fg: #1e40af;
+  --status-adapter-bg: #dbeafe;
+  --status-adapter-stroke: #2563eb;
+
+  --status-danger-fg: #991b1b;
+  --status-danger-bg: #fee2e2;
+  --status-danger-stroke: #dc2626;
+
+  --status-legacy-fg: #475569;
+  --status-legacy-bg: #f1f5f9;
+  --status-legacy-stroke: #64748b;
+
+  /* 4-Channel FOV Overlay Colors */
+  --fov-ch-1: #3b82f6;
+  --fov-ch-2: #f59e0b;
+  --fov-ch-3: #14b8a6;
+  --fov-ch-4: #f43f5e;
+
+  /* Media Filter (Neutral in Light/Dark, Red-Dimmed in Red Night) */
+  --equipment-image-filter: none;
+  --sky-image-filter: none;
+
+  /* 1.3 Typography Scale */
+  --text-2xs: 0.6875rem;
+  --leading-2xs: 0.875rem;
+  --text-xs: 0.75rem;
+  --leading-xs: 1rem;
+  --text-sm: 0.875rem;
+  --leading-sm: 1.25rem;
+  --text-base: 0.9375rem;
+  --leading-base: 1.375rem;
+  --text-md: 1rem;
+  --leading-md: 1.625rem;
+  --text-lg: 1.125rem;
+  --leading-lg: 1.5rem;
+  --text-xl: 1.375rem;
+  --leading-xl: 1.75rem;
+  --text-2xl: 1.75rem;
+  --leading-2xl: 2.125rem;
+
+  /* 1.4 Spacing, Container, Radii & Shadows (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --container-max: 1280px;
+  --header-height: 72px;
+
+  --radius-port: 2px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-float: 0 6px 20px rgb(0 0 0 / 0.12);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0f1420;
+  --card: #161e2e;
+  --card-foreground: #e5ecf6;
+  --popover: #1b2538;
+  --popover-foreground: #e5ecf6;
+  --tile: #e8ecf2;
+  --sky-canvas: #070b12;
+
+  --foreground: #e5ecf6;
+  --primary: #e5ecf6;
+  --primary-foreground: #0f1420;
+  --muted-foreground: #94a3b8;
+
+  --border: #243049;
+  --input: #334155;
+  --input-hover: #64748b;
+  --secondary: #1e293b;
+  --secondary-foreground: #e5ecf6;
+  --muted: #1e293b;
+  --accent: #1e293b;
+  --accent-foreground: #e5ecf6;
+
+  --brand: #60a5fa;
+  --brand-foreground: #081122;
+  --ring: #60a5fa;
+
+  --status-safe-fg: #4ade80;
+  --status-safe-bg: #052e16;
+  --status-safe-stroke: #22c55e;
+
+  --status-caution-fg: #fbbf24;
+  --status-caution-bg: #451a03;
+  --status-caution-stroke: #f59e0b;
+
+  --status-adapter-fg: #93c5fd;
+  --status-adapter-bg: #172554;
+  --status-adapter-stroke: #3b82f6;
+
+  --status-danger-fg: #f87171;
+  --status-danger-bg: #450a0a;
+  --status-danger-stroke: #ef4444;
+
+  --status-legacy-fg: #cbd5e1;
+  --status-legacy-bg: #1e293b;
+  --status-legacy-stroke: #94a3b8;
+
+  --fov-ch-1: #3b82f6;
+  --fov-ch-2: #f59e0b;
+  --fov-ch-3: #14b8a6;
+  --fov-ch-4: #f43f5e;
+
+  --equipment-image-filter: none;
+  --sky-image-filter: none;
+
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-float: 0 6px 20px rgb(0 0 0 / 0.45);
+}
+
+:root[data-theme="red-night"] {
+  color-scheme: dark;
+
+  /* Astronomical Red Night Vision: zero blue/green/white glare to protect scotopic dark adaptation */
+  --background: #0a0202;
+  --card: #140404;
+  --card-foreground: #dc2626;
+  --popover: #1c0606;
+  --popover-foreground: #dc2626;
+  --tile: #240808;
+  --sky-canvas: #050101;
+
+  --foreground: #dc2626;
+  --primary: #dc2626;
+  --primary-foreground: #140404;
+  --muted-foreground: #991b1b;
+
+  --border: #3b0a0a;
+  --input: #521010;
+  --input-hover: #7f1d1d;
+  --secondary: #220707;
+  --secondary-foreground: #dc2626;
+  --muted: #220707;
+  --accent: #2c0909;
+  --accent-foreground: #ef4444;
+
+  --brand: #b91c1c;
+  --brand-foreground: #ffe4e6;
+  --ring: #ef4444;
+
+  /* Red-shifted optical semantic palette paired with dual-coded icons and stroke patterns */
+  --status-safe-fg: #ef4444;
+  --status-safe-bg: #220606;
+  --status-safe-stroke: #dc2626;
+
+  --status-caution-fg: #f87171;
+  --status-caution-bg: #2b0806;
+  --status-caution-stroke: #dc2626;
+
+  --status-adapter-fg: #fca5a5;
+  --status-adapter-bg: #260707;
+  --status-adapter-stroke: #b91c1c;
+
+  --status-danger-fg: #fca5a5;
+  --status-danger-bg: #3b0a0a;
+  --status-danger-stroke: #ef4444;
+
+  --status-legacy-fg: #991b1b;
+  --status-legacy-bg: #1a0505;
+  --status-legacy-stroke: #7f1d1d;
+
+  /* Red-spectrum FOV channels for field use */
+  --fov-ch-1: #ef4444;
+  --fov-ch-2: #dc2626;
+  --fov-ch-3: #f87171;
+  --fov-ch-4: #b91c1c;
+
+  /* Automatic dimming and red tint on product photography and sky targets */
+  --equipment-image-filter: brightness(0.55) sepia(1) hue-rotate(-50deg) saturate(3.4) contrast(1.05);
+  --sky-image-filter: brightness(0.65) sepia(1) hue-rotate(-50deg) saturate(3.2);
+
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-float: 0 6px 20px rgb(0 0 0 / 0.65);
+}

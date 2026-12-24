@@ -1,0 +1,90 @@
+{
+  "dataset": "open-astro-gear-db",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "generatedAt": "2026-12-24T03:42:41.261Z",
+  "totalItems": 190,
+  "totalBrands": 23,
+  "countsByCategory": {
+    "smart_telescope": 18,
+    "ota": 52,
+    "mount": 31,
+    "camera": 33,
+    "optical_accessory": 46,
+    "filter": 10
+  },
+  "files": [
+    {
+      "name": "catalog.json",
+      "format": "json",
+      "urlPath": "/data/open-astro-gear-db/catalog.json",
+      "sizeBytes": 257833,
+      "rowCount": 190,
+      "sha256": "5a5a16011328b3a2fc0ff0a94267366c2fe03b2dbe39cadd2437bd4f07de71f1"
+    },
+    {
+      "name": "smart-telescopes.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/smart-telescopes.csv",
+      "sizeBytes": 5197,
+      "rowCount": 18,
+      "sha256": "dd6aeafbd11dda7de1c0282194f55f127d5ad210290d4cadf6fb0d7a3af62d20"
+    },
+    {
+      "name": "otas.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/otas.csv",
+      "sizeBytes": 14488,
+      "rowCount": 52,
+      "sha256": "5a0615b9a23da7b1939da152d3467e2b68a968ef48ce8fa24f9391e144b94500"
+    },
+    {
+      "name": "mounts.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/mounts.csv",
+      "sizeBytes": 6975,
+      "rowCount": 31,
+      "sha256": "e94b5d31082f219af97a6616ba494fbfdc4a345eae2bb6de3e87afa08a59dc60"
+    },
+    {
+      "name": "cameras.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/cameras.csv",
+      "sizeBytes": 8769,
+      "rowCount": 33,
+      "sha256": "3068d1369d017019f3a1d17b5bb15f0e0275187e6fcd626af5568ed22f53ea9c"
+    },
+    {
+      "name": "accessories.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/accessories.csv",
+      "sizeBytes": 12561,
+      "rowCount": 46,
+      "sha256": "5b8f165005297d83bda7844c8c6546461ce41ec8bd039dea9843540b6474bab4"
+    },
+    {
+      "name": "filters.csv",
+      "format": "csv",
+      "urlPath": "/data/open-astro-gear-db/filters.csv",
+      "sizeBytes": 2475,
+      "rowCount": 10,
+      "sha256": "67356cb925825aa203f9df4aa9070ea43fd068804aff1c131d96b3942475b061"
+    },
+    {
+      "name": "schema.json",
+      "format": "json-schema",
+      "urlPath": "/data/open-astro-gear-db/schema.json",
+      "sizeBytes": 1925,
+      "rowCount": 1,
+      "sha256": "676a9117c80e598d5c7d08377b223f7b3ee475c8af148f43a28d3a64dcc9198b"
+    },
+    {
+      "name": "LICENSE-CC-BY-4.0.txt",
+      "format": "text",
+      "urlPath": "/data/open-astro-gear-db/LICENSE-CC-BY-4.0.txt",
+      "sizeBytes": 1060,
+      "rowCount": 1,
+      "sha256": "f6ac4bd4f8031774d84c9f5ba9aeb0a9d21fedb03f017901c5cdecf2b418e6e3"
+    }
+  ]
+}

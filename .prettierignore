@@ -9,4 +9,8 @@ apps/site/.next
 apps/site/out
 apps/site/next-env.d.ts
 apps/site/src/data
+apps/site/src/generated
 apps/site/public/catalog-images
+apps/site/public/data
+apps/site/public/sitemap*.xml
+apps/site/public/llms*.txt
