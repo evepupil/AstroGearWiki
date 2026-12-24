@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { evaluateMountPayload, sumImagingPayloadKg } from "../index.js";
-import { getSeedMount } from "./fixtures.js";
+import { evaluateMountPayload, sumImagingPayloadKg } from "../index";
+import { getSeedMount } from "./fixtures";
 
 describe("L2 Mount payload safety engine", () => {
   it("evaluates EQ6-R Pro german_worm across <=50% safe, 50-60% caution, 60-65% tight, >65% danger", () => {

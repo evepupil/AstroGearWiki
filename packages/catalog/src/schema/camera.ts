@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SlugIdSchema } from "./equipment-base.js";
+import { SlugIdSchema } from "./equipment-base";
 
 export const CameraTypeSchema = z.enum(["cooled_cmos", "uncooled_cmos", "guide_cam", "dslr", "mirrorless"]);
 export type CameraType = z.infer<typeof CameraTypeSchema>;

@@ -6,7 +6,7 @@ import {
   checkPortConnection,
   resolveBackfocusTarget,
   solveBackfocusRig,
-} from "../index.js";
+} from "../index";
 import {
   getSeedAccessory,
   getSeedCamera,
@@ -17,7 +17,7 @@ import {
   SEED_PORTS,
   SEED_RULE_OVERRIDES,
   SEED_SPACER_LIBRARY,
-} from "./fixtures.js";
+} from "./fixtures";
 
 describe("L2 Backfocus target resolver & +t/3 filter shift", () => {
   it("handles RedCat 51 Petzval exemption vs Askar FRA400 conditional 0.7x reducer", () => {

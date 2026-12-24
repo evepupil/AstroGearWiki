@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SlugIdSchema, SlugSchema } from "./equipment-base.js";
+import { SlugIdSchema, SlugSchema } from "./equipment-base";
 
 export const OpticalDesignSchema = z.enum([
   "refractor_triplet",

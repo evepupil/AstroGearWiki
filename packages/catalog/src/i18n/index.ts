@@ -1,6 +1,6 @@
 import { IntlMessageFormat } from "intl-messageformat";
 import { z } from "zod";
-import type { UnitSystem } from "../units/index.js";
+import type { UnitSystem } from "../units/index";
 
 export const SUPPORTED_LOCALES = ["en", "de", "fr", "es", "ja", "zh"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];

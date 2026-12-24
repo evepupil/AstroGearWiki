@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { OpticalAccessorySpecsSchema, FilterSpecsSchema } from "./accessory-filter.js";
-import { BrandSchema } from "./brand.js";
-import { CameraSpecsSchema } from "./camera.js";
-import { EquipmentBaseSchema } from "./equipment-base.js";
-import { InterfacePortSchema, OpticalRuleOverrideSchema } from "./interface-port.js";
-import { MountSpecsSchema } from "./mount.js";
-import { OtaSpecsSchema } from "./ota.js";
-import { SmartTelescopeSpecsSchema } from "./smart-telescope.js";
+import { OpticalAccessorySpecsSchema, FilterSpecsSchema } from "./accessory-filter";
+import { BrandSchema } from "./brand";
+import { CameraSpecsSchema } from "./camera";
+import { EquipmentBaseSchema } from "./equipment-base";
+import { InterfacePortSchema, OpticalRuleOverrideSchema } from "./interface-port";
+import { MountSpecsSchema } from "./mount";
+import { OtaSpecsSchema } from "./ota";
+import { SmartTelescopeSpecsSchema } from "./smart-telescope";
 
 export const SmartTelescopeItemSchema = EquipmentBaseSchema.extend({
   category: z.literal("smart_telescope"),

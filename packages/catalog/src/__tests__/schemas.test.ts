@@ -13,7 +13,7 @@ import {
   type Brand,
   type CatalogDataset,
   type InterfacePort,
-} from "../index.js";
+} from "../index";
 
 const SAMPLE_PROVENANCE = {
   sourceUrl: "https://www.zwoastro.com/product/seestar-s50/",

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import type { CatalogItem } from "../schema/catalog-item.js";
-import type { LifecycleStatus } from "../schema/equipment-base.js";
+import type { CatalogItem } from "../schema/catalog-item";
+import type { LifecycleStatus } from "../schema/equipment-base";
 
 export const MissingReasonSchema = z.enum(["undisclosed", "conflicting", "not_applicable"]);
 export type MissingReason = z.infer<typeof MissingReasonSchema>;

@@ -8,8 +8,8 @@ import {
   type OpticalRuleOverride,
   type OtaItem,
 } from "@astrogear/catalog";
-import { resolveBackfocusTarget, type ResolvedBackfocusTarget } from "./target-resolver.js";
-import { buildPortLookup, checkPortConnection, type PortConnectionCheckResult } from "./thread-checker.js";
+import { resolveBackfocusTarget, type ResolvedBackfocusTarget } from "./target-resolver";
+import { buildPortLookup, checkPortConnection, type PortConnectionCheckResult } from "./thread-checker";
 
 export type SpacerSolverStatus =
   | "solved_exact"

@@ -6,7 +6,7 @@ import {
   type OpticalAccessoryItem,
   type OtaItem,
 } from "@astrogear/catalog";
-import { getDeepSkyTargetById, type DeepSkyTarget } from "./targets.js";
+import { getDeepSkyTargetById, type DeepSkyTarget } from "./targets";
 
 export type BinningFactor = 1 | 2 | 3 | 4;
 

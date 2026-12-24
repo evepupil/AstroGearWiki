@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { GeoRegionSchema, LocaleSchema } from "../i18n/index.js";
-import { EquipmentCategorySchema } from "./equipment-base.js";
+import { GeoRegionSchema, LocaleSchema } from "../i18n/index";
+import { EquipmentCategorySchema } from "./equipment-base";
 
 export const SiteConfigSchema = z.object({
   siteName: z.string().min(1),

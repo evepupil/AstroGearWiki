@@ -1,5 +1,5 @@
-import type { CatalogItem } from "../schema/catalog-item.js";
-import { roundTo } from "../units/index.js";
+import type { CatalogItem } from "../schema/catalog-item";
+import { roundTo } from "../units/index";
 
 export interface MetricDistributionStats {
   readonly count: number;

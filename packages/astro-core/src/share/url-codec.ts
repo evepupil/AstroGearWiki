@@ -1,5 +1,5 @@
-import { DEFAULT_TARGET_ID, getDeepSkyTargetById } from "../fov/targets.js";
-import type { BinningFactor } from "../fov/optical-math.js";
+import { DEFAULT_TARGET_ID, getDeepSkyTargetById } from "../fov/targets";
+import type { BinningFactor } from "../fov/optical-math";
 
 export interface FovSmartShareState {
   readonly mode: "smart";

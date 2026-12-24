@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LifecycleStatusSchema, SlugIdSchema, SlugSchema } from "./equipment-base.js";
+import { LifecycleStatusSchema, SlugIdSchema, SlugSchema } from "./equipment-base";
 
 export const CrawlTrackSchema = z.enum(["zwo_api", "public_html", "pdf_curated"]);
 export type CrawlTrack = z.infer<typeof CrawlTrackSchema>;

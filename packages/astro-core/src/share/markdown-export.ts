@@ -1,7 +1,7 @@
-import type { BackfocusRigSolution } from "../backfocus/spacer-solver.js";
-import type { OpticalMathResult } from "../fov/optical-math.js";
-import type { SmartCompareResult } from "../fov/smart-compare.js";
-import type { MountPayloadEvaluation } from "../mount/payload-engine.js";
+import type { BackfocusRigSolution } from "../backfocus/spacer-solver";
+import type { OpticalMathResult } from "../fov/optical-math";
+import type { SmartCompareResult } from "../fov/smart-compare";
+import type { MountPayloadEvaluation } from "../mount/payload-engine";
 
 export interface SmartCompareMarkdownOptions {
   readonly title?: string | undefined;

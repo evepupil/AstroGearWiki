@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ProvenanceSchema, SlugIdSchema, SlugSchema } from "./equipment-base.js";
+import { ProvenanceSchema, SlugIdSchema, SlugSchema } from "./equipment-base";
 
 export const METRIC_THREAD_SPECS = {
   "M36.4x1.0": { diameterMm: 36.4, pitchMm: 1.0 },

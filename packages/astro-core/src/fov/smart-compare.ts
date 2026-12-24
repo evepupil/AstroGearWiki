@@ -1,5 +1,5 @@
 import { degToArcmin, roundTo, type SmartTelescopeItem } from "@astrogear/catalog";
-import { DEFAULT_TARGET_ID, getDeepSkyTargetById, type DeepSkyTarget } from "./targets.js";
+import { DEFAULT_TARGET_ID, getDeepSkyTargetById, type DeepSkyTarget } from "./targets";
 
 export type SmartMosaicMode = "native" | "mosaic_2x2" | "custom_mosaic";
 

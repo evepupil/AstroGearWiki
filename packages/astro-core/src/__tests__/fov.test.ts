@@ -7,8 +7,8 @@ import {
   diagnoseSampling,
   getDeepSkyTargetById,
   listDeepSkyTargets,
-} from "../index.js";
-import { getSeedAccessory, getSeedCamera, getSeedOta, getSeedSmart } from "./fixtures.js";
+} from "../index";
+import { getSeedAccessory, getSeedCamera, getSeedOta, getSeedSmart } from "./fixtures";
 
 describe("L2 FOV targets library", () => {
   it("contains all required standard deep-sky targets with accurate angular sizes", () => {

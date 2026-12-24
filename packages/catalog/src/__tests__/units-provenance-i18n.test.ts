@@ -27,7 +27,7 @@ import {
   presentField,
   shouldShowBuyButtons,
   SUPPORTED_LOCALES,
-} from "../index.js";
+} from "../index";
 
 describe("L1 units conversion and formatting", () => {
   it("preserves round-trip accuracy for mm/in, kg/lb, and angles", () => {

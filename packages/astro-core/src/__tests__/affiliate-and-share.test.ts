@@ -15,7 +15,7 @@ import {
   exportSmartCompareMarkdown,
   routeAffiliateLinks,
   solveBackfocusRig,
-} from "../index.js";
+} from "../index";
 import {
   getSeedAccessory,
   getSeedBrand,
@@ -27,7 +27,7 @@ import {
   RETAILERS_CONFIG,
   SEED_PORTS,
   SEED_SPACER_LIBRARY,
-} from "./fixtures.js";
+} from "./fixtures";
 
 describe("L2 Region-aware compliant affiliate router", () => {
   const svbonySpacer = getSeedAccessory("svbony-spacer-m42-10mm");
