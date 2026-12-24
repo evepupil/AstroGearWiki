@@ -1,0 +1,371 @@
+{
+  "version": "1.0.0",
+  "guides": [
+    {
+      "slug": "smart-telescope-fov-buying-guide",
+      "category": "smart_telescope",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 6,
+      "relatedTool": "/fov-simulator",
+      "relatedSlugs": [
+        "zwo-seestar-s50",
+        "zwo-seestar-s30",
+        "dwarflab-dwarf-3",
+        "vaonis-vespera-ii",
+        "unistellar-odyssey"
+      ],
+      "titles": {
+        "en": "Smart Telescope Buying & M31/M42 Framing Guide",
+        "de": "Smart-Teleskop-Kaufberatung & M31/M42-Bildfeldguide",
+        "fr": "Guide d'achat télescope intelligent et cadrage M31/M42",
+        "es": "Guía de compra de telescopios inteligentes y encuadre M31/M42",
+        "ja": "スマート望遠鏡の選び方とM31・M42画角比較ガイド",
+        "zh": "智能望远镜选购与 M31/M42 画幅对照指南"
+      },
+      "summaries": {
+        "en": "Compare aperture, native sensor FOV, 2×2 mosaic modes, portability, and EQ support before choosing between Seestar, DWARF 3, Vespera II, and Unistellar.",
+        "de": "Vergleichen Sie Öffnung, natives Sensor-Bildfeld, 2×2-Mosaik, Transportgewicht und EQ-Modus zwischen Seestar, DWARF 3, Vespera II und Unistellar.",
+        "fr": "Comparez diamètre, champ natif, mosaïque 2×2, portabilité et mode équatorial entre Seestar, DWARF 3, Vespera II et Unistellar.",
+        "es": "Compara apertura, campo nativo, mosaico 2×2, portabilidad y modo ecuatorial entre Seestar, DWARF 3, Vespera II y Unistellar.",
+        "ja": "口径・ネイティブ画角・2×2モザイク・重量・赤道儀モードの5軸で、Seestar・DWARF 3・Vespera II・Unistellar を整理します。",
+        "zh": "从口径、原生画幅、2×2 马赛克、便携重量与赤道仪模式五个维度对照 Seestar、DWARF 3、Vespera II 与 Unistellar。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "Why Sensor FOV Matters More Than Focal Length Alone",
+            "de": "Warum das Sensor-Bildfeld wichtiger ist als die Brennweite allein",
+            "fr": "Pourquoi le champ du capteur compte autant que la focale",
+            "es": "Por qué el FOV del sensor importa más que la focal sola",
+            "ja": "焦点距離だけでは画角が決まらない理由",
+            "zh": "为何传感器尺寸与焦距共同决定真实画幅"
+          },
+          "bodies": {
+            "en": "Seestar S50 and Vespera II share identical 50mm f/5 optics (250mm focal length), yet Vespera II delivers over three times the sky area in a single exposure because its IMX585 sensor is dramatically larger than the S50's IMX462.",
+            "de": "Seestar S50 und Vespera II nutzen beide 50 mm f/5 (250 mm Brennweite), dennoch erfasst die Vespera II durch den deutlich größeren IMX585-Sensor über die dreifache Himmelsfläche im Einzelbild.",
+            "fr": "La Seestar S50 et la Vespera II partagent une optique 50 mm f/5 (250 mm), mais le capteur IMX585 de la Vespera II couvre plus de trois fois la surface céleste en une pose.",
+            "es": "Seestar S50 y Vespera II comparten óptica de 50 mm f/5 (250 mm), pero el sensor IMX585 de Vespera II captura más del triple de área en una sola toma.",
+            "ja": "Seestar S50 と Vespera II は同じ50mm F5（250mm）光学系ですが、大型IMX585センサーを積む Vespera II は1枚で3倍以上の面積を収めます。",
+            "zh": "Seestar S50 与 Vespera II 同样采用 50mm f/5（250mm 焦距）镜组，由于 Vespera II 搭载更大尺寸的 IMX585 传感器，单张可拍摄天空面积达到 S50 的三倍以上。"
+          }
+        },
+        {
+          "headings": {
+            "en": "Framing M31 Andromeda vs M42 Orion Nebula",
+            "de": "M31 Andromedagalaxie vs. M42 Orionnebel im Bildfeld",
+            "fr": "Cadrer M31 Andromède face à M42 Orion",
+            "es": "Encuadrar M31 Andrómeda frente a M42 Orión",
+            "ja": "M31アンドロメダ銀河とM42オリオン大星雲の収まり方",
+            "zh": "M31 仙女座星系与 M42 猎户座星云实拍对照"
+          },
+          "bodies": {
+            "en": "M31 spans roughly 3.2° × 1.0°, requiring 2×2 mosaic stitching on narrow-FOV scopes like the Seestar S50 (0.73° × 1.29°). Wide-field models such as DWARF 3 (2.93° × 1.65°) frame almost the entire galaxy quickly, while compact nebulae like M42 shine on 50mm–114mm aperture units.",
+            "de": "M31 misst etwa 3,2° × 1,0° und erfordert beim Seestar S50 (0,73° × 1,29°) ein 2×2-Mosaik. Der DWARF 3 (2,93° × 1,65°) erfasst die Galaxie fast vollständig im Einzelbild, während M42 von 50–114 mm Öffnung profitiert.",
+            "fr": "M31 couvre environ 3,2° × 1,0° et impose une mosaïque 2×2 sur Seestar S50 (0,73° × 1,29°). Le DWARF 3 (2,93° × 1,65°) cadre presque toute la galaxie d'un coup, tandis que M42 tire parti des ouvertures de 50 à 114 mm.",
+            "es": "M31 abarca unos 3,2° × 1,0° y requiere mosaico 2×2 en el Seestar S50 (0,73° × 1,29°). El DWARF 3 (2,93° × 1,65°) encuadra casi toda la galaxia de una vez, mientras que M42 aprovecha aperturas de 50 a 114 mm.",
+            "ja": "M31 は約3.2°×1.0°あり、Seestar S50（0.73°×1.29°）では2×2モザイクが活躍します。DWARF 3（2.93°×1.65°）は広大な外縁まで収まり、M42などの小型星雲は口径50〜114mm機が有利です。",
+            "zh": "M31 角尺寸约 3.2°×1.0°，Seestar S50（0.73°×1.29°）需开启 2×2 马赛克才能完整覆盖；DWARF 3（2.93°×1.65°）可轻松框下主体，而 M42 等较亮星云更能发挥 50–114mm 口径优势。"
+          }
+        },
+        {
+          "headings": {
+            "en": "Built-In Dual-Band Filters & Equatorial Mode",
+            "de": "Interne Dualband-Filter & EQ-Modus",
+            "fr": "Filtres bi-bande intégrés et mode équatorial",
+            "es": "Filtros de banda dual integrados y modo ecuatorial",
+            "ja": "内蔵デュアルバンドフィルターと赤道儀モード",
+            "zh": "内置双窄带滤镜与赤道仪模式"
+          },
+          "bodies": {
+            "en": "Under urban light pollution, built-in dual-band filters isolate Ha/OIII emission nebulae cleanly. Models supporting equatorial wedge mode eliminate field rotation so longer sub-exposures stack with sharper stars.",
+            "de": "Unter Stadthimmel isolieren interne Dualband-Filter Ha/OIII-Emissionsnebel effektiv. Geräte mit EQ-Modus vermeiden Bildfelddrehung und ermöglichen längere Einzelbelichtungen.",
+            "fr": "En ville, les filtres bi-bande intégrés isolent efficacement les nébuleuses Ha/OIII. Les modèles compatibles mode équatorial éliminent la rotation de champ pour des poses unitaires plus longues.",
+            "es": "Bajo contaminación lumínica, los filtros de banda dual aíslan nebulosas Ha/OIII. El modo ecuatorial evita rotación de campo y permite tomas más largas.",
+            "ja": "市街地では内蔵デュアルバンドフィルターが Hα/OIII 星雲のコントラストを大幅に高めます。赤道儀モード対応機なら視野回転を抑え長秒露光が可能です。",
+            "zh": "在城市光害环境下，内置双窄带滤镜可显著提升 Ha/OIII 发射星云对比度；支持赤道仪模式的机型可消除场旋，进一步拉长单张曝光。"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "harmonic-vs-german-equatorial-payload-guide",
+      "category": "mount",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 5,
+      "relatedTool": "/rig-builder",
+      "relatedSlugs": ["sky-watcher-eq6-r-pro", "zwo-am5n", "sky-watcher-wave-150i", "ioptron-hem27"],
+      "titles": {
+        "en": "Harmonic vs German Equatorial Mount Payload Safety Guide",
+        "de": "Tragfähigkeits-Guide: Harmonische vs. deutsche Montierung",
+        "fr": "Guide de sécurité charge : monture harmonique vs équatoriale",
+        "es": "Guía de seguridad de carga: montura armónica vs ecuatorial",
+        "ja": "波動歯車（ハーモニック）赤道儀 vs ドイツ式赤道儀 耐荷重安全ガイド",
+        "zh": "谐波赤道仪无重锤 vs 加重锤载重安全指南"
+      },
+      "summaries": {
+        "en": "Why the 50%–60% worm-mount imaging rule breaks on strain-wave harmonic mounts, and how to account for counterweight rods, moment arm, and tripod tip risk.",
+        "de": "Warum die 50%–60%-Regel klassischer Montierungen bei Spannungswellengetrieben nicht gilt und wie Kippgefahr sowie Drehmoment sicher begrenzt werden.",
+        "fr": "Pourquoi la règle des 50%–60% diffère sur une monture harmonique, et comment gérer contrepoids, couple et risque de basculement.",
+        "es": "Por qué la regla del 50%–60% no se aplica igual en monturas armónicas y cómo controlar par motor y riesgo de vuelco.",
+        "ja": "ウォーム式の50〜60%目安と波動歯車式の二重上限（ウェイト無／有）の違い、転倒リスク対策を解説します。",
+        "zh": "解释为何传统蜗轮的 50%–60% 法则不能直接套用于谐波赤道仪，以及重锤杆、力矩与三脚架防倾倒要点。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "The Two Separate Rules",
+            "de": "Zwei getrennte Bewertungssysteme",
+            "fr": "Deux systèmes de calcul distincts",
+            "es": "Dos criterios distintos de carga",
+            "ja": "2種類の耐荷重ルール",
+            "zh": "两套完全独立的载重算法"
+          },
+          "bodies": {
+            "en": "Traditional German worm mounts publish visual ratings; deep-sky imaging typically stays within 50% (safe) to 60% (caution), with >65% overloaded. Strain-wave harmonic mounts publish explicit imaging ratings split into counterweight-free and counterweight-assisted ceilings.",
+            "de": "Klassische Schneckenmontierungen nennen visuelle Traglasten; fotografisch gilt ≤50% als sicher, 50–60% als Achtung und >65% als überlastet. Harmonische Montierungen trennen explizit die Obergrenze ohne und mit Gegengewicht.",
+            "fr": "Les montures à vis sans fin affichent une charge visuelle : 50%–60% est la plage photo prudente, au-delà de 65% c'est la surcharge. Les harmoniques publient deux limites dédiées sans et avec contrepoids.",
+            "es": "Las monturas de tornillo sin fin indican carga visual: 50%–60% es el rango seguro fotográfico y >65% sobrecarga. Las armónicas fijan límites explícitos sin y con contrapeso.",
+            "ja": "ウォーム式は眼視定格の50%以内が安全圏、50〜60%が注意、65%超は過積載です。波動歯車式はウェイトなし上限とあり上限を明確に分けて管理します。",
+            "zh": "传统蜗轮赤道仪标称值以目视为准，深空长曝光建议 ≤50% 安全、50%–60% 警戒、>65% 超载；谐波赤道仪则明确拆分为无重锤上限与加重锤上限。"
+          }
+        },
+        {
+          "headings": {
+            "en": "Tripod Tipping & Wind Moment Arm",
+            "de": "Kippgefahr & Wind-Hebelarm",
+            "fr": "Basculement du trépied et prise au vent",
+            "es": "Vuelco del trípode y brazo de palanca",
+            "ja": "三脚の転倒リスクと風圧モーメント",
+            "zh": "三脚架防倾倒与长镜筒风阻提醒"
+          },
+          "bodies": {
+            "en": "Without counterweights, an unbalanced heavy OTA on a lightweight travel tripod can shift the center of gravity outside the tripod footprint. Always add a pier extension, wide-stance tripod, or ballast bag when pushing near 85%+ of a harmonic mount's limit.",
+            "de": "Ohne Gegengewicht verlagert ein schwerer Tubus auf einem leichten Stativ den Schwerpunkt rasch über die Standfläche hinaus. Ab ~85% Auslastung sind ein breites Stativ, eine Säule oder Ballastpflicht.",
+            "fr": "Sans contrepoids, un tube lourd sur un trépied léger peut déplacer le centre de gravité hors de l'embase. Dès 85% de limite atteinte, ajoutez lestage, trépied large ou colonne.",
+            "es": "Sin contrapesos, un tubo pesado sobre un trípode ligero puede desplazar el centro de gravedad fuera de la base. Al superar el 85%, añade lastre o un trípode más ancho.",
+            "ja": "ウェイトなし運用では重心が片側に寄るため、軽量三脚では転倒の恐れがあります。負荷率85%付近ではワイド三脚や重り袋を併用してください。",
+            "zh": "无重锤状态下重心单侧偏移，轻型旅行三脚架存在倾倒隐患。当负载接近上限 85% 或搭配长镜筒时，必须加装增高柱、宽跨距三脚架或悬挂配重袋。"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "backfocus-55mm-and-filter-offset-guide",
+      "category": "backfocus",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 6,
+      "relatedTool": "/rig-builder",
+      "relatedSlugs": [
+        "askar-fra400",
+        "askar-fra400-07x-reducer",
+        "celestron-edgehd-8",
+        "zwo-asi2600mc-pro",
+        "optolong-l-extreme-2in",
+        "chroma-ha-3nm-36mm"
+      ],
+      "titles": {
+        "en": "55mm Backfocus, Petzval Exemptions & Filter +t/3 Guide",
+        "de": "55-mm-Backfokus, Petzval-Ausnahme & +t/3-Filterkorrektur",
+        "fr": "Backfocus 55 mm, exception Petzval et décalage filtre +t/3",
+        "es": "Backfocus de 55 mm, exención Petzval y compensación +t/3",
+        "ja": "55mmバックフォーカス・ペッツバール免除・フィルター+t/3補正完全ガイド",
+        "zh": "55mm 后截距、Petzval 豁免与滤镜 +t/3 实操指南"
+      },
+      "summaries": {
+        "en": "Master native Petzval exemptions, conditional reducers like the FRA400 + 0.7x, removable camera tilt plates, SCT 133.35/105/146.05mm rules, and glass filter thickness math.",
+        "de": "Meistern Sie Petzval-Ausnahmen, bedingte Reducer (FRA400 + 0,7×), Tilt-Platten, SCT-Maße (133,35/105/146,05 mm) und Glasweg-Rechnung.",
+        "fr": "Maîtrisez l'exemption Petzval, les réducteurs conditionnels (FRA400 + 0,7×), les platines de tilt, les cotes SCT et le calcul +t/3.",
+        "es": "Domina exenciones Petzval, reductores condicionales (FRA400 + 0,7×), placas de inclinación, medidas SCT y el espesor de filtro.",
+        "ja": "ペッツバール直焦点の距離免除から FRA400+0.7x の55mm化、チルトプレート有無、SCT規定値、+t/3 計算まで網羅します。",
+        "zh": "全面理清 Petzval 免卡后截距、FRA400 加减焦切回严格 55mm、相机拆倾斜板法兰距变化、SCT 三档规格与滤镜 +t/3 偏移公式。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "Conditional Reducers Catch Experienced Imagers Off Guard",
+            "de": "Bedingte Reducer als häufige Stolperfalle",
+            "fr": "Le piège des réducteurs conditionnels",
+            "es": "La trampa de los reductores condicionales",
+            "ja": "条件付きレデューサーに注意",
+            "zh": "原生免卡与加减焦恢复 55mm 的常见误区"
+          },
+          "bodies": {
+            "en": "Telescopes like the Askar FRA400 need zero rigid backfocus spacing natively because of their Petzval correction. Attaching the dedicated 0.7x reducer immediately switches the train to a strict 55.0 mm target measured from the reducer's rear shoulder.",
+            "de": "Ein Askar FRA400 benötigt nativ keinen festen Backfokus. Sobald der 0,7×-Reducer angesetzt wird, schaltet der Strahlengang sofort auf strikte 55,0 mm ab Reducer-Schulter um.",
+            "fr": "L'Askar FRA400 n'exige aucun backfocus fixe en natif. L'ajout du réducteur 0,7× impose immédiatement un tirage strict de 55,0 mm depuis l'épaulement arrière.",
+            "es": "El Askar FRA400 no exige backfocus fijo de serie. Al instalar el reductor 0,7× pasa a requerir exactamente 55,0 mm desde el hombro trasero.",
+            "ja": "Askar FRA400 は直焦点なら合焦さえすれば距離規定不要ですが、専用0.7倍レデューサーを装着すると後端肩から厳密 55.0 mm が必要になります。",
+            "zh": "Askar FRA400 原生属于 Petzval 结构，合焦即可拍摄；一旦接入官方 0.7x 减焦镜，必须立刻从减焦尾口肩部严格卡死 55.0mm。"
+          }
+        },
+        {
+          "headings": {
+            "en": "Add +t/3 for Every Glass Filter in the Converging Beam",
+            "de": "+t/3 für jeden Glasfilter im Strahlengang addieren",
+            "fr": "Ajouter +t/3 pour chaque filtre en verre",
+            "es": "Sumar +t/3 por cada filtro de vidrio",
+            "ja": "フィルター厚 t に対して +t/3 を加算する",
+            "zh": "为光路玻璃滤镜增加 +t/3 机械距离"
+          },
+          "bodies": {
+            "en": "A standard 2.0 mm filter (n ≈ 1.5) adds +0.67 mm (target 55.67 mm); a 3.0 mm unmounted narrowband filter adds +1.00 mm (target 56.00 mm). Removing the 5 mm tilt plate on an ASI2600 drops its flange from 17.5 mm to 12.5 mm, requiring +5 mm extra spacer or bolted OAG/EFW.",
+            "de": "Ein 2-mm-Filter (n ≈ 1,5) addiert +0,67 mm (Ziel 55,67 mm), ein 3-mm-Schmalbandfilter +1,00 mm (Ziel 56,00 mm). Das Entfernen der 5-mm-Tilt-Platte an einer ASI2600 senkt das Auflagemaß von 17,5 mm auf 12,5 mm.",
+            "fr": "Un filtre de 2 mm ajoute +0,67 mm (cible 55,67 mm) et un 3 mm ajoute +1,00 mm (56,00 mm). Retirer la platine de tilt de 5 mm sur l'ASI2600 fait passer son tirage de 17,5 mm à 12,5 mm.",
+            "es": "Un filtro de 2 mm suma +0,67 mm (objetivo 55,67 mm) y uno de 3 mm suma +1,00 mm (56,00 mm). Retirar la placa de inclinación de 5 mm de la ASI2600 reduce su brida de 17,5 mm a 12,5 mm.",
+            "ja": "2mm厚フィルターは約 +0.67mm（目標55.67mm）、3mm厚は約 +1.00mm（目標56.00mm）。ASI2600 の5mmチルトプレートを外すとフランジバックは17.5mmから12.5mmへ変わります。",
+            "zh": "2mm 玻璃滤镜使目标机械距增加 +0.67mm（变为 55.67mm），3mm 窄带滤镜增加 +1.00mm（变为 56.00mm）。拆掉 ASI2600 的 5mm 倾斜板后法兰距由 17.5mm 变为 12.5mm，需同步补足 5mm。"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "astro-thread-pitch-m42-m48-m54-m68-checklist",
+      "category": "threads",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 4,
+      "relatedTool": "/rig-builder",
+      "relatedSlugs": [
+        "baader-vintage-m42x1-adapter-trap",
+        "baader-m68-to-m54-adapter",
+        "zwo-spacer-m48-16-5mm",
+        "zwo-spacer-m42-21mm"
+      ],
+      "titles": {
+        "en": "Astronomy Thread Pitch Checklist: M42×0.75 vs M42×1.0 & M68×1.0",
+        "de": "Gewinde-Checkliste: M42×0,75 vs. M42×1,0 & M68×1,0",
+        "fr": "Liste de contrôle des filetages : M42×0,75 vs M42×1,0 & M68×1,0",
+        "es": "Lista de pasos de rosca: M42×0,75 vs M42×1,0 y M68×1,0",
+        "ja": "天文ねじピッチ確認リスト：M42×0.75・M42×1.0・M68×1.0",
+        "zh": "M42×0.75 / M42×1.0 / M68×1.0 天文螺纹防滑牙清单"
+      },
+      "summaries": {
+        "en": "Avoid stripped aluminum threads by verifying diameter, pitch, and male/female orientation across T2, M48, M54, M68, and SCT rear cells.",
+        "de": "Vermeiden Sie zerstörte Aluminiumgewinde durch Prüfung von Durchmesser, Steigung und Innen-/Außengewinde bei T2, M48, M54, M68 und SCT.",
+        "fr": "Évitez de foirer vos filetages en vérifiant diamètre, pas et genre mâle/femelle sur T2, M48, M54, M68 et SCT.",
+        "es": "Evita trasroscar adaptadores comprobando diámetro, paso y género macho/hembra en T2, M48, M54, M68 y SCT.",
+        "ja": "アルミ製リングのねじ山破損を防ぐため、外径だけでなくピッチとオスメスを事前に照合するチェックリストです。",
+        "zh": "列出天文常用 T2、M48、M54、M68 与 SCT 接口的公称直径、牙距及公母头排查要点，避免铝合金环口滑牙。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "The Three Most Expensive Pitch Traps",
+            "de": "Die drei teuersten Gewindefallen",
+            "fr": "Les trois pièges de filetage les plus coûteux",
+            "es": "Las tres trampas de rosca más costosas",
+            "ja": "特に危険な3つのピッチ混同",
+            "zh": "最容易拧坏螺纹的三处暗坑"
+          },
+          "bodies": {
+            "en": "1) Astronomical T2 (M42×0.75) vs vintage Pentax/Praktica lens mount (M42×1.0): never force past a half-turn. 2) M68×1.0 (Zeiss standard) uses a 1.0 mm pitch rather than 0.75 mm. 3) Standard 2\" SCT (2\"-24 TPI) differs from metric M48/M54 and requires a dedicated SCT-to-M48/T2 adapter.",
+            "de": "1) Astro-T2 (M42×0,75) vs. Foto-M42×1,0: niemals über eine halbe Drehung erzwingen. 2) M68×1,0 nutzt 1,0 mm Steigung statt 0,75 mm. 3) 2\"-SCT (2\"-24 TPI) benötigt stets einen echten SCT-auf-M48/T2-Adapter.",
+            "fr": "1) T2 astro (M42×0,75) vs M42×1,0 photo : ne jamais forcer au-delà d'un demi-tour. 2) M68×1,0 utilise un pas de 1,0 mm. 3) Le SCT 2\" (2\"-24 TPI) requiert un adaptateur dédié vers M48/T2.",
+            "es": "1) T2 astro (M42×0,75) vs M42×1,0 fotográfico: no forzar jamás. 2) M68×1,0 usa paso de 1,0 mm. 3) SCT 2\" (2\"-24 TPI) requiere adaptador específico a M48/T2.",
+            "ja": "1) 天文T2（M42×0.75）と旧レンズM42×1.0は半回転以上固ければ即中止。2) M68×1.0 は0.75mmではなく1.0mmピッチ。3) 2インチSCT（24TPI）は専用変換リングが必須です。",
+            "zh": "1）天文 T2（M42×0.75）与老镜头 M42×1.0 拧不过半圈即刻停手；2）M68×1.0 采用 1.0mm 牙距，区别于 M48/M54 的 0.75mm；3）2 寸 SCT（24TPI 英制牙）必须经专用 SCT 转 M48/T2 环转接。"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "telescope-brands-by-country-origin-guide",
+      "category": "brands",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 5,
+      "relatedTool": "/countries",
+      "relatedSlugs": [
+        "zwo-seestar-s50",
+        "takahashi-fsq-85edx",
+        "celestron-edgehd-8",
+        "vaonis-vespera-ii",
+        "william-optics-redcat-51-wifd"
+      ],
+      "titles": {
+        "en": "Telescope & Astrophotography Brands by Country (CN, JP, US, FR, DE, TW)",
+        "de": "Teleskopmarken nach Herkunftsland (CN, JP, US, FR, DE, TW)",
+        "fr": "Marques astronomiques par pays d'origine (CN, JP, US, FR, DE, TW)",
+        "es": "Marcas astronómicas por país de origen (CN, JP, US, FR, DE, TW)",
+        "ja": "中国・日本・米国・フランス・ドイツ・台湾の天体望遠鏡メーカー総覧",
+        "zh": "中/日/美/法/德/台天文望远镜品牌全景与产地指南"
+      },
+      "summaries": {
+        "en": "Overview of where major smart telescopes, APO refractors, harmonic mounts, cooled CMOS cameras, and precision adapters are headquartered and engineered.",
+        "de": "Überblick über Hauptsitze und Stärken führender Hersteller von Smart-Teleskopen, APO-Refraktoren, Montierungen, Kameras und Adaptern.",
+        "fr": "Panorama des sièges et spécialités des grands fabricants de télescopes intelligents, lunettes APO, montures, caméras et adaptateurs.",
+        "es": "Resumen de sedes y especialidades de fabricantes clave de telescopios inteligentes, refractores APO, monturas, cámaras y adaptadores.",
+        "ja": "主要天体機材メーカーの本社国別特徴と得意分野（スマート望遠鏡・屈折鏡筒・赤道儀・カメラ・アダプター）を整理します。",
+        "zh": "梳理全球主流智能望远镜、APO 折射镜、谐波赤道仪、冷冻相机与精密转接环品牌的总部产地与技术专长。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "Regional Specialization Snapshot",
+            "de": "Regionale Schwerpunkte im Überblick",
+            "fr": "Spécialités régionales en un coup d'œil",
+            "es": "Panorama de especialización regional",
+            "ja": "地域別の強み",
+            "zh": "各产地核心专长分布"
+          },
+          "bodies": {
+            "en": "China (ZWO, DWARFLAB, Askar/Sharpstar, Sky-Watcher, SVBONY, Player One, QHY) leads smart scopes, CMOS cameras, strain-wave mounts, and APO astrographs. Japan (Takahashi, Canon, Sony) anchors reference fluorite optics and camera flanges. The US (Celestron, iOptron, Chroma) champions EdgeHD/RASA and narrowband filters. France (Unistellar, Vaonis) pioneered automated smart scopes. Germany (Baader) defines precision M68/T2 mechanical systems, while Taiwan (William Optics) specializes in internal-focus Petzval refractors.",
+            "de": "China (ZWO, DWARFLAB, Askar, Sky-Watcher, SVBONY, Player One, QHY) führt bei Smart-Teleskopen, CMOS-Kameras und harmonischen Montierungen. Japan (Takahashi, Canon, Sony) setzt Referenzmaßstäbe bei Fluoritoptik und Kamerabajonetten. USA (Celestron, iOptron, Chroma) stehen für EdgeHD/RASA und Schmalbandfilter. Frankreich (Unistellar, Vaonis) prägt Smart-Teleskope. Deutschland (Baader) definiert M68/T2-Mechanik, Taiwan (William Optics) innenfokussierende Petzval-Refraktoren.",
+            "fr": "La Chine (ZWO, DWARFLAB, Askar, Sky-Watcher, SVBONY, Player One, QHY) domine les télescopes intelligents, caméras CMOS et montures harmoniques. Le Japon (Takahashi, Canon, Sony) est la référence fluorite et montures photo. Les États-Unis (Celestron, iOptron, Chroma) excellent en EdgeHD/RASA et filtres. La France (Unistellar, Vaonis) impulse l'astrophotographie automatisée. L'Allemagne (Baader) référence la mécanique M68/T2 et Taïwan (William Optics) les lunettes Petzval à mise au point interne.",
+            "es": "China (ZWO, DWARFLAB, Askar, Sky-Watcher, SVBONY, Player One, QHY) lidera telescopios inteligentes, cámaras CMOS y monturas armónicas. Japón (Takahashi, Canon, Sony) marca referencia en fluorita y bayonetas. EE. UU. (Celestron, iOptron, Chroma) destaca en EdgeHD/RASA y filtros. Francia (Unistellar, Vaonis) impulsa equipos inteligentes. Alemania (Baader) lidera adaptadores M68/T2 y Taiwán (William Optics) refractores Petzval de enfoque interno.",
+            "ja": "中国（ZWO・DWARFLAB・Askar・Sky-Watcher・SVBONY・Player One・QHY）はスマート望遠鏡とCMOS・波動歯車赤道儀の中核。日本（タカハシ・キヤノン・ソニー）はフローライト光学とマウント基準。米国（Celestron・iOptron・Chroma）はEdgeHD/RASAとフィルター。フランス（Unistellar・Vaonis）はスマート望遠鏡の先駆。ドイツ（Baader）はM68/T2精密アダプター、台湾（William Optics）はインナーフォーカスペッツバールで評価されています。",
+            "zh": "中国（ZWO、DWARFLAB、Askar、Sky-Watcher、SVBONY、Player One、QHY）主力覆盖智能望远镜、CMOS 相机、谐波赤道仪与 APO 摄星镜；日本（高桥、Canon、Sony）稳居萤石折射与相机卡口标杆；美国（Celestron、iOptron、Chroma）主导 EdgeHD/RASA 与窄带滤镜；法国（Unistellar、Vaonis）深耕智能望远镜；德国（Baader）定义精密 M68/T2 接口体系；中国台湾（William Optics）专长内调焦 Petzval 折射镜。"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "orion-meade-legacy-synta-compatibility-guide",
+      "category": "legacy",
+      "updatedAt": "2026-12-24",
+      "readingMinutes": 4,
+      "relatedTool": "/mounts",
+      "relatedSlugs": [
+        "orion-sirius-eq-g",
+        "orion-atlas-eq-g",
+        "meade-lx90-8-acf",
+        "sky-watcher-eq6-r-pro",
+        "sky-watcher-heq5-pro"
+      ],
+      "titles": {
+        "en": "Orion & Meade Archived Gear: Synta Compatibility & Replacements",
+        "de": "Archivierte Orion- & Meade-Geräte: Synta-Kompatibilität & Ersatz",
+        "fr": "Équipements archivés Orion & Meade : compatibilité Synta et alternatives",
+        "es": "Equipos archivados Orion y Meade: compatibilidad Synta y reemplazos",
+        "ja": "Orion・Meade 閉業後サポート：Synta互換パーツと現行代替ガイド",
+        "zh": "Orion / Meade 停产老器材兼容替代与 Synta 配件指南"
+      },
+      "summaries": {
+        "en": "Keep legacy Orion Sirius/Atlas mounts and Meade ACF tubes running with active Synta/Sky-Watcher hardware, standard SCT adapters, and reliable replacement models.",
+        "de": "Halten Sie bestehende Orion Sirius/Atlas-Montierungen und Meade-ACF-Optiken mit Synta-/Sky-Watcher-Teilen und SCT-Adaptern einsatzbereit.",
+        "fr": "Maintenez vos montures Orion Sirius/Atlas et tubes Meade ACF opérationnels grâce aux pièces Synta/Sky-Watcher et adaptateurs SCT standards.",
+        "es": "Mantén operativos tus equipos Orion Sirius/Atlas y Meade ACF con accesorios Synta/Sky-Watcher y adaptadores SCT estándar.",
+        "ja": "旧 Orion Sirius/Atlas や Meade ACF 鏡筒を、現行 Sky-Watcher / Synta 互換パーツと標準 SCT アダプターで活かす手順。",
+        "zh": "说明如何在 Orion 与 Meade 关停归档后，利用 Synta/Sky-Watcher 通用件与标准 SCT 接口继续维护老设备或平滑升级。"
+      },
+      "sections": [
+        {
+          "headings": {
+            "en": "Direct Mechanical Replacements",
+            "de": "Direkte mechanische Nachfolgemodelle",
+            "fr": "Remplacements mécaniques directs",
+            "es": "Reemplazos mecánicos directos",
+            "ja": "現行の直接互換・代替モデル",
+            "zh": "同源机械接口与平滑替代型号"
+          },
+          "bodies": {
+            "en": "Orion Sirius EQ-G shares the Sky-Watcher HEQ5 Pro platform and EQMOD cabling; Orion Atlas EQ-G matches the EQ6/EQ6-R Pro mounting ecosystem. Legacy Meade 8\" ACF tubes keep standard 2\"-24 TPI SCT rear threads, accepting common SCT-to-M48/T2 imaging adapters.",
+            "de": "Die Orion Sirius EQ-G teilt die Sky-Watcher HEQ5 Pro-Plattform samt EQMOD-Schnittstelle; die Atlas EQ-G entspricht der EQ6-Familie. Meade-8\"-ACF-Tuben behalten das Standard-2\"-SCT-Gewinde für gängige M48/T2-Adapter.",
+            "fr": "L'Orion Sirius EQ-G partage la plateforme Sky-Watcher HEQ5 Pro et EQMOD ; l'Atlas EQ-G correspond à la gamme EQ6. Les tubes Meade 8\" ACF conservent le filetage SCT 2\" compatible avec les adaptateurs M48/T2 courants.",
+            "es": "La Orion Sirius EQ-G comparte la plataforma HEQ5 Pro y EQMOD; la Atlas EQ-G equivale a la serie EQ6. Los tubos Meade 8\" ACF mantienen la rosca SCT 2\" compatible con adaptadores M48/T2.",
+            "ja": "Orion Sirius EQ-G は Sky-Watcher HEQ5 Pro、Atlas EQ-G は EQ6 系と共通設計です。Meade 8\" ACF 鏡筒も標準2インチSCTねじのため市販M48/T2アダプターを流用できます。",
+            "zh": "Orion Sirius EQ-G 与 Sky-Watcher HEQ5 Pro 共享机械与 EQMOD 生态，Atlas EQ-G 对应 EQ6/EQ6-R Pro 平台；Meade 8\" ACF 老镜筒仍保留标准 2 寸 SCT 尾口，可直接使用常见 SCT 转 M48/T2 成像配件。"
+          }
+        }
+      ]
+    }
+  ]
+}

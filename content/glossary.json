@@ -1,0 +1,325 @@
+{
+  "version": "1.0.0",
+  "terms": [
+    {
+      "slug": "smart-telescope",
+      "category": "equipment",
+      "titles": {
+        "en": "Smart Telescope",
+        "de": "Smart-Teleskop",
+        "fr": "Télescope intelligent",
+        "es": "Telescopio inteligente",
+        "ja": "スマート望遠鏡",
+        "zh": "智能望远镜"
+      },
+      "definitions": {
+        "en": "An all-in-one imaging instrument combining optics, motorized tracking, camera sensor, filters, and automated live-stacking inside a single app-controlled unit.",
+        "de": "Ein All-in-One-Gerät, das Optik, motorisierte Nachführung, Sensor, Filter und automatisches Live-Stacking in einem per App gesteuerten Gehäuse vereint.",
+        "fr": "Un instrument tout-en-un intégrant optique, suivi motorisé, capteur, filtres et empilement automatique piloté depuis une application mobile.",
+        "es": "Un instrumento todo en uno que integra óptica, seguimiento motorizado, sensor, filtros y apilado automático controlado desde una aplicación.",
+        "ja": "鏡筒・電動架台・カメラセンサー・フィルター・自動スタック処理を一体化し、アプリから操作できる撮影専用望遠鏡です。",
+        "zh": "将光学镜筒、电控追踪、CMOS 传感器、内置滤镜与自动堆栈集成于一体的望远镜设备，通过手机即可完成深空拍摄。"
+      }
+    },
+    {
+      "slug": "fov-mosaic",
+      "category": "optics",
+      "titles": {
+        "en": "Field of View (FOV) & Mosaic",
+        "de": "Bildfeld (FOV) & Mosaik",
+        "fr": "Champ de vision (FOV) & Mosaïque",
+        "es": "Campo de visión (FOV) y mosaico",
+        "ja": "実視界（FOV）とモザイク撮影",
+        "zh": "视场角（FOV）与马赛克拼接"
+      },
+      "definitions": {
+        "en": "FOV measures the angular patch of sky captured in one exposure. A 2×2 mosaic stitches overlapping panels together to frame oversized targets such as M31.",
+        "de": "Das Bildfeld beschreibt den Himmelsausschnitt einer Einzelaufnahme in Grad oder Bogenminuten. Ein 2×2-Mosaik setzt mehrere überlappende Bilder für große Objekte wie M31 zusammen.",
+        "fr": "Le champ de vision mesure la portion du ciel capturée en une pose. Une mosaïque 2×2 assemble plusieurs panneaux qui se chevauchent pour cadrer de vastes objets comme M31.",
+        "es": "El campo de visión mide la porción angular del cielo en una sola toma. Un mosaico 2×2 une paneles superpuestos para abarcar objetos extensos como M31.",
+        "ja": "FOVは1枚で写る空の角度範囲です。M31のような大型天体を収めるには、複数の画像をずらして撮影し合成するモザイク撮影を使います。",
+        "zh": "视场角衡量单张曝光能覆盖的天空角度范围。遇到仙女座 M31 等大目标时，可通过 2×2 马赛克自动多张拼图扩展最终画幅。"
+      }
+    },
+    {
+      "slug": "image-scale-sampling",
+      "category": "optics",
+      "titles": {
+        "en": "Image Scale & Sampling (\"/px)",
+        "de": "Abbildungsmaßstab & Sampling (\"/px)",
+        "fr": "Échantillonnage (\"/px)",
+        "es": "Escala de imagen y muestreo (\"/px)",
+        "ja": "ピクセル分解能とサンプリング (\"/px)",
+        "zh": "像元采样率（\"/px）"
+      },
+      "definitions": {
+        "en": "The angle of sky subtended by one pixel: 206.265 × pixel size (μm) / effective focal length (mm). Balanced against local seeing to avoid blocky undersampling or wasted oversampling.",
+        "de": "Der Himmelswinkel pro Pixel: 206,265 × Pixelgröße (μm) / effektive Brennweite (mm). Abgestimmt auf das Seeing vermeidet er Unter- oder Überabtastung.",
+        "fr": "L'angle du ciel couvert par un pixel : 206,265 × taille de pixel (μm) / focale effective (mm), à équilibrer avec le seeing local.",
+        "es": "Ángulo de cielo cubierto por cada píxel: 206,265 × tamaño de píxel (μm) / focal efectiva (mm), ajustado según el seeing local.",
+        "ja": "1ピクセルが写す空の角度（206.265×画素サイズμm÷実効焦点距離mm）。現地のシーイングと合わせることで適正解像が得られます。",
+        "zh": "每个像素对应的天空角秒宽度，公式为 206.265 × 像元尺寸(μm) / 有效焦距(mm)，需结合当地视宁度避开欠采样与过采样。"
+      }
+    },
+    {
+      "slug": "image-circle-vignetting",
+      "category": "optics",
+      "titles": {
+        "en": "Image Circle & Vignetting",
+        "de": "Bildkreis & Vignettierung",
+        "fr": "Cercle d'image & Vignettage",
+        "es": "Círculo de imagen y viñeteo",
+        "ja": "イメージサークルと周辺減光",
+        "zh": "像场圈与暗角"
+      },
+      "definitions": {
+        "en": "The diameter (mm) at the focal plane that an optical tube illuminates cleanly. When a camera sensor diagonal exceeds the image circle, corners darken and stars distort.",
+        "de": "Der nutzbare Durchmesser (mm) in der Bildebene. Übersteigt die Sensordiagonale den Bildkreis, dunkeln die Bildecken ab und Randsterne verziehen sich.",
+        "fr": "Diamètre utile (mm) illuminé proprement au plan focal. Si la diagonale du capteur dépasse ce cercle, les coins s'assombrissent et les étoiles s'étirent.",
+        "es": "Diámetro (mm) iluminado nítidamente en el plano focal. Si la diagonal del sensor supera ese círculo, las esquinas se oscurecen y deforman.",
+        "ja": "鏡筒が焦点面で良好に照らせる円の直径（mm）。センサー対角長がこれを上回ると四隅が暗くなる周辺減光や星像の崩れが生じます。",
+        "zh": "镜筒在焦平面处能够清晰照亮的圆形区域直径（mm）。若相机传感器对角线超出该数值，画面四角会出现暗角与星点畸变。"
+      }
+    },
+    {
+      "slug": "german-worm-vs-harmonic-mount",
+      "category": "mechanics",
+      "titles": {
+        "en": "German Worm vs Harmonic Mount",
+        "de": "Schnecken- vs. harmonische Montierung",
+        "fr": "Monture à vis sans fin vs harmonique",
+        "es": "Montura de sin fin vs armónica",
+        "ja": "ウォーム赤道儀 vs 波動歯車赤道儀",
+        "zh": "传统蜗轮赤道仪 vs 谐波赤道仪"
+      },
+      "definitions": {
+        "en": "Worm mounts rely on counterweights and keep imaging loads around 50%–60% of visual rating; strain-wave harmonic mounts publish separate limits for counterweight-free and counterweight-assisted setups.",
+        "de": "Schneckenmontierungen nutzen Gegengewichte und tragen fotografisch etwa 50%–60% der visuellen Nennlast; harmonische Montierungen trennen Grenzen ohne und mit Gegengewicht.",
+        "fr": "Les montures à vis sans fin limitent la charge photo à 50%–60% du nominal avec équilibrage ; les montures harmoniques publient deux limites distinctes sans et avec contrepoids.",
+        "es": "Las monturas de tornillo sin fin operan en fotografía al 50%–60% de su límite visual; las armónicas especifican límites distintos sin y con contrapeso.",
+        "ja": "ウォーム式は眼視耐荷重の50〜60%が撮影目安。波動歯車（ハーモニック）式はウェイトなし／ありの2つの上限で管理します。",
+        "zh": "传统蜗轮赤道仪拍摄深空一般控制在标称载重的 50%–60%；谐波赤道仪则严格区分无重锤与加重锤两套安全上限。"
+      }
+    },
+    {
+      "slug": "backfocus",
+      "category": "optics",
+      "titles": {
+        "en": "Backfocus (Working Distance)",
+        "de": "Backfokus (Arbeitsabstand)",
+        "fr": "Backfocus (tirage requis)",
+        "es": "Distancia de enfoque trasero (Backfocus)",
+        "ja": "バックフォーカス",
+        "zh": "后截距（Backfocus）"
+      },
+      "definitions": {
+        "en": "The exact spacing required between the rear reference shoulder of a flattener, reducer, or SCT rear cell and the camera imaging sensor—commonly 55.0 mm on refractors.",
+        "de": "Der exakte Abstand zwischen der Bezugsfläche eines Flatteners, Reducers oder SCT-Gewindes und dem Kamerasensor – bei Refraktoren häufig exakt 55,0 mm.",
+        "fr": "La distance précise exigée entre l'épaulement arrière d'un correcteur/réducteur ou d'un SCT et le capteur de la caméra, souvent 55,0 mm sur lunette.",
+        "es": "Distancia exacta requerida entre el hombro trasero de un aplanador, reductor o tubo SCT y el sensor de la cámara, habitualmente 55,0 mm.",
+        "ja": "フラットナーやレデューサー後端の基準面からカメラの撮像面までに厳守すべき距離で、屈折鏡筒では 55.0 mm が標準的です。",
+        "zh": "从平场镜、减焦镜尾口肩部或 SCT 后法兰面到相机感光芯片表面必须保持的精确距离，常见折射平场规格为 55.0mm。"
+      }
+    },
+    {
+      "slug": "petzval-design",
+      "category": "optics",
+      "titles": {
+        "en": "Petzval Optical Design",
+        "de": "Petzval-Optikdesign",
+        "fr": "Formule optique Petzval",
+        "es": "Diseño óptico Petzval",
+        "ja": "ペッツバール光学系",
+        "zh": "Petzval（匹兹瓦）结构"
+      },
+      "definitions": {
+        "en": "An astrograph containing integrated field-flattening lenses inside the tube, freeing users from rigid backfocus spacing unless an external focal reducer is added.",
+        "de": "Ein Astrograph mit fest verbauter Feldebnung im Tubus: kein festes Auflagemaß nötig, solange kein zusätzlicher Reducer montiert wird.",
+        "fr": "Un astrographe intégrant des lentilles correctrices dans le tube : le backfocus fixe est inutile tant qu'aucun réducteur externe n'est ajouté.",
+        "es": "Un astrógrafo con lentes aplanadoras integradas en el tubo, exento de backfocus fijo salvo que se añada un reductor externo.",
+        "ja": "鏡筒内部にフラットナー群を内蔵した設計です。外付けレデューサーを使わない限り、合焦すれば距離厳守は不要です。",
+        "zh": "镜筒内部已集成场平校正镜组，原生状态下只要合焦即可免卡固定后截距；一旦加装外置减焦镜则会恢复严格后截距要求。"
+      }
+    },
+    {
+      "slug": "filter-glass-offset",
+      "category": "optics",
+      "titles": {
+        "en": "Filter Glass Offset (+t/3)",
+        "de": "Filter-Glasweg-Korrektur (+t/3)",
+        "fr": "Décalage optique des filtres (+t/3)",
+        "es": "Compensación por espesor de filtro (+t/3)",
+        "ja": "フィルター光路長補正 (+t/3)",
+        "zh": "滤镜光程偏移（+t/3）"
+      },
+      "definitions": {
+        "en": "Placing glass of thickness t inside a converging beam shifts focus rearward by roughly t/3 (about +0.67 mm for 2 mm filters and +1.00 mm for 3 mm filters).",
+        "de": "Eine Glasplatte der Dicke t verschiebt den Fokus um etwa t/3 nach hinten (+0,67 mm bei 2-mm-Filtern, +1,00 mm bei 3-mm-Filtern).",
+        "fr": "Insérer un verre d'épaisseur t dans le faisceau recule le foyer d'environ t/3 (+0,67 mm pour 2 mm, +1,00 mm pour 3 mm).",
+        "es": "Intercalar vidrio de espesor t retrasa el foco aproximadamente t/3 (+0,67 mm en filtros de 2 mm, +1,00 mm en los de 3 mm).",
+        "ja": "厚さtのガラスフィルターを光路に入れると焦点が約 t/3 後ろへ移動します（2mmで約+0.67mm、3mmで約+1.00mm）。",
+        "zh": "在汇聚光路中插入厚度为 t 的玻璃滤镜会使焦点后移约 t/3，机械延长总距需对应增加约 0.67mm（2mm 滤镜）或 1.00mm（3mm 滤镜）。"
+      }
+    },
+    {
+      "slug": "flange-focal-distance",
+      "category": "mechanics",
+      "titles": {
+        "en": "Flange Focal Distance",
+        "de": "Kamera-Auflagemaß",
+        "fr": "Tirage mécanique caméra",
+        "es": "Distancia focal de brida",
+        "ja": "フランジバック",
+        "zh": "相机法兰距"
+      },
+      "definitions": {
+        "en": "The fixed internal depth from a camera's front mounting flange to its sensor surface (e.g., 17.5 mm on cooled CMOS with tilt plate, 12.5 mm removed, 44 mm on Canon EF, 18 mm on Sony E).",
+        "de": "Die interne Tiefe von der Anlagefläche bis zum Sensor (z. B. 17,5 mm mit Tilt-Platte, 12,5 mm ohne, 44 mm Canon EF, 18 mm Sony E).",
+        "fr": "La profondeur fixe entre la face d'appui avant de la caméra et le capteur (17,5 mm avec platine, 12,5 mm sans, 44 mm Canon EF, 18 mm Sony E).",
+        "es": "Profundidad fija entre la brida frontal de la cámara y el sensor (17,5 mm con placa de tilt, 12,5 mm sin ella, 44 mm Canon EF, 18 mm Sony E).",
+        "ja": "カメラ前側の基準面から撮像素子までの固定寸法（冷却CMOSはチルトプレート有17.5mm／無12.5mm、Canon EF 44mm、Sony E 18mm）。",
+        "zh": "相机外壳前端基准面到内部感光芯片表面的固定深度，例如 ASI2600 带倾斜板为 17.5mm、拆板为 12.5mm，Canon EF 为 44mm，Sony E 为 18mm。"
+      }
+    },
+    {
+      "slug": "thread-pitch-m42",
+      "category": "mechanics",
+      "titles": {
+        "en": "Thread Pitch (M42×0.75 vs M42×1.0)",
+        "de": "Gewindesteigung (M42×0,75 vs. M42×1,0)",
+        "fr": "Pas de filetage (M42×0,75 vs M42×1,0)",
+        "es": "Paso de rosca (M42×0,75 vs M42×1,0)",
+        "ja": "ねじピッチ（M42×0.75 と M42×1.0）",
+        "zh": "螺纹牙距（M42×0.75 对比 M42×1.0）"
+      },
+      "definitions": {
+        "en": "Nominal diameter alone never guarantees compatibility. Astronomical T2 uses M42×0.75 while vintage photo lenses use M42×1.0; M68 threads use 1.0 mm pitch rather than 0.75 mm.",
+        "de": "Der Durchmesser allein reicht nicht: Astro-T2 nutzt M42×0,75, alte Fotoobjektive M42×1,0; auch M68 nutzt 1,0 mm Steigung statt 0,75 mm.",
+        "fr": "Le diamètre seul ne suffit jamais : le T2 astronomique est en M42×0,75, les anciens objectifs en M42×1,0 ; le M68 utilise un pas de 1,0 mm.",
+        "es": "El diámetro nominal nunca basta: T2 astronómico usa M42×0,75 y objetivos antiguos M42×1,0; M68 usa paso 1,0 mm distinto de 0,75 mm.",
+        "ja": "外径が同じでもピッチが違えばかみ合いません。天文T2はM42×0.75、旧レンズはM42×1.0。M68は1.0mmピッチです。",
+        "zh": "公称直径相同并不代表可以互拧。天文 T2 标准为 M42×0.75，老镜头为 M42×1.0；M68 亦采用 1.0mm 牙距，不同于 M48/M54 的 0.75mm。"
+      }
+    },
+    {
+      "slug": "oag",
+      "category": "equipment",
+      "titles": {
+        "en": "Off-Axis Guider (OAG)",
+        "de": "Off-Axis-Guider (OAG)",
+        "fr": "Guide hors-axe (OAG)",
+        "es": "Guía fuera de eje (OAG)",
+        "ja": "オフアキシスガイダー (OAG)",
+        "zh": "偏轴导星（OAG）"
+      },
+      "definitions": {
+        "en": "A slim pick-off prism adapter placed inline between the telescope and camera to tap off-axis guide stars through the main optics, eliminating differential flexure on long focal lengths.",
+        "de": "Ein schmaler Prismenadapter zwischen Teleskop und Kamera, der Leitsterne direkt aus dem Hauptstrahlengang abzweigt und Leitrohr-Drift vermeidet.",
+        "fr": "Un adaptateur à prisme intercalé entre le tube et la caméra pour guider directement sur l'optique principale et supprimer toute flexion différentielle.",
+        "es": "Adaptador con prisma colocado entre el tubo y la cámara para guiar con estrellas del borde del campo principal, evitando flexiones.",
+        "ja": "鏡筒とカメラの間に挟んだ小さなプリズムで主鏡からガイド星を取り出し、たわみによるズレを防ぐ長焦点向け機器です。",
+        "zh": "串联在镜筒与相机之间的微型棱镜组件，直接从主镜边缘光束取样导星，可有效消除长焦拍摄时的挠曲漂移。"
+      }
+    },
+    {
+      "slug": "filter-wheel-vs-drawer",
+      "category": "equipment",
+      "titles": {
+        "en": "Filter Wheel vs Filter Drawer",
+        "de": "Filterrad vs. Filterschublade",
+        "fr": "Roue à filtres vs tiroir à filtres",
+        "es": "Rueda de filtros vs portafiltros",
+        "ja": "フィルターホイール vs ドロワー",
+        "zh": "滤镜轮 vs 滤镜抽屉"
+      },
+      "definitions": {
+        "en": "Electronic filter wheels (typically ~20 mm optical length) automate LRGB/SHO switching for mono cameras; slim filter drawers suit manual OSC dual-band swaps.",
+        "de": "Motorisierte Filterräder (ca. 20 mm Baulänge) wechseln LRGB/SHO automatisch bei Monokameras; flache Schubladen eignen sich für manuelle Wechsel an Farbkameras.",
+        "fr": "Les roues motorisées (~20 mm) automatisent le changement LRGB/SHO en monochrome ; les tiroirs fins conviennent aux filtres manuels sur caméras couleur.",
+        "es": "Las ruedas motorizadas (~20 mm) automatizan LRGB/SHO en monocromo; los portafiltros delgados son prácticos en cámaras a color.",
+        "ja": "電動ホイール（約20mm厚）はモノクロ撮影の自動切替に必須、薄型ドロワーはカラーカメラでの手動交換に手軽です。",
+        "zh": "电动滤镜轮（典型光程约 20mm）用于黑白相机自动切换 LRGB/SHO；薄型滤镜抽屉适合彩色相机快速手动换片。"
+      }
+    },
+    {
+      "slug": "binning",
+      "category": "optics",
+      "titles": {
+        "en": "Pixel Binning",
+        "de": "Pixel-Binning",
+        "fr": "Binning de pixels",
+        "es": "Binning de píxeles",
+        "ja": "ビニング (Binning)",
+        "zh": "像元合并（Binning）"
+      },
+      "definitions": {
+        "en": "Combining adjacent pixels (e.g., 2×2) into one larger effective pixel to double image scale (\"/px) and curb oversampling on long focal-length telescopes.",
+        "de": "Zusammenfassen benachbarter Pixel (z. B. 2×2) zu einem größeren effektiven Pixel, um Überabtastung bei langen Brennweiten zu reduzieren.",
+        "fr": "Regroupement de pixels voisins (ex. 2×2) pour doubler l'échantillonnage et limiter le sur-échantillonnage sur longue focale.",
+        "es": "Agrupación de píxeles vecinos (p. ej. 2×2) para aumentar el tamaño efectivo y reducir el sobremuestreo en focales largas.",
+        "ja": "隣接ピクセル（例：2×2）をまとめて大きな1画素として扱い、長焦点鏡での過度のオーバーサンプリングを緩和します。",
+        "zh": "将相邻像素合并（如 2×2）为等效大像元，用于成倍放大角秒采样率、缓解长焦镜筒的过采样问题。"
+      }
+    },
+    {
+      "slug": "seeing",
+      "category": "optics",
+      "titles": {
+        "en": "Astronomical Seeing",
+        "de": "Astronomisches Seeing",
+        "fr": "Seeing astronomique",
+        "es": "Seeing astronómico",
+        "ja": "シーイング",
+        "zh": "视宁度（Seeing）"
+      },
+      "definitions": {
+        "en": "Atmospheric turbulence measured in arcseconds of star FWHM; tighter seeing (1.5\") supports finer sampling, while typical (2.5\") or turbulent (3.5\") skies soften fine detail.",
+        "de": "Atmosphärische Luftunruhe in Bogensekunden (FWHM). Ruhige Luft (1,5\") erlaubt feineres Sampling als typische (2,5\") oder unruhige Bedingungen (3,5\").",
+        "fr": "Turbulence atmosphérique mesurée en secondes d'arc (FWHM). Un bon seeing (1,5\") tolère un échantillonnage plus fin qu'un ciel agité (3,5\").",
+        "es": "Turbulencia atmosférica medida en segundos de arco (FWHM). Un buen seeing (1,5\") permite mayor detalle que cielos agitados (3,5\").",
+        "ja": "大気の揺らぎを秒角（FWHM）で表した指標です。良好な1.5\"では細かいサンプリングが活き、3.5\"の悪条件では星が肥大します。",
+        "zh": "用于衡量大气湍流导致星点抖动模糊程度的指标（单位角秒 FWHM）。1.5\" 极佳大气允许更细采样，城市 3.5\" 湍流则会掩盖过高细节。"
+      }
+    },
+    {
+      "slug": "focal-reducer",
+      "category": "optics",
+      "titles": {
+        "en": "Focal Reducer / Field Flattener",
+        "de": "Reducer / Flattener",
+        "fr": "Réducteur / Aplanisseur de champ",
+        "es": "Reductor / Aplanador de campo",
+        "ja": "レデューサー／フラットナー",
+        "zh": "减焦镜 / 平场镜"
+      },
+      "definitions": {
+        "en": "A rear optical element that flattens field curvature and optionally shortens focal length (e.g., 0.7×) to speed up focal ratio and widen FOV—frequently activating strict backfocus rules.",
+        "de": "Eine Korrekturlinse zur Bildfeldebnung und optionalen Brennweitenverkürzung (z. B. 0,7×), die meist ein striktes Arbeitsabstandsmaß vorgibt.",
+        "fr": "Une optique arrière qui corrige la courbure de champ et réduit éventuellement la focale (ex. 0,7×), activant souvent un backfocus strict.",
+        "es": "Lente trasera que aplana la curvatura de campo y opcionalmente reduce la focal (p. ej. 0,7×), exigiendo normalmente un backfocus estricto.",
+        "ja": "像面湾曲の補正と同時に焦点距離を短縮（例：0.7倍）して明るく広画角にする光学系で、多くの場合厳密なバックフォーカスが必須になります。",
+        "zh": "装在镜筒尾端的校正镜组，用于拉平像场并按倍率缩短焦距（如 0.7x）以提升光力与视场，通常会激活严格的固定后截距要求。"
+      }
+    },
+    {
+      "slug": "bankrupt-legacy-synta-compatibility",
+      "category": "ecosystem",
+      "titles": {
+        "en": "Archived Brands & Synta Compatibility",
+        "de": "Archivierte Marken & Synta-Kompatibilität",
+        "fr": "Marques archivées & compatibilité Synta",
+        "es": "Marcas archivadas y compatibilidad Synta",
+        "ja": "閉業ブランドと Synta 互換性",
+        "zh": "停产归档品牌与 Synta 兼容性"
+      },
+      "definitions": {
+        "en": "Following the 2024 closures of Orion and Meade, many legacy Orion mounts and OTAs continue to accept standard Synta dovetails, EQMOD cables, and Sky-Watcher accessories.",
+        "de": "Nach den Schließungen von Orion und Meade (2024) bleiben viele Orion-Geräte mechanisch mit Synta-Prismenschienen, EQMOD und Sky-Watcher-Zubehör kompatibel.",
+        "fr": "Suite aux fermetures d'Orion et Meade en 2024, de nombreux équipements Orion restent compatibles avec les queues d'aronde Synta, EQMOD et accessoires Sky-Watcher.",
+        "es": "Tras los cierres de Orion y Meade en 2024, muchos equipos Orion mantienen compatibilidad con colas de milano Synta, EQMOD y accesorios Sky-Watcher.",
+        "ja": "2024年の Orion・Meade 閉業後も、旧 Orion 機材の多くは Synta 共通アリガタ、EQMOD、Sky-Watcher 互換パーツをそのまま利用できます。",
+        "zh": "在 Orion 与 Meade 于 2024 年关停后，大量旧款 Orion 镜筒与赤道仪仍沿用 Synta 标准鸠尾板、EQMOD 线缆与 Sky-Watcher 通用配件体系。"
+      }
+    }
+  ]
+}

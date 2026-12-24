@@ -1,0 +1,1325 @@
+{
+  "version": "1.0.0",
+  "combos": [
+    {
+      "slug": "redcat-51-with-zwo-asi2600mc-pro",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 WIFD + ASI2600MC Pro Backfocus",
+        "de": "RedCat 51 WIFD + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus RedCat 51 WIFD + ASI2600MC Pro",
+        "es": "Backfocus RedCat 51 WIFD + ASI2600MC Pro",
+        "ja": "RedCat 51 WIFD + ASI2600MC Pro バックフォーカス",
+        "zh": "RedCat 51 WIFD + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Petzval design: no rigid 55mm spacing required—just attach M48-to-M42 adapter and reach focus.",
+        "de": "Petzval-Optik: kein striktes 55-mm-Maß nötig – einfach per M48/M42 adaptieren und fokussieren.",
+        "fr": "Formule Petzval : aucun backfocus strict de 55 mm requis ; adaptez M48 vers M42 et faites la mise au point.",
+        "es": "Diseño Petzval: sin backfocus estricto de 55 mm; adapta de M48 a M42 y enfoca.",
+        "ja": "ペッツバール設計のため55mm厳守不要。M48→M42変換で合焦すれば撮影できます。",
+        "zh": "Petzval 结构免卡 55mm 固定后截距，通过 M48 转 M42 环合焦即可拍平像场。"
+      }
+    },
+    {
+      "slug": "redcat-51-with-zwo-asi2600mc-pro-l-extreme",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": "optolong-l-extreme-2in",
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\"",
+        "de": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\"",
+        "fr": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\"",
+        "es": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\"",
+        "ja": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\" 構成",
+        "zh": "RedCat 51 + ASI2600MC Pro + L-eXtreme 2\" 后截距"
+      },
+      "summaries": {
+        "en": "2mm dual-band filter shifts focus ~0.67mm rearward, easily absorbed by RedCat 51 Petzval focus travel.",
+        "de": "Der 2-mm-Filter verschiebt den Fokus um ~0,67 mm, vom Petzval-Auszug problemlos ausgeglichen.",
+        "fr": "Le filtre de 2 mm décale la mise au point d'environ 0,67 mm, facilement absorbé par le Petzval.",
+        "es": "El filtro de 2 mm desplaza el foco ~0,67 mm, absorbido sin problema por el enfoque Petzval.",
+        "ja": "2mmフィルターの約0.67mm移動はペッツバールの合焦ストローク内で容易に吸収できます。",
+        "zh": "2mm 双窄带滤镜带来约 +0.67mm 焦面后移，RedCat 51 的 Petzval 调焦行程可直接吸收。"
+      }
+    },
+    {
+      "slug": "redcat-51-with-zwo-asi533mc-pro",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 WIFD + ASI533MC Pro Backfocus",
+        "de": "RedCat 51 WIFD + ASI533MC Pro Backfokus",
+        "fr": "Backfocus RedCat 51 WIFD + ASI533MC Pro",
+        "es": "Backfocus RedCat 51 WIFD + ASI533MC Pro",
+        "ja": "RedCat 51 WIFD + ASI533MC Pro バックフォーカス",
+        "zh": "RedCat 51 WIFD + ASI533MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Petzval exempt from fixed backfocus; compact 16mm IMX533 sensor sits deep inside RedCat 51's 45mm circle.",
+        "de": "Ohne festen Backfokus; der 16-mm-IMX533-Sensor nutzt den zentralen Bereich des 45-mm-Bildkreises.",
+        "fr": "Exemption Petzval ; le capteur IMX533 de 16 mm profite pleinement du cercle de 45 mm.",
+        "es": "Exento de backfocus fijo; el sensor IMX533 de 16 mm aprovecha el centro del círculo de 45 mm.",
+        "ja": "距離規定不要。16mm対角のIMX533は45mmイメージサークル内で極めて均一な星像になります。",
+        "zh": "Petzval 免卡固定距离；16mm 对角线 IMX533 处于 45mm 像场圈中心甜点区。"
+      }
+    },
+    {
+      "slug": "redcat-51-with-player-one-poseidon-c-pro",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "player-one-poseidon-c-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 + Poseidon-C Pro Backfocus",
+        "de": "RedCat 51 + Poseidon-C Pro Backfokus",
+        "fr": "Backfocus RedCat 51 + Poseidon-C Pro",
+        "es": "Backfocus RedCat 51 + Poseidon-C Pro",
+        "ja": "RedCat 51 + Poseidon-C Pro バックフォーカス",
+        "zh": "RedCat 51 + Poseidon-C Pro 后截距"
+      },
+      "summaries": {
+        "en": "No fixed backfocus required; pair M48 threads directly and fine-tune focus with the integrated WIFD helical.",
+        "de": "Kein fester Arbeitsabstand nötig; direkt über M48 koppeln und per WIFD scharfstellen.",
+        "fr": "Aucun tirage fixe requis ; raccordement direct M48 et mise au point via WIFD.",
+        "es": "Sin distancia fija requerida; conecta por M48 y enfoca mediante el sistema WIFD.",
+        "ja": "固定距離不要。M48直結で WIFD フォーカサーにより精密合焦可能です。",
+        "zh": "免卡固定后截距，通过 M48 直连并使用 WIFD 内调焦完成合焦。"
+      }
+    },
+    {
+      "slug": "redcat-51-with-canon-eos-r6-ef",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "canon-eos-r6-ef-ref",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 WIFD + Canon EF (44mm Flange)",
+        "de": "RedCat 51 WIFD + Canon EF (44 mm Auflagemaß)",
+        "fr": "Backfocus RedCat 51 WIFD + Canon EF (44 mm)",
+        "es": "Backfocus RedCat 51 WIFD + Canon EF (44 mm)",
+        "ja": "RedCat 51 WIFD + Canon EF (44mm) 構成",
+        "zh": "RedCat 51 WIFD + Canon EF（44mm 法兰距）"
+      },
+      "summaries": {
+        "en": "Add a standard 11mm M48-to-Canon EF T-ring to reach convenient travel focus on full-frame 43.3mm bodies.",
+        "de": "Ein 11-mm-M48-auf-EF-T-Ring ergänzt das 44-mm-Auflagemaß auf volle 55 mm Gesamtweg.",
+        "fr": "Une bague T M48 vers Canon EF de 11 mm porte le tirage total à 55 mm pour le plein format.",
+        "es": "Un anillo T M48 a Canon EF de 11 mm completa el recorrido total de 55 mm.",
+        "ja": "11mm厚のM48→EF Tリングを装着すると合計55mmとなりフルサイズでも快適に合焦します。",
+        "zh": "搭配标准 11mm M48 转 Canon EF 卡口环即可达到舒适对焦行程并覆盖全画幅。"
+      }
+    },
+    {
+      "slug": "redcat-51-with-sony-a7-iv-e",
+      "otaSlug": "william-optics-redcat-51-wifd",
+      "cameraSlug": "sony-a7-iv-e-ref",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "RedCat 51 WIFD + Sony E (18mm Flange)",
+        "de": "RedCat 51 WIFD + Sony E (18 mm Auflagemaß)",
+        "fr": "Backfocus RedCat 51 WIFD + Sony E (18 mm)",
+        "es": "Backfocus RedCat 51 WIFD + Sony E (18 mm)",
+        "ja": "RedCat 51 WIFD + Sony E (18mm) 構成",
+        "zh": "RedCat 51 WIFD + Sony E（18mm 法兰距）"
+      },
+      "summaries": {
+        "en": "Sony E-mount leaves 37mm margin below 55mm; pair an M48-to-E T-ring with convenient spacer thickness.",
+        "de": "Sony E-Mount lässt 37 mm Spielraum bis 55 mm; passender M48-auf-E-Adapter reicht problemlos.",
+        "fr": "La monture Sony E laisse 37 mm sous 55 mm ; une bague T M48 vers E suffit largement.",
+        "es": "La montura Sony E deja 37 mm libres hasta 55 mm; un adaptador M48 a E resuelve la unión.",
+        "ja": "Sony Eマウントは18mmと短いため37mmの余裕があり、M48→Eアダプターで容易に合焦します。",
+        "zh": "Sony E 卡口法兰距仅 18mm，余量充裕，接驳 M48 转 E 卡口环即可轻松合焦。"
+      }
+    },
+    {
+      "slug": "askar-fra400-native-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA400 (Native f/5.6) + ASI2600MC Pro",
+        "de": "Askar FRA400 (Nativ f/5,6) + ASI2600MC Pro",
+        "fr": "Askar FRA400 (Natif f/5,6) + ASI2600MC Pro",
+        "es": "Askar FRA400 (Nativo f/5,6) + ASI2600MC Pro",
+        "ja": "Askar FRA400（直焦点F5.6）+ ASI2600MC Pro",
+        "zh": "Askar FRA400（原生 f/5.6）+ ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Native Petzval mode exempts strict backfocus; 400mm flat field illuminates 44mm circle effortlessly.",
+        "de": "Im nativen Petzval-Modus ist kein fixer Backfokus nötig; 44-mm-Bildfeld voll korrigiert.",
+        "fr": "En mode Petzval natif, le backfocus fixe est exempté ; le cercle de 44 mm est entièrement corrigé.",
+        "es": "En modo Petzval nativo no exige backfocus fijo; corrige completamente su círculo de 44 mm.",
+        "ja": "直焦点ペッツバールのため距離厳守不要。44mmイメージサークルを平坦にカバーします。",
+        "zh": "原生 Petzval 模式下免卡后截距，400mm 焦距可直接平场覆盖 44mm 像场圈。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA400 + 0.7x Reducer + ASI2600MC Pro (55mm)",
+        "de": "Askar FRA400 + 0,7× Reducer + ASI2600MC Pro (55 mm)",
+        "fr": "Askar FRA400 + réducteur 0,7× + ASI2600MC Pro (55 mm)",
+        "es": "Askar FRA400 + reductor 0,7× + ASI2600MC Pro (55 mm)",
+        "ja": "Askar FRA400 + 0.7x + ASI2600MC Pro（55mm厳密）",
+        "zh": "Askar FRA400 + 0.7x 减焦 + ASI2600MC Pro（55mm）"
+      },
+      "summaries": {
+        "en": "Attaching the 0.7x reducer activates strict 55.0mm backfocus; use 16.5mm + 21mm extenders with 17.5mm camera.",
+        "de": "Mit 0,7×-Reducer gelten strikte 55,0 mm: 16,5 mm + 21 mm Hülsen plus 17,5 mm Kamera.",
+        "fr": "Le réducteur 0,7× active 55,0 mm stricts : bagues de 16,5 mm + 21 mm avec caméra de 17,5 mm.",
+        "es": "El reductor 0,7× activa 55,0 mm estrictos: espaciadores de 16,5 mm + 21 mm con cámara de 17,5 mm.",
+        "ja": "0.7倍レデューサー装着で厳密55.0mmが必須。16.5mm＋21mm＋カメラ17.5mmで構成します。",
+        "zh": "接上 0.7x 减焦镜后立即恢复严格 55.0mm；标准方案为 16.5mm + 21mm 延长环 + 17.5mm 相机法兰距。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-zwo-asi2600mc-pro-l-extreme",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": "optolong-l-extreme-2in",
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA400 + 0.7x + ASI2600MC Pro + L-eXtreme 2\" (55.67mm)",
+        "de": "FRA400 + 0,7× + ASI2600MC Pro + L-eXtreme 2\" (55,67 mm)",
+        "fr": "FRA400 + 0,7× + ASI2600MC Pro + L-eXtreme 2\" (55,67 mm)",
+        "es": "FRA400 + 0,7× + ASI2600MC Pro + L-eXtreme 2\" (55,67 mm)",
+        "ja": "FRA400 + 0.7x + ASI2600MC Pro + L-eXtreme 2\"（55.67mm）",
+        "zh": "FRA400 + 0.7x + ASI2600MC Pro + L-eXtreme 2\"（55.67mm）"
+      },
+      "summaries": {
+        "en": "2.0mm L-eXtreme glass shifts target to 55.67mm (+0.67mm); add a 0.5–0.7mm fine shim to 55mm stack.",
+        "de": "Der 2-mm-Filter hebt das Ziel auf 55,67 mm (+0,67 mm); 0,5–0,7 mm Abstimmscheibe ergänzen.",
+        "fr": "Le verre de 2 mm porte la cible à 55,67 mm (+0,67 mm) ; ajoutez une cale de 0,5 à 0,7 mm.",
+        "es": "El filtro de 2 mm eleva el objetivo a 55,67 mm (+0,67 mm); añade arandela fina de 0,5–0,7 mm.",
+        "ja": "2mmフィルターにより目標値は55.67mm（+0.67mm）。0.5〜0.7mmシム追加で最適化できます。",
+        "zh": "2mm 滤镜将目标机械距推升至 55.67mm（+0.67mm），在 55mm 标准环上增补 0.5–0.7mm 微调垫片。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-zwo-asi2600mm-pro-chroma-3mm",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "zwo-asi2600mm-pro",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "FRA400 + 0.7x + ASI2600MM (No Tilt) + Chroma 3mm (56mm)",
+        "de": "FRA400 + 0,7× + ASI2600MM (ohne Tilt) + Chroma 3 mm (56 mm)",
+        "fr": "FRA400 + 0,7× + ASI2600MM (sans tilt) + Chroma 3 mm (56 mm)",
+        "es": "FRA400 + 0,7× + ASI2600MM (sin tilt) + Chroma 3 mm (56 mm)",
+        "ja": "FRA400 + 0.7x + ASI2600MM（チルト無）+ Chroma 3mm（56mm）",
+        "zh": "FRA400 + 0.7x + ASI2600MM 拆板 + Chroma 3mm（56mm）"
+      },
+      "summaries": {
+        "en": "Removing tilt plate gives 12.5mm flange; 3mm Chroma raises target to 56.0mm leaving 43.5mm for EFW/OAG/spacers.",
+        "de": "Ohne Tilt-Platte beträgt das Auflagemaß 12,5 mm; 3-mm-Chroma setzt 56,0 mm Ziel (43,5 mm frei).",
+        "fr": "Sans platine de tilt (12,5 mm) et filtre 3 mm (cible 56,0 mm), il reste 43,5 mm pour EFW/OAG/bagues.",
+        "es": "Sin placa de tilt (12,5 mm) y con filtro 3 mm (objetivo 56,0 mm), quedan 43,5 mm para EFW/OAG.",
+        "ja": "チルトプレート除去で12.5mm、3mmフィルターで目標56.0mmとなり中間余裕は43.5mmです。",
+        "zh": "拆除倾斜板后法兰距降至 12.5mm，3mm 滤镜将目标升至 56.0mm，留出 43.5mm 容纳滤镜轮、OAG 与延长环。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-zwo-asi533mc-pro",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA400 + 0.7x Reducer + ASI533MC Pro (55mm)",
+        "de": "FRA400 + 0,7× Reducer + ASI533MC Pro (55 mm)",
+        "fr": "FRA400 + réducteur 0,7× + ASI533MC Pro (55 mm)",
+        "es": "FRA400 + reductor 0,7× + ASI533MC Pro (55 mm)",
+        "ja": "FRA400 + 0.7x + ASI533MC Pro（55mm）",
+        "zh": "FRA400 + 0.7x 减焦 + ASI533MC Pro（55mm）"
+      },
+      "summaries": {
+        "en": "Strict 55.0mm target achieved with 16.5mm + 21mm extenders and ASI533MC Pro's 17.5mm factory flange.",
+        "de": "Exakte 55,0 mm mit 16,5 mm + 21 mm Hülsen plus 17,5 mm Kamera-Auflagemaß.",
+        "fr": "55,0 mm exacts atteints avec 16,5 mm + 21 mm et les 17,5 mm d'origine de l'ASI533MC Pro.",
+        "es": "55,0 mm exactos con espaciadores de 16,5 mm + 21 mm y la brida de 17,5 mm de la ASI533.",
+        "ja": "16.5mm＋21mm＋ASI533MC Proの17.5mmでぴったり55.0mmを実現します。",
+        "zh": "16.5mm + 21mm 延长环叠加 ASI533 原厂 17.5mm 法兰距，刚好命中 55.0mm。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-qhy-268c",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "qhy-268c",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA400 + 0.7x Reducer + QHY268C (55mm)",
+        "de": "FRA400 + 0,7× Reducer + QHY268C (55 mm)",
+        "fr": "FRA400 + réducteur 0,7× + QHY268C (55 mm)",
+        "es": "FRA400 + reductor 0,7× + QHY268C (55 mm)",
+        "ja": "FRA400 + 0.7x + QHY268C（55mm）",
+        "zh": "FRA400 + 0.7x 减焦 + QHY268C（55mm）"
+      },
+      "summaries": {
+        "en": "Requires M48-to-M54 conversion and spacer stack totaling 55.0mm from the 0.7x reducer rear shoulder.",
+        "de": "Erfordert M48-auf-M54-Adapter und Hülsen auf exakt 55,0 mm ab Reducer-Schulter.",
+        "fr": "Nécessite un adaptateur M48 vers M54 et des bagues pour atteindre 55,0 mm.",
+        "es": "Requiere conversión M48 a M54 y espaciadores hasta sumar exactamente 55,0 mm.",
+        "ja": "M48→M54変換リングと延長リングでレデューサー後端から55.0mmに合わせます。",
+        "zh": "需配合 M48 转 M54 转接环与延长环，确保总光程精确达到 55.0mm。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-canon-eos-r6-ef",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "canon-eos-r6-ef-ref",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA400 + 0.7x Reducer + Canon EF (55mm)",
+        "de": "FRA400 + 0,7× Reducer + Canon EF (55 mm)",
+        "fr": "FRA400 + réducteur 0,7× + Canon EF (55 mm)",
+        "es": "FRA400 + reductor 0,7× + Canon EF (55 mm)",
+        "ja": "FRA400 + 0.7x + Canon EF（55mm）",
+        "zh": "FRA400 + 0.7x 减焦 + Canon EF（55mm）"
+      },
+      "summaries": {
+        "en": "Standard 11mm M48-to-Canon EF T-ring + 44.0mm body flange achieves exact 55.0mm spacing.",
+        "de": "11-mm-M48-EF-T-Ring plus 44,0 mm Gehäuse-Auflagemaß ergeben exakt 55,0 mm.",
+        "fr": "Bague T M48-EF de 11 mm + 44,0 mm boîtier = 55,0 mm exacts.",
+        "es": "Anillo T M48-EF de 11 mm + 44,0 mm de cuerpo suman 55,0 mm exactos.",
+        "ja": "11mm厚M48→EF Tリング＋ボディ44.0mmで厳密55.0mmに一致します。",
+        "zh": "11mm 标准 M48 转 Canon EF 卡口环 + 44.0mm 机身法兰距，精确合成 55.0mm。"
+      }
+    },
+    {
+      "slug": "askar-fra400-07x-with-sony-a7-iv-e",
+      "otaSlug": "askar-fra400",
+      "cameraSlug": "sony-a7-iv-e-ref",
+      "reducerSlug": "askar-fra400-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA400 + 0.7x Reducer + Sony E (55mm)",
+        "de": "FRA400 + 0,7× Reducer + Sony E (55 mm)",
+        "fr": "FRA400 + réducteur 0,7× + Sony E (55 mm)",
+        "es": "FRA400 + reductor 0,7× + Sony E (55 mm)",
+        "ja": "FRA400 + 0.7x + Sony E（55mm）",
+        "zh": "FRA400 + 0.7x 减焦 + Sony E（55mm）"
+      },
+      "summaries": {
+        "en": "Sony E 18.0mm flange leaves 37.0mm to fill with an M48-to-E adapter plus spacer rings.",
+        "de": "Sony E (18,0 mm) lässt exakt 37,0 mm für Adapter und Verlängerungshülsen bis 55,0 mm.",
+        "fr": "Les 18,0 mm de la monture E laissent 37,0 mm à combler avec adaptateur et bagues allonges.",
+        "es": "Los 18,0 mm de montura E dejan 37,0 mm para adaptador y espaciadores.",
+        "ja": "Sony E（18.0mm）から55.0mmまでは残り37.0mm。変換リング＋延長リングで調整します。",
+        "zh": "Sony E 法兰距 18.0mm，剩余 37.0mm 由 M48 转 E 卡口环与延长环精确补齐。"
+      }
+    },
+    {
+      "slug": "askar-fra300-pro-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-fra300-pro",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA300 Pro + ASI2600MC Pro Backfocus",
+        "de": "Askar FRA300 Pro + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus Askar FRA300 Pro + ASI2600MC Pro",
+        "es": "Backfocus Askar FRA300 Pro + ASI2600MC Pro",
+        "ja": "Askar FRA300 Pro + ASI2600MC Pro バックフォーカス",
+        "zh": "Askar FRA300 Pro + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Quintuplet Petzval optics exempt strict backfocus; connect via M48 adapter and focus directly.",
+        "de": "Fünflinsiger Petzval ohne starres Auflagemaß; per M48 koppeln und fokussieren.",
+        "fr": "Quintuplet Petzval sans tirage fixe strict ; adaptez en M48 et faites le point.",
+        "es": "Quintuplete Petzval libre de backfocus estricto; acopla en M48 y enfoca.",
+        "ja": "5枚玉ペッツバールのため距離規定免除。M48接続でそのまま合焦します。",
+        "zh": "五片式 Petzval 免卡固定后截距，通过 M48 接环合焦即可覆盖 APS-C 像场。"
+      }
+    },
+    {
+      "slug": "askar-fra300-pro-with-zwo-asi533mc-pro",
+      "otaSlug": "askar-fra300-pro",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA300 Pro + ASI533MC Pro Backfocus",
+        "de": "Askar FRA300 Pro + ASI533MC Pro Backfokus",
+        "fr": "Backfocus Askar FRA300 Pro + ASI533MC Pro",
+        "es": "Backfocus Askar FRA300 Pro + ASI533MC Pro",
+        "ja": "Askar FRA300 Pro + ASI533MC Pro バックフォーカス",
+        "zh": "Askar FRA300 Pro + ASI533MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "No critical backfocus spacing needed; square IMX533 delivers crisp corner stars at f/5.",
+        "de": "Kein kritischer Arbeitsabstand nötig; quadratischer IMX533 liefert randscharfe Sterne bei f/5.",
+        "fr": "Pas de backfocus critique ; l'IMX533 carré offre des étoiles nettes jusque dans les coins à f/5.",
+        "es": "Sin backfocus crítico; el IMX533 cuadrado ofrece esquinas limpias a f/5.",
+        "ja": "距離厳守不要で、正方形IMX533ではF5ながら四隅までシャープな星像が得られます。",
+        "zh": "免卡精确间距，方形 IMX533 在 f/5 焦比下边缘星点锐利且无暗角风险。"
+      }
+    },
+    {
+      "slug": "askar-fra300-pro-with-sony-a7-iv-e",
+      "otaSlug": "askar-fra300-pro",
+      "cameraSlug": "sony-a7-iv-e-ref",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA300 Pro + Sony E (18mm Flange)",
+        "de": "Askar FRA300 Pro + Sony E (18 mm Auflagemaß)",
+        "fr": "Backfocus Askar FRA300 Pro + Sony E (18 mm)",
+        "es": "Backfocus Askar FRA300 Pro + Sony E (18 mm)",
+        "ja": "Askar FRA300 Pro + Sony E (18mm)",
+        "zh": "Askar FRA300 Pro + Sony E（18mm 法兰距）"
+      },
+      "summaries": {
+        "en": "Full-frame 44mm image circle matches Sony A7 IV with a simple M48-to-E bayonet adapter.",
+        "de": "44-mm-Bildkreis passt per M48-auf-E-Adapter direkt an die Sony A7 IV.",
+        "fr": "Le cercle de 44 mm couvre la Sony A7 IV avec une simple bague M48 vers E.",
+        "es": "El círculo de 44 mm cubre la Sony A7 IV mediante un adaptador M48 a E.",
+        "ja": "44mmイメージサークルがフルサイズSony A7 IVに適合し、M48→Eアダプターのみで撮影可能です。",
+        "zh": "44mm 像场圈契合 Sony A7 IV 全画幅，仅需 M48 转 E 卡口环即可合焦拍摄。"
+      }
+    },
+    {
+      "slug": "askar-fra500-native-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-fra500",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA500 (Native f/5.6) + ASI2600MC Pro",
+        "de": "Askar FRA500 (Nativ f/5,6) + ASI2600MC Pro",
+        "fr": "Askar FRA500 (Natif f/5,6) + ASI2600MC Pro",
+        "es": "Askar FRA500 (Nativo f/5,6) + ASI2600MC Pro",
+        "ja": "Askar FRA500（直焦点F5.6）+ ASI2600MC Pro",
+        "zh": "Askar FRA500（原生 f/5.6）+ ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Native Petzval configuration requires no fixed backfocus measurement.",
+        "de": "Native Petzval-Konfiguration ohne festes Auflagemaß.",
+        "fr": "Configuration Petzval native sans mesure de backfocus fixe.",
+        "es": "Configuración Petzval nativa sin backfocus fijo obligatorio.",
+        "ja": "直焦点ペッツバールのため距離規定免除で手軽に使用できます。",
+        "zh": "原生 Petzval 结构免卡固定后截距，接通合焦即用。"
+      }
+    },
+    {
+      "slug": "askar-fra500-07x-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-fra500",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "askar-fra500-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA500 + 0.7x Reducer + ASI2600MC Pro",
+        "de": "Askar FRA500 + 0,7× Reducer + ASI2600MC Pro",
+        "fr": "Askar FRA500 + réducteur 0,7× + ASI2600MC Pro",
+        "es": "Askar FRA500 + reductor 0,7× + ASI2600MC Pro",
+        "ja": "Askar FRA500 + 0.7x + ASI2600MC Pro",
+        "zh": "Askar FRA500 + 0.7x 减焦 + ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Dedicated 0.7x reducer speeds FRA500 to 350mm f/3.9 and activates strict 55.0mm backfocus.",
+        "de": "Der 0,7×-Reducer verkürzt auf 350 mm f/3,9 und aktiviert strikte 55,0 mm Backfokus.",
+        "fr": "Le réducteur 0,7× ramène à 350 mm f/3,9 et active un backfocus strict de 55,0 mm.",
+        "es": "El reductor 0,7× lleva a 350 mm f/3,9 y exige 55,0 mm estrictos.",
+        "ja": "0.7倍レデューサーにより350mm F3.9となり厳密55.0mm規定に切り替わります。",
+        "zh": "接入官方 0.7x 减焦镜后焦距缩至 350mm f/3.9，并切换为严格 55.0mm 后截距。"
+      }
+    },
+    {
+      "slug": "askar-fra500-07x-with-zwo-asi6200mc-pro-alp-t",
+      "otaSlug": "askar-fra500",
+      "cameraSlug": "zwo-asi6200mc-pro",
+      "reducerSlug": "askar-fra500-07x-reducer",
+      "filterSlug": "antlia-alp-t-5nm-2in",
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FRA500 + 0.7x + ASI6200MC Pro + Antlia ALP-T 2\"",
+        "de": "FRA500 + 0,7× + ASI6200MC Pro + Antlia ALP-T 2\"",
+        "fr": "FRA500 + 0,7× + ASI6200MC Pro + Antlia ALP-T 2\"",
+        "es": "FRA500 + 0,7× + ASI6200MC Pro + Antlia ALP-T 2\"",
+        "ja": "FRA500 + 0.7x + ASI6200MC Pro + ALP-T 2\"",
+        "zh": "FRA500 + 0.7x + ASI6200MC Pro + Antlia ALP-T 2\""
+      },
+      "summaries": {
+        "en": "Full-frame M54 path with 2mm dual-band filter targets 55.67mm; watch outer corner illumination at f/3.9.",
+        "de": "Vollformat-M54-Zug mit 2-mm-Filter zielt auf 55,67 mm; Randausleuchtung bei f/3,9 prüfen.",
+        "fr": "Train M54 plein format avec filtre 2 mm visant 55,67 mm ; surveillez le vignettage à f/3,9.",
+        "es": "Tren M54 full-frame con filtro 2 mm hacia 55,67 mm; vigilar iluminación en esquinas a f/3,9.",
+        "ja": "フルサイズM54光路＋2mmフィルターで目標55.67mm。F3.9での周辺減光に留意してください。",
+        "zh": "全画幅 M54 光路配 2mm 滤镜目标 55.67mm，f/3.9 高光力下需留意边缘暗角与滤镜带通偏移。"
+      }
+    },
+    {
+      "slug": "askar-fra500-07x-with-poseidon-c-pro",
+      "otaSlug": "askar-fra500",
+      "cameraSlug": "player-one-poseidon-c-pro",
+      "reducerSlug": "askar-fra500-07x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar FRA500 + 0.7x + Poseidon-C Pro",
+        "de": "Askar FRA500 + 0,7× + Poseidon-C Pro",
+        "fr": "Askar FRA500 + 0,7× + Poseidon-C Pro",
+        "es": "Askar FRA500 + 0,7× + Poseidon-C Pro",
+        "ja": "Askar FRA500 + 0.7x + Poseidon-C Pro",
+        "zh": "Askar FRA500 + 0.7x + Poseidon-C Pro"
+      },
+      "summaries": {
+        "en": "Target 55.0mm from reducer shoulder; subtract camera flange and fill cleanly with M48/M42 spacers.",
+        "de": "Ziel 55,0 mm ab Reducer-Schulter abzüglich Kameramaß mit M48/M42-Hülsen auffüllen.",
+        "fr": "Cible 55,0 mm depuis le réducteur ; déduisez le tirage caméra et complétez en M48/M42.",
+        "es": "Objetivo 55,0 mm desde el reductor; resta la brida y completa con espaciadores M48/M42.",
+        "ja": "レデューサー後端から55.0mm規定。カメラフランジを差し引きM48/M42リングで調整します。",
+        "zh": "扣除 Poseidon-C Pro 法兰距后用 M48/M42 延长环精确补至 55.0mm。"
+      }
+    },
+    {
+      "slug": "askar-sqa55-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-sqa55",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar SQA55 + ASI2600MC Pro Backfocus",
+        "de": "Askar SQA55 + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus Askar SQA55 + ASI2600MC Pro",
+        "es": "Backfocus Askar SQA55 + ASI2600MC Pro",
+        "ja": "Askar SQA55 + ASI2600MC Pro バックフォーカス",
+        "zh": "Askar SQA55 + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Petzval wide-field astrograph exempt from rigid 55mm spacing; focus and shoot APS-C cleanly.",
+        "de": "Petzval-Weitfeldoptik ohne starre 55-mm-Vorgabe; APS-C problemlos scharfstellen.",
+        "fr": "Astrographe Petzval exempt de 55 mm stricts ; mise au point directe en APS-C.",
+        "es": "Astrógrafo Petzval exento de 55 mm estrictos; enfoca directamente en APS-C.",
+        "ja": "ペッツバール設計で55mm厳守不要。APS-C画角を四隅までシャープに撮影できます。",
+        "zh": "Petzval 广角摄星镜免卡固定 55mm，合焦即覆盖 APS-C。"
+      }
+    },
+    {
+      "slug": "askar-sqa55-with-zwo-asi533mc-pro",
+      "otaSlug": "askar-sqa55",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar SQA55 + ASI533MC Pro Backfocus",
+        "de": "Askar SQA55 + ASI533MC Pro Backfokus",
+        "fr": "Backfocus Askar SQA55 + ASI533MC Pro",
+        "es": "Backfocus Askar SQA55 + ASI533MC Pro",
+        "ja": "Askar SQA55 + ASI533MC Pro バックフォーカス",
+        "zh": "Askar SQA55 + ASI533MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Ultra-light travel pairing with zero backfocus trial-and-error required.",
+        "de": "Sehr leichte Reisekombination ohne aufwendige Backfokus-Abstimmung.",
+        "fr": "Combo de voyage ultra-léger sans réglage complexe de backfocus.",
+        "es": "Combinación de viaje ultraligera sin ajustes complejos de backfocus.",
+        "ja": "調整不要で即撮影に入れる超軽量遠征ペアです。",
+        "zh": "超轻量便携组合，免除反复试凑垫片。"
+      }
+    },
+    {
+      "slug": "askar-sqa55-with-sony-a7-iv-e",
+      "otaSlug": "askar-sqa55",
+      "cameraSlug": "sony-a7-iv-e-ref",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar SQA55 + Sony E (18mm Flange)",
+        "de": "Askar SQA55 + Sony E (18 mm Auflagemaß)",
+        "fr": "Backfocus Askar SQA55 + Sony E (18 mm)",
+        "es": "Backfocus Askar SQA55 + Sony E (18 mm)",
+        "ja": "Askar SQA55 + Sony E (18mm)",
+        "zh": "Askar SQA55 + Sony E（18mm 法兰距）"
+      },
+      "summaries": {
+        "en": "Full-frame corrected Petzval mates easily with Sony E via an M48 bayonet adapter.",
+        "de": "Vollformat-Petzval koppelt einfach per M48-auf-E-Adapter an Sony-Systemkameras.",
+        "fr": "Petzval plein format facile à monter sur Sony E via adaptateur M48.",
+        "es": "Petzval full-frame fácil de acoplar a Sony E con adaptador M48.",
+        "ja": "フルサイズ対応ペッツバールのため、M48→Eアダプターのみで簡単に運用できます。",
+        "zh": "全画幅像场圈搭配 Sony E 只需一只 M48 转 E 卡口环即可合焦。"
+      }
+    },
+    {
+      "slug": "askar-sqa85-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-sqa85",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar SQA85 + ASI2600MC Pro Backfocus",
+        "de": "Askar SQA85 + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus Askar SQA85 + ASI2600MC Pro",
+        "es": "Backfocus Askar SQA85 + ASI2600MC Pro",
+        "ja": "Askar SQA85 + ASI2600MC Pro バックフォーカス",
+        "zh": "Askar SQA85 + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Fast Petzval quintuplet covers IMX571 effortlessly with no rigid backfocus spacing.",
+        "de": "Schnelles Petzval-Quintuplet beleuchtet IMX571 ohne festes Auflagemaß.",
+        "fr": "Quintuplet Petzval rapide couvrant l'IMX571 sans backfocus strict.",
+        "es": "Quintuplete Petzval rápido que ilumina IMX571 sin backfocus rígido.",
+        "ja": "高速ペッツバール設計でIMX571を距離規定なしに美しく描写します。",
+        "zh": "高速 Petzval 五片式结构免卡固定后截距，轻松喂饱 IMX571。"
+      }
+    },
+    {
+      "slug": "askar-sqa85-with-zwo-asi6200mm-pro-antlia-3mm",
+      "otaSlug": "askar-sqa85",
+      "cameraSlug": "zwo-asi6200mm-pro",
+      "reducerSlug": null,
+      "filterSlug": "antlia-3nm-pro-ha-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "Askar SQA85 + ASI6200MM (No Tilt) + 3mm Filter",
+        "de": "Askar SQA85 + ASI6200MM (ohne Tilt) + 3-mm-Filter",
+        "fr": "Askar SQA85 + ASI6200MM (sans tilt) + filtre 3 mm",
+        "es": "Askar SQA85 + ASI6200MM (sin tilt) + filtro 3 mm",
+        "ja": "Askar SQA85 + ASI6200MM（チルト無）+ 3mmフィルター",
+        "zh": "Askar SQA85 + ASI6200MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "Petzval design absorbs the +1.0mm filter shift; bolt EFW/OAG directly after removing tilt plate to prevent sag.",
+        "de": "Petzval fängt den +1,0-mm-Filterweg ab; Tilt-Platte entfernen und EFW/OAG für Biegesteifigkeit verschrauben.",
+        "fr": "Le Petzval absorbe les +1,0 mm du filtre ; vissez directement EFW/OAG pour éviter toute flexion.",
+        "es": "Petzval absorbe el +1,0 mm del filtro; atornilla EFW/OAG directamente para evitar flexión.",
+        "ja": "+1.0mm移動は合焦で吸収可能。たわみ防止のためチルトプレート除去後の直結を推奨します。",
+        "zh": "Petzval 结构可直接吸收 +1.0mm 滤镜偏移，拆倾斜板直锁滤镜轮与 OAG 以减少重负载下垂。"
+      }
+    },
+    {
+      "slug": "askar-103apo-08x-with-zwo-asi2600mc-pro",
+      "otaSlug": "askar-103apo",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "askar-103apo-08x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar 103APO + 0.8x Reducer + ASI2600MC Pro (55mm)",
+        "de": "Askar 103APO + 0,8× Reducer + ASI2600MC Pro (55 mm)",
+        "fr": "Askar 103APO + réducteur 0,8× + ASI2600MC Pro (55 mm)",
+        "es": "Askar 103APO + reductor 0,8× + ASI2600MC Pro (55 mm)",
+        "ja": "Askar 103APO + 0.8x + ASI2600MC Pro（55mm）",
+        "zh": "Askar 103APO + 0.8x 减焦 + ASI2600MC Pro（55mm）"
+      },
+      "summaries": {
+        "en": "Strict 55.0mm from 0.8x reducer shoulder using standard 16.5mm + 21mm extenders plus 17.5mm camera flange.",
+        "de": "Strikte 55,0 mm ab 0,8×-Reducer mit 16,5 mm + 21 mm Hülsen plus 17,5 mm Kamera.",
+        "fr": "55,0 mm stricts depuis le réducteur 0,8× avec bagues 16,5 mm + 21 mm et 17,5 mm caméra.",
+        "es": "55,0 mm estrictos desde el reductor 0,8× usando 16,5 mm + 21 mm + 17,5 mm de cámara.",
+        "ja": "0.8倍レデューサー後端から16.5mm＋21mm＋カメラ17.5mmで厳密55.0mmを構成します。",
+        "zh": "16.5mm + 21mm 延长环叠加 17.5mm 相机法兰距，严格命中 0.8x 减焦 55.0mm 要求。"
+      }
+    },
+    {
+      "slug": "askar-103apo-08x-with-zwo-asi2600mc-pro-l-ultimate",
+      "otaSlug": "askar-103apo",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "askar-103apo-08x-reducer",
+      "filterSlug": "optolong-l-ultimate-2in",
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar 103APO + 0.8x + ASI2600MC Pro + L-Ultimate 2\"",
+        "de": "Askar 103APO + 0,8× + ASI2600MC Pro + L-Ultimate 2\"",
+        "fr": "Askar 103APO + 0,8× + ASI2600MC Pro + L-Ultimate 2\"",
+        "es": "Askar 103APO + 0,8× + ASI2600MC Pro + L-Ultimate 2\"",
+        "ja": "Askar 103APO + 0.8x + ASI2600MC Pro + L-Ultimate 2\"",
+        "zh": "Askar 103APO + 0.8x + ASI2600MC Pro + L-Ultimate 2\""
+      },
+      "summaries": {
+        "en": "2.0mm L-Ultimate substrate increases effective target to 55.67mm (+0.67mm mechanical shim).",
+        "de": "Der 2-mm-Filter erhöht das mechanische Sollmaß auf 55,67 mm (+0,67 mm).",
+        "fr": "Le filtre de 2 mm porte la distance mécanique cible à 55,67 mm (+0,67 mm).",
+        "es": "El sustrato de 2 mm eleva la distancia mecánica objetivo a 55,67 mm (+0,67 mm).",
+        "ja": "2mmガラス厚により目標機械距離は55.67mm（+0.67mm）へシフトします。",
+        "zh": "2.0mm 双窄带滤镜将有效机械后截距推升至 55.67mm（需增加约 +0.67mm 垫片）。"
+      }
+    },
+    {
+      "slug": "askar-103apo-08x-with-zwo-asi2600mm-pro-chroma-3mm",
+      "otaSlug": "askar-103apo",
+      "cameraSlug": "zwo-asi2600mm-pro",
+      "reducerSlug": "askar-103apo-08x-reducer",
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "Askar 103APO + 0.8x + ASI2600MM (No Tilt) + 3mm Filter",
+        "de": "Askar 103APO + 0,8× + ASI2600MM (ohne Tilt) + 3-mm-Filter",
+        "fr": "Askar 103APO + 0,8× + ASI2600MM (sans tilt) + filtre 3 mm",
+        "es": "Askar 103APO + 0,8× + ASI2600MM (sin tilt) + filtro 3 mm",
+        "ja": "Askar 103APO + 0.8x + ASI2600MM（チルト無）+ 3mm",
+        "zh": "Askar 103APO + 0.8x + ASI2600MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "Target 56.0mm (+1.0mm for 3mm Chroma); 12.5mm camera leaves 43.5mm for bolted EFW/OAG plus spacers.",
+        "de": "Ziel 56,0 mm (+1,0 mm); 12,5 mm Kamera lässt 43,5 mm für EFW, OAG und Hülsen.",
+        "fr": "Cible 56,0 mm (+1,0 mm) ; 12,5 mm caméra laissent 43,5 mm pour EFW, OAG et bagues.",
+        "es": "Objetivo 56,0 mm (+1,0 mm); 12,5 mm cámara dejan 43,5 mm para EFW, OAG y espaciadores.",
+        "ja": "3mm厚補正で目標56.0mm。12.5mmフランジにより残り43.5mmをEFW/OAGとリングに配分できます。",
+        "zh": "3mm 滤镜将目标升至 56.0mm，拆倾斜板后留出 43.5mm 容纳滤镜轮、OAG 与延长环。"
+      }
+    },
+    {
+      "slug": "askar-103apo-08x-with-zwo-asi533mc-pro",
+      "otaSlug": "askar-103apo",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": "askar-103apo-08x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Askar 103APO + 0.8x Reducer + ASI533MC Pro (55mm)",
+        "de": "Askar 103APO + 0,8× Reducer + ASI533MC Pro (55 mm)",
+        "fr": "Askar 103APO + réducteur 0,8× + ASI533MC Pro (55 mm)",
+        "es": "Askar 103APO + reductor 0,8× + ASI533MC Pro (55 mm)",
+        "ja": "Askar 103APO + 0.8x + ASI533MC Pro（55mm）",
+        "zh": "Askar 103APO + 0.8x 减焦 + ASI533MC Pro（55mm）"
+      },
+      "summaries": {
+        "en": "Exact 55.0mm using 16.5mm + 21mm extenders with factory 17.5mm ASI533 flange.",
+        "de": "Exakte 55,0 mm mit 16,5 mm + 21 mm Hülsen und 17,5 mm Serien-Auflagemaß.",
+        "fr": "55,0 mm exacts via 16,5 mm + 21 mm et 17,5 mm d'origine sur l'ASI533.",
+        "es": "55,0 mm exactos con 16,5 mm + 21 mm y 17,5 mm de brida en la ASI533.",
+        "ja": "16.5mm＋21mm＋純正17.5mmでぴったり55.0mmとなります。",
+        "zh": "16.5mm + 21mm 延长环叠加原厂 17.5mm 法兰距达成 55.0mm。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-native-with-zwo-asi2600mc-pro",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" (Native f/10) + ASI2600MC Pro (133.35mm)",
+        "de": "EdgeHD 8\" (Nativ f/10) + ASI2600MC Pro (133,35 mm)",
+        "fr": "EdgeHD 8\" (Natif f/10) + ASI2600MC Pro (133,35 mm)",
+        "es": "EdgeHD 8\" (Nativo f/10) + ASI2600MC Pro (133,35 mm)",
+        "ja": "EdgeHD 8\"（直焦点F10）+ ASI2600MC Pro（133.35mm）",
+        "zh": "EdgeHD 8\"（原生 f/10）+ ASI2600MC Pro（133.35mm）"
+      },
+      "summaries": {
+        "en": "Native EdgeHD 8\" requires 133.35mm from the 2\" SCT rear cell (Celestron 91mm T-adapter + 42.35mm equivalent camera train).",
+        "de": "Das native EdgeHD 8\" fordert 133,35 mm ab 2\"-SCT-Gewinde.",
+        "fr": "L'EdgeHD 8\" natif exige 133,35 mm depuis le filetage arrière SCT 2\".",
+        "es": "EdgeHD 8\" nativo requiere 133,35 mm desde la celda trasera SCT de 2\".",
+        "ja": "直焦点EdgeHD 8\"は2インチSCT後端から厳密133.35mmのバックフォーカスが必要です。",
+        "zh": "原生 EdgeHD 8\" 从 2 寸 SCT 尾口起严格要求 133.35mm 后截距。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-native-with-zwo-asi533mc-pro",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" (Native) + ASI533MC Pro (133.35mm)",
+        "de": "EdgeHD 8\" (Nativ) + ASI533MC Pro (133,35 mm)",
+        "fr": "EdgeHD 8\" (Natif) + ASI533MC Pro (133,35 mm)",
+        "es": "EdgeHD 8\" (Nativo) + ASI533MC Pro (133,35 mm)",
+        "ja": "EdgeHD 8\"（直焦点）+ ASI533MC Pro（133.35mm）",
+        "zh": "EdgeHD 8\"（原生）+ ASI533MC Pro（133.35mm）"
+      },
+      "summaries": {
+        "en": "Maintain 133.35mm total optical path from the 2\"-24 TPI cell; SCT-to-M48 adapter required before spacers.",
+        "de": "133,35 mm ab 2\"-24-TPI-Gewinde einhalten; zuerst SCT-auf-M48-Adapter montieren.",
+        "fr": "Maintenir 133,35 mm depuis le filetage 2\"-24 TPI avec un adaptateur SCT vers M48.",
+        "es": "Mantén 133,35 mm desde la rosca 2\"-24 TPI usando un adaptador SCT a M48.",
+        "ja": "2\"-24TPI後端から133.35mmを確保。まずSCT→M48変換アダプターを使用します。",
+        "zh": "需保持 2\"-24TPI 尾口起 133.35mm 总光程，前端须接入专用 SCT 转 M48 环。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-07x-with-zwo-asi2600mc-pro",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "celestron-07x-reducer-edgehd-8",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" + 0.7x Reducer + ASI2600MC Pro (105mm)",
+        "de": "EdgeHD 8\" + 0,7× Reducer + ASI2600MC Pro (105 mm)",
+        "fr": "EdgeHD 8\" + réducteur 0,7× + ASI2600MC Pro (105 mm)",
+        "es": "EdgeHD 8\" + reductor 0,7× + ASI2600MC Pro (105 mm)",
+        "ja": "EdgeHD 8\" + 0.7x + ASI2600MC Pro（105mm）",
+        "zh": "EdgeHD 8\" + 0.7x 减焦 + ASI2600MC Pro（105mm）"
+      },
+      "summaries": {
+        "en": "0.7x reducer cuts EdgeHD 8\" to 1422mm f/7 and shifts backfocus strictly to 105.0mm (87.5mm ahead of 17.5mm camera).",
+        "de": "Der 0,7×-Reducer ergibt 1422 mm f/7 bei exakt 105,0 mm Backfokus (87,5 mm vor 17,5 mm Kamera).",
+        "fr": "Le réducteur 0,7× donne 1422 mm f/7 et 105,0 mm de tirage strict (87,5 mm devant la caméra).",
+        "es": "El reductor 0,7× deja 1422 mm f/7 y 105,0 mm exactos (87,5 mm antes de la cámara).",
+        "ja": "0.7倍レデューサーで1422mm F7、バックフォーカスは105.0mm（17.5mmカメラの前方に87.5mm）。",
+        "zh": "加装 0.7x 减焦后焦距变为 1422mm f/7，目标后截距降至 105.0mm（扣除相机 17.5mm 后需补 87.5mm）。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-07x-with-zwo-asi2600mc-pro-l-pro",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "celestron-07x-reducer-edgehd-8",
+      "filterSlug": "optolong-l-pro-2in",
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" + 0.7x + ASI2600MC Pro + L-Pro 2\" (105.67mm)",
+        "de": "EdgeHD 8\" + 0,7× + ASI2600MC Pro + L-Pro 2\" (105,67 mm)",
+        "fr": "EdgeHD 8\" + 0,7× + ASI2600MC Pro + L-Pro 2\" (105,67 mm)",
+        "es": "EdgeHD 8\" + 0,7× + ASI2600MC Pro + L-Pro 2\" (105,67 mm)",
+        "ja": "EdgeHD 8\" + 0.7x + ASI2600MC Pro + L-Pro 2\"（105.67mm）",
+        "zh": "EdgeHD 8\" + 0.7x + ASI2600MC Pro + L-Pro 2\"（105.67mm）"
+      },
+      "summaries": {
+        "en": "Adding a 2mm L-Pro broadband filter shifts the EdgeHD 8\" reduced target from 105.0mm to 105.67mm.",
+        "de": "Der 2-mm-L-Pro-Filter verschiebt das Sollmaß von 105,0 mm auf 105,67 mm.",
+        "fr": "Le filtre L-Pro 2 mm porte la cible réduite de 105,0 mm à 105,67 mm.",
+        "es": "El filtro L-Pro de 2 mm ajusta el objetivo reducido de 105,0 mm a 105,67 mm.",
+        "ja": "2mm厚L-Pro追加により、減焦時の目標距離は105.0mmから105.67mmになります。",
+        "zh": "2mm L-Pro 光害滤镜将减焦后目标机械距从 105.0mm 微调为 105.67mm。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-07x-with-zwo-asi2600mm-pro-chroma-3mm",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi2600mm-pro",
+      "reducerSlug": "celestron-07x-reducer-edgehd-8",
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "EdgeHD 8\" + 0.7x + ASI2600MM (No Tilt) + 3mm Filter",
+        "de": "EdgeHD 8\" + 0,7× + ASI2600MM (ohne Tilt) + 3-mm-Filter",
+        "fr": "EdgeHD 8\" + 0,7× + ASI2600MM (sans tilt) + filtre 3 mm",
+        "es": "EdgeHD 8\" + 0,7× + ASI2600MM (sin tilt) + filtro 3 mm",
+        "ja": "EdgeHD 8\" + 0.7x + ASI2600MM（チルト無）+ 3mm",
+        "zh": "EdgeHD 8\" + 0.7x + ASI2600MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "105.0mm + 1.0mm Chroma offset = 106.0mm target; ideal room for OAG-L (17.5mm), EFW (20mm), and 56mm spacer.",
+        "de": "105,0 mm + 1,0 mm = 106,0 mm Ziel; reichlich Platz für OAG-L, EFW und Verlängerung.",
+        "fr": "105,0 mm + 1,0 mm = 106,0 mm cible ; espace idéal pour OAG-L (17,5 mm), EFW (20 mm) et bagues.",
+        "es": "105,0 mm + 1,0 mm = 106,0 mm; espacio amplio para OAG-L, EFW y espaciadores.",
+        "ja": "105.0mm＋1.0mm＝106.0mm。OAG-LとEFWを挟んでも十分なスペースを確保できます。",
+        "zh": "目标升至 106.0mm，配合拆板相机（12.5mm）、OAG-L（17.5mm）与滤镜轮（20mm）后剩 56mm 延长空间。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-07x-with-zwo-asi533mc-pro",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": "celestron-07x-reducer-edgehd-8",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" + 0.7x Reducer + ASI533MC Pro (105mm)",
+        "de": "EdgeHD 8\" + 0,7× Reducer + ASI533MC Pro (105 mm)",
+        "fr": "EdgeHD 8\" + réducteur 0,7× + ASI533MC Pro (105 mm)",
+        "es": "EdgeHD 8\" + reductor 0,7× + ASI533MC Pro (105 mm)",
+        "ja": "EdgeHD 8\" + 0.7x + ASI533MC Pro（105mm）",
+        "zh": "EdgeHD 8\" + 0.7x 减焦 + ASI533MC Pro（105mm）"
+      },
+      "summaries": {
+        "en": "Combine Celestron 50mm T-adapter, OAG/spacers, and ASI533's 17.5mm flange to hit 105.0mm.",
+        "de": "Celestron-T-Adapter, OAG/Hülsen und 17,5 mm ASI533-Auflagemaß auf 105,0 mm summieren.",
+        "fr": "Combinez adaptateur T Celestron, OAG/bagues et 17,5 mm d'ASI533 pour atteindre 105,0 mm.",
+        "es": "Combina adaptador T Celestron, OAG/espaciadores y 17,5 mm de la ASI533 hasta 105,0 mm.",
+        "ja": "Tアダプター・OAG・延長リングにASI533の17.5mmを加えて105.0mmに揃えます。",
+        "zh": "通过 SCT 转接筒、OAG 及延长环搭配 ASI533 原厂 17.5mm 法兰距凑满 105.0mm。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-07x-with-canon-eos-r6-ef",
+      "otaSlug": "celestron-edgehd-8",
+      "cameraSlug": "canon-eos-r6-ef-ref",
+      "reducerSlug": "celestron-07x-reducer-edgehd-8",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 8\" + 0.7x + Canon EF (105mm)",
+        "de": "EdgeHD 8\" + 0,7× + Canon EF (105 mm)",
+        "fr": "EdgeHD 8\" + 0,7× + Canon EF (105 mm)",
+        "es": "EdgeHD 8\" + 0,7× + Canon EF (105 mm)",
+        "ja": "EdgeHD 8\" + 0.7x + Canon EF（105mm）",
+        "zh": "EdgeHD 8\" + 0.7x + Canon EF（105mm）"
+      },
+      "summaries": {
+        "en": "Standard Celestron 50mm T-adapter + 11mm EF T-ring + 44mm body flange hits exact 105.0mm.",
+        "de": "50-mm-T-Adapter + 11-mm-EF-Ring + 44 mm Gehäuse ergeben exakt 105,0 mm.",
+        "fr": "Adaptateur T 50 mm + bague EF 11 mm + boîtier 44 mm = 105,0 mm exacts.",
+        "es": "Adaptador T 50 mm + anillo EF 11 mm + cámara 44 mm = 105,0 mm exactos.",
+        "ja": "50mm Tアダプター＋11mm EF Tリング＋ボディ44mmでちょうど105.0mmです。",
+        "zh": "标准 50mm T 转接筒 + 11mm EF 卡口环 + 44mm 机身法兰距刚好命中 105.0mm。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-925-with-zwo-asi2600mc-pro",
+      "otaSlug": "celestron-edgehd-925",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 9.25\" + ASI2600MC Pro (146.05mm)",
+        "de": "EdgeHD 9,25\" + ASI2600MC Pro (146,05 mm)",
+        "fr": "EdgeHD 9,25\" + ASI2600MC Pro (146,05 mm)",
+        "es": "EdgeHD 9,25\" + ASI2600MC Pro (146,05 mm)",
+        "ja": "EdgeHD 9.25\" + ASI2600MC Pro（146.05mm）",
+        "zh": "EdgeHD 9.25\" + ASI2600MC Pro（146.05mm）"
+      },
+      "summaries": {
+        "en": "Large 3.29\" rear cell requires dedicated adapter and 146.05mm optimal backfocus.",
+        "de": "Großes 3,29\"-Gewinde erfordert Spezialadapter und exakt 146,05 mm Arbeitsabstand.",
+        "fr": "Filetage large 3,29\" imposant un adaptateur dédié et 146,05 mm de tirage.",
+        "es": "Rosca trasera de 3,29\" que requiere adaptador dedicado y 146,05 mm.",
+        "ja": "大型3.29インチねじには専用アダプターが必要で、規定値は146.05mmです。",
+        "zh": "EdgeHD 9.25\" 采用 3.29 寸大尾口，须经专用转接环并严控 146.05mm 后截距。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-925-with-zwo-asi2600mm-pro-chroma-3mm",
+      "otaSlug": "celestron-edgehd-925",
+      "cameraSlug": "zwo-asi2600mm-pro",
+      "reducerSlug": null,
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "EdgeHD 9.25\" + ASI2600MM (No Tilt) + 3mm Filter (147.05mm)",
+        "de": "EdgeHD 9,25\" + ASI2600MM (ohne Tilt) + 3 mm (147,05 mm)",
+        "fr": "EdgeHD 9,25\" + ASI2600MM (sans tilt) + 3 mm (147,05 mm)",
+        "es": "EdgeHD 9,25\" + ASI2600MM (sin tilt) + 3 mm (147,05 mm)",
+        "ja": "EdgeHD 9.25\" + ASI2600MM（チルト無）+ 3mm（147.05mm）",
+        "zh": "EdgeHD 9.25\" + ASI2600MM 拆板 + 3mm（147.05mm）"
+      },
+      "summaries": {
+        "en": "146.05mm base + 1.00mm Chroma glass shift = 147.05mm target with plenty of room for OAG-L and filter wheel.",
+        "de": "146,05 mm + 1,00 mm ergeben 147,05 mm Sollmaß mit reichlich Platz für OAG-L und Filterrad.",
+        "fr": "146,05 mm + 1,00 mm = 147,05 mm cible avec un large espace pour OAG-L et roue à filtres.",
+        "es": "146,05 mm + 1,00 mm = 147,05 mm con margen cómodo para OAG-L y rueda.",
+        "ja": "基準146.05mm＋1.00mmで147.05mm。OAG-Lとフィルターホイール構成に余裕があります。",
+        "zh": "基础 146.05mm 加 3mm 滤镜补偿后达 147.05mm，非常适合串联 OAG-L 与电动滤镜轮。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-11-with-zwo-asi2600mc-pro",
+      "otaSlug": "celestron-edgehd-11",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "EdgeHD 11\" + ASI2600MC Pro (146.05mm)",
+        "de": "EdgeHD 11\" + ASI2600MC Pro (146,05 mm)",
+        "fr": "EdgeHD 11\" + ASI2600MC Pro (146,05 mm)",
+        "es": "EdgeHD 11\" + ASI2600MC Pro (146,05 mm)",
+        "ja": "EdgeHD 11\" + ASI2600MC Pro（146.05mm）",
+        "zh": "EdgeHD 11\" + ASI2600MC Pro（146.05mm）"
+      },
+      "summaries": {
+        "en": "Requires 3.29\" rear cell adapter and 146.05mm total optical path; consider Bin 2×2 for seeing match.",
+        "de": "3,29\"-Adapter und 146,05 mm Arbeitsabstand; beim Seeing oft Binning 2×2 sinnvoll.",
+        "fr": "Adaptateur 3,29\" et 146,05 mm de tirage ; binning 2×2 recommandé selon le seeing.",
+        "es": "Adaptador 3,29\" y 146,05 mm totales; evalúa binning 2×2 según el seeing.",
+        "ja": "3.29インチ変換アダプターと146.05mm規定。シーイング次第で2×2ビニングが有効です。",
+        "zh": "需 3.29 寸尾口转接与 146.05mm 后截距，长焦段可结合视宁度开启 Bin 2×2。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-11-07x-with-zwo-asi6200mm-pro-antlia-3mm",
+      "otaSlug": "celestron-edgehd-11",
+      "cameraSlug": "zwo-asi6200mm-pro",
+      "reducerSlug": "celestron-07x-reducer-edgehd-11",
+      "filterSlug": "antlia-3nm-pro-ha-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "EdgeHD 11\" + 0.7x + ASI6200MM (No Tilt) + 3mm Filter",
+        "de": "EdgeHD 11\" + 0,7× + ASI6200MM (ohne Tilt) + 3-mm-Filter",
+        "fr": "EdgeHD 11\" + 0,7× + ASI6200MM (sans tilt) + filtre 3 mm",
+        "es": "EdgeHD 11\" + 0,7× + ASI6200MM (sin tilt) + filtro 3 mm",
+        "ja": "EdgeHD 11\" + 0.7x + ASI6200MM（チルト無）+ 3mm",
+        "zh": "EdgeHD 11\" + 0.7x + ASI6200MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "Full-frame imaging train benefits from M54/M68 bolted adapters and +1.00mm glass compensation at f/7.",
+        "de": "Vollformat-Zug profitiert von verschraubten M54/M68-Adaptern und +1,00 mm Filterkorrektur.",
+        "fr": "Train plein format optimisé avec adaptateurs vissés M54/M68 et compensation de +1,00 mm.",
+        "es": "Tren full-frame optimizado con adaptadores M54/M68 y compensación de +1,00 mm.",
+        "ja": "フルサイズ構成は M54/M68 ねじ込み接続と +1.00mm 補正で周辺星像を安定させます。",
+        "zh": "全画幅重型光路推荐 M54/M68 锁紧结构，并计入 3mm 滤镜的 +1.00mm 光程补偿。"
+      }
+    },
+    {
+      "slug": "sky-watcher-esprit-80ed-with-zwo-asi2600mc-pro",
+      "otaSlug": "sky-watcher-esprit-80ed",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Esprit 80ED + ASI2600MC Pro Backfocus",
+        "de": "Esprit 80ED + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus Esprit 80ED + ASI2600MC Pro",
+        "es": "Backfocus Esprit 80ED + ASI2600MC Pro",
+        "ja": "Esprit 80ED + ASI2600MC Pro バックフォーカス",
+        "zh": "Esprit 80ED + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Esprit 80ED includes a dedicated flattener; verify exact distance specified on your flattener shoulder (typically 55–61mm depending on version).",
+        "de": "Der Esprit 80ED nutzt seinen mitgelieferten Flattener; Sollmaß je nach Baureihe prüfen.",
+        "fr": "L'Esprit 80ED utilise son correcteur dédié ; vérifiez la cote exacte selon la version.",
+        "es": "Esprit 80ED usa su aplanador incluido; verifica la cota exacta según versión.",
+        "ja": "付属フラットナー後端からの規定距離（世代により55〜61mm）を確認してスペーサーを揃えます。",
+        "zh": "Esprit 80ED 随镜附带专用平场镜，请按对应版本尾口肩距核对精确后截距。"
+      }
+    },
+    {
+      "slug": "sky-watcher-esprit-100ed-with-zwo-asi2600mc-pro",
+      "otaSlug": "sky-watcher-esprit-100ed",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Esprit 100ED + ASI2600MC Pro Backfocus",
+        "de": "Esprit 100ED + ASI2600MC Pro Backfokus",
+        "fr": "Backfocus Esprit 100ED + ASI2600MC Pro",
+        "es": "Backfocus Esprit 100ED + ASI2600MC Pro",
+        "ja": "Esprit 100ED + ASI2600MC Pro バックフォーカス",
+        "zh": "Esprit 100ED + ASI2600MC Pro 后截距"
+      },
+      "summaries": {
+        "en": "Fast f/5.5 triplet paired with 17.5mm ASI2600MC Pro uses included flattener spacing adapters cleanly.",
+        "de": "Schnelles f/5,5-Triplet mit 17,5 mm Kamera und Serien-Abstandsringen.",
+        "fr": "Triplet rapide f/5,5 associé aux 17,5 mm de l'ASI2600MC Pro avec les bagues du correcteur.",
+        "es": "Triplete rápido f/5,5 con 17,5 mm de la ASI2600MC Pro y espaciadores estándar.",
+        "ja": "F5.5三枚玉と17.5mmカメラの定番構成で、付属フラットナー規定値に合わせます。",
+        "zh": "f/5.5 三片式经典组合，按原厂平场镜标准距配齐延长环即可覆盖 APS-C。"
+      }
+    },
+    {
+      "slug": "sky-watcher-esprit-100ed-with-zwo-asi2600mm-pro-chroma-3mm",
+      "otaSlug": "sky-watcher-esprit-100ed",
+      "cameraSlug": "zwo-asi2600mm-pro",
+      "reducerSlug": null,
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "Esprit 100ED + ASI2600MM (No Tilt) + Chroma 3mm",
+        "de": "Esprit 100ED + ASI2600MM (ohne Tilt) + Chroma 3 mm",
+        "fr": "Esprit 100ED + ASI2600MM (sans tilt) + Chroma 3 mm",
+        "es": "Esprit 100ED + ASI2600MM (sin tilt) + Chroma 3 mm",
+        "ja": "Esprit 100ED + ASI2600MM（チルト無）+ Chroma 3mm",
+        "zh": "Esprit 100ED + ASI2600MM 拆板 + Chroma 3mm"
+      },
+      "summaries": {
+        "en": "Add +1.00mm for 3mm Chroma glass and reclaim 5mm by removing the tilt plate to fit EFW + OAG cleanly.",
+        "de": "+1,00 mm für den 3-mm-Filter addieren; 5 mm durch Tilt-Platte für EFW + OAG gewinnen.",
+        "fr": "Ajoutez +1,00 mm pour le filtre 3 mm et récupérez 5 mm sans platine pour EFW + OAG.",
+        "es": "Suma +1,00 mm por el filtro de 3 mm y gana 5 mm sin placa para EFW + OAG.",
+        "ja": "3mm厚補正+1.00mmを加算し、プレート除去で得た5mmをEFW＋OAGに活用します。",
+        "zh": "计入 3mm 滤镜 +1.00mm 偏移，并拆倾斜板腾出 5mm 空间直锁滤镜轮与 OAG。"
+      }
+    },
+    {
+      "slug": "sky-watcher-esprit-100ed-with-poseidon-c-pro",
+      "otaSlug": "sky-watcher-esprit-100ed",
+      "cameraSlug": "player-one-poseidon-c-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Esprit 100ED + Poseidon-C Pro Backfocus",
+        "de": "Esprit 100ED + Poseidon-C Pro Backfokus",
+        "fr": "Backfocus Esprit 100ED + Poseidon-C Pro",
+        "es": "Backfocus Esprit 100ED + Poseidon-C Pro",
+        "ja": "Esprit 100ED + Poseidon-C Pro バックフォーカス",
+        "zh": "Esprit 100ED + Poseidon-C Pro 后截距"
+      },
+      "summaries": {
+        "en": "IMX571 matches Esprit 100ED's corrected circle with built-in tilt adjustment on the Poseidon-C Pro.",
+        "de": "IMX571 passt perfekt zum korrigierten Bildfeld inklusive Tilt-Justage der Poseidon-C Pro.",
+        "fr": "L'IMX571 exploite le champ corrigé avec réglage de tilt intégré sur la Poseidon-C Pro.",
+        "es": "IMX571 aprovecha el campo corregido con ajuste de tilt integrado en Poseidon-C Pro.",
+        "ja": "Poseidon-C Proのチルト調整機構と組み合わせて周辺星像を追い込める好構成です。",
+        "zh": "配合 Poseidon-C Pro 自带前倾微调环，易于校准 f/5.5 四角星点。"
+      }
+    },
+    {
+      "slug": "sky-watcher-esprit-120ed-with-zwo-asi6200mm-pro-antlia-3mm",
+      "otaSlug": "sky-watcher-esprit-120ed",
+      "cameraSlug": "zwo-asi6200mm-pro",
+      "reducerSlug": null,
+      "filterSlug": "antlia-3nm-pro-ha-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "Esprit 120ED + ASI6200MM (No Tilt) + 3mm Filter",
+        "de": "Esprit 120ED + ASI6200MM (ohne Tilt) + 3-mm-Filter",
+        "fr": "Esprit 120ED + ASI6200MM (sans tilt) + filtre 3 mm",
+        "es": "Esprit 120ED + ASI6200MM (sin tilt) + filtro 3 mm",
+        "ja": "Esprit 120ED + ASI6200MM（チルト無）+ 3mm",
+        "zh": "Esprit 120ED + ASI6200MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "Heavy full-frame train requires solid M54/M68 coupling, +1.00mm filter shift, and EQ6-R class or larger mount.",
+        "de": "Schwerer Vollformat-Zug braucht stabile M54/M68-Verschraubung und +1,00 mm Korrektur.",
+        "fr": "Train plein format lourd exigeant un couplage M54/M68 rigide et +1,00 mm de décalage.",
+        "es": "Tren full-frame pesado que requiere acople M54/M68 firme y +1,00 mm.",
+        "ja": "重量級フルサイズ構成にはM54/M68剛結、+1.00mm補正、EQ6-R級以上の赤道儀が推奨です。",
+        "zh": "全画幅重型组合需采用 M54/M68 锁紧连接、+1.00mm 补偿，并配 EQ6-R 及以上赤道仪。"
+      }
+    },
+    {
+      "slug": "william-optics-gt71-flat6aiii-with-zwo-asi533mc-pro",
+      "otaSlug": "william-optics-gt71",
+      "cameraSlug": "zwo-asi533mc-pro",
+      "reducerSlug": "william-optics-flat6aiii-08x",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "GT71 + Flat6AIII 0.8x + ASI533MC Pro",
+        "de": "GT71 + Flat6AIII 0,8× + ASI533MC Pro",
+        "fr": "GT71 + Flat6AIII 0,8× + ASI533MC Pro",
+        "es": "GT71 + Flat6AIII 0,8× + ASI533MC Pro",
+        "ja": "GT71 + Flat6AIII 0.8x + ASI533MC Pro",
+        "zh": "GT71 + Flat6AIII 0.8x + ASI533MC Pro"
+      },
+      "summaries": {
+        "en": "Dial the adjustable Flat6AIII scale per William Optics GT71 spacing chart to match the 17.5mm ASI533 flange.",
+        "de": "Den verstellbaren Flat6AIII nach GT71-Tabelle auf die 17,5-mm-Kamera einstellen.",
+        "fr": "Réglez le Flat6AIII selon le tableau GT71 pour les 17,5 mm de l'ASI533.",
+        "es": "Ajusta el Flat6AIII según la tabla GT71 para la brida de 17,5 mm.",
+        "ja": "可変式 Flat6AIII の目盛りを GT71 規定値に合わせ、17.5mmカメラで運用します。",
+        "zh": "按官方 GT71 刻度表旋调可调 Flat6AIII 间距环以匹配 ASI533 的 17.5mm 法兰距。"
+      }
+    },
+    {
+      "slug": "william-optics-gt71-flat6aiii-with-zwo-asi2600mc-pro",
+      "otaSlug": "william-optics-gt71",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "william-optics-flat6aiii-08x",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "GT71 + Flat6AIII 0.8x + ASI2600MC Pro",
+        "de": "GT71 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "fr": "GT71 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "es": "GT71 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "ja": "GT71 + Flat6AIII 0.8x + ASI2600MC Pro",
+        "zh": "GT71 + Flat6AIII 0.8x + ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Classic portable wide-field rig at 336mm f/4.7; inspect APS-C corner stars and fine-tune Flat6AIII threads.",
+        "de": "Beliebtes 336-mm-f/4,7-Setup; APS-C-Ecken über den Flat6AIII feinjustieren.",
+        "fr": "Setup grand champ classique à 336 mm f/4,7 ; affinez les coins APS-C via le Flat6AIII.",
+        "es": "Equipo clásico de 336 mm f/4,7; ajusta fino el Flat6AIII para esquinas APS-C.",
+        "ja": "336mm F4.7の定番広角構成。APS-C四隅を見ながらFlat6AIIIを微調整します。",
+        "zh": "336mm f/4.7 热门便携宽视场组合，借助 Flat6AIII 刻度微调 APS-C 四角星像。"
+      }
+    },
+    {
+      "slug": "william-optics-gt81-flat6aiii-with-zwo-asi2600mc-pro",
+      "otaSlug": "william-optics-gt81",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": "william-optics-flat6aiii-08x",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "GT81 + Flat6AIII 0.8x + ASI2600MC Pro",
+        "de": "GT81 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "fr": "GT81 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "es": "GT81 + Flat6AIII 0,8× + ASI2600MC Pro",
+        "ja": "GT81 + Flat6AIII 0.8x + ASI2600MC Pro",
+        "zh": "GT81 + Flat6AIII 0.8x + ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Yields 382mm f/4.7 with crisp IMX571 framing once Flat6AIII is locked to the GT81 spacing recommendation.",
+        "de": "Ergibt 382 mm f/4,7 mit scharfem IMX571-Bildfeld bei korrekt fixiertem Flat6AIII.",
+        "fr": "Donne 382 mm f/4,7 avec un cadrage IMX571 net une fois le Flat6AIII verrouillé.",
+        "es": "Ofrece 382 mm f/4,7 con campo IMX571 nítido al fijar el Flat6AIII.",
+        "ja": "382mm F4.7の明るい広角撮影ができ、Flat6AIIIロックで周辺星像が安定します。",
+        "zh": "可获 382mm f/4.7 高光力宽视场，锁定 Flat6AIII 间距后 IMX571 边缘表现均衡。"
+      }
+    },
+    {
+      "slug": "william-optics-gt81-flat6aiii-with-qhy-268c",
+      "otaSlug": "william-optics-gt81",
+      "cameraSlug": "qhy-268c",
+      "reducerSlug": "william-optics-flat6aiii-08x",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "GT81 + Flat6AIII 0.8x + QHY268C",
+        "de": "GT81 + Flat6AIII 0,8× + QHY268C",
+        "fr": "GT81 + Flat6AIII 0,8× + QHY268C",
+        "es": "GT81 + Flat6AIII 0,8× + QHY268C",
+        "ja": "GT81 + Flat6AIII 0.8x + QHY268C",
+        "zh": "GT81 + Flat6AIII 0.8x + QHY268C"
+      },
+      "summaries": {
+        "en": "Pair M48-to-M54 conversion with Flat6AIII adjustable spacing to match QHY268C flange depth.",
+        "de": "M48-auf-M54-Adapter mit verstellbarem Flat6AIII auf das QHY268C-Auflagemaß abstimmen.",
+        "fr": "Associez conversion M48 vers M54 et réglage Flat6AIII pour le tirage de la QHY268C.",
+        "es": "Combina conversión M48 a M54 con el ajuste del Flat6AIII para la QHY268C.",
+        "ja": "M48→M54変換とFlat6AIII調整でQHY268Cのフランジバックに合わせます。",
+        "zh": "搭配 M48 转 M54 转换环，借助 Flat6AIII 调节匹配 QHY268C 法兰距。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-85edx-with-zwo-asi2600mc-pro",
+      "otaSlug": "takahashi-fsq-85edx",
+      "cameraSlug": "zwo-asi2600mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Takahashi FSQ-85EDX + ASI2600MC Pro",
+        "de": "Takahashi FSQ-85EDX + ASI2600MC Pro",
+        "fr": "Takahashi FSQ-85EDX + ASI2600MC Pro",
+        "es": "Takahashi FSQ-85EDX + ASI2600MC Pro",
+        "ja": "タカハシ FSQ-85EDX + ASI2600MC Pro",
+        "zh": "高桥 FSQ-85EDX + ASI2600MC Pro"
+      },
+      "summaries": {
+        "en": "Petzval design exempts strict backfocus natively; adapt rear Takahashi thread to M54/M48 cleanly.",
+        "de": "Petzval ohne starres Auflagemaß; Takahashi-Gewinde sauber auf M54/M48 adaptieren.",
+        "fr": "Petzval sans backfocus fixe strict ; adaptez la sortie Takahashi vers M54/M48.",
+        "es": "Petzval sin backfocus rígido; adapta la rosca trasera Takahashi a M54/M48.",
+        "ja": "直焦点ペッツバールの距離免除。タカハシ後端ねじからM54/M48へ変換して撮影します。",
+        "zh": "原生 Petzval 免卡固定后截距，通过专用尾口转 M54/M48 接环合焦即用。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-85edx-with-zwo-asi6200mc-pro",
+      "otaSlug": "takahashi-fsq-85edx",
+      "cameraSlug": "zwo-asi6200mc-pro",
+      "reducerSlug": null,
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "Takahashi FSQ-85EDX + ASI6200MC Pro",
+        "de": "Takahashi FSQ-85EDX + ASI6200MC Pro",
+        "fr": "Takahashi FSQ-85EDX + ASI6200MC Pro",
+        "es": "Takahashi FSQ-85EDX + ASI6200MC Pro",
+        "ja": "タカハシ FSQ-85EDX + ASI6200MC Pro",
+        "zh": "高桥 FSQ-85EDX + ASI6200MC Pro"
+      },
+      "summaries": {
+        "en": "44mm corrected image circle pairs well with full-frame IMX455 using rigid M54/M68 adapters.",
+        "de": "44-mm-Bildkreis harmoniert mit Vollformat-IMX455 über steife M54/M68-Adapter.",
+        "fr": "Le cercle corrigé de 44 mm s'associe bien au plein format IMX455 via M54/M68 rigide.",
+        "es": "Círculo de 44 mm compatible con IMX455 full-frame mediante adaptadores M54/M68 rígidos.",
+        "ja": "44mm補正イメージサークルでフルサイズIMX455に対応。M54/M68剛結が推奨です。",
+        "zh": "44mm 平场像场圈搭配刚性 M54/M68 转接环可充分释放全画幅 IMX455。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-106edx4-with-zwo-asi6200mm-pro-chroma-3mm",
+      "otaSlug": "takahashi-fsq-106edx4",
+      "cameraSlug": "zwo-asi6200mm-pro",
+      "reducerSlug": null,
+      "filterSlug": "chroma-ha-3nm-36mm",
+      "removeTiltPlate": true,
+      "titles": {
+        "en": "Takahashi FSQ-106EDX4 + ASI6200MM (No Tilt) + 3mm Filter",
+        "de": "Takahashi FSQ-106EDX4 + ASI6200MM (ohne Tilt) + 3 mm",
+        "fr": "Takahashi FSQ-106EDX4 + ASI6200MM (sans tilt) + 3 mm",
+        "es": "Takahashi FSQ-106EDX4 + ASI6200MM (sin tilt) + 3 mm",
+        "ja": "タカハシ FSQ-106EDX4 + ASI6200MM（チルト無）+ 3mm",
+        "zh": "高桥 FSQ-106EDX4 + ASI6200MM 拆板 + 3mm 滤镜"
+      },
+      "summaries": {
+        "en": "Massive 88mm Petzval circle handles heavy mono full-frame trains with zero vignetting and flexible focus travel.",
+        "de": "88-mm-Petzval-Bildkreis deckt Vollformat-Mono-Züge völlig vignettierungsfrei ab.",
+        "fr": "L'immense cercle Petzval de 88 mm élimine tout vignettage sur les trains mono plein format.",
+        "es": "Su enorme círculo de 88 mm elimina el viñeteo en trenes mono full-frame.",
+        "ja": "88mmの広大なイメージサークルにより周辺減光ゼロのフルサイズモノクロ運用が可能です。",
+        "zh": "88mm 超大像场圈确保全画幅黑白光路零暗角，Petzval 焦程亦可从容吸收滤镜偏移。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-106edx4-645rd-with-zwo-asi6200mc-pro",
+      "otaSlug": "takahashi-fsq-106edx4",
+      "cameraSlug": "zwo-asi6200mc-pro",
+      "reducerSlug": "takahashi-645rd-072x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FSQ-106EDX4 + 645RD 0.72x + ASI6200MC Pro",
+        "de": "FSQ-106EDX4 + 645RD 0,72× + ASI6200MC Pro",
+        "fr": "FSQ-106EDX4 + 645RD 0,72× + ASI6200MC Pro",
+        "es": "FSQ-106EDX4 + 645RD 0,72× + ASI6200MC Pro",
+        "ja": "FSQ-106EDX4 + 645RD 0.72x + ASI6200MC Pro",
+        "zh": "FSQ-106EDX4 + 645RD 0.72x + ASI6200MC Pro"
+      },
+      "summaries": {
+        "en": "Adding the 645RD 0.72x speeds FSQ-106 to f/3.6 and enforces strict reducer backfocus; use bolted wide-throat adapters.",
+        "de": "Der 645RD 0,72× beschleunigt auf f/3,6 und aktiviert striktes Auflagemaß.",
+        "fr": "Le 645RD 0,72× descend à f/3,6 et impose un tirage strict depuis le réducteur.",
+        "es": "El 645RD 0,72× acelera a f/3,6 e impone un backfocus estricto.",
+        "ja": "645RD 0.72x装着でF3.6となり厳密なバックフォーカス管理が必須になります。",
+        "zh": "接入 645RD 0.72x 后光力跃升至 f/3.6 并激活严格后截距，须配合大口径锁紧接环。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-106edx4-645rd-with-sony-a7-iv-e",
+      "otaSlug": "takahashi-fsq-106edx4",
+      "cameraSlug": "sony-a7-iv-e-ref",
+      "reducerSlug": "takahashi-645rd-072x-reducer",
+      "filterSlug": null,
+      "removeTiltPlate": false,
+      "titles": {
+        "en": "FSQ-106EDX4 + 645RD 0.72x + Sony E (18mm Flange)",
+        "de": "FSQ-106EDX4 + 645RD 0,72× + Sony E (18 mm)",
+        "fr": "FSQ-106EDX4 + 645RD 0,72× + Sony E (18 mm)",
+        "es": "FSQ-106EDX4 + 645RD 0,72× + Sony E (18 mm)",
+        "ja": "FSQ-106EDX4 + 645RD 0.72x + Sony E (18mm)",
+        "zh": "FSQ-106EDX4 + 645RD 0.72x + Sony E（18mm）"
+      },
+      "summaries": {
+        "en": "Short 18.0mm Sony E flange provides generous room to build exact 645RD spacing with zero vignetting.",
+        "de": "Das kurze 18-mm-Auflagemaß bietet großzügigen Spielraum für exakte 645RD-Abstände.",
+        "fr": "Le tirage court de 18 mm offre toute la marge nécessaire pour respecter la cote du 645RD.",
+        "es": "Los 18 mm de brida Sony E dan amplio margen para clavar la distancia del 645RD.",
+        "ja": "18mmの短いフランジバックにより、645RDの規定距離を精密に構成できます。",
+        "zh": "Sony E 仅 18.0mm 的短法兰距预留充足空间，便于精准拼出 645RD 规定距离且无遮挡。"
+      }
+    }
+  ]
+}

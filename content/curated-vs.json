@@ -1,0 +1,797 @@
+{
+  "version": "1.0.0",
+  "pairs": [
+    {
+      "slug": "seestar-s50-vs-dwarf-3",
+      "leftSlug": "zwo-seestar-s50",
+      "rightSlug": "dwarflab-dwarf-3",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S50 vs DWARF 3",
+        "de": "Seestar S50 vs. DWARF 3",
+        "fr": "Seestar S50 vs DWARF 3",
+        "es": "Seestar S50 vs DWARF 3",
+        "ja": "Seestar S50 vs DWARF 3",
+        "zh": "Seestar S50 对比 DWARF 3"
+      },
+      "verdicts": {
+        "en": "Seestar S50 delivers greater 50mm aperture reach for compact nebulae, while DWARF 3 weighs half as much and captures a far wider M31-friendly native FOV.",
+        "de": "Der Seestar S50 bietet mit 50 mm Öffnung mehr Reichweite für kompakte Nebel, während der DWARF 3 halb so schwer ist und ein deutlich größeres M31-Bildfeld abdeckt.",
+        "fr": "Le Seestar S50 apporte une ouverture supérieure de 50 mm pour les nébuleuses compactes, tandis que le DWARF 3 pèse moitié moins et offre un champ natif bien plus large pour M31.",
+        "es": "El Seestar S50 ofrece mayor apertura de 50 mm para nebulosas compactas, mientras que el DWARF 3 pesa la mitad y abarca un campo nativo mucho más amplio para M31.",
+        "ja": "Seestar S50 は口径50mmで小規模星雲の解像に優れ、DWARF 3 は約半分の重量でM31を広く収めるネイティブ画角が強みです。",
+        "zh": "Seestar S50 凭借 50mm 口径更适合紧凑星云与深空细节，DWARF 3 重量减半且原生画幅更宽，更易单张框下仙女座 M31。"
+      }
+    },
+    {
+      "slug": "seestar-s50-vs-seestar-s30",
+      "leftSlug": "zwo-seestar-s50",
+      "rightSlug": "zwo-seestar-s30",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S50 vs Seestar S30",
+        "de": "Seestar S50 vs. Seestar S30",
+        "fr": "Seestar S50 vs Seestar S30",
+        "es": "Seestar S50 vs Seestar S30",
+        "ja": "Seestar S50 vs Seestar S30",
+        "zh": "Seestar S50 对比 Seestar S30"
+      },
+      "verdicts": {
+        "en": "Seestar S50 gathers 2.8× more light for fainter deep-sky targets; Seestar S30 trades aperture for wide-field framing and travel portability.",
+        "de": "Der Seestar S50 sammelt 2,8× mehr Licht für schwache Deep-Sky-Ziele; der Seestar S30 setzt auf Weitfeld-Komposition und Reisegewicht.",
+        "fr": "Le Seestar S50 capte 2,8× plus de lumière pour les cibles faibles ; le Seestar S30 privilégie le grand champ et la portabilité.",
+        "es": "El Seestar S50 capta 2,8× más luz para objetos débiles; el Seestar S30 prioriza campo amplio y portabilidad de viaje.",
+        "ja": "Seestar S50 は約2.8倍の集光力で淡い天体に有利で、Seestar S30 は広角構図と携帯性に特化した一台です。",
+        "zh": "Seestar S50 集光面积约为 S30 的 2.8 倍，更适合暗弱深空目标；Seestar S30 胜在轻巧便携与广角构图。"
+      }
+    },
+    {
+      "slug": "seestar-s50-pro-vs-dwarf-3",
+      "leftSlug": "zwo-seestar-s50-pro",
+      "rightSlug": "dwarflab-dwarf-3",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S50 Pro vs DWARF 3",
+        "de": "Seestar S50 Pro vs. DWARF 3",
+        "fr": "Seestar S50 Pro vs DWARF 3",
+        "es": "Seestar S50 Pro vs DWARF 3",
+        "ja": "Seestar S50 Pro vs DWARF 3",
+        "zh": "Seestar S50 Pro 对比 DWARF 3"
+      },
+      "verdicts": {
+        "en": "Seestar S50 Pro expands aperture and sensor headroom over S50 for serious deep-sky imaging, whereas DWARF 3 remains the lighter dual-lens travel pick.",
+        "de": "Der Seestar S50 Pro kombiniert 50 mm Öffnung mit erweitertem Sensor-Spielraum, während der DWARF 3 die leichtere Dual-Lens-Reiseoption bleibt.",
+        "fr": "Le Seestar S50 Pro associe ouverture de 50 mm et capteur évolué pour le ciel profond, tandis que le DWARF 3 reste plus léger et polyvalent en voyage.",
+        "es": "El Seestar S50 Pro combina 50 mm de apertura con mayor margen de sensor, mientras que el DWARF 3 sigue siendo la opción de viaje más ligera.",
+        "ja": "Seestar S50 Pro は50mm口径と拡張センサーで本格的な深宇宙撮影に向き、DWARF 3 は軽量なデュアルレンズ携帯機として優れます。",
+        "zh": "Seestar S50 Pro 兼顾 50mm 大口径与升级传感器规格，DWARF 3 则保持双摄轻量化与高便携出行优势。"
+      }
+    },
+    {
+      "slug": "seestar-s30-pro-vs-dwarf-3",
+      "leftSlug": "zwo-seestar-s30-pro",
+      "rightSlug": "dwarflab-dwarf-3",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S30 Pro vs DWARF 3",
+        "de": "Seestar S30 Pro vs. DWARF 3",
+        "fr": "Seestar S30 Pro vs DWARF 3",
+        "es": "Seestar S30 Pro vs DWARF 3",
+        "ja": "Seestar S30 Pro vs DWARF 3",
+        "zh": "Seestar S30 Pro 对比 DWARF 3"
+      },
+      "verdicts": {
+        "en": "Both target wide-field portable imaging; compare native sensor FOV, dual-band filter convenience, and EQ-mode ergonomics side by side.",
+        "de": "Beide zielen auf mobile Weitfeld-Astrofotografie; entscheidend sind natives Sensor-Bildfeld, interne Filter und EQ-Bedienung.",
+        "fr": "Les deux visent le grand champ nomade ; le choix se joue sur le champ natif du capteur, les filtres intégrés et le mode équatorial.",
+        "es": "Ambos se enfocan en gran campo portátil; la decisión depende del FOV nativo, los filtros integrados y el soporte ecuatorial.",
+        "ja": "いずれも携帯広角スマート望遠鏡ですが、ネイティブ画角、内蔵フィルター、赤道儀モードの使い勝手に差があります。",
+        "zh": "两款均定位便携广角智能望远镜，重点差异集中在原生传感器画幅、内置双窄带滤镜与赤道仪模式适配。"
+      }
+    },
+    {
+      "slug": "seestar-s50-vs-vespera-ii",
+      "leftSlug": "zwo-seestar-s50",
+      "rightSlug": "vaonis-vespera-ii",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S50 vs Vespera II",
+        "de": "Seestar S50 vs. Vespera II",
+        "fr": "Seestar S50 vs Vespera II",
+        "es": "Seestar S50 vs Vespera II",
+        "ja": "Seestar S50 vs Vespera II",
+        "zh": "Seestar S50 对比 Vespera II"
+      },
+      "verdicts": {
+        "en": "Both share 50mm f/5 optics, but Vespera II uses a much larger IMX585 sensor (2.5°×1.4° native FOV) at roughly triple the price of the value-driven Seestar S50.",
+        "de": "Beide nutzen 50 mm f/5-Optiken, doch die Vespera II bietet mit IMX585 (2,5°×1,4° FOV) ein deutlich größeres Bildfeld zum rund dreifachen Preis des Seestar S50.",
+        "fr": "Les deux partagent une optique 50 mm f/5, mais la Vespera II intègre un grand capteur IMX585 (2,5°×1,4°) pour environ trois fois le prix du Seestar S50.",
+        "es": "Ambos comparten óptica de 50 mm f/5, pero Vespera II emplea un sensor IMX585 mayor (2,5°×1,4°) a aproximadamente el triple del precio del Seestar S50.",
+        "ja": "同じく50mm F5光学系ながら、Vespera II は大型IMX585（2.5°×1.4°）で広画角を実現し、Seestar S50 は高コストパフォーマンスが際立ちます。",
+        "zh": "两款同为 50mm f/5 光学规格，Vespera II 凭借更大 IMX585 传感器获得宽广原生画幅，Seestar S50 则以高性价比与自带双窄带滤镜取胜。"
+      }
+    },
+    {
+      "slug": "seestar-s50-pro-vs-vespera-pro",
+      "leftSlug": "zwo-seestar-s50-pro",
+      "rightSlug": "vaonis-vespera-pro",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Seestar S50 Pro vs Vespera Pro",
+        "de": "Seestar S50 Pro vs. Vespera Pro",
+        "fr": "Seestar S50 Pro vs Vespera Pro",
+        "es": "Seestar S50 Pro vs Vespera Pro",
+        "ja": "Seestar S50 Pro vs Vespera Pro",
+        "zh": "Seestar S50 Pro 对比 Vespera Pro"
+      },
+      "verdicts": {
+        "en": "Vespera Pro prioritizes high-resolution mosaic output and extended battery runtime, while Seestar S50 Pro delivers strong value and flexible EQ shooting.",
+        "de": "Die Vespera Pro setzt auf hohe Mosaikauflösung und lange Akkulaufzeit, während der Seestar S50 Pro mit Preis-Leistung und EQ-Flexibilität punktet.",
+        "fr": "La Vespera Pro privilégie la haute définition en mosaïque et l'autonomie, tandis que le Seestar S50 Pro offre un excellent rapport qualité-prix et un mode EQ souple.",
+        "es": "Vespera Pro destaca por resolución en mosaico y autonomía, mientras que Seestar S50 Pro ofrece gran valor y modo ecuatorial flexible.",
+        "ja": "Vespera Pro は高精細モザイクと長時間駆動に強みがあり、Seestar S50 Pro は価格対性能と赤道儀モード対応が魅力です。",
+        "zh": "Vespera Pro 突出高像素马赛克输出与续航表现，Seestar S50 Pro 在价格与赤道仪玩法上更具弹性。"
+      }
+    },
+    {
+      "slug": "dwarf-3-vs-unistellar-odyssey",
+      "leftSlug": "dwarflab-dwarf-3",
+      "rightSlug": "unistellar-odyssey",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "DWARF 3 vs Unistellar Odyssey",
+        "de": "DWARF 3 vs. Unistellar Odyssey",
+        "fr": "DWARF 3 vs Unistellar Odyssey",
+        "es": "DWARF 3 vs Unistellar Odyssey",
+        "ja": "DWARF 3 vs Unistellar Odyssey",
+        "zh": "DWARF 3 对比 Unistellar Odyssey"
+      },
+      "verdicts": {
+        "en": "Unistellar Odyssey offers 85mm reflector aperture and zero-collimation convenience for deeper objects, whereas DWARF 3 costs far less and fits inside a backpack.",
+        "de": "Das Unistellar Odyssey bietet 85 mm Spiegeldurchmesser für tiefere Objekte, während der DWARF 3 deutlich günstiger ist und in jeden Rucksack passt.",
+        "fr": "L'Unistellar Odyssey propose une ouverture de 85 mm pour les objets faibles, tandis que le DWARF 3 coûte beaucoup moins cher et tient dans un sac à dos.",
+        "es": "Unistellar Odyssey aporta 85 mm de apertura para objetos profundos, mientras que DWARF 3 cuesta mucho menos y cabe en una mochila.",
+        "ja": "Unistellar Odyssey は85mm口径で淡い銀河・星雲に有利で、DWARF 3 は低価格と高い携帯性が際立ちます。",
+        "zh": "Unistellar Odyssey 具备 85mm 大口径反射光路，适合更暗深空天体；DWARF 3 价格亲民且可轻松装入随身背包。"
+      }
+    },
+    {
+      "slug": "vespera-ii-vs-vespera-pro",
+      "leftSlug": "vaonis-vespera-ii",
+      "rightSlug": "vaonis-vespera-pro",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Vespera II vs Vespera Pro",
+        "de": "Vespera II vs. Vespera Pro",
+        "fr": "Vespera II vs Vespera Pro",
+        "es": "Vespera II vs Vespera Pro",
+        "ja": "Vespera II vs Vespera Pro",
+        "zh": "Vespera II 对比 Vespera Pro"
+      },
+      "verdicts": {
+        "en": "Vespera Pro upgrades sensor resolution, internal storage, humidity/dew control, and battery duration over the standard Vespera II on the same 50mm lens.",
+        "de": "Die Vespera Pro verbessert Sensorauflösung, Speicher, Tauschutz und Akkulaufzeit gegenüber der Vespera II bei identischer 50-mm-Optik.",
+        "fr": "La Vespera Pro améliore la définition du capteur, le stockage, la gestion anti-buée et l'autonomie par rapport à la Vespera II sur la même optique 50 mm.",
+        "es": "Vespera Pro mejora resolución de sensor, almacenamiento, control antivaho y batería frente a Vespera II con la misma óptica de 50 mm.",
+        "ja": "同じ50mm光学系をベースに、Vespera Pro は高解像センサー、結露対策、大容量バッテリーで強化されています。",
+        "zh": "两者沿用相同 50mm 光学镜头，Vespera Pro 主要升级更高像素传感器、防露控制与电池续航时间。"
+      }
+    },
+    {
+      "slug": "unistellar-odyssey-vs-evscope-2",
+      "leftSlug": "unistellar-odyssey",
+      "rightSlug": "unistellar-evscope-2",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Unistellar Odyssey vs eVscope 2",
+        "de": "Unistellar Odyssey vs. eVscope 2",
+        "fr": "Unistellar Odyssey vs eVscope 2",
+        "es": "Unistellar Odyssey vs eVscope 2",
+        "ja": "Unistellar Odyssey vs eVscope 2",
+        "zh": "Unistellar Odyssey 对比 eVscope 2"
+      },
+      "verdicts": {
+        "en": "eVscope 2 delivers larger 114mm aperture and a Nikon electronic eyepiece for immersive viewing; Odyssey cuts weight and eliminates manual collimation.",
+        "de": "Das eVscope 2 liefert 114 mm Öffnung und einen elektronischen Einblick von Nikon; das Odyssey spart Gewicht und erfordert keine Justage.",
+        "fr": "L'eVscope 2 offre 114 mm d'ouverture et un oculaire électronique Nikon ; l'Odyssey réduit le poids et supprime la collimation.",
+        "es": "eVscope 2 suma 114 mm de apertura y ocular electrónico Nikon; Odyssey reduce peso y elimina la colimación.",
+        "ja": "eVscope 2 は114mm口径と電子接眼レンズを備え、Odyssey は軽量化とメンテナンスフリー設計が強みです。",
+        "zh": "eVscope 2 拥有 114mm 口径与电子目镜目视体验；Odyssey 重量更轻且采用免光轴校准结构。"
+      }
+    },
+    {
+      "slug": "celestron-origin-vs-vespera-pro",
+      "leftSlug": "celestron-origin",
+      "rightSlug": "vaonis-vespera-pro",
+      "category": "smart_telescope",
+      "titles": {
+        "en": "Celestron Origin vs Vespera Pro",
+        "de": "Celestron Origin vs. Vespera Pro",
+        "fr": "Celestron Origin vs Vespera Pro",
+        "es": "Celestron Origin vs Vespera Pro",
+        "ja": "Celestron Origin vs Vespera Pro",
+        "zh": "Celestron Origin 对比 Vespera Pro"
+      },
+      "verdicts": {
+        "en": "Celestron Origin uses fast 6-inch f/2.2 RASA optics for rapid light gathering, whereas Vespera Pro is dramatically more portable and supports sleek mosaic automation.",
+        "de": "Das Celestron Origin nutzt eine lichtstarke 6-Zoll-f/2,2-RASA-Optik, während die Vespera Pro deutlich kompakter ist und komfortable Mosaike erstellt.",
+        "fr": "Le Celestron Origin exploite une optique RASA 150 mm f/2,2 ultra-rapide, tandis que la Vespera Pro reste beaucoup plus portable et orientée mosaïque.",
+        "es": "Celestron Origin usa óptica RASA de 6\" f/2,2 muy luminosa, mientras que Vespera Pro es mucho más ligera y ágil para mosaicos.",
+        "ja": "Celestron Origin は6インチF2.2の明るいRASA光学系で短時間撮影に圧倒的、Vespera Pro は携帯性と自動モザイクが魅力です。",
+        "zh": "Celestron Origin 采用 6 英寸 f/2.2 RASA 超快光路，集光效率突出；Vespera Pro 体积轻巧，更便于携带和拼接拍摄。"
+      }
+    },
+    {
+      "slug": "zwo-am5n-vs-sky-watcher-wave-150i",
+      "leftSlug": "zwo-am5n",
+      "rightSlug": "sky-watcher-wave-150i",
+      "category": "mount",
+      "titles": {
+        "en": "ZWO AM5N vs Sky-Watcher Wave 150i",
+        "de": "ZWO AM5N vs. Sky-Watcher Wave 150i",
+        "fr": "ZWO AM5N vs Sky-Watcher Wave 150i",
+        "es": "ZWO AM5N vs Sky-Watcher Wave 150i",
+        "ja": "ZWO AM5N vs Sky-Watcher Wave 150i",
+        "zh": "ZWO AM5N 对比 Sky-Watcher Wave 150i"
+      },
+      "verdicts": {
+        "en": "Both carry 15 kg counterweight-free, while Wave 150i expands to 25 kg with counterweight versus AM5N's 20 kg and tight ASIAIR ecosystem integration.",
+        "de": "Beide tragen 15 kg ohne Gegengewicht; die Wave 150i erreicht mit Gegengewicht 25 kg statt 20 kg, während die AM5N nahtlos ins ASIAIR-System passt.",
+        "fr": "Les deux portent 15 kg sans contrepoids ; la Wave 150i monte à 25 kg avec contrepoids contre 20 kg pour l'AM5N, intégrée nativement à l'écosystème ASIAIR.",
+        "es": "Ambas soportan 15 kg sin contrapeso; Wave 150i sube a 25 kg con contrapeso frente a 20 kg en la AM5N, integrada con ASIAIR.",
+        "ja": "ウェイトなし耐荷重は同じ15kgですが、ウェイト装着時は Wave 150i が25kg、AM5N は20kgで ASIAIR 連携が強みです。",
+        "zh": "两者无重锤上限同为 15kg；加重锤后 Wave 150i 可达 25kg，AM5N 为 20kg 且具备成熟的 ASIAIR 生态联动。"
+      }
+    },
+    {
+      "slug": "zwo-am3-vs-sky-watcher-wave-100i",
+      "leftSlug": "zwo-am3",
+      "rightSlug": "sky-watcher-wave-100i",
+      "category": "mount",
+      "titles": {
+        "en": "ZWO AM3 vs Sky-Watcher Wave 100i",
+        "de": "ZWO AM3 vs. Sky-Watcher Wave 100i",
+        "fr": "ZWO AM3 vs Sky-Watcher Wave 100i",
+        "es": "ZWO AM3 vs Sky-Watcher Wave 100i",
+        "ja": "ZWO AM3 vs Sky-Watcher Wave 100i",
+        "zh": "ZWO AM3 对比 Sky-Watcher Wave 100i"
+      },
+      "verdicts": {
+        "en": "Wave 100i offers higher rated payload margins in the compact strain-wave class, while AM3 excels in ultralight travel builds and ASIAIR pairing.",
+        "de": "Die Wave 100i bietet mehr Tragfähigkeitsreserve in der kompakten Spannungswellenklasse, während die AM3 besonders leicht für Flugreisen ist.",
+        "fr": "La Wave 100i offre une capacité nominale supérieure en format compact harmonique, tandis que l'AM3 reste idéale pour le voyage ultra-léger.",
+        "es": "Wave 100i ofrece mayor margen de carga en formato armónico compacto, mientras que AM3 brilla en equipos de viaje ultraligeros.",
+        "ja": "Wave 100i は小型波動歯車クラスで積載余裕が高く、AM3 は軽量遠征や ASIAIR 運用で高い人気があります。",
+        "zh": "Wave 100i 在轻量化谐波赤道仪级别拥有更高的载重余量，AM3 则更突出航空便携与 ASIAIR 配套便利性。"
+      }
+    },
+    {
+      "slug": "sky-watcher-eq6-r-pro-vs-zwo-am5n",
+      "leftSlug": "sky-watcher-eq6-r-pro",
+      "rightSlug": "zwo-am5n",
+      "category": "mount",
+      "titles": {
+        "en": "Sky-Watcher EQ6-R Pro vs ZWO AM5N",
+        "de": "Sky-Watcher EQ6-R Pro vs. ZWO AM5N",
+        "fr": "Sky-Watcher EQ6-R Pro vs ZWO AM5N",
+        "es": "Sky-Watcher EQ6-R Pro vs ZWO AM5N",
+        "ja": "Sky-Watcher EQ6-R Pro vs ZWO AM5N",
+        "zh": "Sky-Watcher EQ6-R Pro 对比 ZWO AM5N"
+      },
+      "verdicts": {
+        "en": "EQ6-R Pro provides rock-solid worm stability for permanent piers at lower head cost, while AM5N cuts mount head weight by 68% and works without counterweights.",
+        "de": "Die EQ6-R Pro punktet mit ruhigem Schneckenantrieb für feste Standorte, während die AM5N 68 % Gewicht spart und ohne Gegengewicht arbeitet.",
+        "fr": "L'EQ6-R Pro assure une grande stabilité sur poste fixe à moindre coût, tandis que l'AM5N réduit le poids de la tête de 68 % sans contrepoids.",
+        "es": "La EQ6-R Pro destaca por estabilidad en observatorio fijo, mientras que la AM5N reduce el peso del cabezal un 68 % sin contrapesos.",
+        "ja": "EQ6-R Pro は据え置き環境での滑らかなウォーム追尾が強み、AM5N は本体重量を約68%削減しウェイト不要で運用できます。",
+        "zh": "EQ6-R Pro 适合固定观测且蜗轮追踪平稳扎实；AM5N 本体减重约 68%，免配重携带优势明显。"
+      }
+    },
+    {
+      "slug": "zwo-am5n-vs-ioptron-hem27",
+      "leftSlug": "zwo-am5n",
+      "rightSlug": "ioptron-hem27",
+      "category": "mount",
+      "titles": {
+        "en": "ZWO AM5N vs iOptron HEM27",
+        "de": "ZWO AM5N vs. iOptron HEM27",
+        "fr": "ZWO AM5N vs iOptron HEM27",
+        "es": "ZWO AM5N vs iOptron HEM27",
+        "ja": "ZWO AM5N vs iOptron HEM27",
+        "zh": "ZWO AM5N 对比 iOptron HEM27"
+      },
+      "verdicts": {
+        "en": "AM5N runs strain-wave gears on both axes for higher load capacity; HEM27 pairs a harmonic RA axis with a worm Dec axis to trim head weight.",
+        "de": "Die AM5N nutzt Spannungswellengetriebe auf beiden Achsen für höhere Zuladung; die HEM27 kombiniert harmonische RA-Achse mit Schnecken-DEC-Achse.",
+        "fr": "L'AM5N emploie une motorisation harmonique sur les deux axes ; la HEM27 associe un axe AD harmonique et un axe DEC à vis sans fin pour gagner en légèreté.",
+        "es": "AM5N usa engranaje armónico en ambos ejes para mayor carga; HEM27 combina AR armónico con DEC de tornillo sin fin más ligero.",
+        "ja": "AM5N は両軸とも波動歯車採用で高耐荷重、HEM27 は赤経のみ波動歯車とすることで軽量化を図っています。",
+        "zh": "AM5N 双轴均采用谐波减速器以获得更高载重；HEM27 采用赤经谐波+赤纬蜗轮混合方案，机身更为轻巧。"
+      }
+    },
+    {
+      "slug": "sky-watcher-wave-150i-vs-ioptron-hae43",
+      "leftSlug": "sky-watcher-wave-150i",
+      "rightSlug": "ioptron-hae43",
+      "category": "mount",
+      "titles": {
+        "en": "Sky-Watcher Wave 150i vs iOptron HAE43",
+        "de": "Sky-Watcher Wave 150i vs. iOptron HAE43",
+        "fr": "Sky-Watcher Wave 150i vs iOptron HAE43",
+        "es": "Sky-Watcher Wave 150i vs iOptron HAE43",
+        "ja": "Sky-Watcher Wave 150i vs iOptron HAE43",
+        "zh": "Sky-Watcher Wave 150i 对比 iOptron HAE43"
+      },
+      "verdicts": {
+        "en": "Both serve mid-heavy harmonic imaging setups; evaluate counterweight-free vs counterweight-assisted limits alongside saddle hardware and software control.",
+        "de": "Beide bedienen mittelschwere harmonische Astro-Setups; vergleichen Sie Zuladungsgrenzen mit/ohne Gegengewicht sowie Sattel- und Steuerungsoptionen.",
+        "fr": "Les deux visent les configurations harmoniques intermédiaires à lourdes ; comparez les limites sans/avec contrepoids et l'écosystème logiciel.",
+        "es": "Ambas cubren equipos armónicos de carga media-alta; compara los límites con y sin contrapeso y su compatibilidad de control.",
+        "ja": "いずれも中〜大型向けの波動歯車赤道儀で、ウェイト有無の積載限界と制御互換性が選定ポイントです。",
+        "zh": "两款均面向中重型谐波摄影平台，选购时需结合无重锤/加重锤双上限以及抱箍与控制生态考量。"
+      }
+    },
+    {
+      "slug": "sky-watcher-heq5-pro-vs-celestron-avx",
+      "leftSlug": "sky-watcher-heq5-pro",
+      "rightSlug": "celestron-avx",
+      "category": "mount",
+      "titles": {
+        "en": "Sky-Watcher HEQ5 Pro vs Celestron AVX",
+        "de": "Sky-Watcher HEQ5 Pro vs. Celestron AVX",
+        "fr": "Sky-Watcher HEQ5 Pro vs Celestron AVX",
+        "es": "Sky-Watcher HEQ5 Pro vs Celestron AVX",
+        "ja": "Sky-Watcher HEQ5 Pro vs Celestron AVX",
+        "zh": "Sky-Watcher HEQ5 Pro 对比 Celestron AVX"
+      },
+      "verdicts": {
+        "en": "HEQ5 Pro is widely favored for smoother deep-sky guiding and EQMOD compatibility, while AVX offers a portable hand-controller package suited to visual and short focal imaging.",
+        "de": "Die HEQ5 Pro überzeugt beim Deep-Sky-Guiding und mit EQMOD; die AVX bietet ein kompaktes Komplettpaket für visuelle Beobachtung und kürzere Brennweiten.",
+        "fr": "La HEQ5 Pro est appréciée pour la douceur de son suivi et EQMOD ; l'AVX offre un ensemble compact adapté au visuel et aux courtes focales.",
+        "es": "La HEQ5 Pro sobresale en guiado y compatibilidad EQMOD; la AVX resulta práctica para visual y focales cortas.",
+        "ja": "HEQ5 Pro はガイド安定性と EQMOD 連携で定評があり、AVX は眼視や短焦点撮影向けの扱いやすいパッケージです。",
+        "zh": "HEQ5 Pro 在深空导星平顺度与 EQMOD 生态方面广受好评，AVX 则胜在轻量便携与目视/短焦易用性。"
+      }
+    },
+    {
+      "slug": "sky-watcher-eq6-r-pro-vs-ioptron-cem40",
+      "leftSlug": "sky-watcher-eq6-r-pro",
+      "rightSlug": "ioptron-cem40",
+      "category": "mount",
+      "titles": {
+        "en": "Sky-Watcher EQ6-R Pro vs iOptron CEM40",
+        "de": "Sky-Watcher EQ6-R Pro vs. iOptron CEM40",
+        "fr": "Sky-Watcher EQ6-R Pro vs iOptron CEM40",
+        "es": "Sky-Watcher EQ6-R Pro vs iOptron CEM40",
+        "ja": "Sky-Watcher EQ6-R Pro vs iOptron CEM40",
+        "zh": "Sky-Watcher EQ6-R Pro 对比 iOptron CEM40"
+      },
+      "verdicts": {
+        "en": "CEM40 delivers similar imaging capacity at roughly half the mount head weight via center-balanced design, while EQ6-R Pro keeps classic belt-driven robustness at lower price.",
+        "de": "Die CEM40 bietet ähnliche Zuladung bei etwa halbem Kopfgewicht dank Zentralbalance, während die EQ6-R Pro preiswert und robust bleibt.",
+        "fr": "La CEM40 offre une capacité comparable avec un poids de tête réduit de moitié grâce à l'équilibrage central, tandis que l'EQ6-R Pro reste robuste et économique.",
+        "es": "La CEM40 iguala capacidad con la mitad de peso gracias al diseño centralizado; la EQ6-R Pro destaca por robustez y menor precio.",
+        "ja": "CEM40 はセンターバランス構造で半分の本体重量ながら同等の積載力を実現し、EQ6-R Pro は堅牢性と価格優位性が強みです。",
+        "zh": "CEM40 借助重心居中结构以约一半自重实现相近载重，EQ6-R Pro 则以成熟皮带传动与实惠价格取胜。"
+      }
+    },
+    {
+      "slug": "zwo-am3-vs-ioptron-hem15",
+      "leftSlug": "zwo-am3",
+      "rightSlug": "ioptron-hem15",
+      "category": "mount",
+      "titles": {
+        "en": "ZWO AM3 vs iOptron HEM15",
+        "de": "ZWO AM3 vs. iOptron HEM15",
+        "fr": "ZWO AM3 vs iOptron HEM15",
+        "es": "ZWO AM3 vs iOptron HEM15",
+        "ja": "ZWO AM3 vs iOptron HEM15",
+        "zh": "ZWO AM3 对比 iOptron HEM15"
+      },
+      "verdicts": {
+        "en": "Both make capable travel mounts for 50–80mm refractors; AM3 provides dual strain-wave axes while HEM15 keeps weight down with a hybrid worm Dec axis.",
+        "de": "Beide eignen sich ideal als Reisemontierung für 50–80-mm-Refraktoren; die AM3 ist vollharmonisch, die HEM15 nutzt eine leichte Hybridachse.",
+        "fr": "Toutes deux conviennent aux lunettes de 50 à 80 mm en voyage ; l'AM3 est intégralement harmonique, la HEM15 allège la tête avec un axe DEC hybride.",
+        "es": "Ambas funcionan muy bien en viaje con refractores de 50–80 mm; AM3 es armónica doble y HEM15 aligera con eje DEC híbrido.",
+        "ja": "50〜80mm屈折鏡筒の遠征撮影に最適な2機種。両軸波動歯車の AM3 か、軽量ハイブリッドの HEM15 かで選べます。",
+        "zh": "两款均适合搭配 50–80mm 便携折射镜；AM3 为双轴谐波结构，HEM15 采用轻量混合赤纬轴以压缩自重。"
+      }
+    },
+    {
+      "slug": "sky-watcher-star-adventurer-gti-vs-ioptron-skyguider-pro",
+      "leftSlug": "sky-watcher-star-adventurer-gti",
+      "rightSlug": "ioptron-skyguider-pro",
+      "category": "mount",
+      "titles": {
+        "en": "Star Adventurer GTi vs SkyGuider Pro",
+        "de": "Star Adventurer GTi vs. SkyGuider Pro",
+        "fr": "Star Adventurer GTi vs SkyGuider Pro",
+        "es": "Star Adventurer GTi vs SkyGuider Pro",
+        "ja": "Star Adventurer GTi vs SkyGuider Pro",
+        "zh": "Star Adventurer GTi 对比 SkyGuider Pro"
+      },
+      "verdicts": {
+        "en": "Star Adventurer GTi adds full dual-axis GoTo and Dec guiding for deep-sky framing, whereas SkyGuider Pro is simpler, lighter, and built for quick camera-lens nightscapes.",
+        "de": "Die GTi bietet vollwertiges Zweiachsen-GoTo und DEC-Guiding; der SkyGuider Pro ist leichter und schneller für Kameraobjektive einsatzbereit.",
+        "fr": "La GTi apporte le GoTo deux axes et le guidage en déclinaison ; le SkyGuider Pro reste plus léger et direct pour les objectifs photo.",
+        "es": "La GTi añade GoTo en dos ejes y guiado en declinación; SkyGuider Pro es más simple y ligero para objetivos fotográficos.",
+        "ja": "GTi は2軸 GoTo と赤緯ガイドに対応し本格深宇宙向け、SkyGuider Pro は軽量シンプルで星景・広角撮影に最適です。",
+        "zh": "Star Adventurer GTi 具备完整双轴寻星与赤纬导星能力；SkyGuider Pro 更轻便直观，适合广角镜头星野拍摄。"
+      }
+    },
+    {
+      "slug": "askar-fra400-vs-redcat-51",
+      "leftSlug": "askar-fra400",
+      "rightSlug": "william-optics-redcat-51-wifd",
+      "category": "ota",
+      "titles": {
+        "en": "Askar FRA400 vs RedCat 51 WIFD",
+        "de": "Askar FRA400 vs. RedCat 51 WIFD",
+        "fr": "Askar FRA400 vs RedCat 51 WIFD",
+        "es": "Askar FRA400 vs RedCat 51 WIFD",
+        "ja": "Askar FRA400 vs RedCat 51 WIFD",
+        "zh": "Askar FRA400 对比 RedCat 51 WIFD"
+      },
+      "verdicts": {
+        "en": "FRA400 reaches 400mm natively (or 280mm f/3.9 with 0.7x reducer requiring strict 55mm backfocus), while RedCat 51 offers simpler wide-field 250mm framing with internal focusing.",
+        "de": "Der FRA400 liefert nativ 400 mm (280 mm f/3,9 mit 0,7× Reducer und strikten 55 mm Backfokus); der RedCat 51 bietet 250 mm Weitfeld mit Innenfokussierung.",
+        "fr": "La FRA400 atteint 400 mm en natif (280 mm f/3,9 avec réducteur 0,7× imposant 55 mm stricts) ; la RedCat 51 privilégie le grand champ à 250 mm.",
+        "es": "FRA400 alcanza 400 mm nativos (280 mm f/3,9 con reductor 0,7× y 55 mm estrictos); RedCat 51 ofrece 250 mm sencillos con enfoque interno.",
+        "ja": "FRA400 は400mm（0.7倍レデューサー装着時は280mm F3.9・55mm厳密規定）、RedCat 51 は手軽な250mm広角とインナーフォーカスが強みです。",
+        "zh": "FRA400 原生 400mm 免卡后截距（接 0.7x 减焦变 280mm f/3.9 且严格 55mm）；RedCat 51 主打 250mm 轻量广角与内调焦省心体验。"
+      }
+    },
+    {
+      "slug": "askar-103apo-vs-esprit-100ed",
+      "leftSlug": "askar-103apo",
+      "rightSlug": "sky-watcher-esprit-100ed",
+      "category": "ota",
+      "titles": {
+        "en": "Askar 103APO vs Esprit 100ED",
+        "de": "Askar 103APO vs. Esprit 100ED",
+        "fr": "Askar 103APO vs Esprit 100ED",
+        "es": "Askar 103APO vs Esprit 100ED",
+        "ja": "Askar 103APO vs Esprit 100ED",
+        "zh": "Askar 103APO 对比 Esprit 100ED"
+      },
+      "verdicts": {
+        "en": "Esprit 100ED ships as a fast f/5.5 triplet with dedicated flattener included, while 103APO offers modular tube length and optional 0.8x/0.6x reducers at lower entry weight.",
+        "de": "Der Esprit 100ED kommt als lichtstarkes f/5,5-Triplet inklusive Flattener; der 103APO punktet mit modularem Tubus und variablen Reducern.",
+        "fr": "L'Esprit 100ED est livré en triplet f/5,5 rapide avec correcteur dédié ; la 103APO propose un tube modulaire et des réducteurs 0,8× optionnels.",
+        "es": "Esprit 100ED ofrece un triplete f/5,5 con aplanador incluido; 103APO destaca por tubo modular y reductores opcionales más ligeros.",
+        "ja": "Esprit 100ED は専用フラットナー付属のF5.5三枚玉、103APO は軽量で拡張性に富むモジュラー構造が特長です。",
+        "zh": "Esprit 100ED 标配专用平场镜且 f/5.5 光力更快；103APO 结构模块化并支持选配 0.8x 减焦，入手重量更轻。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-vs-celestron-c8-xlt",
+      "leftSlug": "celestron-edgehd-8",
+      "rightSlug": "celestron-c8-xlt",
+      "category": "ota",
+      "titles": {
+        "en": "Celestron EdgeHD 8\" vs C8 XLT",
+        "de": "Celestron EdgeHD 8\" vs. C8 XLT",
+        "fr": "Celestron EdgeHD 8\" vs C8 XLT",
+        "es": "Celestron EdgeHD 8\" vs C8 XLT",
+        "ja": "Celestron EdgeHD 8\" vs C8 XLT",
+        "zh": "Celestron EdgeHD 8\" 对比 C8 XLT"
+      },
+      "verdicts": {
+        "en": "EdgeHD 8\" adds internal field-flattening optics, mirror locks, and a 42mm image circle for APS-C/full-frame imaging, while C8 XLT saves budget for planetary and visual use.",
+        "de": "Das EdgeHD 8\" ergänzt Bildfeldebnung, Spiegelklemmung und 42 mm Bildkreis für Deep-Sky; das C8 XLT ist günstiger für Planeten und visuelle Nutzung.",
+        "fr": "L'EdgeHD 8\" intègre un correcteur de champ, des blocages de miroir et un cercle de 42 mm ; le C8 XLT reste économique pour le planétaire et le visuel.",
+        "es": "EdgeHD 8\" añade aplanado interno, bloqueo de espejo y círculo de 42 mm; C8 XLT ahorra presupuesto en planetaria y visual.",
+        "ja": "EdgeHD 8\" は補正レンズ・ミラーロック・42mmイメージサークルで深宇宙撮影に最適、C8 XLT は惑星・眼視で高コスパです。",
+        "zh": "EdgeHD 8\" 内置像场校正镜组、主镜锁与 42mm 大像场圈，更适合深空摄影；C8 XLT 适合行星摄影与目视观测。"
+      }
+    },
+    {
+      "slug": "celestron-edgehd-8-vs-celestron-edgehd-925",
+      "leftSlug": "celestron-edgehd-8",
+      "rightSlug": "celestron-edgehd-925",
+      "category": "ota",
+      "titles": {
+        "en": "EdgeHD 8\" vs EdgeHD 9.25\"",
+        "de": "EdgeHD 8\" vs. EdgeHD 9,25\"",
+        "fr": "EdgeHD 8\" vs EdgeHD 9,25\"",
+        "es": "EdgeHD 8\" vs EdgeHD 9,25\"",
+        "ja": "EdgeHD 8\" vs EdgeHD 9.25\"",
+        "zh": "EdgeHD 8\" 对比 EdgeHD 9.25\""
+      },
+      "verdicts": {
+        "en": "EdgeHD 8\" uses 2\" SCT threads (133.35/105mm backfocus) and stays easy to mount, whereas 9.25\" upgrades to 3.29\" threads (146.05mm backfocus) and heavier mount requirements.",
+        "de": "EdgeHD 8\" nutzt 2\"-SCT-Gewinde (133,35/105 mm Backfokus) und bleibt leicht montierbar; 9,25\" erfordert 3,29\"-Adapter (146,05 mm) und stärkere Montierung.",
+        "fr": "L'EdgeHD 8\" utilise un filetage SCT 2\" (133,35/105 mm) facile à monter ; le 9,25\" passe au filetage 3,29\" (146,05 mm) et demande une monture plus lourde.",
+        "es": "EdgeHD 8\" usa rosca SCT de 2\" (133,35/105 mm); EdgeHD 9,25\" cambia a rosca 3,29\" (146,05 mm) y exige una montura superior.",
+        "ja": "EdgeHD 8\" は2インチSCT規格（133.35/105mm）で運用が容易、9.25\" は大型3.29インチ（146.05mm）と高耐荷重赤道儀が必要です。",
+        "zh": "EdgeHD 8\" 采用 2 寸 SCT 接口（133.35/105mm 后截距）更易承载；9.25\" 升级为 3.29 寸大尾口（146.05mm），对赤道仪要求明显提高。"
+      }
+    },
+    {
+      "slug": "redcat-51-vs-askar-fra300-pro",
+      "leftSlug": "william-optics-redcat-51-wifd",
+      "rightSlug": "askar-fra300-pro",
+      "category": "ota",
+      "titles": {
+        "en": "RedCat 51 WIFD vs Askar FRA300 Pro",
+        "de": "RedCat 51 WIFD vs. Askar FRA300 Pro",
+        "fr": "RedCat 51 WIFD vs Askar FRA300 Pro",
+        "es": "RedCat 51 WIFD vs Askar FRA300 Pro",
+        "ja": "RedCat 51 WIFD vs Askar FRA300 Pro",
+        "zh": "RedCat 51 WIFD 对比 Askar FRA300 Pro"
+      },
+      "verdicts": {
+        "en": "Both deliver hassle-free Petzval imaging; FRA300 Pro gives slightly faster f/5 and 300mm reach, while RedCat 51 WIFD keeps wide 250mm framing in an integrated package.",
+        "de": "Beide bieten unkomplizierte Petzval-Optik; der FRA300 Pro liefert 300 mm f/5, der RedCat 51 WIFD punktet mit 250 mm Weitfeld.",
+        "fr": "Les deux offrent la simplicité Petzval ; la FRA300 Pro atteint 300 mm f/5 tandis que la RedCat 51 WIFD reste focalisée sur le grand champ 250 mm.",
+        "es": "Ambos ofrecen simplicidad Petzval; FRA300 Pro brinda 300 mm f/5 y RedCat 51 WIFD ofrece 250 mm con enfoque interno.",
+        "ja": "どちらも扱いやすいペッツバール鏡筒。FRA300 Pro は300mm F5のリーチ、RedCat 51 WIFD は250mm広角と携帯性が強みです。",
+        "zh": "两者均为免卡后截距的 Petzval 镜筒；FRA300 Pro 焦距更长且达 f/5，RedCat 51 WIFD 焦距更广且体积紧凑。"
+      }
+    },
+    {
+      "slug": "redcat-51-vs-askar-sqa55",
+      "leftSlug": "william-optics-redcat-51-wifd",
+      "rightSlug": "askar-sqa55",
+      "category": "ota",
+      "titles": {
+        "en": "RedCat 51 WIFD vs Askar SQA55",
+        "de": "RedCat 51 WIFD vs. Askar SQA55",
+        "fr": "RedCat 51 WIFD vs Askar SQA55",
+        "es": "RedCat 51 WIFD vs Askar SQA55",
+        "ja": "RedCat 51 WIFD vs Askar SQA55",
+        "zh": "RedCat 51 WIFD 对比 Askar SQA55"
+      },
+      "verdicts": {
+        "en": "Both serve ultra-wide Petzval astrography around 250–264mm focal length; compare full-frame corner illumination, focuser feel, and accessory mounting rings.",
+        "de": "Beide bedienen Ultraweitfeld-Petzval-Astrofotografie um 250–264 mm; entscheidend sind Randausleuchtung, Fokussierer und Montageschellen.",
+        "fr": "Les deux visent l'astrophotographie Petzval ultra grand champ autour de 250–264 mm ; comparez l'illumination plein format et l'ergonomie de mise au point.",
+        "es": "Ambos cubren gran campo Petzval de 250–264 mm; compara iluminación full-frame, enfocador y anillas de montaje.",
+        "ja": "いずれも250〜264mm級のペッツバール鏡筒で、フルサイズ四隅の星像とフォーカサー操作感が比較軸です。",
+        "zh": "两款均定位 250–264mm 广角 Petzval 摄星镜，重点对比全画幅边缘成像、调焦手感与抱箍附件设计。"
+      }
+    },
+    {
+      "slug": "redcat-71-vs-askar-fra400",
+      "leftSlug": "william-optics-redcat-71-wifd",
+      "rightSlug": "askar-fra400",
+      "category": "ota",
+      "titles": {
+        "en": "RedCat 71 WIFD vs Askar FRA400",
+        "de": "RedCat 71 WIFD vs. Askar FRA400",
+        "fr": "RedCat 71 WIFD vs Askar FRA400",
+        "es": "RedCat 71 WIFD vs Askar FRA400",
+        "ja": "RedCat 71 WIFD vs Askar FRA400",
+        "zh": "RedCat 71 WIFD 对比 Askar FRA400"
+      },
+      "verdicts": {
+        "en": "RedCat 71 WIFD maintains a fast native f/4.9 Petzval design at 350mm, while FRA400 spans 400mm native to 280mm f/3.9 with its optional 0.7x reducer.",
+        "de": "Der RedCat 71 WIFD bietet nativ f/4,9 bei 350 mm, während der FRA400 von 400 mm auf 280 mm f/3,9 reduziert werden kann.",
+        "fr": "La RedCat 71 WIFD reste à f/4,9 natif à 350 mm ; la FRA400 couvre 400 mm en natif et 280 mm f/3,9 avec son réducteur 0,7×.",
+        "es": "RedCat 71 WIFD ofrece f/4,9 nativo a 350 mm; FRA400 abarca desde 400 mm hasta 280 mm f/3,9 con su reductor 0,7×.",
+        "ja": "RedCat 71 WIFD は直焦点で350mm F4.9、FRA400 は400mmから0.7倍レデューサーで280mm F3.9へ切り替えられます。",
+        "zh": "RedCat 71 WIFD 原生即为 350mm f/4.9 快捷 Petzval；FRA400 可在原生 400mm 与减焦 280mm f/3.9 间切换。"
+      }
+    },
+    {
+      "slug": "esprit-80ed-vs-william-optics-gt81",
+      "leftSlug": "sky-watcher-esprit-80ed",
+      "rightSlug": "william-optics-gt81",
+      "category": "ota",
+      "titles": {
+        "en": "Esprit 80ED vs William Optics GT81",
+        "de": "Esprit 80ED vs. William Optics GT81",
+        "fr": "Esprit 80ED vs William Optics GT81",
+        "es": "Esprit 80ED vs William Optics GT81",
+        "ja": "Esprit 80ED vs William Optics GT81",
+        "zh": "Esprit 80ED 对比 William Optics GT81"
+      },
+      "verdicts": {
+        "en": "Esprit 80ED delivers f/5 speed out of the box with its included flattener; GT81 paired with Flat6AIII reaches 382mm f/4.7 with adjustable spacing threads.",
+        "de": "Der Esprit 80ED liefert ab Werk f/5 inklusive Flattener; der GT81 erreicht mit Flat6AIII 382 mm f/4,7 bei fein einstellbarem Abstand.",
+        "fr": "L'Esprit 80ED offre f/5 dès la sortie de boîte avec son correcteur ; la GT81 avec Flat6AIII atteint 382 mm f/4,7 avec réglage fin du tirage.",
+        "es": "Esprit 80ED ofrece f/5 con aplanador incluido; GT81 con Flat6AIII alcanza 382 mm f/4,7 con ajuste fino de distancia.",
+        "ja": "Esprit 80ED は専用フラットナー同梱でF5、GT81 は Flat6AIII 併用で382mm F4.7の明るい広角撮影が可能です。",
+        "zh": "Esprit 80ED 随镜附带平场镜即达 f/5；GT81 搭配可调 Flat6AIII 可实现 382mm f/4.7 焦比。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-85edx-vs-askar-sqa85",
+      "leftSlug": "takahashi-fsq-85edx",
+      "rightSlug": "askar-sqa85",
+      "category": "ota",
+      "titles": {
+        "en": "Takahashi FSQ-85EDX vs Askar SQA85",
+        "de": "Takahashi FSQ-85EDX vs. Askar SQA85",
+        "fr": "Takahashi FSQ-85EDX vs Askar SQA85",
+        "es": "Takahashi FSQ-85EDX vs Askar SQA85",
+        "ja": "タカハシ FSQ-85EDX vs Askar SQA85",
+        "zh": "高桥 FSQ-85EDX 对比 Askar SQA85"
+      },
+      "verdicts": {
+        "en": "FSQ-85EDX remains the Japanese optical benchmark with proven long-term resale and flatness; SQA85 delivers modern quintuplet speed at a markedly lower entry cost.",
+        "de": "Der FSQ-85EDX gilt als japanischer Referenz-Petzval mit hoher Wertstabilität; der SQA85 bietet moderne Abbildungsleistung zum deutlich geringeren Preis.",
+        "fr": "La FSQ-85EDX reste la référence japonaise éprouvée ; la SQA85 apporte un quintuplet moderne à un tarif nettement plus accessible.",
+        "es": "FSQ-85EDX mantiene el estatus de referencia óptica japonesa; SQA85 ofrece quintuplete moderno a un precio mucho menor.",
+        "ja": "FSQ-85EDX は日本の名機として高い光学信頼性を誇り、SQA85 は現代的な設計と導入しやすい価格帯が魅力です。",
+        "zh": "高桥 FSQ-85EDX 保持日系光学标杆口碑与保值率；Askar SQA85 以现代五片式结构提供更亲民的入手门槛。"
+      }
+    },
+    {
+      "slug": "takahashi-fsq-106edx4-vs-askar-sqa106",
+      "leftSlug": "takahashi-fsq-106edx4",
+      "rightSlug": "askar-sqa106",
+      "category": "ota",
+      "titles": {
+        "en": "Takahashi FSQ-106EDX4 vs Askar SQA106",
+        "de": "Takahashi FSQ-106EDX4 vs. Askar SQA106",
+        "fr": "Takahashi FSQ-106EDX4 vs Askar SQA106",
+        "es": "Takahashi FSQ-106EDX4 vs Askar SQA106",
+        "ja": "タカハシ FSQ-106EDX4 vs Askar SQA106",
+        "zh": "高桥 FSQ-106EDX4 对比 Askar SQA106"
+      },
+      "verdicts": {
+        "en": "FSQ-106EDX4 offers an unmatched massive 88mm image circle for medium-format sensors; SQA106 targets full-frame astrophotographers seeking strong value at f/4.8.",
+        "de": "Der FSQ-106EDX4 liefert einen riesigen 88-mm-Bildkreis für Mittelformat; der SQA106 richtet sich an Vollformat-Fotografen mit attraktivem Preis-Leistungs-Verhältnis.",
+        "fr": "La FSQ-106EDX4 offre un immense cercle d'image de 88 mm pour le moyen format ; la SQA106 cible le plein format à un tarif compétitif.",
+        "es": "FSQ-106EDX4 aporta un círculo de imagen de 88 mm para formato medio; SQA106 se orienta al full-frame con excelente relación calidad-precio.",
+        "ja": "FSQ-106EDX4 は中判対応88mmイメージサークルが圧倒的、SQA106 はフルサイズ向けの高いコストパフォーマンスが強みです。",
+        "zh": "FSQ-106EDX4 拥有面向中画幅的超宽像场圈；SQA106 则聚焦全画幅摄影玩家并提供更具竞争力的性价比。"
+      }
+    },
+    {
+      "slug": "zwo-asi2600mc-pro-vs-zwo-asi533mc-pro",
+      "leftSlug": "zwo-asi2600mc-pro",
+      "rightSlug": "zwo-asi533mc-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ZWO ASI2600MC Pro vs ASI533MC Pro",
+        "de": "ZWO ASI2600MC Pro vs. ASI533MC Pro",
+        "fr": "ZWO ASI2600MC Pro vs ASI533MC Pro",
+        "es": "ZWO ASI2600MC Pro vs ASI533MC Pro",
+        "ja": "ZWO ASI2600MC Pro vs ASI533MC Pro",
+        "zh": "ZWO ASI2600MC Pro 对比 ASI533MC Pro"
+      },
+      "verdicts": {
+        "en": "Identical 3.76μm pixels mean identical resolution per arcsecond, but ASI2600MC Pro triples the sensor area with 16-bit ADC versus the budget square IMX533.",
+        "de": "Identische 3,76-μm-Pixel ergeben dieselbe Auflösung, doch die ASI2600MC Pro bietet die dreifache Sensorfläche und 16-Bit-ADC gegenüber der quadratischen ASI533.",
+        "fr": "Des pixels identiques de 3,76 μm donnent le même échantillonnage, mais l'ASI2600MC Pro triple la surface du capteur en 16 bits face au carré IMX533.",
+        "es": "Con píxeles idénticos de 3,76 μm comparten escala de imagen, pero ASI2600MC Pro triplica superficie en 16 bits frente al sensor cuadrado IMX533.",
+        "ja": "画素サイズ3.76μmは同一で分解能は同じですが、ASI2600MC Pro は約3倍の面積と16bit出力、ASI533MC Pro は価格と手軽さが魅力です。",
+        "zh": "两者同为 3.76μm 像元、采样率一致；ASI2600MC Pro 提供约 3 倍画幅面积与 16-bit 色深，ASI533MC Pro 方形画幅性价比高且对像场圈更宽容。"
+      }
+    },
+    {
+      "slug": "zwo-asi2600mc-pro-vs-player-one-poseidon-c-pro",
+      "leftSlug": "zwo-asi2600mc-pro",
+      "rightSlug": "player-one-poseidon-c-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ASI2600MC Pro vs Poseidon-C Pro",
+        "de": "ASI2600MC Pro vs. Poseidon-C Pro",
+        "fr": "ASI2600MC Pro vs Poseidon-C Pro",
+        "es": "ASI2600MC Pro vs Poseidon-C Pro",
+        "ja": "ASI2600MC Pro vs Poseidon-C Pro",
+        "zh": "ASI2600MC Pro 对比 Poseidon-C Pro"
+      },
+      "verdicts": {
+        "en": "Both run the Sony IMX571 sensor; ASI2600MC Pro locks smoothly into ASIAIR ecosystems, while Poseidon-C Pro appeals to N.I.N.A. users with integrated tilt control and larger DDR cache.",
+        "de": "Beide setzen auf Sony IMX571; die ASI2600MC Pro punktet mit ASIAIR, die Poseidon-C Pro mit N.I.N.A.-Freiheit, integriertem Tilt-Ring und großem DDR-Puffer.",
+        "fr": "Les deux exploitent le capteur Sony IMX571 ; l'ASI2600MC Pro brille avec ASIAIR, la Poseidon-C Pro séduit sous N.I.N.A. avec sa bague de tilt intégrée.",
+        "es": "Ambas montan el sensor Sony IMX571; ASI2600MC Pro integra ASIAIR, mientras que Poseidon-C Pro destaca con N.I.N.A., ajuste de tilt y mayor caché DDR.",
+        "ja": "同じ IMX571 搭載機。ASIAIR 環境なら ASI2600MC Pro、N.I.N.A. 運用やチルト調整機構を重視するなら Poseidon-C Pro が有力です。",
+        "zh": "两款均搭载索尼 IMX571 传感器；ASIAIR 用户优先选 ASI2600MC Pro，使用 N.I.N.A. 且看重前倾调节与大缓存可关注 Poseidon-C Pro。"
+      }
+    },
+    {
+      "slug": "zwo-asi2600mc-pro-vs-qhy-268c",
+      "leftSlug": "zwo-asi2600mc-pro",
+      "rightSlug": "qhy-268c",
+      "category": "camera",
+      "titles": {
+        "en": "ZWO ASI2600MC Pro vs QHY268C",
+        "de": "ZWO ASI2600MC Pro vs. QHY268C",
+        "fr": "ZWO ASI2600MC Pro vs QHY268C",
+        "es": "ZWO ASI2600MC Pro vs QHY268C",
+        "ja": "ZWO ASI2600MC Pro vs QHY268C",
+        "zh": "ZWO ASI2600MC Pro 对比 QHY268C"
+      },
+      "verdicts": {
+        "en": "Sharing the IMX571 core, ASI2600MC Pro simplifies cabling with built-in USB hub and ASIAIR support, while QHY268C offers flexible readout modes and bolted M54 adapters.",
+        "de": "Beide nutzen den IMX571; die ASI2600MC Pro punktet mit USB-Hub und ASIAIR, die QHY268C mit flexiblen Auslesemodi und solider M54-Verschraubung.",
+        "fr": "Même cœur IMX571 : l'ASI2600MC Pro simplifie le câblage via USB et ASIAIR ; la QHY268C propose plusieurs modes de lecture et un montage vissé M54.",
+        "es": "Con el mismo IMX571, ASI2600MC Pro simplifica cableado con ASIAIR y hub USB; QHY268C aporta modos de lectura y acople M54 atornillado.",
+        "ja": "同一 IMX571 センサー搭載。ケーブル簡素化と ASIAIR 連携は ASI2600MC Pro、読み出しモードの柔軟性は QHY268C が特徴です。",
+        "zh": "同属 IMX571 阵营；ASI2600MC Pro 内置 USB 集线器且兼容 ASIAIR，QHY268C 提供多读出模式与稳固法兰锁紧结构。"
+      }
+    },
+    {
+      "slug": "zwo-asi2600mc-duo-vs-zwo-asi2600mc-pro",
+      "leftSlug": "zwo-asi2600mc-duo",
+      "rightSlug": "zwo-asi2600mc-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ASI2600MC Duo vs ASI2600MC Pro",
+        "de": "ASI2600MC Duo vs. ASI2600MC Pro",
+        "fr": "ASI2600MC Duo vs ASI2600MC Pro",
+        "es": "ASI2600MC Duo vs ASI2600MC Pro",
+        "ja": "ASI2600MC Duo vs ASI2600MC Pro",
+        "zh": "ASI2600MC Duo 对比 ASI2600MC Pro"
+      },
+      "verdicts": {
+        "en": "ASI2600MC Duo eliminates a separate OAG or guide scope by embedding a guide sensor, though dark narrowband filters demand careful bright-star planning compared with Pro.",
+        "de": "Die Duo erspart einen externen OAG durch den integrierten Guidingsensor; bei engen Schmalbandfiltern ist die Pro mit separatem Leitstern flexibler.",
+        "fr": "La Duo supprime l'OAG séparé grâce au capteur de guidage intégré ; avec des filtres très étroits, la Pro garde plus de souplesse de guidage.",
+        "es": "La Duo elimina el OAG externo al integrar sensor de guiado; con filtros muy estrechos la Pro conserva mayor facilidad para hallar estrellas guía.",
+        "ja": "Duo はガイドセンサー内蔵で OAG 不要になりますが、極端なナローバンド撮影時は別系統ガイドが可能な Pro に余裕があります。",
+        "zh": "Duo 内置导星芯片可省去外置 OAG 简化光路；若长期配合极窄带滤镜使用，Pro 搭配独立导星依然更灵活。"
+      }
+    },
+    {
+      "slug": "zwo-asi6200mm-pro-vs-qhy-600m-pro",
+      "leftSlug": "zwo-asi6200mm-pro",
+      "rightSlug": "qhy-600m-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ASI6200MM Pro vs QHY600M Pro",
+        "de": "ASI6200MM Pro vs. QHY600M Pro",
+        "fr": "ASI6200MM Pro vs QHY600M Pro",
+        "es": "ASI6200MM Pro vs QHY600M Pro",
+        "ja": "ASI6200MM Pro vs QHY600M Pro",
+        "zh": "ASI6200MM Pro 对比 QHY600M Pro"
+      },
+      "verdicts": {
+        "en": "Both flagship full-frame IMX455 mono cameras demand M54/M68 trains and 50mm/2\" filters; software ecosystem (ASIAIR vs flexible Pro modes) usually settles the choice.",
+        "de": "Beide Vollformat-IMX455-Monokameras verlangen M54/M68-Züge und 2\"-Filter; meist entscheidet das Ökosystem (ASIAIR vs. flexible QHY-Modi).",
+        "fr": "Ces deux caméras mono plein format IMX455 exigent un train M54/M68 et des filtres 2\" ; l'écosystème logiciel tranche généralement le choix.",
+        "es": "Ambas cámaras mono full-frame IMX455 requieren tren M54/M68 y filtros de 2\"; el ecosistema de control suele decidir la compra.",
+        "ja": "フルサイズ IMX455 モノクロ機の双璧で M54/M68 と 2インチフィルターが必須。ASIAIR 統一か詳細モード制御かで選び分けます。",
+        "zh": "两款均为全画幅 IMX455 黑白旗舰，均需 M54/M68 光路与 2 寸/50mm 滤镜，选购主要取决于控制生态偏好。"
+      }
+    },
+    {
+      "slug": "zwo-asi2600mm-pro-vs-zwo-asi533mm-pro",
+      "leftSlug": "zwo-asi2600mm-pro",
+      "rightSlug": "zwo-asi533mm-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ASI2600MM Pro vs ASI533MM Pro",
+        "de": "ASI2600MM Pro vs. ASI533MM Pro",
+        "fr": "ASI2600MM Pro vs ASI533MM Pro",
+        "es": "ASI2600MM Pro vs ASI533MM Pro",
+        "ja": "ASI2600MM Pro vs ASI533MM Pro",
+        "zh": "ASI2600MM Pro 对比 ASI533MM Pro"
+      },
+      "verdicts": {
+        "en": "ASI533MM Pro drastically lowers filter costs by using 1.25\" filters cleanly; ASI2600MM Pro requires 36mm or 2\" filters to illuminate its wide APS-C field.",
+        "de": "Die ASI533MM Pro spart erheblich bei Filtern, da 1,25\"-Filter genügen; die ASI2600MM Pro verlangt 36-mm- oder 2\"-Filter für das APS-C-Feld.",
+        "fr": "L'ASI533MM Pro réduit nettement le coût des filtres grâce au format 1,25\" ; l'ASI2600MM Pro exige du 36 mm ou 2\" pour couvrir l'APS-C.",
+        "es": "ASI533MM Pro reduce costes al permitir filtros de 1,25\"; ASI2600MM Pro exige 36 mm o 2\" para iluminar el formato APS-C.",
+        "ja": "ASI533MM Pro は1.25インチフィルターで低コスト運用が可能。ASI2600MM Pro は APS-C 全面に36mmまたは2インチが必要です。",
+        "zh": "ASI533MM Pro 仅用 1.25 寸滤镜即可显著降低窄带预算；ASI2600MM Pro 需搭配 36mm 或 2 寸滤镜才能避免暗角。"
+      }
+    },
+    {
+      "slug": "zwo-asi585mc-pro-vs-zwo-asi533mc-pro",
+      "leftSlug": "zwo-asi585mc-pro",
+      "rightSlug": "zwo-asi533mc-pro",
+      "category": "camera",
+      "titles": {
+        "en": "ASI585MC Pro vs ASI533MC Pro",
+        "de": "ASI585MC Pro vs. ASI533MC Pro",
+        "fr": "ASI585MC Pro vs ASI533MC Pro",
+        "es": "ASI585MC Pro vs ASI533MC Pro",
+        "ja": "ASI585MC Pro vs ASI533MC Pro",
+        "zh": "ASI585MC Pro 对比 ASI533MC Pro"
+      },
+      "verdicts": {
+        "en": "ASI585MC Pro delivers smaller 2.9μm pixels and 16:9 framing for short focal lengths on a tighter budget, whereas ASI533MC Pro offers true 14-bit depth and square framing.",
+        "de": "Die ASI585MC Pro bietet feine 2,9-μm-Pixel und 16:9-Format für kurze Brennweiten zum kleinen Preis; die ASI533MC Pro glänzt mit 14-Bit-Dynamik.",
+        "fr": "L'ASI585MC Pro propose des pixels de 2,9 μm en 16:9 pour courtes focales à budget contenu ; l'ASI533MC Pro offre une vraie dynamique 14 bits.",
+        "es": "ASI585MC Pro aporta píxeles de 2,9 μm y formato 16:9 para focales cortas económicas; ASI533MC Pro brinda 14 bits reales y formato cuadrado.",
+        "ja": "ASI585MC Pro は2.9μm画素と16:9画角で短焦点・低予算に適し、ASI533MC Pro は14bit階調と余裕ある深宇宙性能が魅力です。",
+        "zh": "ASI585MC Pro 以 2.9μm 小像元与 16:9 画幅契合短焦入门预算；ASI533MC Pro 具备原生 14-bit 色深与方正无裁切构图。"
+      }
+    }
+  ]
+}
