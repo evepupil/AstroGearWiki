@@ -1,0 +1,11 @@
+{
+  "siteName": "AstroGearWiki",
+  "domain": "astrogearwiki.com",
+  "siteOrigin": "https://astrogearwiki.com",
+  "defaultLocale": "en",
+  "supportedLocales": ["en", "de", "fr", "es", "ja", "zh"],
+  "defaultRegion": "NA",
+  "analyticsEnabled": false,
+  "adsEnabled": false,
+  "toolPagesAffiliateFree": true
+}

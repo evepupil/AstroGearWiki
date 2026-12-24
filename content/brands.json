@@ -1,0 +1,156 @@
+{
+  "brands": [
+    {
+      "id": "zwo",
+      "slug": "zwo",
+      "name": "ZWO / Seestar",
+      "countryCode": "CN",
+      "crawlTrack": "zwo_api",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.zwoastro.com",
+      "notes": "Covers ZWO cooled/uncooled CMOS cameras, AM-series harmonic mounts, optical accessories, and Seestar smart telescopes via public WooCommerce Store API."
+    },
+    {
+      "id": "dwarflab",
+      "slug": "dwarflab",
+      "name": "DWARFLAB",
+      "countryCode": "CN",
+      "crawlTrack": "public_html",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://dwarflab.com",
+      "notes": "Smart telescopes (DWARF II, DWARF 3) with dual-lens wide/telephoto architecture."
+    },
+    {
+      "id": "unistellar",
+      "slug": "unistellar",
+      "name": "Unistellar",
+      "countryCode": "FR",
+      "crawlTrack": "public_html",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.unistellar.com",
+      "notes": "French smart telescope manufacturer (Odyssey, Odyssey Pro, eVscope 2, eQuinox 2)."
+    },
+    {
+      "id": "vaonis",
+      "slug": "vaonis",
+      "name": "Vaonis",
+      "countryCode": "FR",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://vaonis.com",
+      "notes": "French smart telescope manufacturer (Vespera II, Vespera Pro, Hestia); curated from official specification PDFs."
+    },
+    {
+      "id": "askar-sharpstar",
+      "slug": "askar-sharpstar",
+      "name": "Askar / Sharpstar",
+      "countryCode": "CN",
+      "crawlTrack": "public_html",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.sharpstar-optics.com",
+      "notes": "Apocromatic refractors, Petzval astrographs (FRA/PHQ/SQAs), and dedicated reducers; use sharpstar-optics.com public pages."
+    },
+    {
+      "id": "sky-watcher",
+      "slug": "sky-watcher",
+      "name": "Sky-Watcher",
+      "countryCode": "CN",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.skywatcherusa.com",
+      "parentGroup": "Synta",
+      "notes": "Synta flagship line covering EQ6-R Pro, Wave harmonic mounts, Esprit/Evostar refractors, and Quattro Newtonians."
+    },
+    {
+      "id": "celestron",
+      "slug": "celestron",
+      "name": "Celestron",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.celestron.com",
+      "parentGroup": "Synta",
+      "notes": "US-headquartered SCT, EdgeHD, RASA, and AVX/CGX mount manufacturer owned by Synta."
+    },
+    {
+      "id": "william-optics",
+      "slug": "william-optics",
+      "name": "William Optics",
+      "countryCode": "TW",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://williamoptics.com",
+      "notes": "Taiwan-based Petzval (RedCat WIFD) and triplet refractor specialist."
+    },
+    {
+      "id": "ioptron",
+      "slug": "ioptron",
+      "name": "iOptron",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.ioptron.com",
+      "notes": "Center-balanced CEM/GEM worm mounts and HAE/HEM strain-wave harmonic mounts."
+    },
+    {
+      "id": "svbony",
+      "slug": "svbony",
+      "name": "SVBONY",
+      "countryCode": "CN",
+      "crawlTrack": "public_html",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.svbony.com",
+      "notes": "Budget ED/APO refractors, guide scopes, filters, dew heaters, and optical accessories."
+    },
+    {
+      "id": "player-one",
+      "slug": "player-one",
+      "name": "Player One Astronomy",
+      "countryCode": "CN",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://player-one-astronomy.com",
+      "notes": "Planetary and cooled deep-sky CMOS cameras, filter drawers, and OAG accessories."
+    },
+    {
+      "id": "qhyccd",
+      "slug": "qhyccd",
+      "name": "QHYCCD",
+      "countryCode": "CN",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.qhyccd.com",
+      "notes": "Cooled deep-sky CMOS/CCD cameras, OAGs, and filter wheels."
+    },
+    {
+      "id": "takahashi",
+      "slug": "takahashi",
+      "name": "Takahashi",
+      "countryCode": "JP",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.takahashijapan.com",
+      "notes": "Japanese reference-grade fluorite refractors, FSQ Petzval astrographs, and Epsilon hyperbolic reflectors."
+    },
+    {
+      "id": "orion",
+      "slug": "orion",
+      "name": "Orion Telescopes & Binoculars",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "bankrupt_legacy",
+      "parentGroup": "Synta",
+      "replacementBrandSlug": "sky-watcher",
+      "notes": "Ceased operations in 2024; archived for legacy compatibility reference. Many mechanical mounts and OTAs share Synta hardware with Sky-Watcher."
+    },
+    {
+      "id": "meade",
+      "slug": "meade",
+      "name": "Meade Instruments",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "bankrupt_legacy",
+      "notes": "Ceased operations in 2024 alongside Coronado; archived for legacy ACF/SCT backfocus and thread reference."
+    }
+  ]
+}

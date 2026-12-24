@@ -1,0 +1,14 @@
+{
+  "name": "@astrogear/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrogear/build": "workspace:*",
+    "@astrogear/catalog": "workspace:*",
+    "@astrogear/storage": "workspace:*"
+  }
+}
