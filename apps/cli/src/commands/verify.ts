@@ -44,6 +44,10 @@ export async function runVerifyCommand(args: readonly string[] = []): Promise<nu
   console.log(
     `  Clean tools gate  : passed=${String(report.cleanTools.passed)} (checked=${String(report.cleanTools.checkedFiles.length)}, missing=${String(report.cleanTools.missingFiles.length)}, violations=${String(report.cleanTools.violations.length)})`,
   );
+  const rig = report.realImageGate;
+  console.log(
+    `  Real image gate   : passed=${String(rig.passed)} (smart=${(rig.smartTelescope.ratio * 100).toFixed(1)}%, ota=${(rig.ota.ratio * 100).toFixed(1)}%, mount=${(rig.mount.ratio * 100).toFixed(1)}%, camera=${(rig.camera.ratio * 100).toFixed(1)}%, core=${(rig.coreCombined.ratio * 100).toFixed(1)}%, brands=${String(rig.activeBrandsWithMarks)}/${String(rig.activeBrandsTotal)}, asset_issues=${String(rig.assetIssues.length)})`,
+  );
 
   for (const broken of report.brokenLinks.slice(0, 15)) {
     console.error(`  [dead-link] ${broken.sourceFile} -> ${broken.href} (missing ${broken.resolvedCandidate})`);
@@ -61,6 +65,11 @@ export async function runVerifyCommand(args: readonly string[] = []): Promise<nu
   }
   for (const missing of report.cleanTools.missingFiles.slice(0, 12)) {
     console.error(`  [clean-tools:missing] ${missing}`);
+  }
+  for (const assetIssue of report.realImageGate.assetIssues.slice(0, 15)) {
+    console.error(
+      `  [real-image:${assetIssue.reason}] ${assetIssue.kind} ${assetIssue.slug} -> ${assetIssue.src}${assetIssue.sizeBytes !== undefined ? ` (${String(assetIssue.sizeBytes)} bytes)` : ""}`,
+    );
   }
 
   if (!report.passed) {

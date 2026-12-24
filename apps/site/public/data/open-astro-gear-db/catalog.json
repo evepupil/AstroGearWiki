@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "CC-BY-4.0",
   "source": "https://astrogearwiki.com/data/",
-  "generatedAt": "2026-12-24T03:42:41.261Z",
+  "generatedAt": "2026-12-24T08:11:05.661Z",
   "brands": [
     {
       "id": "antlia",
@@ -742,6 +742,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.canon.com/eos-r6",
+      "imageKey": "item:canon-eos-r6-ef-ref:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "dslr",
@@ -780,6 +781,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.canon.com/eos-r6",
+      "imageKey": "item:canon-eos-r6-rf-ref:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "mirrorless",
@@ -818,6 +820,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://fujifilm-x.com/global/products/cameras/x-t5/",
+      "imageKey": "item:fujifilm-x-t5-x-ref:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "mirrorless",
@@ -856,6 +859,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.nikonusa.com/p/d750/1543",
+      "imageKey": "item:nikon-d750-f-ref:main",
       "replacementSlugs": [
         "nikon-z6-ii-z-ref"
       ],
@@ -896,6 +900,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.nikonusa.com/p/z-6ii/1659",
+      "imageKey": "item:nikon-z6-ii-z-ref:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "mirrorless",
@@ -934,6 +939,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://player-one-astronomy.com/product/ares-c-pro-imx533-usb3-0-color-cooled-camera/",
+      "imageKey": "item:player-one-ares-c-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -972,6 +978,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://player-one-astronomy.com/product/poseidon-c-pro-imx571-usb3-0-color-cooled-camera/",
+      "imageKey": "item:player-one-poseidon-c-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1010,6 +1017,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://player-one-astronomy.com/product/poseidon-m-pro-imx571-usb3-0-mono-cooled-camera/",
+      "imageKey": "item:player-one-poseidon-m-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1048,6 +1056,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://player-one-astronomy.com/product/uranus-c-usb3-0-color-camera-imx585/",
+      "imageKey": "item:player-one-uranus-c:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "uncooled_cmos",
@@ -1086,6 +1095,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.qhyccd.com/qhy268m-c/",
+      "imageKey": "item:qhy-268c:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1124,6 +1134,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.qhyccd.com/qhy268m-c/",
+      "imageKey": "item:qhy-268m:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1162,6 +1173,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.qhyccd.com/qhy5iii178m-c/",
+      "imageKey": "item:qhy-5iii178m:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "guide_cam",
@@ -1200,6 +1212,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.qhyccd.com/qhy600m-c/",
+      "imageKey": "item:qhy-600m-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1238,6 +1251,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m4-b",
+      "imageKey": "item:sony-a7-iv-e-ref:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "mirrorless",
@@ -1276,6 +1290,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv305-pro-camera/",
+      "imageKey": "item:svbony-sv305-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "uncooled_cmos",
@@ -1314,6 +1329,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv405cc-cooled-color-camera/",
+      "imageKey": "item:svbony-sv405cc:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1352,6 +1368,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv605cc-cooled-color-camera/",
+      "imageKey": "item:svbony-sv605cc:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1390,6 +1407,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi120mm-mini/",
+      "imageKey": "item:zwo-asi120mm-mini:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "guide_cam",
@@ -1428,6 +1446,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi1600mm-pro-mono/",
+      "imageKey": "item:zwo-asi1600mm-pro:main",
       "replacementSlugs": [
         "zwo-asi2600mm-pro",
         "zwo-asi533mm-pro"
@@ -1470,6 +1489,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi183/",
+      "imageKey": "item:zwo-asi183mm-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1508,6 +1528,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-asi220mm-minimono/",
+      "imageKey": "item:zwo-asi220mm-mini:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO ASI220MINI"
@@ -1549,6 +1570,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-asi2600mc-air/",
+      "imageKey": "item:zwo-asi2600mc-air:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO ASI2600MC/MM Air"
@@ -1590,6 +1612,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi2600mc-duo/",
+      "imageKey": "item:zwo-asi2600mc-duo:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO ASI2600MC/MM-Duo"
@@ -1631,6 +1654,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi2600mc-pro/",
+      "imageKey": "item:zwo-asi2600mc-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1669,6 +1693,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/new-asi2600mm-mc-pro/",
+      "imageKey": "item:zwo-asi2600mm-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1707,6 +1732,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi294/",
+      "imageKey": "item:zwo-asi294mc-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1745,6 +1771,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi294/",
+      "imageKey": "item:zwo-asi294mm-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1783,6 +1810,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi533mc-pro/",
+      "imageKey": "item:zwo-asi533mc-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1821,6 +1849,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi533-pro-series/",
+      "imageKey": "item:zwo-asi533mm-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1859,6 +1888,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi585mc-mm/",
+      "imageKey": "item:zwo-asi585mc:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ASI585MC/MM"
@@ -1900,6 +1930,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi585mc-mm-pro/",
+      "imageKey": "item:zwo-asi585mc-pro:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ASI585MC/MM Pro"
@@ -1941,6 +1972,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi6200/",
+      "imageKey": "item:zwo-asi6200mc-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -1979,6 +2011,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/asi6200/",
+      "imageKey": "item:zwo-asi6200mm-pro:main",
       "replacementSlugs": [],
       "specs": {
         "cameraType": "cooled_cmos",
@@ -2017,6 +2050,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.antliafilter.com/pd.jsp?id=75",
+      "imageKey": "item:antlia-3nm-pro-ha-36mm:main",
       "replacementSlugs": [],
       "notes": "3.0mm Pro narrowband H-alpha filter adds +1.00mm mechanical backfocus shift.",
       "specs": {
@@ -2044,6 +2078,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.antliafilter.com/pd.jsp?id=108",
+      "imageKey": "item:antlia-alp-t-5nm-2in:main",
       "replacementSlugs": [],
       "notes": "5nm Ha/OIII dual-narrowband filter on 2.0mm glass substrate (+0.67mm backfocus shift).",
       "specs": {
@@ -2071,6 +2106,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/94.html",
+      "imageKey": "item:askar-colour-magic-d1-2in:main",
       "replacementSlugs": [],
       "notes": "Ha (8.5nm) + OIII (6.5nm) dual-narrowband filter in 2-inch M48 cell. Official 1.85mm glass substrate (~+0.62mm mechanical backfocus shift; commonly grouped with 2mm filters).",
       "specs": {
@@ -2098,6 +2134,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/baader-uv-ir-cut-l-filter-cmos-optimized.html",
+      "imageKey": "item:baader-uv-ir-cut-2in:main",
       "replacementSlugs": [],
       "notes": "2.0mm optical glass CMOS-optimized luminance/UV-IR cut filter (+0.67mm backfocus shift).",
       "specs": {
@@ -2125,6 +2162,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.chroma.com/products/parts/h-alpha-3nm-bandpass",
+      "imageKey": "item:chroma-ha-3nm-36mm:main",
       "replacementSlugs": [],
       "notes": "3.0mm fused silica substrate adds +1.00mm mechanical backfocus shift.",
       "specs": {
@@ -2152,6 +2190,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.optolong.com/cms/document/detail/id/100.html",
+      "imageKey": "item:optolong-l-extreme-2in:main",
       "replacementSlugs": [],
       "notes": "2.0mm substrate adds approximately +0.67mm mechanical backfocus shift.",
       "specs": {
@@ -2179,6 +2218,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.optolong.com/cms/document/detail/id/41.html",
+      "imageKey": "item:optolong-l-pro-2in:main",
       "replacementSlugs": [],
       "notes": "2.0mm substrate adds approximately +0.67mm mechanical backfocus shift.",
       "specs": {
@@ -2206,6 +2246,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.optolong.com/cms/document/detail/id/171.html",
+      "imageKey": "item:optolong-l-ultimate-2in:main",
       "replacementSlugs": [],
       "notes": "Ultra-narrow 3nm Ha/OIII dual-band filter on 2.0mm glass substrate (+0.67mm backfocus shift).",
       "specs": {
@@ -2233,6 +2274,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv220-dual-band-filter/",
+      "imageKey": "item:svbony-sv220-dual-band-2in:main",
       "replacementSlugs": [],
       "notes": "Ha (656.3nm) + OIII (500.7nm) 7nm dual-narrowband filter in 2-inch M48 cell. Official 2-inch substrate thickness 1.80mm (~+0.60mm mechanical backfocus shift; 3nm variant uses 2.0mm glass).",
       "specs": {
@@ -2260,6 +2302,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/duo-band-filters/",
+      "imageKey": "item:zwo-duo-band-2in:main",
       "replacementSlugs": [],
       "notes": "1.85mm Schott substrate adds approximately +0.62mm mechanical backfocus shift (1/3 glass thickness rule).",
       "specs": {
@@ -2287,6 +2330,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/advanced-vx-mount",
+      "imageKey": "item:celestron-avx:main",
       "replacementSlugs": [],
       "notes": "Entry-level German equatorial mount rated at 13.6 kg visual; deep-sky photographic comfort zone is ~6.8-8.2 kg.",
       "specs": {
@@ -2322,6 +2366,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/cgem-ii-equatorial-mount-and-tripod",
+      "imageKey": "item:celestron-cgem-ii:main",
       "replacementSlugs": [],
       "notes": "Mid-to-heavy German equatorial mount rated 18.1 kg (40 lb) visual (~9.0-10.9 kg imaging).",
       "specs": {
@@ -2357,6 +2402,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/cgx-computerized-equatorial-mount-and-tripod",
+      "imageKey": "item:celestron-cgx:main",
       "replacementSlugs": [],
       "notes": "Belt-driven equatorial mount rated 25.0 kg visual (55 lb); popular pairing for EdgeHD 8\" and 11\" setups.",
       "specs": {
@@ -2392,6 +2438,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/cgx-l-equatorial-mount-and-tripod",
+      "imageKey": "item:celestron-cgx-l:main",
       "replacementSlugs": [],
       "notes": "Heavy-duty equatorial mount rated 34.0 kg (75 lb) engineered to carry EdgeHD 14\" optical tubes and dual-rig payloads.",
       "specs": {
@@ -2427,6 +2474,7 @@
         "confidence": "medium"
       },
       "officialUrl": "https://www.celestron.com/products/nexstar-evolution-8-telescope",
+      "imageKey": "item:celestron-nexstar-evolution-8-mount:main",
       "replacementSlugs": [],
       "notes": "Wi-Fi single-fork-arm Alt-Az mount with integrated LiFePO4 battery. Long-exposure deep-sky imaging experiences field rotation unless paired with an optional equatorial wedge.",
       "specs": {
@@ -2462,6 +2510,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/c402a.htm",
+      "imageKey": "item:ioptron-cem40:main",
       "replacementSlugs": [],
       "notes": "High payload-to-weight center-balanced worm equatorial mount rated 18.0 kg (40 lb) payload with low periodic error (~7 arcsec peak-to-peak).",
       "specs": {
@@ -2497,6 +2546,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/c70a.htm",
+      "imageKey": "item:ioptron-cem70:main",
       "replacementSlugs": [],
       "notes": "Heavy center-balanced observatory worm mount rated 31.8 kg (70 lb) payload with precision gear tracking (~7 arcsec PE).",
       "specs": {
@@ -2532,6 +2582,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/g282a.htm",
+      "imageKey": "item:ioptron-gem28:main",
       "replacementSlugs": [],
       "notes": "Lightweight portable German equatorial GoTo mount weighing only 4.5 kg while carrying up to 12.7 kg (28 lb).",
       "specs": {
@@ -2567,6 +2618,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/h292a.htm",
+      "imageKey": "item:ioptron-hae29:main",
       "replacementSlugs": [],
       "notes": "Dual-axis strain-wave mount: 13.5 kg payload without counterweight, 18.0 kg payload with optional 4.5 kg counterweight.",
       "specs": {
@@ -2602,6 +2654,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/h432a.htm",
+      "imageKey": "item:ioptron-hae43:main",
       "replacementSlugs": [],
       "notes": "Mid-heavy dual strain-wave mount: 20.0 kg payload without counterweight, 25.0 kg payload with optional counterweight kit.",
       "specs": {
@@ -2637,6 +2690,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/h692a.htm",
+      "imageKey": "item:ioptron-hae69:main",
       "replacementSlugs": [],
       "notes": "Observatory-grade portable dual strain-wave mount: 31.0 kg without counterweight, 36.0 kg with optional 4.5 kg counterweight.",
       "specs": {
@@ -2672,6 +2726,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/h152a.htm",
+      "imageKey": "item:ioptron-hem15:main",
       "replacementSlugs": [],
       "notes": "Ultra-light hybrid mount (strain-wave RA + belt/worm DEC): 8.0 kg max without counterweight, 12.0 kg max with optional counterweight shaft and weight.",
       "specs": {
@@ -2707,6 +2762,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/h272a.htm",
+      "imageKey": "item:ioptron-hem27:main",
       "replacementSlugs": [],
       "notes": "Hybrid strain-wave RA / worm DEC mount rated 13.5 kg without counterweight (optional counterweight balancing extends safe torque margins up to ~15.0 kg).",
       "specs": {
@@ -2742,6 +2798,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.ioptron.com/product-p/3550.htm",
+      "imageKey": "item:ioptron-skyguider-pro:main",
       "replacementSlugs": [],
       "notes": "Compact RA-only portable camera tracker with rechargeable internal battery and 5.0 kg max load capacity.",
       "specs": {
@@ -2776,6 +2833,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "medium"
       },
+      "imageKey": "item:meade-lx85-eq:main",
       "replacementSlugs": [
         "sky-watcher-heq5-pro"
       ],
@@ -2885,6 +2943,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/cq350-pro",
+      "imageKey": "item:sky-watcher-cq350-pro:main",
       "replacementSlugs": [],
       "notes": "Center-balanced belt-driven equatorial mount rated 35.0 kg; supplied standard with two 10 kg counterweights.",
       "specs": {
@@ -2920,6 +2979,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/eq6-r-pro",
+      "imageKey": "item:sky-watcher-eq6-r-pro:main",
       "replacementSlugs": [],
       "notes": "Belt-driven German equatorial worm mount; deep-sky imaging recommended payload is 50%-60% of 20 kg visual rating.",
       "specs": {
@@ -2955,6 +3015,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/eq8-r-pro",
+      "imageKey": "item:sky-watcher-eq8-r-pro:main",
       "replacementSlugs": [],
       "notes": "Observatory-class belt-driven German equatorial mount rated at 50.0 kg payload with integrated power and USB cable routing.",
       "specs": {
@@ -2990,6 +3051,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/eqm-35",
+      "imageKey": "item:sky-watcher-eqm-35-pro:main",
       "replacementSlugs": [],
       "notes": "Modular German equatorial mount with removable DEC axis for travel star-tracker mode; 10.0 kg visual rating (~5.0-6.0 kg imaging comfort zone).",
       "specs": {
@@ -3025,6 +3087,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/heq5-pro",
+      "imageKey": "item:sky-watcher-heq5-pro:main",
       "replacementSlugs": [],
       "notes": "Workhorse mid-range German equatorial mount sharing Synta EQMOD/dovetail ecosystem with the archived Orion Sirius EQ-G; rated 13.7 kg visual (~6.8-8.2 kg deep-sky imaging).",
       "specs": {
@@ -3060,6 +3123,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/star-adventurer-pro-pack",
+      "imageKey": "item:sky-watcher-star-adventurer-2i:main",
       "replacementSlugs": [],
       "notes": "Single-axis RA-tracking travel mount without GoTo; 5.0 kg rated load for wide-field lenses and lightweight cameras.",
       "specs": {
@@ -3095,6 +3159,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/star-adventurer-gti-mount-head-kit",
+      "imageKey": "item:sky-watcher-star-adventurer-gti:main",
       "replacementSlugs": [],
       "notes": "Dual-axis GoTo portable equatorial tracker rated at 5.0 kg payload for DSLR/mirrorless rigs and small 50-72mm refractors.",
       "specs": {
@@ -3130,6 +3195,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/wave-100i",
+      "imageKey": "item:sky-watcher-wave-100i:main",
       "replacementSlugs": [],
       "notes": "Compact strain-wave harmonic mount rated 10.0 kg without counterweight and 15.0 kg with optional counterweight kit.",
       "specs": {
@@ -3165,6 +3231,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/wave-150i",
+      "imageKey": "item:sky-watcher-wave-150i:main",
       "replacementSlugs": [],
       "notes": "Strain-wave harmonic mount rated for 15 kg without counterweight and 25 kg with optional counterweight kit.",
       "specs": {
@@ -3200,6 +3267,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv225-alt-azimuth-telescope-mount/",
+      "imageKey": "item:svbony-sv225-alt-az:main",
       "replacementSlugs": [],
       "notes": "Manual dual-axis slow-motion alt-azimuth mount rated to 10 kg payload (reference alt_az category entry; no GoTo or equatorial tracking).",
       "specs": {
@@ -3236,6 +3304,7 @@
         "notes": "Original AM3 superseded by AM3N in ZWO's active catalog as of 2026-12-24; dual payload specs verified from archived ZWO documentation."
       },
       "officialUrl": "https://www.zwoastro.com/product/am3n-harmonic-equatorial-mount/",
+      "imageKey": "item:zwo-am3:main",
       "replacementSlugs": [
         "zwo-am3n"
       ],
@@ -3274,6 +3343,7 @@
         "notes": "URL confirmed live in zwoastro.com Store API (API min variation is an accessory; mount-head street price verified at $1,349 USD)."
       },
       "officialUrl": "https://www.zwoastro.com/product/am3n-harmonic-equatorial-mount/",
+      "imageKey": "item:zwo-am3n:main",
       "replacementSlugs": [],
       "notes": "Updated compact strain-wave mount with integrated saddle USB-C and 12V DC ports: 8 kg without counterweight, 13 kg with counterweight, <= +-15 arcsec PE.",
       "specs": {
@@ -3310,6 +3380,7 @@
         "notes": "First-generation AM5 superseded by AM5N as of 2026-12-24; 13kg/20kg dual payload verified from archived ZWO specs."
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-am5n/",
+      "imageKey": "item:zwo-am5:main",
       "replacementSlugs": [
         "zwo-am5n"
       ],
@@ -3347,6 +3418,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-am5n/",
+      "imageKey": "item:zwo-am5n:main",
       "replacementSlugs": [],
       "skuHints": {
         "high-point-scientific": "ZWO-AM5N"
@@ -3385,6 +3457,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/97.html",
+      "imageKey": "item:askar-103apo-08x-reducer:main",
       "replacementSlugs": [],
       "notes": "Triplet 0.8x reducer for 103APO (560mm f/5.4, 44mm image circle). Strict 55.0mm backfocus from rear M48x0.75 thread (native front thread M84x1.0; includes M54/M48 adapters).",
       "specs": {
@@ -3418,6 +3491,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/101.html",
+      "imageKey": "item:askar-120apo-08x-reducer:main",
       "replacementSlugs": [],
       "notes": "Triplet 0.8x reducer for 120APO (672mm f/5.6, 44mm image circle). Strict 55.0mm backfocus from rear M48x0.75 thread (native front thread M84x1.0; includes M68/M54/M48 adapters).",
       "specs": {
@@ -3451,6 +3525,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/37.html",
+      "imageKey": "item:askar-fra400-07x-reducer:main",
       "replacementSlugs": [],
       "notes": "Reduces FRA400 from 400mm f/5.6 to 280mm f/3.9 and activates strict 55.0mm backfocus from rear M48×0.75 shoulder.",
       "specs": {
@@ -3484,6 +3559,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/67.html",
+      "imageKey": "item:askar-fra400-07x-reducer:main",
       "replacementSlugs": [],
       "notes": "Reduces FRA500 from 500mm f/5.6 to 350mm f/3.9 and activates strict 55.0mm backfocus from rear M48x0.75 shoulder (shared optical family with FRA400 0.7x).",
       "specs": {
@@ -3517,6 +3593,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/42.html",
+      "imageKey": "item:askar-fra600-07x-reducer:main",
       "replacementSlugs": [],
       "notes": "Dedicated 4-element 0.7x reducer for FRA600 (420mm f/3.9), switching backfocus to strict 55.0mm from rear M48x0.75 male thread. Telescope-side native thread is M61 female (adapted via FRA600 conical sleeve).",
       "specs": {
@@ -3670,6 +3747,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/baader-protective-canon-eos-t-ring.html",
+      "imageKey": "item:baader-m48-to-canon-ef-tring:main",
       "replacementSlugs": [],
       "notes": "11.0mm wide-mouth M48×0.75 female to Canon EF bayonet T-ring; combined with 44.0mm EF body flange yields exact 55.0mm total backfocus.",
       "specs": {
@@ -3701,6 +3779,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/t-2-system.html",
+      "imageKey": "item:baader-m48-to-m42-adapter:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "adapter",
@@ -3731,6 +3810,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/baader-wide-t-ring-sony-e-nex-with-d52i-to-t-2-and-s52.html",
+      "imageKey": "item:baader-m48-to-sony-e-tring:main",
       "replacementSlugs": [],
       "notes": "10.0mm optical path M48×0.75 female to Sony E-mount bayonet T-ring; leaves 27.0mm spacer budget with 18.0mm Sony E body to hit 55.0mm.",
       "specs": {
@@ -3913,6 +3993,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-1100",
+      "imageKey": "item:celestron-07x-reducer-edgehd-11:main",
       "replacementSlugs": [],
       "notes": "Reduces EdgeHD 11\" to 1960mm f/7 while maintaining the 146.05mm optimal backfocus distance from the 3.29-inch rear thread.",
       "specs": {
@@ -3946,6 +4027,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-800",
+      "imageKey": "item:celestron-07x-reducer-edgehd-8:main",
       "replacementSlugs": [],
       "notes": "Reduces EdgeHD 8\" to 1422mm f/7 and sets optimal backfocus to 105.0mm.",
       "specs": {
@@ -3979,6 +4061,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/reducer-corrector",
+      "imageKey": "item:celestron-f63-reducer-corrector:main",
       "replacementSlugs": [],
       "notes": "Universal 0.63x reducer/corrector for standard C6/C8/C9.25/C11 SCTs (not compatible with EdgeHD); requires 105.0mm optimal backfocus.",
       "specs": {
@@ -4013,6 +4096,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/t-adapter-for-edgehd-8",
+      "imageKey": "item:celestron-sct-2in-to-m48-t-adapter:main",
       "replacementSlugs": [],
       "notes": "Converts standard 2-inch SCT rear cell to M48×0.75 male thread; 50.0mm optical path leaves 55.0mm to reach 105.0mm reduced EdgeHD 8\" backfocus.",
       "specs": {
@@ -4048,6 +4132,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/t-adapter-edgehd-925-11-and-14",
+      "imageKey": "item:celestron-sct-329in-to-m48-adapter:main",
       "replacementSlugs": [],
       "notes": "Large-format 3.29-inch SCT rear cell to M48×0.75 male adapter; 91.05mm optical length leaves exactly 55.0mm to hit 146.05mm EdgeHD backfocus.",
       "specs": {
@@ -4083,6 +4168,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/evostar-80ed-0-85x-reducer-corrector",
+      "imageKey": "item:sky-watcher-085x-reducer-evostar-80ed:main",
       "replacementSlugs": [],
       "notes": "Dedicated 0.85x reducer/corrector converting Evostar 80ED to 510mm f/6.38 with 55.0mm backfocus from rear M48×0.75 thread.",
       "specs": {
@@ -4116,6 +4202,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
+      "imageKey": "item:svbony-m48-spacer-15mm:main",
       "replacementSlugs": [],
       "notes": "Individual 15.0mm spacer from the SV119 M48x0.75 extension tube kit (F9190A).",
       "specs": {
@@ -4178,6 +4265,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
+      "imageKey": "item:svbony-m48-spacer-15mm:main",
       "replacementSlugs": [],
       "notes": "Individual 30.0mm spacer from the SV119 M48x0.75 extension tube kit (F9190A).",
       "specs": {
@@ -4208,6 +4296,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:svbony-spacer-m42-10mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4295,6 +4384,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:svbony-spacer-m42-10mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4325,6 +4415,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv165-mini-guide-scope/",
+      "imageKey": "item:svbony-sv165-30mm-guidescope:main",
       "replacementSlugs": [],
       "notes": "30mm aperture / 120mm focal length (f/4) doublet guide scope with 45mm backfocus and 1.25-inch / T2 rear interface.",
       "specs": {
@@ -4356,6 +4447,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv165-40mm-mini-guide-scope/",
+      "imageKey": "item:svbony-sv165-40mm-guidescope:main",
       "replacementSlugs": [],
       "notes": "40mm aperture / 160mm focal length (f/4) achromatic guide scope with 15mm helical focuser travel, 12.5mm backfocus, and 1.25-inch / M42x0.75 rear connection.",
       "specs": {
@@ -4387,6 +4479,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv193-0-8x-focal-reducer-flattener/",
+      "imageKey": "item:svbony-sv193-08x-reducer:main",
       "replacementSlugs": [],
       "notes": "3-element 0.8x reducer/flattener matched to SV503 80ED and 102ED f/7 refractors; 2-inch barrel front, M48x0.75 male rear, strict 55.0mm backfocus.",
       "specs": {
@@ -4422,6 +4515,7 @@
         "notes": "Verified SVBONY official model number is SV238 (SV227 in SVBONY's catalog is a 5nm SHO narrowband filter set)."
       },
       "officialUrl": "https://www.svbony.com/sv238-off-axis-guider/",
+      "imageKey": "item:svbony-sv238-oag:main",
       "replacementSlugs": [],
       "notes": "Slim 12.5mm off-axis guider with large 8x14mm prism, helical guide focuser, and included M54/M48 telescope-side adapters.",
       "specs": {
@@ -4453,6 +4547,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.takahashijapan.com/ct-products/bn-reducers/645-reducer/",
+      "imageKey": "item:takahashi-645rd-072x-reducer:main",
       "replacementSlugs": [],
       "notes": "Medium-format 0.72x reducer converting FSQ-106EDX4 to 382mm f/3.6 with a 60mm image circle and strict 56.2mm metal back distance.",
       "specs": {
@@ -4486,6 +4581,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/adjustable-flat6aiii",
+      "imageKey": "item:william-optics-flat6aiii-08x:main",
       "replacementSlugs": [],
       "notes": "Adjustable 0.8x full-frame reducer/flattener for GT71/GT81/Z73/Z81 refractors; adjustable ring provides fine spacing beyond 55.0mm baseline.",
       "specs": {
@@ -4520,6 +4616,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/camera-angle-adjuster/",
+      "imageKey": "item:zwo-caa-rotator:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO CAA-M54"
@@ -4554,6 +4651,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/efw-filter-wheels/",
+      "imageKey": "item:zwo-efw-5x2in:main",
       "replacementSlugs": [],
       "notes": "Accepts five 2-inch mounted or 50mm unmounted filters; 20.0mm optical path with M54x0.75 female interfaces on both sides.",
       "specs": {
@@ -4585,6 +4683,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-efw-7x36mm/",
+      "imageKey": "item:zwo-efw-7x36mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "filter_wheel",
@@ -4615,6 +4714,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/efw-filter-wheels/",
+      "imageKey": "item:zwo-efw-8x125in:main",
       "replacementSlugs": [],
       "notes": "Accepts eight 1.25-inch mounted or 31mm unmounted filters; 20.0mm optical path with T2 (M42x0.75) interfaces.",
       "specs": {
@@ -4646,6 +4746,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-new-2%e2%80%b3-filter-drawer/",
+      "imageKey": "item:zwo-m42-filter-drawer-v2:main",
       "replacementSlugs": [],
       "notes": "Gen 2 magnetic 2-inch filter drawer: 21.0mm optical path, M48x0.75 female telescope side (with M48-M42 ring included), M42x0.75 male camera side.",
       "specs": {
@@ -4677,6 +4778,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-fd-adapter-m54/",
+      "imageKey": "item:zwo-m54-filter-drawer:main",
       "replacementSlugs": [],
       "notes": "Full-frame 2-inch magnetic filter drawer: 20.0mm optical path, M54x0.75 female telescope side, M54x0.75 male camera side, internal M48x0.75 filter cell.",
       "specs": {
@@ -4708,6 +4810,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-oag-l/",
+      "imageKey": "item:zwo-oag-l:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "oag",
@@ -4737,6 +4840,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:zwo-spacer-m42-11mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4766,6 +4870,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:zwo-spacer-m42-21mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4795,6 +4900,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:zwo-spacer-m48-16-5mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4825,6 +4931,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/96.html",
+      "imageKey": "item:askar-103apo:main",
       "replacementSlugs": [],
       "notes": "Modular 103mm f/6.8 air-spaced triplet APO (700mm FL) with removable middle tube section. Requires dedicated 0.8x reducer or 1.0x flattener (55.0mm backfocus) for flat-field imaging.",
       "specs": {
@@ -4862,6 +4969,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/100.html",
+      "imageKey": "item:askar-120apo:main",
       "replacementSlugs": [],
       "notes": "Modular 120mm f/7 air-spaced triplet APO (840mm FL, 6.5 kg gross). With dedicated 0.8x reducer becomes 672mm f/5.6 with strict 55.0mm backfocus.",
       "specs": {
@@ -4899,6 +5007,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/108.html",
+      "imageKey": "item:askar-140apo:main",
       "replacementSlugs": [],
       "notes": "140mm f/7 air-spaced triplet APO (980mm FL, 10.9 kg gross) with retractable rear lens tube for binoviewers. Optional 0.8x reducer/1.0x flattener requires 55.0mm backfocus.",
       "specs": {
@@ -4934,6 +5043,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/115.html",
+      "imageKey": "item:askar-71f:main",
       "replacementSlugs": [],
       "notes": "Entry-level 71mm f/6.9 self-flattening quadruplet APO (490mm FL, 44mm image circle, 3.0 kg gross). Includes M54 and M48 camera adapters.",
       "specs": {
@@ -4969,6 +5079,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/74.html",
+      "imageKey": "item:askar-fra300-pro:main",
       "replacementSlugs": [],
       "notes": "60mm f/5 quintuplet Petzval flat-field astrograph (44mm full-frame image circle, 3.12 kg gross with rings). Free-focus natively without backfocus calculation.",
       "specs": {
@@ -5004,6 +5115,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/36.html",
+      "imageKey": "item:askar-fra400:main",
       "replacementSlugs": [],
       "notes": "Quintuplet Petzval exempt from fixed backfocus natively, switching to strict 55.0mm backfocus when paired with the FRA400 0.7x reducer.",
       "specs": {
@@ -5041,6 +5153,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/66.html",
+      "imageKey": "item:askar-fra500:main",
       "replacementSlugs": [],
       "notes": "90mm f/5.6 quintuplet Petzval (55mm image circle). Free-focus natively; attaching the dedicated 0.7x reducer activates strict 55.0mm backfocus from the M48 shoulder.",
       "specs": {
@@ -5078,6 +5191,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/41.html",
+      "imageKey": "item:askar-fra600:main",
       "replacementSlugs": [],
       "notes": "108mm f/5.6 quintuplet Petzval (66mm image circle). Free-focus natively; pairing with the FRA600 0.7x reducer converts it to 420mm f/3.9 with strict 55.0mm backfocus.",
       "specs": {
@@ -5115,6 +5229,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/55.html",
+      "imageKey": "item:askar-phq107:main",
       "replacementSlugs": [],
       "notes": "107mm f/7 quadruplet flat-field astrograph (749mm FL, 44mm image circle, 6.9 kg gross). Built-in flattener eliminates native backfocus spacing.",
       "specs": {
@@ -5150,6 +5265,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/64.html",
+      "imageKey": "item:askar-phq130:main",
       "replacementSlugs": [],
       "notes": "130mm f/7.7 quadruplet flat-field astrograph (1000mm FL, 60mm image circle, 13.0 kg gross). Includes M86/M68/M54/M48 rear adapter suite.",
       "specs": {
@@ -5185,6 +5301,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/130.html",
+      "imageKey": "item:askar-sqa106:main",
       "replacementSlugs": [],
       "notes": "106mm f/4.8 SD-glass Petzval astrograph (509mm FL, 55mm medium-format-capable image circle, 8.12 kg gross). Includes M68/M54/M48 adapters.",
       "specs": {
@@ -5220,6 +5337,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/122.html",
+      "imageKey": "item:askar-sqa55:main",
       "replacementSlugs": [],
       "notes": "Compact 55mm f/4.8 SD-glass Petzval astrograph (264mm FL, full-frame 44mm image circle, M48x0.75 rear thread with internal 2-inch filter thread).",
       "specs": {
@@ -5255,6 +5373,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/126.html",
+      "imageKey": "item:askar-sqa85:main",
       "replacementSlugs": [],
       "notes": "85mm f/4.8 SD-glass Petzval astrograph (408mm FL, 44mm image circle, 4.62 kg gross). Includes M68/M54/M48 stackable adapters.",
       "specs": {
@@ -5290,6 +5409,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/c6-optical-tube-assembly",
+      "imageKey": "item:celestron-c6-xlt:main",
       "replacementSlugs": [],
       "notes": "Compact 6-inch Schmidt-Cassegrain with standard 2-inch SCT rear cell; pairs with the universal f/6.3 reducer/corrector at 105.0mm backfocus.",
       "specs": {
@@ -5327,6 +5447,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/c8-optical-tube-assembly-cge-dovetail",
+      "imageKey": "item:celestron-c8-xlt:main",
       "replacementSlugs": [],
       "notes": "Classic 8-inch Schmidt-Cassegrain with StarBright XLT coatings; uses standard 2-inch SCT rear cell and 105.0mm optimal backfocus with f/6.3 reducer/corrector (127mm nominal native).",
       "specs": {
@@ -5364,6 +5485,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/edgehd-11-optical-tube-assembly-cge-dovetail",
+      "imageKey": "item:celestron-edgehd-11:main",
       "replacementSlugs": [],
       "notes": "EdgeHD 11-inch maintains 146.05mm optimal backfocus both natively and with the dedicated 0.7x EdgeHD 11\" reducer from the 3.29-inch rear cell.",
       "specs": {
@@ -5401,6 +5523,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/edgehd-14-optical-tube-assembly-cge-dovetail",
+      "imageKey": "item:celestron-edgehd-14:main",
       "replacementSlugs": [],
       "notes": "Observatory-grade EdgeHD 14-inch optical tube using 3.29-inch rear cell threads and 146.05mm optimal backfocus.",
       "specs": {
@@ -5436,6 +5559,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/edgehd-8-optical-tube-assembly-cge-dovetail",
+      "imageKey": "item:celestron-edgehd-8:main",
       "replacementSlugs": [],
       "notes": "EdgeHD 8-inch native backfocus is 133.35mm from the 2-inch SCT rear cell; drops to 105.0mm with the dedicated 0.7x reducer.",
       "specs": {
@@ -5473,6 +5597,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly",
+      "imageKey": "item:celestron-edgehd-925:main",
       "replacementSlugs": [],
       "notes": "EdgeHD 9.25-inch uses the large 3.29-inch rear thread and 146.05mm optimal backfocus.",
       "specs": {
@@ -5508,6 +5633,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/8-rowe-ackermann-schmidt-astrograph-rasa-8",
+      "imageKey": "item:celestron-rasa-8:main",
       "replacementSlugs": [],
       "notes": "Ultra-fast f/2.0 front-mounted imaging astrograph with strict 28.73mm (nominal 29mm) optical backfocus from the lens cell shoulder (25.0mm from the included M42 camera adapter). Incompatible with DSLRs and standard filter wheels due to central obstruction and short backfocus.",
       "specs": {
@@ -5542,6 +5668,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "medium"
       },
+      "imageKey": "item:meade-lx90-8-acf:main",
       "replacementSlugs": [
         "celestron-edgehd-8"
       ],
@@ -5578,6 +5705,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "medium"
       },
+      "imageKey": "item:meade-series-6000-80mm-apo:main",
       "replacementSlugs": [
         "william-optics-gt81",
         "sky-watcher-esprit-80ed"
@@ -5615,6 +5743,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:orion-ed80t-cf:main",
       "replacementSlugs": [
         "william-optics-gt81",
         "sky-watcher-evostar-80ed"
@@ -5653,6 +5782,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/92.html",
+      "imageKey": "item:sharpstar-61edph-iii:main",
       "replacementSlugs": [],
       "notes": "61mm f/5.9 triplet APO (360mm FL, 1.92 kg gross). Native focuser rear thread is M68x1.0 male; optional 0.75x full-frame reducer yields 270mm f/4.4 with 55.0mm BF (M48) or 75.0mm BF (M54).",
       "specs": {
@@ -5688,6 +5818,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/43.html",
+      "imageKey": "item:sharpstar-94edph:main",
       "replacementSlugs": [],
       "notes": "94mm f/5.5 triplet APO (517mm FL, 3.3 kg w/ rings). Dedicated 0.8x reducer yields 414mm f/4.4 with 55.0mm backfocus from M48x0.75 shoulder.",
       "specs": {
@@ -5723,6 +5854,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-100mm-ed-triplet-apo-refractor",
+      "imageKey": "item:sky-watcher-esprit-100ed:main",
       "replacementSlugs": [],
       "notes": "100mm f/5.5 FPL-53 triplet with included 1.0x field flattener delivering a 40mm corrected image circle at 55.0mm backfocus (63.0mm from raw M65x1.0 flattener thread).",
       "specs": {
@@ -5758,6 +5890,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-120mm-ed-triplet-apo-refractor",
+      "imageKey": "item:sky-watcher-esprit-120ed:main",
       "replacementSlugs": [],
       "notes": "120mm f/7 FPL-53 triplet astrograph with 3-inch focuser and dedicated 1.0x field flattener (44mm image circle, 55.0mm backfocus with camera adapter).",
       "specs": {
@@ -5793,6 +5926,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-80mm-ed-triplet-apo-refractor",
+      "imageKey": "item:sky-watcher-esprit-80ed:main",
       "replacementSlugs": [],
       "notes": "FPL-53 triplet refractor supplied with dedicated 1.0x field flattener (61.0mm backfocus from flattener shoulder; 55.0mm standard with included adapters).",
       "specs": {
@@ -5828,6 +5962,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/evostar-72ed",
+      "imageKey": "item:sky-watcher-evostar-72ed:main",
       "replacementSlugs": [],
       "notes": "Compact FPL-53 ED doublet refractor; requires optional 0.85x reducer/corrector (55.0mm backfocus) for flat-field imaging.",
       "specs": {
@@ -5863,6 +5998,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/evostar-80ed",
+      "imageKey": "item:sky-watcher-evostar-80ed:main",
       "replacementSlugs": [],
       "notes": "Classic 80mm f/7.5 FPL-53 doublet; pairs with the dedicated 0.85x reducer/corrector (510mm f/6.38) at 55.0mm backfocus.",
       "specs": {
@@ -5900,6 +6036,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcher.com/product/bk-p13065-ds/",
+      "imageKey": "item:sky-watcher-explorer-130pds:main",
       "replacementSlugs": [],
       "notes": "Budget 130mm f/5 imaging Newtonian with shortened tube for prime focus DSLR/CMOS reach and 2-inch dual-speed Crayford focuser (55.0mm with standard coma corrector).",
       "specs": {
@@ -5935,6 +6072,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/quattro-150p-imaging-newtonian",
+      "imageKey": "item:sky-watcher-quattro-150p:main",
       "replacementSlugs": [],
       "notes": "Fast 150mm f/4 Newtonian supplied with matched 0.86x aplanatic coma corrector reducing effective optics to 518mm f/3.45 with 55.0mm backfocus.",
       "specs": {
@@ -5970,6 +6108,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.skywatcherusa.com/products/quattro-200p-imaging-newtonian",
+      "imageKey": "item:sky-watcher-quattro-200p:main",
       "replacementSlugs": [],
       "notes": "8-inch f/4 imaging Newtonian requiring an optional coma corrector (55.0mm backfocus) for sharp corner stars across APS-C/full-frame sensors.",
       "specs": {
@@ -6005,6 +6144,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv503-ed-glass-refractor-telescope-102ed/",
+      "imageKey": "item:svbony-sv503-102ed:main",
       "replacementSlugs": [],
       "notes": "102mm f/7 FPL-51 doublet ED refractor (714mm FL, 4.0 kg OTA, 5.2 kg gross). Pairs with SV193 0.8x reducer for 55.0mm backfocus imaging.",
       "specs": {
@@ -6042,6 +6182,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv503-ed-glass-refractor-telescope-70ed/",
+      "imageKey": "item:svbony-sv503-70ed:main",
       "replacementSlugs": [],
       "notes": "70mm f/6 FPL-51 doublet ED refractor (420mm FL, 2.22 kg OTA, 3.35 kg gross, 90mm visual backfocus). Rear focuser uses 2-inch clamp / M54x0.75 adapter.",
       "specs": {
@@ -6077,6 +6218,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv503-ed-glass-refractor-telescope-80ed/",
+      "imageKey": "item:svbony-sv503-80ed:main",
       "replacementSlugs": [],
       "notes": "80mm f/7 FPL-51 doublet ED refractor (560mm FL, 2.9 kg OTA, 3.95 kg gross). Switches to strict 55.0mm backfocus with the SV193 0.8x reducer/flattener.",
       "specs": {
@@ -6114,6 +6256,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv550-122mm-f7-triplet-apo/",
+      "imageKey": "item:svbony-sv550-122-apo:main",
       "replacementSlugs": [],
       "notes": "122mm f/7 air-spaced triplet APO (854mm FL, ~6.44 kg OTA). Rear focuser exposes M63x1.0 female thread for dedicated flattener/reducer.",
       "specs": {
@@ -6149,6 +6292,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/sv550-80mm-f6-triplet-apo/",
+      "imageKey": "item:svbony-sv550-80-apo:main",
       "replacementSlugs": [],
       "notes": "80mm f/6 air-spaced triplet APO (480mm FL, FPL-51 ED element). Rear focuser exposes M63x1.0 female thread for dedicated flatteners/reducers (55mm imaging BF).",
       "specs": {
@@ -6184,6 +6328,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.takahashijapan.com/ct-products/bn-reflectors/epsilon-130d/",
+      "imageKey": "item:takahashi-epsilon-130d:main",
       "replacementSlugs": [],
       "notes": "Ultra-sharp f/3.3 hyperbolic Newtonian with integrated ED doublet corrector and strict 56.2mm metal back distance measured from the Takahashi M54×0.75 female port.",
       "specs": {
@@ -6219,6 +6364,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fc-76dcu/",
+      "imageKey": "item:takahashi-fc-76dcu:main",
       "replacementSlugs": [],
       "notes": "Ultra-light modular 2-part fluorite apochromatic doublet. Requires optional 1.04x flattener (85.2mm backfocus) or 76D-RD reducer (56.2mm backfocus) for flat-field imaging.",
       "specs": {
@@ -6254,6 +6400,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fsq-106edx4/",
+      "imageKey": "item:takahashi-fsq-106edx4:main",
       "replacementSlugs": [],
       "notes": "Legendary 4-element Petzval medium-format astrograph with massive 88mm native image circle. Switches to strict 56.2mm metal back distance when paired with the 645RD 0.72x reducer (60mm image circle).",
       "specs": {
@@ -6291,6 +6438,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fsq-85edx/",
+      "imageKey": "item:takahashi-fsq-85edx:main",
       "replacementSlugs": [],
       "notes": "Japanese reference-grade 4-element Petzval astrograph (ED doublet front + ED doublet rear); ~197.5mm prime focus travel natively, 56.2mm metal back with 1.01x flattener or 72.2mm with 0.73x reducer-QE.",
       "specs": {
@@ -6326,6 +6474,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/gran-turismo-71-fpl53-triplet-apo",
+      "imageKey": "item:william-optics-gt71:main",
       "replacementSlugs": [],
       "notes": "71mm f/5.9 FPL-53 triplet refractor requiring the adjustable Flat6AIII 0.8x reducer/flattener (336mm f/4.7) for flat-field full-frame coverage.",
       "specs": {
@@ -6363,6 +6512,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/gran-turismo-81-iv",
+      "imageKey": "item:william-optics-gt81:main",
       "replacementSlugs": [],
       "notes": "81mm f/5.9 FPL-53 triplet refractor paired with the adjustable Flat6AIII 0.8x reducer/flattener (382mm f/4.7) at 62.1mm total backfocus (7.1mm adjuster extension + 55mm).",
       "specs": {
@@ -6400,6 +6550,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/pleiades-68",
+      "imageKey": "item:william-optics-pleiades-68:main",
       "replacementSlugs": [],
       "notes": "Fast 7-element f/3.8 astrograph with built-in flattener (OTA ~2.98 kg, ~3.83 kg with rings/dovetail) requiring strict 55.0mm backfocus from the rear flat surface.",
       "specs": {
@@ -6435,6 +6586,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/redcat-51-wifd",
+      "imageKey": "item:william-optics-redcat-51-wifd:main",
       "replacementSlugs": [],
       "notes": "4-element Petzval astrograph; exempt from fixed backfocus spacing as long as the camera reaches focus.",
       "specs": {
@@ -6470,6 +6622,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/redcat-71-wifd",
+      "imageKey": "item:william-optics-redcat-71-wifd:main",
       "replacementSlugs": [],
       "notes": "4-element Petzval astrograph with internal focuser (WIFD); exempt from strict fixed backfocus as long as the imaging train achieves focus.",
       "specs": {
@@ -6505,6 +6658,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/redcat-91-wifd",
+      "imageKey": "item:william-optics-redcat-91-wifd:main",
       "replacementSlugs": [],
       "notes": "5-element advanced Petzval astrograph with internal focusing (OTA only ~4.72 kg, ~6.3 kg with rings and dovetail). Nominal spacing is 60.8mm with M48 adapter or 65.8mm with M54 adapter, with flat-field tolerance.",
       "specs": {
@@ -6540,6 +6694,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://williamoptics.com/products/zenithstar-61-ii",
+      "imageKey": "item:william-optics-zenithstar-61-ii:main",
       "replacementSlugs": [],
       "notes": "Ultra-portable 61mm f/5.9 FPL-53 doublet designed for travel rigs; pairs with the Flat61A adjustable 1.0x flattener at 67.7mm total spacing.",
       "specs": {
@@ -6575,6 +6730,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-ff107-apo/",
+      "imageKey": "item:zwo-ff107-apo:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO FF107-APO"
@@ -6613,6 +6769,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-ff65-apo/",
+      "imageKey": "item:zwo-ff65-apo:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO FF65-APO"
@@ -6651,6 +6808,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/zwo-ff80-apo/",
+      "imageKey": "item:zwo-ff80-apo:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "ZWO FF80-APO"
@@ -6689,6 +6847,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/origin-intelligent-home-observatory",
+      "imageKey": "item:celestron-origin:main",
       "replacementSlugs": [
         "celestron-origin-mark-ii"
       ],
@@ -6734,6 +6893,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.celestron.com/products/origin-mark-ii-intelligent-home-observatory",
+      "imageKey": "item:celestron-origin-mark-ii:main",
       "replacementSlugs": [],
       "notes": "Upgraded 6-inch f/2.2 RASA smart observatory featuring the Origin 678C camera (Sony IMX678 STARVIS 2, 16:9 8.4MP sensor). OTA weighs ~4.8 kg and fork mount ~7.7 kg (plus tripod ~6.4 kg).",
       "specs": {
@@ -6778,6 +6938,7 @@
         "notes": "Verified against DWARFLAB official specs; superseded by DWARF 3 in active lineup."
       },
       "officialUrl": "https://dwarflab.com/products/dwarf-2-smart-telescope",
+      "imageKey": "item:dwarflab-dwarf-2:main",
       "replacementSlugs": [
         "dwarflab-dwarf-3"
       ],
@@ -6824,6 +6985,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://dwarflab.com/products/dwarf-3-smart-telescope",
+      "imageKey": "item:dwarflab-dwarf-3:main",
       "replacementSlugs": [],
       "specs": {
         "apertureMm": 35,
@@ -6869,6 +7031,7 @@
         "notes": "Official DWARFLAB DWARF mini specs: 30mm/150mm f/5 telephoto, Sony IMX662 (2.9um), 840g total weight, built-in 7000mAh (~4h)."
       },
       "officialUrl": "https://dwarflab.com/products/dwarf-mini",
+      "imageKey": "item:dwarflab-dwarf-mini:main",
       "replacementSlugs": [],
       "notes": "Ultralight 840g dual-lens smart telescope with Sony STARVIS 2 IMX662 telephoto sensor (2.45 deg diagonal FOV), EQ mode support, and 7000mAh built-in battery.",
       "specs": {
@@ -6915,6 +7078,7 @@
         "notes": "OTA 7.0 kg + tripod 2.0 kg = 9.0 kg total; 114mm f/4 (450mm FL), app-only control, 6.2MP Enhanced Vision output."
       },
       "officialUrl": "https://www.unistellar.com/equinox2/",
+      "imageKey": "item:unistellar-equinox-2:main",
       "replacementSlugs": [],
       "notes": "App-controlled 114mm f/4 smart Newtonian sharing eVscope 2 optics with 11-hour battery and 34.2' x 45.6' FOV (no electronic eyepiece).",
       "specs": {
@@ -6959,6 +7123,7 @@
         "notes": "OTA 7.0 kg + tripod 2.0 kg = 9.0 kg total; 114mm f/4 Newtonian (450mm FL), Nikon OLED eyepiece, 7.7MP Enhanced Vision output."
       },
       "officialUrl": "https://www.unistellar.com/evscope2/",
+      "imageKey": "item:unistellar-evscope-2:main",
       "replacementSlugs": [],
       "notes": "Flagship 114mm f/4 smart Newtonian with Nikon electronic OLED eyepiece and 34.2' x 45.6' FOV (Sony IMX347 sensor, 2.9um pixel pitch).",
       "specs": {
@@ -7003,6 +7168,7 @@
         "notes": "OTA ~4.0 kg + tripod ~2.5 kg = 6.5 kg total; 85mm f/3.9 (320mm FL), 33.6' x 45' (0.56 x 0.75 deg) published FOV."
       },
       "officialUrl": "https://www.unistellar.com/odyssey/",
+      "imageKey": "item:unistellar-odyssey:main",
       "replacementSlugs": [],
       "notes": "App-only collimation-free Nikon-optics 85mm reflector smart telescope (4.0 kg OTA + 2.5 kg tripod). Active 4:3 crop uses 2344x1758 from IMX415 sensor (1.45um).",
       "specs": {
@@ -7047,6 +7213,7 @@
         "notes": "Same optical core as Odyssey with added Nikon Eyepiece Technology OLED viewer; 4.0 kg OTA + 2.5 kg tripod."
       },
       "officialUrl": "https://www.unistellar.com/odyssey-pro/",
+      "imageKey": "item:unistellar-odyssey-pro:main",
       "replacementSlugs": [],
       "notes": "Collimation-free 85mm f/3.9 smart telescope adding Unistellar's Nikon electronic OLED eyepiece. Published FOV 33.6' x 45'.",
       "specs": {
@@ -7090,6 +7257,7 @@
         "confidence": "medium"
       },
       "officialUrl": "https://vaonis.com/products/hestia",
+      "imageKey": "item:vaonis-hestia:main",
       "replacementSlugs": [],
       "notes": "Passive 30mm 6-element optical coupler (25x magnification, 1.8 deg FOV) designed to pair with a smartphone camera. Focal length and sensor values represent a nominal 1/2.55-inch smartphone camera reference equivalent matching the official 1.8 deg field of view.",
       "specs": {
@@ -7131,6 +7299,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://vaonis.com/products/stellina",
+      "imageKey": "item:vaonis-stellina:main",
       "replacementSlugs": [
         "vaonis-vespera-pro"
       ],
@@ -7176,6 +7345,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://vaonis.com/products/vespera-ii",
+      "imageKey": "item:vaonis-vespera-ii:main",
       "replacementSlugs": [],
       "specs": {
         "apertureMm": 50,
@@ -7218,6 +7388,7 @@
         "confidence": "medium"
       },
       "officialUrl": "https://vaonis.com/products/vespera-passengers",
+      "imageKey": "item:vaonis-vespera-passengers:main",
       "replacementSlugs": [
         "vaonis-vespera-ii"
       ],
@@ -7263,6 +7434,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://vaonis.com/products/vespera-pro",
+      "imageKey": "item:vaonis-vespera-pro:main",
       "replacementSlugs": [],
       "notes": "50mm f/5 quadruplet astrograph with square 12.5MP Sony IMX676 STARVIS 2 sensor, 225GB internal storage, hygrometer/dew control, and up to 11h battery.",
       "specs": {
@@ -7308,6 +7480,7 @@
         "notes": "Price and URL fetched live from zwoastro.com WooCommerce Store API on 2026-12-24; optical/sensor specs verified from ZWO official comparison sheet."
       },
       "officialUrl": "https://www.zwoastro.com/product/seestar-s30-smart-telescope/",
+      "imageKey": "item:zwo-seestar-s30:main",
       "replacementSlugs": [],
       "skuHints": {
         "zwo": "SS S30"
@@ -7357,6 +7530,7 @@
         "notes": "Price ($664 min variation) and URL fetched live from zwoastro.com WooCommerce Store API on 2026-12-24; 4-element APO and IMX585 specs verified from ZWO official comparison sheet."
       },
       "officialUrl": "https://www.zwoastro.com/product/seestar-s30-pro/",
+      "imageKey": "item:zwo-seestar-s30-pro:main",
       "replacementSlugs": [],
       "notes": "Upgraded 30mm 4-element APO smart telescope with dual 4K cameras (Sony IMX585 main telephoto 160mm f/5.3 + 63 deg wide-angle lens) and 1-click mosaic stitching.",
       "specs": {
@@ -7402,6 +7576,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.zwoastro.com/product/seestar-s50/",
+      "imageKey": "item:zwo-seestar-s50:main",
       "replacementSlugs": [],
       "skuHints": {
         "high-point-scientific": "ZWO-SEESTAR-S50"
@@ -7450,6 +7625,7 @@
         "notes": "Price ($999 base listing) and URL fetched live from zwoastro.com WooCommerce Store API on 2026-12-24; folded 4-element APO (50mm/260mm f/5.2) and 1/1.2-inch 4K sensor specs verified from official spec sheet."
       },
       "officialUrl": "https://www.zwoastro.com/product/seestar-s50-pro/",
+      "imageKey": "item:zwo-seestar-s50-pro:main",
       "replacementSlugs": [],
       "notes": "Flagship folded 4-element APO smart telescope with 1/1.2-inch 8.3MP 4K main sensor (2.9um pixel pitch), 10,000 mAh battery (~9h), and 63 deg wide-angle framing camera.",
       "specs": {

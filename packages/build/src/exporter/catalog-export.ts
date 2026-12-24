@@ -7,12 +7,15 @@ import {
   SiteConfigSchema,
   SUPPORTED_LOCALES,
   validateCatalogDatasetIntegrity,
+  type Brand,
   type CatalogDataset,
+  type CatalogItem,
   type Locale,
   type RetailersConfig,
   type SiteConfig,
 } from "@astrogear/catalog";
-import { loadFullDataset, openCatalogDatabase } from "@astrogear/storage";
+import { listAssets, loadFullDataset, openCatalogDatabase, type StoredAsset } from "@astrogear/storage";
+import { evaluateRealImageGate, type RealImageGateResult } from "../gate/verify-output.js";
 import { assertCuratedContentValid, loadCuratedContentFromDir } from "../seo/curated-validator.js";
 import { buildShardedSitemaps, type SitemapBuildReport } from "../seo/sitemap-builder.js";
 import {
@@ -21,7 +24,14 @@ import {
   type CatalogCoreBundle,
   type EditorialLocaleBundle,
 } from "../types.js";
-import { generateTargetImages, type TargetImagePipelineReport } from "./image-pipeline.js";
+import {
+  exportBrandMarks,
+  exportProductImages,
+  generateTargetImages,
+  type BrandMarkExportReport,
+  type ProductImageExportReport,
+  type TargetImagePipelineReport,
+} from "./image-pipeline.js";
 import { exportLlmsAndCrawlerFiles, type LlmsExportReport } from "./llms-export.js";
 import { exportOpenDataBundle, type OpenDataExportResult } from "./open-data-export.js";
 
@@ -29,11 +39,17 @@ export interface CatalogExportOptions {
   readonly workspaceRoot?: string;
   readonly dbPath?: string;
   readonly dataset?: CatalogDataset;
+  readonly assets?: readonly StoredAsset[];
   readonly contentDir?: string;
   readonly generatedDir?: string;
   readonly publicDir?: string;
+  readonly mediaDir?: string;
+  readonly targetStagingDir?: string;
   readonly generatedAt?: string;
   readonly skipTargetImages?: boolean;
+  readonly skipProductImages?: boolean;
+  readonly skipBrandMarks?: boolean;
+  readonly enforceRealImageGate?: boolean;
 }
 
 export interface GeneratedFileMetric {
@@ -49,7 +65,10 @@ export interface CatalogExportReport {
   readonly i18nFiles: readonly GeneratedFileMetric[];
   readonly editorialFiles: readonly GeneratedFileMetric[];
   readonly openData: OpenDataExportResult;
+  readonly productImages: ProductImageExportReport | null;
+  readonly brandMarks: BrandMarkExportReport | null;
   readonly targetImages: TargetImagePipelineReport | null;
+  readonly imageCoverage: RealImageGateResult;
   readonly llms: LlmsExportReport;
   readonly sitemaps: SitemapBuildReport;
   readonly counts: {
@@ -95,13 +114,19 @@ async function loadAndValidateI18nCatalogs(
   return catalogs;
 }
 
-function loadDatasetFromSqlite(dbPath: string): CatalogDataset {
+function loadDatasetAndAssetsFromSqlite(dbPath: string): {
+  readonly dataset: CatalogDataset;
+  readonly assets: readonly StoredAsset[];
+} {
   if (!existsSync(dbPath)) {
     throw new Error(`SQLite catalog database not found at "${dbPath}". Run "pnpm wiki ingest" first.`);
   }
   const db = openCatalogDatabase(dbPath, { readonly: true, runMigrations: false });
   try {
-    return loadFullDataset(db);
+    return {
+      dataset: loadFullDataset(db),
+      assets: listAssets(db),
+    };
   } finally {
     db.close();
   }
@@ -112,6 +137,10 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
   const contentDir = resolve(options.contentDir ?? join(workspaceRoot, "content"));
   const generatedDir = resolve(options.generatedDir ?? join(workspaceRoot, "apps", "site", "src", "generated"));
   const publicDir = resolve(options.publicDir ?? join(workspaceRoot, "apps", "site", "public"));
+  const mediaDir = resolve(options.mediaDir ?? join(workspaceRoot, "workspace-data", "media"));
+  const targetStagingDir = resolve(
+    options.targetStagingDir ?? join(workspaceRoot, "workspace-data", "media-staging", "targets"),
+  );
   const dbPath = resolve(options.dbPath ?? join(workspaceRoot, "workspace-data", "astrogear.sqlite"));
   const generatedAt = options.generatedAt ?? new Date().toISOString();
 
@@ -123,8 +152,18 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     JSON.parse(await readFile(join(contentDir, "retailers.json"), "utf8")) as unknown,
   );
 
-  // 2. Load catalog dataset (either from SQLite or provided directly) and verify integrity
-  const dataset = options.dataset ?? loadDatasetFromSqlite(dbPath);
+  // 2. Load catalog dataset & assets (either from SQLite or provided directly) and verify integrity
+  let dataset: CatalogDataset;
+  let storedAssets: readonly StoredAsset[];
+  if (options.dataset !== undefined) {
+    dataset = options.dataset;
+    storedAssets = options.assets ?? [];
+  } else {
+    const loaded = loadDatasetAndAssetsFromSqlite(dbPath);
+    dataset = loaded.dataset;
+    storedAssets = options.assets ?? loaded.assets;
+  }
+
   const integrityErrors = validateCatalogDatasetIntegrity(dataset).filter((issue) => issue.severity === "error");
   if (integrityErrors.length > 0) {
     const details = integrityErrors.map((i) => `[${i.code}] ${i.path}: ${i.message}`).join("\n");
@@ -139,7 +178,53 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
   const locales = site.supportedLocales.length > 0 ? site.supportedLocales : SUPPORTED_LOCALES;
   const i18nCatalogs = await loadAndValidateI18nCatalogs(contentDir, locales);
 
-  // 5. Export affiliate-free open-astro-gear-db dataset first so openDataSummary goes into catalog-core.json
+  // 5. Export product images (WebP <= 960px) and brand marks (logo + icon WebP)
+  const productImages =
+    options.skipProductImages === true
+      ? null
+      : await exportProductImages({
+          items: dataset.items,
+          assets: storedAssets,
+          workspaceRoot,
+          mediaDir,
+          outputDir: join(publicDir, "catalog-images"),
+        });
+
+  const brandMarks =
+    options.skipBrandMarks === true
+      ? null
+      : await exportBrandMarks({
+          brands: dataset.brands,
+          assets: storedAssets,
+          workspaceRoot,
+          mediaDir,
+          outputDir: join(publicDir, "brand-marks"),
+        });
+
+  const exportedItems: readonly CatalogItem[] =
+    productImages === null
+      ? dataset.items
+      : dataset.items.map((item) => {
+          const image = productImages.imageBySlug.get(item.slug);
+          return image !== undefined ? { ...item, image } : item;
+        });
+
+  const exportedBrands: readonly Brand[] =
+    brandMarks === null
+      ? dataset.brands
+      : dataset.brands.map((brand) => {
+          const marks = brandMarks.marksBySlug.get(brand.slug);
+          if (marks === undefined) {
+            return brand;
+          }
+          return {
+            ...brand,
+            ...(marks.logo !== undefined ? { logo: marks.logo } : {}),
+            ...(marks.icon !== undefined ? { icon: marks.icon } : {}),
+          };
+        });
+
+  // 6. Export affiliate-free open-astro-gear-db dataset so openDataSummary goes into catalog-core.json
   const openDataDir = join(publicDir, "data", "open-astro-gear-db");
   const openData = await exportOpenDataBundle({
     dataset,
@@ -148,17 +233,28 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     siteOrigin: site.siteOrigin,
   });
 
-  // 6. Export catalog-core.json + 6 i18n-<locale>.json + 6 editorial-<locale>.json
+  // 7. Evaluate real-image coverage (and fail immediately if enforceRealImageGate is enabled)
+  const imageCoverage = await evaluateRealImageGate({
+    assetsRootDir: publicDir,
+    items: exportedItems,
+    brands: exportedBrands,
+    enforced: options.enforceRealImageGate ?? false,
+  });
+  if (options.enforceRealImageGate === true && !imageCoverage.passed) {
+    throw new Error(`Real image coverage gate failed during export:\n${imageCoverage.errors.join("\n")}`);
+  }
+
+  // 8. Export catalog-core.json + 6 i18n-<locale>.json + 6 editorial-<locale>.json
   await mkdir(generatedDir, { recursive: true });
 
   const catalogCoreBundle: CatalogCoreBundle = {
     generatedAt,
     site,
     retailers,
-    brands: dataset.brands,
+    brands: exportedBrands,
     interfacePorts: dataset.interfacePorts,
     ruleOverrides: dataset.ruleOverrides,
-    items: dataset.items,
+    items: exportedItems,
     openDataSummary: openData.summary,
   };
 
@@ -192,11 +288,15 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     editorialFiles.push({ filePath: editorialPath, sizeBytes: editorialBuf.byteLength });
   }
 
-  // 7. Generate 8 calibrated 800x800 WebP deep-sky target background images
+  // 9. Export 8 deep-sky target WebP images (real aspect-preserved photos <=1200px, synthetic fallback if missing)
   const targetImages =
-    options.skipTargetImages === true ? null : await generateTargetImages(join(publicDir, "images", "targets"));
+    options.skipTargetImages === true
+      ? null
+      : await generateTargetImages(join(publicDir, "images", "targets"), {
+          realTargetsDir: targetStagingDir,
+        });
 
-  // 8. Export llms.txt, llms-full.txt, robots.txt, and _headers
+  // 10. Export llms.txt, llms-full.txt, robots.txt, and _headers
   const llms = await exportLlmsAndCrawlerFiles({
     site,
     dataset,
@@ -206,7 +306,7 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     generatedAt,
   });
 
-  // 9. Build strict 6-language sharded Sitemaps
+  // 11. Build strict 6-language sharded Sitemaps
   const sitemaps = await buildShardedSitemaps({
     site,
     dataset,
@@ -223,7 +323,10 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     i18nFiles,
     editorialFiles,
     openData,
+    productImages,
+    brandMarks,
     targetImages,
+    imageCoverage,
     llms,
     sitemaps,
     counts: {

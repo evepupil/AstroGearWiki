@@ -1,8 +1,11 @@
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import sharp from "sharp";
+import { existsSync } from "node:fs";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { extname, isAbsolute, join, resolve } from "node:path";
+import sharp, { type Metadata } from "sharp";
 import { DEEP_SKY_TARGETS } from "@astrogear/astro-core";
+import type { Brand, BrandMark, CatalogItem, ProductImageMeta } from "@astrogear/catalog";
+import type { StoredAsset } from "@astrogear/storage";
 
 export interface GeneratedTargetImage {
   readonly targetId: string;
@@ -13,12 +16,21 @@ export interface GeneratedTargetImage {
   readonly height: number;
   readonly sizeBytes: number;
   readonly sha256: string;
+  readonly source: "real" | "synthetic";
 }
 
 export interface TargetImagePipelineReport {
   readonly outputDir: string;
   readonly files: readonly GeneratedTargetImage[];
   readonly totalBytes: number;
+  readonly realCount: number;
+  readonly syntheticCount: number;
+}
+
+export interface GenerateTargetImagesOptions {
+  readonly realTargetsDir?: string;
+  readonly maxDimension?: number;
+  readonly webpQuality?: number;
 }
 
 const CANVAS_SIZE = 800;
@@ -624,16 +636,123 @@ function buildTargetSvg(targetId: string): string {
 </svg>`;
 }
 
-export async function generateTargetImages(outputDir: string): Promise<TargetImagePipelineReport> {
+const REAL_TARGET_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"] as const;
+const PRODUCT_IMAGE_EXTENSIONS = [".webp", ".png", ".jpg", ".jpeg", ".avif"] as const;
+const BRAND_MARK_EXTENSIONS = [".svg", ".png", ".webp", ".jpg", ".jpeg"] as const;
+const DEFAULT_PRODUCT_MAX_DIMENSION = 960;
+const DEFAULT_PRODUCT_WEBP_QUALITY = 82;
+const DEFAULT_TARGET_MAX_DIMENSION = 1200;
+const DEFAULT_TARGET_WEBP_QUALITY = 86;
+const BRAND_LOGO_BOX = { width: 600, height: 150 } as const;
+const BRAND_ICON_SIZE = 256;
+const BRAND_LIGHT_TONE_THRESHOLD = 0.8;
+
+async function mapWithConcurrency<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const runWorker = async (): Promise<void> => {
+    for (;;) {
+      const idx = nextIndex;
+      nextIndex += 1;
+      if (idx >= items.length) {
+        return;
+      }
+      const item = items[idx];
+      if (item !== undefined) {
+        results[idx] = await worker(item, idx);
+      }
+    }
+  };
+  const workerCount = Math.max(1, Math.min(concurrency, items.length));
+  await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+  return results;
+}
+
+function findFirstExistingWithExtensions(
+  directory: string,
+  baseName: string,
+  extensions: readonly string[],
+): string | null {
+  for (const ext of extensions) {
+    const candidate = join(directory, `${baseName}${ext}`);
+    if (existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
+function resolveAssetDiskPath(localPath: string, workspaceRoot: string): string {
+  return isAbsolute(localPath) ? localPath : resolve(workspaceRoot, localPath);
+}
+
+async function cleanupOrphanWebpFiles(directory: string, activeFileNames: ReadonlySet<string>): Promise<number> {
+  if (!existsSync(directory)) {
+    return 0;
+  }
+  const entries = await readdir(directory, { withFileTypes: true });
+  let removed = 0;
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".webp")) {
+      continue;
+    }
+    if (!activeFileNames.has(entry.name)) {
+      await rm(join(directory, entry.name), { force: true });
+      removed += 1;
+    }
+  }
+  return removed;
+}
+
+export async function generateTargetImages(
+  outputDir: string,
+  options: GenerateTargetImagesOptions = {},
+): Promise<TargetImagePipelineReport> {
   await mkdir(outputDir, { recursive: true });
+  const maxDimension = options.maxDimension ?? DEFAULT_TARGET_MAX_DIMENSION;
+  const webpQuality = options.webpQuality ?? DEFAULT_TARGET_WEBP_QUALITY;
 
   const files: GeneratedTargetImage[] = await Promise.all(
     DEEP_SKY_TARGETS.map(async (target) => {
-      const svg = buildTargetSvg(target.id);
-      const buffer = await sharp(Buffer.from(svg, "utf8"))
-        .resize(CANVAS_SIZE, CANVAS_SIZE)
-        .webp({ quality: 86, effort: 4 })
-        .toBuffer();
+      const realSourcePath =
+        options.realTargetsDir !== undefined && existsSync(options.realTargetsDir)
+          ? findFirstExistingWithExtensions(options.realTargetsDir, target.id, REAL_TARGET_EXTENSIONS)
+          : null;
+
+      let buffer: Buffer;
+      let width: number;
+      let height: number;
+      let source: "real" | "synthetic";
+
+      if (realSourcePath !== null) {
+        const rawBytes = await readFile(realSourcePath);
+        const processed = await sharp(rawBytes)
+          .rotate()
+          .resize(maxDimension, maxDimension, {
+            fit: "inside",
+            withoutEnlargement: true,
+          })
+          .webp({ quality: webpQuality, effort: 4 })
+          .toBuffer({ resolveWithObject: true });
+        buffer = processed.data;
+        width = processed.info.width;
+        height = processed.info.height;
+        source = "real";
+      } else {
+        const svg = buildTargetSvg(target.id);
+        const processed = await sharp(Buffer.from(svg, "utf8"))
+          .resize(CANVAS_SIZE, CANVAS_SIZE)
+          .webp({ quality: webpQuality, effort: 4 })
+          .toBuffer({ resolveWithObject: true });
+        buffer = processed.data;
+        width = processed.info.width;
+        height = processed.info.height;
+        source = "synthetic";
+      }
 
       const filename = `${target.id}.webp`;
       const filePath = join(outputDir, filename);
@@ -645,20 +764,175 @@ export async function generateTargetImages(outputDir: string): Promise<TargetIma
         filename,
         filePath,
         urlPath: `/images/targets/${filename}`,
-        width: CANVAS_SIZE,
-        height: CANVAS_SIZE,
+        width,
+        height,
         sizeBytes: buffer.byteLength,
         sha256,
+        source,
       };
     }),
   );
 
   const totalBytes = files.reduce((sum, file) => sum + file.sizeBytes, 0);
+  const realCount = files.filter((f) => f.source === "real").length;
+  const syntheticCount = files.length - realCount;
 
   return {
     outputDir,
     files,
     totalBytes,
+    realCount,
+    syntheticCount,
+  };
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+  const clamp = (value: number): string =>
+    Math.max(0, Math.min(255, Math.round(value)))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${clamp(r)}${clamp(g)}${clamp(b)}`;
+}
+
+async function detectIsOpaqueProductImage(orientedBuffer: Buffer, metadata: Metadata): Promise<boolean> {
+  if (!metadata.hasAlpha) {
+    return true;
+  }
+  const stats = await sharp(orientedBuffer).stats();
+  if (stats.isOpaque) {
+    return true;
+  }
+
+  const probeW = Math.max(1, Math.min(metadata.width, 128));
+  const probeH = Math.max(1, Math.min(metadata.height, 128));
+  const { data, info } = await sharp(orientedBuffer)
+    .resize(probeW, probeH, { fit: "fill" })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  if (width <= 0 || height <= 0 || channels < 4) {
+    return true;
+  }
+
+  const alphaAt = (x: number, y: number): number => data[(y * width + x) * channels + 3] ?? 255;
+
+  // Check all 4 corners first — transparent cutouts almost always have alpha < 250 in corners.
+  const corners: readonly (readonly [number, number])[] = [
+    [0, 0],
+    [width - 1, 0],
+    [0, height - 1],
+    [width - 1, height - 1],
+  ];
+  for (const [cx, cy] of corners) {
+    if (alphaAt(cx, cy) < 250) {
+      return false;
+    }
+  }
+
+  // Also sample all 4 outer borders for partial transparency.
+  let borderPixels = 0;
+  let transparentBorderPixels = 0;
+  for (let x = 0; x < width; x += 1) {
+    borderPixels += 2;
+    if (alphaAt(x, 0) < 250) transparentBorderPixels += 1;
+    if (alphaAt(x, height - 1) < 250) transparentBorderPixels += 1;
+  }
+  for (let y = 1; y < height - 1; y += 1) {
+    borderPixels += 2;
+    if (alphaAt(0, y) < 250) transparentBorderPixels += 1;
+    if (alphaAt(width - 1, y) < 250) transparentBorderPixels += 1;
+  }
+
+  return borderPixels === 0 || transparentBorderPixels / borderPixels < 0.01;
+}
+
+async function sampleFourCornerBackgroundHex(orientedBuffer: Buffer, metadata: Metadata): Promise<string> {
+  const probeW = Math.max(1, Math.min(metadata.width, 64));
+  const probeH = Math.max(1, Math.min(metadata.height, 64));
+  const { data, info } = await sharp(orientedBuffer)
+    .resize(probeW, probeH, { fit: "fill" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  if (width <= 0 || height <= 0 || channels < 3) {
+    return "#ffffff";
+  }
+
+  const inset = Math.min(1, Math.floor(Math.min(width, height) / 4));
+  const coords: readonly (readonly [number, number])[] = [
+    [inset, inset],
+    [Math.max(0, width - 1 - inset), inset],
+    [inset, Math.max(0, height - 1 - inset)],
+    [Math.max(0, width - 1 - inset), Math.max(0, height - 1 - inset)],
+  ];
+
+  let rSum = 0;
+  let gSum = 0;
+  let bSum = 0;
+  for (const [x, y] of coords) {
+    const idx = (y * width + x) * channels;
+    rSum += data[idx] ?? 255;
+    gSum += data[idx + 1] ?? 255;
+    bSum += data[idx + 2] ?? 255;
+  }
+
+  return rgbToHex(rSum / coords.length, gSum / coords.length, bSum / coords.length);
+}
+
+export interface ProcessedProductImage {
+  readonly webpBuffer: Buffer;
+  readonly width: number;
+  readonly height: number;
+  readonly opaque: boolean;
+  readonly background?: string;
+  readonly sha256: string;
+}
+
+export async function processProductImageBuffer(
+  inputBuffer: Buffer,
+  options: { readonly maxDimension?: number; readonly webpQuality?: number } = {},
+): Promise<ProcessedProductImage> {
+  const maxDimension = options.maxDimension ?? DEFAULT_PRODUCT_MAX_DIMENSION;
+  const webpQuality = options.webpQuality ?? DEFAULT_PRODUCT_WEBP_QUALITY;
+
+  const rawMeta = await sharp(inputBuffer).metadata();
+  const needsExifRotate = rawMeta.orientation !== undefined && rawMeta.orientation !== 1;
+  const orientedBuffer = needsExifRotate ? await sharp(inputBuffer).rotate().toBuffer() : inputBuffer;
+  const metadata = needsExifRotate ? await sharp(orientedBuffer).metadata() : rawMeta;
+  const opaque = await detectIsOpaqueProductImage(orientedBuffer, metadata);
+
+  let background: string | undefined;
+  let preparedBuffer = orientedBuffer;
+
+  if (opaque) {
+    background = await sampleFourCornerBackgroundHex(orientedBuffer, metadata);
+  } else {
+    try {
+      preparedBuffer = await sharp(orientedBuffer).trim().toBuffer();
+    } catch {
+      preparedBuffer = orientedBuffer;
+    }
+  }
+
+  const processed = await sharp(preparedBuffer)
+    .resize(maxDimension, maxDimension, {
+      fit: "inside",
+      withoutEnlargement: true,
+    })
+    .webp({ quality: webpQuality, effort: 4 })
+    .toBuffer({ resolveWithObject: true });
+
+  const sha256 = createHash("sha256").update(processed.data).digest("hex");
+
+  return {
+    webpBuffer: processed.data,
+    width: processed.info.width,
+    height: processed.info.height,
+    opaque,
+    ...(background !== undefined ? { background } : {}),
+    sha256,
   };
 }
 
@@ -669,32 +943,386 @@ export interface OptimizedImageResult {
   readonly height: number;
   readonly sizeBytes: number;
   readonly sha256: string;
+  readonly opaque: boolean;
+  readonly background?: string;
 }
 
 export async function optimizeEquipmentImage(
   inputBuffer: Buffer,
   slug: string,
   outputDir: string,
-  maxDimension = 960,
+  maxDimension = DEFAULT_PRODUCT_MAX_DIMENSION,
 ): Promise<OptimizedImageResult> {
   await mkdir(outputDir, { recursive: true });
-  const processed = await sharp(inputBuffer)
-    .resize(maxDimension, maxDimension, { fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 82, effort: 5 })
-    .toBuffer({ resolveWithObject: true });
-
-  const sha256 = createHash("sha256").update(processed.data).digest("hex");
-  const shortHash = sha256.slice(0, 10);
+  const processed = await processProductImageBuffer(inputBuffer, { maxDimension });
+  const shortHash = processed.sha256.slice(0, 10);
   const filename = `${slug}-${shortHash}.webp`;
   const filePath = join(outputDir, filename);
-  await writeFile(filePath, processed.data);
+  await writeFile(filePath, processed.webpBuffer);
 
   return {
     filename,
     filePath,
-    width: processed.info.width,
-    height: processed.info.height,
-    sizeBytes: processed.data.byteLength,
-    sha256,
+    width: processed.width,
+    height: processed.height,
+    sizeBytes: processed.webpBuffer.byteLength,
+    sha256: processed.sha256,
+    opaque: processed.opaque,
+    ...(processed.background !== undefined ? { background: processed.background } : {}),
+  };
+}
+
+export interface ExportProductImagesOptions {
+  readonly items: readonly CatalogItem[];
+  readonly assets: readonly StoredAsset[];
+  readonly workspaceRoot: string;
+  readonly mediaDir: string;
+  readonly outputDir: string;
+  readonly publicPrefix?: string;
+  readonly maxDimension?: number;
+  readonly webpQuality?: number;
+}
+
+export interface ProductImageExportReport {
+  readonly outputDir: string;
+  readonly exportedCount: number;
+  readonly removedOrphanCount: number;
+  readonly totalBytes: number;
+  readonly missingSlugs: readonly string[];
+  readonly imageBySlug: ReadonlyMap<string, ProductImageMeta>;
+}
+
+function resolveProductSourceFile(
+  item: CatalogItem,
+  assetsByKey: ReadonlyMap<string, StoredAsset>,
+  workspaceRoot: string,
+  mediaItemsDir: string,
+): string | null {
+  const candidateKeys = [...(item.imageKey !== undefined ? [item.imageKey] : []), `item:${item.slug}:main`];
+  for (const key of candidateKeys) {
+    const asset = assetsByKey.get(key);
+    if (asset !== undefined) {
+      const resolved = resolveAssetDiskPath(asset.localPath, workspaceRoot);
+      if (existsSync(resolved)) {
+        return resolved;
+      }
+    }
+  }
+  if (existsSync(mediaItemsDir)) {
+    return findFirstExistingWithExtensions(mediaItemsDir, item.slug, PRODUCT_IMAGE_EXTENSIONS);
+  }
+  return null;
+}
+
+export async function exportProductImages(options: ExportProductImagesOptions): Promise<ProductImageExportReport> {
+  const publicPrefix = (options.publicPrefix ?? "/catalog-images").replace(/\/+$/, "");
+  const assetsByKey = new Map<string, StoredAsset>(options.assets.map((asset) => [asset.assetKey, asset]));
+  const mediaItemsDir = join(options.mediaDir, "items");
+
+  const activeFileNames = new Set<string>();
+  const imageBySlug = new Map<string, ProductImageMeta>();
+  const missingSlugs: string[] = [];
+  let totalBytes = 0;
+
+  await mkdir(options.outputDir, { recursive: true });
+
+  await mapWithConcurrency(options.items, 8, async (item) => {
+    const sourcePath = resolveProductSourceFile(item, assetsByKey, options.workspaceRoot, mediaItemsDir);
+    if (sourcePath === null) {
+      missingSlugs.push(item.slug);
+      return;
+    }
+
+    const sourceBytes = await readFile(sourcePath);
+    const processed = await processProductImageBuffer(sourceBytes, {
+      ...(options.maxDimension !== undefined ? { maxDimension: options.maxDimension } : {}),
+      ...(options.webpQuality !== undefined ? { webpQuality: options.webpQuality } : {}),
+    });
+
+    const shortHash = processed.sha256.slice(0, 10);
+    const filename = `${item.slug}-${shortHash}.webp`;
+    const filePath = join(options.outputDir, filename);
+    await writeFile(filePath, processed.webpBuffer);
+
+    activeFileNames.add(filename);
+    totalBytes += processed.webpBuffer.byteLength;
+    imageBySlug.set(item.slug, {
+      src: `${publicPrefix}/${filename}`,
+      width: processed.width,
+      height: processed.height,
+      opaque: processed.opaque,
+      ...(processed.background !== undefined ? { background: processed.background } : {}),
+    });
+  });
+
+  const removedOrphanCount = await cleanupOrphanWebpFiles(options.outputDir, activeFileNames);
+
+  return {
+    outputDir: options.outputDir,
+    exportedCount: imageBySlug.size,
+    removedOrphanCount,
+    totalBytes,
+    missingSlugs,
+    imageBySlug,
+  };
+}
+
+/**
+ * Detect whether a brand mark sits on an opaque white/light canvas (e.g., white-background PNG/JPG
+ * or rounded-corner apple-touch-icon). Those marks must be classified as "dark" tone so they render
+ * on the light `--tile` background (and multiply cleanly in dark mode) instead of sitting inside a
+ * dark `--tile-inverse` box.
+ */
+export function hasOpaqueLightBackground(rgba: Uint8Array | Buffer, width: number, height: number): boolean {
+  if (width <= 0 || height <= 0) {
+    return false;
+  }
+
+  const sampleCorners = (coords: readonly (readonly [number, number])[]): { alpha: number; lum: number } => {
+    let alphaSum = 0;
+    let lumSum = 0;
+    for (const [x, y] of coords) {
+      const idx = (y * width + x) * 4;
+      const r = rgba[idx] ?? 0;
+      const g = rgba[idx + 1] ?? 0;
+      const b = rgba[idx + 2] ?? 0;
+      const a = rgba[idx + 3] ?? 0;
+      alphaSum += a;
+      lumSum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    return { alpha: alphaSum / coords.length, lum: lumSum / coords.length };
+  };
+
+  const exact = sampleCorners([
+    [0, 0],
+    [width - 1, 0],
+    [0, height - 1],
+    [width - 1, height - 1],
+  ]);
+  if (exact.alpha > 200 && exact.lum > 180) {
+    return true;
+  }
+
+  if (width >= 24 && height >= 24) {
+    let opaquePixels = 0;
+    const totalPixels = width * height;
+    for (let i = 3; i < rgba.length; i += 4) {
+      if ((rgba[i] ?? 0) > 200) {
+        opaquePixels += 1;
+      }
+    }
+    const opaqueRatio = opaquePixels / totalPixels;
+    if (opaqueRatio >= 0.95) {
+      const insetX = Math.max(1, Math.min(6, Math.floor(width * 0.08)));
+      const insetY = Math.max(1, Math.min(6, Math.floor(height * 0.08)));
+      const inset = sampleCorners([
+        [insetX, insetY],
+        [width - 1 - insetX, insetY],
+        [insetX, height - 1 - insetY],
+        [width - 1 - insetX, height - 1 - insetY],
+      ]);
+      if (inset.alpha > 200 && inset.lum > 180) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Inspect visible non-transparent RGBA pixels to decide whether a brand mark is
+ * light (white/pale logo -> needs dark tile) or dark (needs light tile).
+ */
+export function detectBrandMarkTone(rgba: Uint8Array | Buffer): "light" | "dark" {
+  let luminanceSum = 0;
+  let visibleCount = 0;
+  for (let i = 0; i + 3 < rgba.length; i += 4) {
+    const alpha = rgba[i + 3] ?? 0;
+    if (alpha <= 128) {
+      continue;
+    }
+    const r = rgba[i] ?? 0;
+    const g = rgba[i + 1] ?? 0;
+    const b = rgba[i + 2] ?? 0;
+    luminanceSum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    visibleCount += 1;
+  }
+  return visibleCount > 0 && luminanceSum / visibleCount / 255 > BRAND_LIGHT_TONE_THRESHOLD ? "light" : "dark";
+}
+
+function isSvgSource(buffer: Buffer, filePath?: string, mimeType?: string): boolean {
+  if (mimeType === "image/svg+xml") {
+    return true;
+  }
+  if (filePath !== undefined && extname(filePath).toLowerCase() === ".svg") {
+    return true;
+  }
+  const head = buffer.subarray(0, 256).toString("utf8").trimStart().toLowerCase();
+  return head.startsWith("<svg") || (head.startsWith("<?xml") && head.includes("<svg"));
+}
+
+export interface ProcessedBrandMark {
+  readonly webpBuffer: Buffer;
+  readonly width: number;
+  readonly height: number;
+  readonly tone: "light" | "dark";
+}
+
+export async function processBrandMarkBuffer(
+  inputBuffer: Buffer,
+  role: "logo" | "icon",
+  options: { readonly filePath?: string; readonly mimeType?: string } = {},
+): Promise<ProcessedBrandMark> {
+  const vector = isSvgSource(inputBuffer, options.filePath, options.mimeType);
+  const base = sharp(inputBuffer, vector ? { density: 300 } : {}).ensureAlpha();
+
+  // Inspect pre-trim / pre-letterbox source corners so opaque white-background marks
+  // (including rounded-corner icons) are never misclassified as transparent white logos.
+  const sourceProbe = await base
+    .clone()
+    .resize(256, 256, { fit: "inside", withoutEnlargement: true })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const opaqueLightBg = hasOpaqueLightBackground(sourceProbe.data, sourceProbe.info.width, sourceProbe.info.height);
+
+  let shaped: ReturnType<typeof sharp>;
+  if (role === "logo") {
+    let trimmedPng: Buffer;
+    try {
+      trimmedPng = await (opaqueLightBg ? base.clone().trim({ threshold: 20 }) : base.clone().trim()).png().toBuffer();
+    } catch {
+      trimmedPng = await base.clone().png().toBuffer();
+    }
+    shaped = sharp(trimmedPng).resize(BRAND_LOGO_BOX.width, BRAND_LOGO_BOX.height, {
+      fit: "inside",
+      withoutEnlargement: !vector,
+    });
+  } else {
+    shaped = base.clone().resize(BRAND_ICON_SIZE, BRAND_ICON_SIZE, {
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    });
+  }
+
+  const pngBuffer = await shaped.png().toBuffer();
+  const rawRgba = await sharp(pngBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const tone = opaqueLightBg ? "dark" : detectBrandMarkTone(rawRgba.data);
+  const webp = await sharp(pngBuffer).webp({ lossless: true }).toBuffer({ resolveWithObject: true });
+
+  return {
+    webpBuffer: webp.data,
+    width: webp.info.width,
+    height: webp.info.height,
+    tone,
+  };
+}
+
+export interface ExportBrandMarksOptions {
+  readonly brands: readonly Brand[];
+  readonly assets: readonly StoredAsset[];
+  readonly workspaceRoot: string;
+  readonly mediaDir: string;
+  readonly outputDir: string;
+  readonly publicPrefix?: string;
+}
+
+export interface BrandMarkExportReport {
+  readonly outputDir: string;
+  readonly exportedCount: number;
+  readonly removedOrphanCount: number;
+  readonly totalBytes: number;
+  readonly brandsWithMarks: number;
+  readonly marksBySlug: ReadonlyMap<string, { readonly logo?: BrandMark; readonly icon?: BrandMark }>;
+}
+
+function resolveBrandMarkSourceFile(
+  brandSlug: string,
+  role: "logo" | "icon",
+  assetsByKey: ReadonlyMap<string, StoredAsset>,
+  workspaceRoot: string,
+  mediaBrandsDir: string,
+): { readonly filePath: string; readonly mimeType?: string } | null {
+  const asset = assetsByKey.get(`brand:${brandSlug}:${role}`);
+  if (asset !== undefined) {
+    const resolved = resolveAssetDiskPath(asset.localPath, workspaceRoot);
+    if (existsSync(resolved)) {
+      return { filePath: resolved, mimeType: asset.mimeType };
+    }
+  }
+  if (existsSync(mediaBrandsDir)) {
+    const fallback = findFirstExistingWithExtensions(mediaBrandsDir, `${brandSlug}-${role}`, BRAND_MARK_EXTENSIONS);
+    if (fallback !== null) {
+      return { filePath: fallback };
+    }
+  }
+  return null;
+}
+
+export async function exportBrandMarks(options: ExportBrandMarksOptions): Promise<BrandMarkExportReport> {
+  const publicPrefix = (options.publicPrefix ?? "/brand-marks").replace(/\/+$/, "");
+  const assetsByKey = new Map<string, StoredAsset>(options.assets.map((asset) => [asset.assetKey, asset]));
+  const mediaBrandsDir = join(options.mediaDir, "brands");
+
+  const activeFileNames = new Set<string>();
+  const marksBySlug = new Map<string, { readonly logo?: BrandMark; readonly icon?: BrandMark }>();
+  let exportedCount = 0;
+  let totalBytes = 0;
+
+  await mkdir(options.outputDir, { recursive: true });
+
+  await mapWithConcurrency(options.brands, 8, async (brand) => {
+    let logo: BrandMark | undefined;
+    let icon: BrandMark | undefined;
+
+    for (const role of ["logo", "icon"] as const) {
+      const source = resolveBrandMarkSourceFile(brand.slug, role, assetsByKey, options.workspaceRoot, mediaBrandsDir);
+      if (source === null) {
+        continue;
+      }
+      const sourceBytes = await readFile(source.filePath);
+      const processed = await processBrandMarkBuffer(sourceBytes, role, {
+        filePath: source.filePath,
+        ...(source.mimeType !== undefined ? { mimeType: source.mimeType } : {}),
+      });
+      const filename = `${brand.slug}-${role}.webp`;
+      const destPath = join(options.outputDir, filename);
+      await writeFile(destPath, processed.webpBuffer);
+
+      activeFileNames.add(filename);
+      exportedCount += 1;
+      totalBytes += processed.webpBuffer.byteLength;
+
+      const mark: BrandMark = {
+        src: `${publicPrefix}/${filename}`,
+        width: processed.width,
+        height: processed.height,
+        tone: processed.tone,
+      };
+      if (role === "logo") {
+        logo = mark;
+      } else {
+        icon = mark;
+      }
+    }
+
+    if (logo !== undefined || icon !== undefined) {
+      marksBySlug.set(brand.slug, {
+        ...(logo !== undefined ? { logo } : {}),
+        ...(icon !== undefined ? { icon } : {}),
+      });
+    }
+  });
+
+  const removedOrphanCount = await cleanupOrphanWebpFiles(options.outputDir, activeFileNames);
+
+  return {
+    outputDir: options.outputDir,
+    exportedCount,
+    removedOrphanCount,
+    totalBytes,
+    brandsWithMarks: marksBySlug.size,
+    marksBySlug,
   };
 }

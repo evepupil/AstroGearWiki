@@ -5,11 +5,14 @@ import type { CatalogDataset } from "@astrogear/catalog";
 import { describe, expect, it } from "vitest";
 import {
   backupCatalogDatabase,
+  deleteAssetByKey,
+  getAssetByKey,
   getCatalogStats,
   ingestCatalogDataset,
   loadFullDataset,
   openCatalogDatabase,
   runMigrations,
+  updateEquipmentImageKey,
   upsertAsset,
   upsertCatalogItem,
   verifyDatabaseIntegrity,
@@ -390,6 +393,42 @@ describe("L3 SQLite storage migrations, transactions, idempotency, and backup", 
       });
       expect(second.deduplicated).toBe(true);
       expect(second.asset.sha256).toBe(first.asset.sha256);
+
+      // Replacing the image for an existing asset_key with new bytes updates sha256 cleanly
+      const updatedBytes = new Uint8Array([9, 8, 7, 6, 5, 4, 3, 2, 1]);
+      const replaced = upsertAsset(db, {
+        assetKey: "seestar-s50-hero",
+        mimeType: "image/png",
+        localPath: "workspace-data/media/items/zwo-seestar-s50.png",
+        byteSize: updatedBytes.byteLength,
+        width: 800,
+        height: 800,
+        sourceUrl: "https://www.zwoastro.com/seestar-s50.png",
+        contentBuffer: updatedBytes,
+      });
+      expect(replaced.deduplicated).toBe(false);
+      expect(replaced.asset.sha256).not.toBe(first.asset.sha256);
+      expect(getAssetByKey(db, "seestar-s50-hero")?.localPath).toBe("workspace-data/media/items/zwo-seestar-s50.png");
+
+      // Re-ingesting identical bytes for the same assetKey updates metadata idempotently
+      const sameAgain = upsertAsset(db, {
+        assetKey: "seestar-s50-hero",
+        mimeType: "image/png",
+        localPath: "workspace-data/media/items/zwo-seestar-s50.png",
+        byteSize: updatedBytes.byteLength,
+        width: 800,
+        height: 800,
+        sourceUrl: "https://www.zwoastro.com/seestar-s50-v2.png",
+        contentBuffer: updatedBytes,
+      });
+      expect(sameAgain.deduplicated).toBe(true);
+      expect(sameAgain.asset.sourceUrl).toBe("https://www.zwoastro.com/seestar-s50-v2.png");
+
+      ingestCatalogDataset(db, createFixtureDataset());
+      expect(updateEquipmentImageKey(db, "zwo-seestar-s50", "seestar-s50-hero")).toBe(true);
+      expect(loadFullDataset(db).items.find((i) => i.slug === "zwo-seestar-s50")?.imageKey).toBe("seestar-s50-hero");
+      expect(deleteAssetByKey(db, "seestar-s50-hero")).toBe(true);
+      expect(getAssetByKey(db, "seestar-s50-hero")).toBeUndefined();
     } finally {
       db.close();
     }

@@ -56,6 +56,19 @@ export const ProvenanceSchema = z.object({
 });
 export type Provenance = z.infer<typeof ProvenanceSchema>;
 
+export const ProductImageMetaSchema = z.object({
+  src: z.string().min(1).max(260),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  opaque: z.boolean(),
+  background: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional(),
+  alt: z.string().min(1).max(200).optional(),
+});
+export type ProductImageMeta = z.infer<typeof ProductImageMetaSchema>;
+
 export const EquipmentBaseSchema = z.object({
   id: SlugIdSchema,
   slug: SlugSchema,
@@ -70,6 +83,7 @@ export const EquipmentBaseSchema = z.object({
   provenance: ProvenanceSchema,
   officialUrl: z.url().optional(),
   imageKey: z.string().min(1).max(200).optional(),
+  image: ProductImageMetaSchema.optional(),
   replacementSlugs: z.array(SlugSchema).default([]),
   skuHints: z.record(z.string().min(1), z.string().min(1)).optional(),
   notes: z.string().max(1200).optional(),

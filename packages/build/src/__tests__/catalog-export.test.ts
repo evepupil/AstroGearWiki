@@ -77,7 +77,7 @@ describe("catalog-export & curated-validator", () => {
       expect(editorial.guides.length).toBe(report.counts.guides);
     }
 
-    // Verify all 8 target WebP images are 800x800 valid WebP files
+    // Verify all 8 target WebP images are valid WebP files (real aspect-preserved <=1200px or 800x800 synthetic fallback)
     expect(report.targetImages?.files.length).toBe(DEEP_SKY_TARGETS.length);
     for (const target of DEEP_SKY_TARGETS) {
       const imgPath = join(publicDir, "images", "targets", `${target.id}.webp`);
@@ -85,9 +85,14 @@ describe("catalog-export & curated-validator", () => {
       const imgBuffer = await readFile(imgPath);
       const meta = await sharp(imgBuffer).metadata();
       expect(meta.format).toBe("webp");
-      expect(meta.width).toBe(800);
-      expect(meta.height).toBe(800);
+      expect(meta.width).toBeGreaterThanOrEqual(400);
+      expect(meta.width).toBeLessThanOrEqual(1200);
+      expect(meta.height).toBeGreaterThanOrEqual(400);
+      expect(meta.height).toBeLessThanOrEqual(1200);
     }
+    expect(report.productImages).not.toBeNull();
+    expect(report.brandMarks).not.toBeNull();
+    expect(report.imageCoverage.smartTelescope.activeTotal).toBeGreaterThan(0);
 
     // Verify robots.txt, _headers, llms.txt, llms-full.txt
     const robotsTxt = await readFile(join(publicDir, "robots.txt"), "utf8");
@@ -110,7 +115,7 @@ describe("catalog-export & curated-validator", () => {
     const llmsFullTxt = await readFile(join(publicDir, "llms-full.txt"), "utf8");
     expect(llmsFullTxt).toContain("Pre-Computed Backfocus Solutions");
     expect(llmsFullTxt).toContain("zwo-seestar-s50");
-  }, 30_000);
+  }, 60_000);
 
   it("curated-validator fails immediately when a curated slug is missing from dataset", async () => {
     const db = openCatalogDatabase(DB_PATH, { readonly: true, runMigrations: false });

@@ -65,12 +65,36 @@ export function upsertAsset(
   }
   const normalizedHash = sha256.toLowerCase();
 
-  const existing = db.prepare("SELECT * FROM assets WHERE sha256 = ?").get(normalizedHash) as AssetRow | undefined;
+  const existingByHash = db.prepare("SELECT * FROM assets WHERE sha256 = ?").get(normalizedHash) as
+    AssetRow | undefined;
 
-  if (existing !== undefined) {
+  if (existingByHash !== undefined) {
+    if (existingByHash.asset_key === input.assetKey) {
+      db.prepare(
+        `
+        UPDATE assets
+        SET mime_type = ?, width = ?, height = ?, byte_size = ?, local_path = ?, source_url = ?
+        WHERE sha256 = ?
+        `,
+      ).run(
+        input.mimeType,
+        input.width ?? null,
+        input.height ?? null,
+        input.byteSize,
+        input.localPath,
+        input.sourceUrl ?? null,
+        normalizedHash,
+      );
+      const refreshed = db.prepare("SELECT * FROM assets WHERE sha256 = ?").get(normalizedHash) as AssetRow | undefined;
+      return {
+        deduplicated: true,
+        asset: mapAssetRow(refreshed ?? existingByHash),
+      };
+    }
+
     return {
       deduplicated: true,
-      asset: mapAssetRow(existing),
+      asset: mapAssetRow(existingByHash),
     };
   }
 
@@ -81,12 +105,14 @@ export function upsertAsset(
       sha256, asset_key, mime_type, width, height, byte_size, local_path, source_url, created_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(asset_key) DO UPDATE SET
+      sha256 = excluded.sha256,
       mime_type = excluded.mime_type,
       width = excluded.width,
       height = excluded.height,
       byte_size = excluded.byte_size,
       local_path = excluded.local_path,
-      source_url = excluded.source_url
+      source_url = excluded.source_url,
+      created_at = excluded.created_at
     `,
   ).run(
     normalizedHash,
@@ -110,6 +136,21 @@ export function upsertAsset(
     deduplicated: false,
     asset: mapAssetRow(inserted),
   };
+}
+
+export function getAssetByKey(db: SqliteDatabase, assetKey: string): StoredAsset | undefined {
+  const row = db.prepare("SELECT * FROM assets WHERE asset_key = ?").get(assetKey) as AssetRow | undefined;
+  return row !== undefined ? mapAssetRow(row) : undefined;
+}
+
+export function deleteAssetByKey(db: SqliteDatabase, assetKey: string): boolean {
+  const result = db.prepare("DELETE FROM assets WHERE asset_key = ?").run(assetKey);
+  return result.changes > 0;
+}
+
+export function updateEquipmentImageKey(db: SqliteDatabase, slug: string, imageKey: string | null): boolean {
+  const result = db.prepare("UPDATE equipment_items SET image_key = ? WHERE slug = ?").run(imageKey, slug);
+  return result.changes > 0;
 }
 
 export function listAssets(db: SqliteDatabase): StoredAsset[] {

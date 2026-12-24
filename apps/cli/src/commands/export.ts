@@ -49,11 +49,25 @@ export async function runExportCommand(args: readonly string[] = []): Promise<nu
     console.log(
       `  Open Data         : ${String(report.openData.summary.files.length)} files in ${relative(WORKSPACE_ROOT, report.openData.outputDir)} (${report.openData.summary.license})`,
     );
-    if (report.targetImages !== null) {
+    if (report.productImages !== null) {
       console.log(
-        `  Target WebP imgs  : ${String(report.targetImages.files.length)} files (${formatKb(report.targetImages.totalBytes)}) in ${relative(WORKSPACE_ROOT, report.targetImages.outputDir)}`,
+        `  Product WebP imgs : ${String(report.productImages.exportedCount)} exported, ${String(report.productImages.removedOrphanCount)} orphan removed (${formatKb(report.productImages.totalBytes)}) in ${relative(WORKSPACE_ROOT, report.productImages.outputDir)}`,
       );
     }
+    if (report.brandMarks !== null) {
+      console.log(
+        `  Brand marks WebP  : ${String(report.brandMarks.exportedCount)} files across ${String(report.brandMarks.brandsWithMarks)} brands, ${String(report.brandMarks.removedOrphanCount)} orphan removed (${formatKb(report.brandMarks.totalBytes)}) in ${relative(WORKSPACE_ROOT, report.brandMarks.outputDir)}`,
+      );
+    }
+    if (report.targetImages !== null) {
+      console.log(
+        `  Target WebP imgs  : ${String(report.targetImages.files.length)} files (real=${String(report.targetImages.realCount)}, synthetic=${String(report.targetImages.syntheticCount)}, ${formatKb(report.targetImages.totalBytes)}) in ${relative(WORKSPACE_ROOT, report.targetImages.outputDir)}`,
+      );
+    }
+    const cov = report.imageCoverage;
+    console.log(
+      `  Image coverage    : smart=${(cov.smartTelescope.ratio * 100).toFixed(1)}% (${String(cov.smartTelescope.activeCovered)}/${String(cov.smartTelescope.activeTotal)}), ota=${(cov.ota.ratio * 100).toFixed(1)}%, mount=${(cov.mount.ratio * 100).toFixed(1)}%, camera=${(cov.camera.ratio * 100).toFixed(1)}%, core=${(cov.coreCombined.ratio * 100).toFixed(1)}%, brands=${String(cov.activeBrandsWithMarks)}/${String(cov.activeBrandsTotal)}`,
+    );
     console.log(
       `  GEO & Crawlers    : llms.txt (${formatKb(report.llms.sizesBytes.llmsTxt)}), llms-full.txt (${formatKb(report.llms.sizesBytes.llmsFullTxt)}), robots.txt, _headers`,
     );

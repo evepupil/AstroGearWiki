@@ -161,7 +161,7 @@ function writeCatalogItemRow(db: SqliteDatabase, item: CatalogItem, timestamp: s
       price_jpy = excluded.price_jpy,
       lifecycle_status = excluded.lifecycle_status,
       official_url = excluded.official_url,
-      image_key = excluded.image_key,
+      image_key = COALESCE(excluded.image_key, equipment_items.image_key),
       replacement_slugs_json = excluded.replacement_slugs_json,
       sku_hints_json = excluded.sku_hints_json,
       notes = excluded.notes,

@@ -1,10 +1,16 @@
 import { existsSync } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { dirname, join, normalize, relative, resolve } from "node:path";
-import { LOCALE_META, SUPPORTED_LOCALES, type Locale } from "@astrogear/catalog";
+import { LOCALE_META, SUPPORTED_LOCALES, type Brand, type CatalogItem, type Locale } from "@astrogear/catalog";
 import { GEAR_CATEGORY_SEGMENTS } from "../seo/routes.js";
 import { MAX_CATALOG_CORE_BYTES, MAX_CLOUDFLARE_WORKERS_FILES, type CatalogCoreBundle } from "../types.js";
 import { verifyCleanTools, type CleanToolsVerificationResult } from "./verify-clean-tools.js";
+
+export const MIN_REAL_WEBP_BYTES = 500;
+export const SMART_TELESCOPE_MIN_COVERAGE = 1.0;
+export const CORE_CATEGORY_MIN_COVERAGE = 0.85;
+export const CORE_COMBINED_MIN_COVERAGE = 0.88;
+export const MIN_ACTIVE_BRANDS_WITH_MARKS = 15;
 
 export interface BrokenLinkIssue {
   readonly sourceFile: string;
@@ -24,6 +30,39 @@ export interface LegacySponsoredIssue {
   readonly match: string;
 }
 
+export interface CategoryCoverageMetric {
+  readonly activeTotal: number;
+  readonly activeCovered: number;
+  readonly ratio: number;
+  readonly minRequired: number;
+  readonly passed: boolean;
+  readonly missingSlugs: readonly string[];
+}
+
+export interface DeclaredImageAssetIssue {
+  readonly kind: "item_image" | "brand_logo" | "brand_icon";
+  readonly slug: string;
+  readonly src: string;
+  readonly reason: "NOT_WEBP" | "MISSING_FILE" | "TOO_SMALL";
+  readonly sizeBytes?: number;
+}
+
+export interface RealImageGateResult {
+  readonly enforced: boolean;
+  readonly passed: boolean;
+  readonly smartTelescope: CategoryCoverageMetric;
+  readonly ota: CategoryCoverageMetric;
+  readonly mount: CategoryCoverageMetric;
+  readonly camera: CategoryCoverageMetric;
+  readonly coreCombined: CategoryCoverageMetric;
+  readonly activeBrandsTotal: number;
+  readonly activeBrandsWithMarks: number;
+  readonly minActiveBrandsWithMarks: number;
+  readonly brandMarksPassed: boolean;
+  readonly assetIssues: readonly DeclaredImageAssetIssue[];
+  readonly errors: readonly string[];
+}
+
 export interface VerifyOutputOptions {
   readonly outDir: string;
   readonly catalogCorePath?: string;
@@ -33,6 +72,7 @@ export interface VerifyOutputOptions {
   readonly maxCatalogCoreBytes?: number;
   readonly bankruptLegacySlugs?: readonly string[];
   readonly requireAllToolPages?: boolean;
+  readonly enforceRealImageGate?: boolean;
 }
 
 export interface VerifyOutputReport {
@@ -51,6 +91,7 @@ export interface VerifyOutputReport {
   readonly hreflangIssues: readonly HreflangIssue[];
   readonly legacySponsoredIssues: readonly LegacySponsoredIssue[];
   readonly cleanTools: CleanToolsVerificationResult;
+  readonly realImageGate: RealImageGateResult;
   readonly errors: readonly string[];
 }
 
@@ -268,11 +309,211 @@ function verifyWorkersDevNoindexHeaders(headersContent: string): boolean {
   return false;
 }
 
+async function validateDeclaredWebpAsset(
+  assetsRootDir: string,
+  kind: DeclaredImageAssetIssue["kind"],
+  slug: string,
+  src: string,
+): Promise<DeclaredImageAssetIssue | null> {
+  const cleanSrc = src.split(/[?#]/)[0] ?? src;
+  if (!cleanSrc.toLowerCase().endsWith(".webp")) {
+    return { kind, slug, src, reason: "NOT_WEBP" };
+  }
+  const relPath = cleanSrc.replace(/^\/+/, "");
+  const fullPath = join(assetsRootDir, relPath);
+  if (!existsSync(fullPath)) {
+    return { kind, slug, src, reason: "MISSING_FILE" };
+  }
+  const fileStat = await stat(fullPath);
+  if (fileStat.size <= MIN_REAL_WEBP_BYTES) {
+    return { kind, slug, src, reason: "TOO_SMALL", sizeBytes: fileStat.size };
+  }
+  return null;
+}
+
+function emptyCategoryCoverage(minRequired: number): CategoryCoverageMetric {
+  return {
+    activeTotal: 0,
+    activeCovered: 0,
+    ratio: 0,
+    minRequired,
+    passed: false,
+    missingSlugs: [],
+  };
+}
+
+function createSkippedRealImageGate(): RealImageGateResult {
+  return {
+    enforced: false,
+    passed: true,
+    smartTelescope: { ...emptyCategoryCoverage(SMART_TELESCOPE_MIN_COVERAGE), passed: true },
+    ota: { ...emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE), passed: true },
+    mount: { ...emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE), passed: true },
+    camera: { ...emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE), passed: true },
+    coreCombined: { ...emptyCategoryCoverage(CORE_COMBINED_MIN_COVERAGE), passed: true },
+    activeBrandsTotal: 0,
+    activeBrandsWithMarks: 0,
+    minActiveBrandsWithMarks: MIN_ACTIVE_BRANDS_WITH_MARKS,
+    brandMarksPassed: true,
+    assetIssues: [],
+    errors: [],
+  };
+}
+
+function buildCategoryMetric(
+  items: readonly CatalogItem[],
+  validImageSlugs: ReadonlySet<string>,
+  minRequired: number,
+): CategoryCoverageMetric {
+  const activeTotal = items.length;
+  const missingSlugs: string[] = [];
+  let activeCovered = 0;
+  for (const item of items) {
+    if (validImageSlugs.has(item.slug)) {
+      activeCovered += 1;
+    } else {
+      missingSlugs.push(item.slug);
+    }
+  }
+  const ratio = activeTotal === 0 ? 0 : activeCovered / activeTotal;
+  const passed = activeTotal > 0 && (minRequired >= 1 ? activeCovered === activeTotal : ratio >= minRequired);
+  return {
+    activeTotal,
+    activeCovered,
+    ratio,
+    minRequired,
+    passed,
+    missingSlugs,
+  };
+}
+
+function formatPct(ratio: number): string {
+  return `${(ratio * 100).toFixed(1)}%`;
+}
+
+export async function evaluateRealImageGate(options: {
+  readonly assetsRootDir: string;
+  readonly items: readonly CatalogItem[];
+  readonly brands: readonly Brand[];
+  readonly enforced?: boolean;
+}): Promise<RealImageGateResult> {
+  const enforced = options.enforced ?? true;
+  const assetIssues: DeclaredImageAssetIssue[] = [];
+  const validItemImageSlugs = new Set<string>();
+  const validBrandMarkSlugs = new Set<string>();
+
+  for (const item of options.items) {
+    if (item.image === undefined) {
+      continue;
+    }
+    const issue = await validateDeclaredWebpAsset(options.assetsRootDir, "item_image", item.slug, item.image.src);
+    if (issue !== null) {
+      assetIssues.push(issue);
+    } else {
+      validItemImageSlugs.add(item.slug);
+    }
+  }
+
+  for (const brand of options.brands) {
+    let brandHasValidMark = false;
+    if (brand.logo !== undefined) {
+      const issue = await validateDeclaredWebpAsset(options.assetsRootDir, "brand_logo", brand.slug, brand.logo.src);
+      if (issue !== null) {
+        assetIssues.push(issue);
+      } else {
+        brandHasValidMark = true;
+      }
+    }
+    if (brand.icon !== undefined) {
+      const issue = await validateDeclaredWebpAsset(options.assetsRootDir, "brand_icon", brand.slug, brand.icon.src);
+      if (issue !== null) {
+        assetIssues.push(issue);
+      } else {
+        brandHasValidMark = true;
+      }
+    }
+    if (brandHasValidMark) {
+      validBrandMarkSlugs.add(brand.slug);
+    }
+  }
+
+  const activeItems = options.items.filter((item) => item.lifecycleStatus === "active");
+  const activeSmart = activeItems.filter((item) => item.category === "smart_telescope");
+  const activeOta = activeItems.filter((item) => item.category === "ota");
+  const activeMount = activeItems.filter((item) => item.category === "mount");
+  const activeCamera = activeItems.filter((item) => item.category === "camera");
+  const activeCore = [...activeSmart, ...activeOta, ...activeMount, ...activeCamera];
+
+  const smartTelescope = buildCategoryMetric(activeSmart, validItemImageSlugs, SMART_TELESCOPE_MIN_COVERAGE);
+  const ota = buildCategoryMetric(activeOta, validItemImageSlugs, CORE_CATEGORY_MIN_COVERAGE);
+  const mount = buildCategoryMetric(activeMount, validItemImageSlugs, CORE_CATEGORY_MIN_COVERAGE);
+  const camera = buildCategoryMetric(activeCamera, validItemImageSlugs, CORE_CATEGORY_MIN_COVERAGE);
+  const coreCombined = buildCategoryMetric(activeCore, validItemImageSlugs, CORE_COMBINED_MIN_COVERAGE);
+
+  const activeBrands = options.brands.filter((brand) => brand.lifecycleStatus === "active");
+  const activeBrandsWithMarks = activeBrands.filter((brand) => validBrandMarkSlugs.has(brand.slug)).length;
+  const brandMarksPassed = activeBrandsWithMarks >= MIN_ACTIVE_BRANDS_WITH_MARKS;
+
+  const gateErrors: string[] = [];
+  if (!smartTelescope.passed) {
+    gateErrors.push(
+      `Real image gate: active smart_telescope coverage is ${formatPct(smartTelescope.ratio)} (${String(smartTelescope.activeCovered)}/${String(smartTelescope.activeTotal)}), required 100.0%`,
+    );
+  }
+  if (!ota.passed) {
+    gateErrors.push(
+      `Real image gate: active ota coverage is ${formatPct(ota.ratio)} (${String(ota.activeCovered)}/${String(ota.activeTotal)}), required >= 85.0%`,
+    );
+  }
+  if (!mount.passed) {
+    gateErrors.push(
+      `Real image gate: active mount coverage is ${formatPct(mount.ratio)} (${String(mount.activeCovered)}/${String(mount.activeTotal)}), required >= 85.0%`,
+    );
+  }
+  if (!camera.passed) {
+    gateErrors.push(
+      `Real image gate: active camera coverage is ${formatPct(camera.ratio)} (${String(camera.activeCovered)}/${String(camera.activeTotal)}), required >= 85.0%`,
+    );
+  }
+  if (!coreCombined.passed) {
+    gateErrors.push(
+      `Real image gate: combined active core equipment coverage is ${formatPct(coreCombined.ratio)} (${String(coreCombined.activeCovered)}/${String(coreCombined.activeTotal)}), required >= 88.0%`,
+    );
+  }
+  if (!brandMarksPassed) {
+    gateErrors.push(
+      `Real image gate: active brands with logo/icon marks is ${String(activeBrandsWithMarks)}/${String(activeBrands.length)}, required >= ${String(MIN_ACTIVE_BRANDS_WITH_MARKS)}`,
+    );
+  }
+  if (assetIssues.length > 0) {
+    gateErrors.push(
+      `Real image gate: ${String(assetIssues.length)} declared WebP asset(s) are missing, non-WebP, or <= ${String(MIN_REAL_WEBP_BYTES)} bytes`,
+    );
+  }
+
+  return {
+    enforced,
+    passed: enforced ? gateErrors.length === 0 : true,
+    smartTelescope,
+    ota,
+    mount,
+    camera,
+    coreCombined,
+    activeBrandsTotal: activeBrands.length,
+    activeBrandsWithMarks,
+    minActiveBrandsWithMarks: MIN_ACTIVE_BRANDS_WITH_MARKS,
+    brandMarksPassed,
+    assetIssues,
+    errors: gateErrors,
+  };
+}
+
 export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<VerifyOutputReport> {
   const outDir = resolve(options.outDir);
   const locales = options.locales ?? SUPPORTED_LOCALES;
   const maxFiles = options.maxFiles ?? MAX_CLOUDFLARE_WORKERS_FILES;
   const maxCatalogCoreBytes = options.maxCatalogCoreBytes ?? MAX_CATALOG_CORE_BYTES;
+  const enforceRealImageGate = options.enforceRealImageGate ?? true;
   const errors: string[] = [];
 
   if (!existsSync(outDir)) {
@@ -289,6 +530,7 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       hreflangIssues: [],
       legacySponsoredIssues: [],
       cleanTools: { passed: false, checkedFiles: [], missingFiles: [], violations: [] },
+      realImageGate: createSkippedRealImageGate(),
       errors: [`Static output directory does not exist: ${outDir}`],
     };
   }
@@ -296,6 +538,7 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
   let siteOrigin = options.siteOrigin ?? "https://astrogearwiki.com";
   let catalogCoreBytes: number | null = null;
   let bankruptLegacySlugs = new Set<string>(options.bankruptLegacySlugs ?? []);
+  let coreBundle: Partial<CatalogCoreBundle> | null = null;
 
   if (options.catalogCorePath !== undefined && existsSync(options.catalogCorePath)) {
     const coreStat = await stat(options.catalogCorePath);
@@ -306,7 +549,7 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       );
     }
 
-    const coreBundle = JSON.parse(await readFile(options.catalogCorePath, "utf8")) as Partial<CatalogCoreBundle>;
+    coreBundle = JSON.parse(await readFile(options.catalogCorePath, "utf8")) as Partial<CatalogCoreBundle>;
     if (options.siteOrigin === undefined && coreBundle.site?.siteOrigin !== undefined) {
       siteOrigin = coreBundle.site.siteOrigin;
     }
@@ -317,6 +560,36 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
     }
   } else if (options.catalogCorePath !== undefined) {
     errors.push(`catalog-core.json not found at ${options.catalogCorePath}`);
+  }
+
+  let realImageGate: RealImageGateResult;
+  if (!enforceRealImageGate) {
+    realImageGate = createSkippedRealImageGate();
+  } else if (coreBundle?.items === undefined || coreBundle.brands === undefined) {
+    realImageGate = {
+      enforced: true,
+      passed: false,
+      smartTelescope: emptyCategoryCoverage(SMART_TELESCOPE_MIN_COVERAGE),
+      ota: emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE),
+      mount: emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE),
+      camera: emptyCategoryCoverage(CORE_CATEGORY_MIN_COVERAGE),
+      coreCombined: emptyCategoryCoverage(CORE_COMBINED_MIN_COVERAGE),
+      activeBrandsTotal: 0,
+      activeBrandsWithMarks: 0,
+      minActiveBrandsWithMarks: MIN_ACTIVE_BRANDS_WITH_MARKS,
+      brandMarksPassed: false,
+      assetIssues: [],
+      errors: [
+        "Real image gate requires catalog-core.json with items and brands arrays to verify product image and brand mark coverage",
+      ],
+    };
+  } else {
+    realImageGate = await evaluateRealImageGate({
+      assetsRootDir: outDir,
+      items: coreBundle.items,
+      brands: coreBundle.brands,
+      enforced: true,
+    });
   }
 
   const allFiles = await collectAllFiles(outDir);
@@ -465,6 +738,9 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       `Clean tools gate failed (missing=${String(cleanTools.missingFiles.length)}, violations=${String(cleanTools.violations.length)})`,
     );
   }
+  if (realImageGate.enforced && !realImageGate.passed) {
+    errors.push(...realImageGate.errors);
+  }
 
   return {
     passed: errors.length === 0,
@@ -482,6 +758,7 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
     hreflangIssues,
     legacySponsoredIssues,
     cleanTools,
+    realImageGate,
     errors,
   };
 }

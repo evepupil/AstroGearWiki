@@ -103,7 +103,11 @@ describe("verify-output & deploy helpers", () => {
 
   it("passes full release gate on a clean, symmetrical 6-language static output", async () => {
     const { outDir, corePath } = await buildValidSyntheticSite();
-    const report = await verifyStaticOutput({ outDir, catalogCorePath: corePath });
+    const report = await verifyStaticOutput({
+      outDir,
+      catalogCorePath: corePath,
+      enforceRealImageGate: false,
+    });
     expect(report.passed).toBe(true);
     expect(report.brokenLinks).toHaveLength(0);
     expect(report.hreflangIssues).toHaveLength(0);
@@ -148,6 +152,7 @@ describe("verify-output & deploy helpers", () => {
       outDir,
       catalogCorePath: corePath,
       maxFiles: 10, // force file count ceiling failure too
+      enforceRealImageGate: false,
     });
 
     expect(report.passed).toBe(false);
@@ -201,5 +206,194 @@ describe("verify-output & deploy helpers", () => {
     expect(drySubmit.acceptedUrlCount).toBe(1);
     expect(drySubmit.rejectedUrlCount).toBe(1);
     expect(drySubmit.httpStatuses).toEqual([]);
+  });
+
+  describe("real image coverage hard gate", () => {
+    async function writeDummyWebp(filePath: string, sizeBytes = 1024): Promise<void> {
+      await mkdir(dirname(filePath), { recursive: true });
+      await writeFile(filePath, Buffer.alloc(sizeBytes, 0x57));
+    }
+
+    async function setupRealImageSite(counts: {
+      smartTotal: number;
+      smartCovered: number;
+      otaTotal: number;
+      otaCovered: number;
+      mountTotal: number;
+      mountCovered: number;
+      cameraTotal: number;
+      cameraCovered: number;
+      activeBrands: number;
+      brandsWithMarks: number;
+      undersizedAsset?: boolean;
+      missingAsset?: boolean;
+    }): Promise<{ readonly outDir: string; readonly corePath: string }> {
+      const { outDir, corePath } = await buildValidSyntheticSite();
+
+      const brands = [];
+      for (let i = 0; i < counts.activeBrands; i += 1) {
+        const slug = `brand-${String(i + 1)}`;
+        const hasMark = i < counts.brandsWithMarks;
+        const logoSrc = `/brand-marks/${slug}-logo.webp`;
+        if (hasMark) {
+          await writeDummyWebp(join(outDir, logoSrc.slice(1)), 900);
+        }
+        brands.push({
+          id: slug,
+          slug,
+          name: `Brand ${String(i + 1)}`,
+          countryCode: "US",
+          crawlTrack: "pdf_curated",
+          lifecycleStatus: "active",
+          ...(hasMark ? { logo: { src: logoSrc, width: 240, height: 60, tone: "dark" as const } } : {}),
+        });
+      }
+
+      const items = [];
+      const addCategory = async (category: string, total: number, covered: number): Promise<void> => {
+        for (let i = 0; i < total; i += 1) {
+          const slug = `${category.replace(/_/g, "-")}-${String(i + 1)}`;
+          const hasImage = i < covered;
+          const imgSrc = `/catalog-images/${slug}-abcdef1234.webp`;
+          if (hasImage) {
+            const isTargetForDefect = category === "smart_telescope" && i === 0;
+            if (isTargetForDefect && counts.missingAsset === true) {
+              // intentionally skip writing file
+            } else {
+              await writeDummyWebp(
+                join(outDir, imgSrc.slice(1)),
+                isTargetForDefect && counts.undersizedAsset === true ? 200 : 1200,
+              );
+            }
+          }
+          items.push({
+            id: slug,
+            slug,
+            brandId: "brand-1",
+            category,
+            name: slug,
+            lifecycleStatus: "active",
+            ...(hasImage
+              ? { image: { src: imgSrc, width: 800, height: 800, opaque: true, background: "#ffffff" } }
+              : {}),
+          });
+        }
+      };
+
+      await addCategory("smart_telescope", counts.smartTotal, counts.smartCovered);
+      await addCategory("ota", counts.otaTotal, counts.otaCovered);
+      await addCategory("mount", counts.mountTotal, counts.mountCovered);
+      await addCategory("camera", counts.cameraTotal, counts.cameraCovered);
+      items.push({
+        id: "orion-ed80",
+        slug: "orion-ed80",
+        brandId: "brand-1",
+        category: "ota",
+        name: "Orion ED80",
+        lifecycleStatus: "bankrupt_legacy",
+      });
+
+      await writeFile(
+        corePath,
+        JSON.stringify({
+          site: { siteOrigin: ORIGIN },
+          brands,
+          items,
+        }),
+        "utf8",
+      );
+
+      return { outDir, corePath };
+    }
+
+    it("passes by default when smart=100%, ota/mount/camera>=85%, core>=88%, brands>=15, and all WebPs >500B", async () => {
+      const { outDir, corePath } = await setupRealImageSite({
+        smartTotal: 4,
+        smartCovered: 4,
+        otaTotal: 10,
+        otaCovered: 9,
+        mountTotal: 10,
+        mountCovered: 9,
+        cameraTotal: 10,
+        cameraCovered: 9,
+        activeBrands: 18,
+        brandsWithMarks: 15,
+      });
+
+      const report = await verifyStaticOutput({ outDir, catalogCorePath: corePath });
+      expect(report.passed).toBe(true);
+      expect(report.realImageGate.enforced).toBe(true);
+      expect(report.realImageGate.passed).toBe(true);
+      expect(report.realImageGate.smartTelescope.ratio).toBe(1);
+      expect(report.realImageGate.coreCombined.ratio).toBeGreaterThanOrEqual(0.88);
+      expect(report.realImageGate.activeBrandsWithMarks).toBe(15);
+      expect(report.realImageGate.assetIssues).toHaveLength(0);
+    });
+
+    it("fails when active smart_telescope coverage is below 100%", async () => {
+      const { outDir, corePath } = await setupRealImageSite({
+        smartTotal: 5,
+        smartCovered: 4,
+        otaTotal: 10,
+        otaCovered: 10,
+        mountTotal: 10,
+        mountCovered: 10,
+        cameraTotal: 10,
+        cameraCovered: 10,
+        activeBrands: 16,
+        brandsWithMarks: 16,
+      });
+
+      const report = await verifyStaticOutput({ outDir, catalogCorePath: corePath });
+      expect(report.passed).toBe(false);
+      expect(report.realImageGate.smartTelescope.passed).toBe(false);
+      expect(report.errors.some((e) => e.includes("smart_telescope"))).toBe(true);
+    });
+
+    it("fails when each core category >=85% individually but combined core coverage <88%", async () => {
+      // smart: 1/1 (100%), ota: 6/7 (85.7%), mount: 6/7 (85.7%), camera: 6/7 (85.7%) -> combined 19/22 = 86.4% < 88%
+      const { outDir, corePath } = await setupRealImageSite({
+        smartTotal: 1,
+        smartCovered: 1,
+        otaTotal: 7,
+        otaCovered: 6,
+        mountTotal: 7,
+        mountCovered: 6,
+        cameraTotal: 7,
+        cameraCovered: 6,
+        activeBrands: 16,
+        brandsWithMarks: 15,
+      });
+
+      const report = await verifyStaticOutput({ outDir, catalogCorePath: corePath });
+      expect(report.passed).toBe(false);
+      expect(report.realImageGate.ota.passed).toBe(true);
+      expect(report.realImageGate.mount.passed).toBe(true);
+      expect(report.realImageGate.camera.passed).toBe(true);
+      expect(report.realImageGate.coreCombined.passed).toBe(false);
+      expect(report.errors.some((e) => e.includes("combined active core"))).toBe(true);
+    });
+
+    it("fails when a declared WebP is missing or <= 500 bytes, or fewer than 15 active brands have marks", async () => {
+      const { outDir, corePath } = await setupRealImageSite({
+        smartTotal: 2,
+        smartCovered: 2,
+        otaTotal: 10,
+        otaCovered: 9,
+        mountTotal: 10,
+        mountCovered: 9,
+        cameraTotal: 10,
+        cameraCovered: 9,
+        activeBrands: 18,
+        brandsWithMarks: 14,
+        undersizedAsset: true,
+      });
+
+      const report = await verifyStaticOutput({ outDir, catalogCorePath: corePath });
+      expect(report.passed).toBe(false);
+      expect(report.realImageGate.brandMarksPassed).toBe(false);
+      expect(report.realImageGate.assetIssues.some((issue) => issue.reason === "TOO_SMALL")).toBe(true);
+      expect(report.realImageGate.smartTelescope.passed).toBe(false);
+    });
   });
 });
