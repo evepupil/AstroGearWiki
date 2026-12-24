@@ -72,7 +72,6 @@ export interface RigBuilderLabels {
   readonly errorRecoveredFallback: string;
   readonly errorExportFailed: string;
   readonly dismiss: string;
-  readonly cleanBadge: string;
   readonly pageTitle: string;
   readonly payloadMeter: PayloadMeterLabels;
   readonly opticalTrain: OpticalTrainLabels;
@@ -638,7 +637,6 @@ export function buildRigBuilderLabels(locale: Locale, translator: SiteTranslator
     errorRecoveredFallback: t("common.errorRecoveredFallback"),
     errorExportFailed: t("common.errorExportFailed"),
     dismiss: t("common.close"),
-    cleanBadge: t("rig.cleanBadge"),
     pageTitle: t("rig.pageTitle"),
     payloadMeter: {
       heading: t("rig.payloadHeading"),

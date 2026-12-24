@@ -1,11 +1,13 @@
 import type { DeepSkyTarget, OpticalMathResult, SmartCompareResult } from "@astrogear/astro-core";
 import {
+  computeAntiCollisionFrameLabels,
   computeGridStepDeg,
   computeViewportSpanDeg,
   formatAngularTick,
   formatFovCompact,
   getTargetImageAngularDeg,
   type FovOverlayFrame,
+  type FrameLabelLayoutInput,
 } from "./FovSkyViewport";
 
 export interface FovPngExportPayload {
@@ -168,17 +170,24 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
   const { spanWidthDeg, spanHeightDeg } = computeViewportSpanDeg(payload.target, payload.frames, 1);
   const pxPerDeg = Math.min(vpH / spanHeightDeg, vpW / spanWidthDeg);
 
-  // Draw Static Target Image if enabled
+  // Draw Static Target Image if enabled (preserving native aspect ratio without stretching)
   if (payload.showSkyBackground) {
     const img = await loadImage(`/images/targets/${payload.target.id}.webp`);
     if (img !== null) {
       const targetImgDeg = getTargetImageAngularDeg(payload.target);
       const imgSizePx = targetImgDeg * pxPerDeg;
+      const natW = img.naturalWidth || 1;
+      const natH = img.naturalHeight || 1;
+      const fitScale = Math.min(imgSizePx / natW, imgSizePx / natH);
+      const drawW = natW * fitScale;
+      const drawH = natH * fitScale;
       ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       if (palette.skyImageFilter !== "none") {
         ctx.filter = palette.skyImageFilter;
       }
-      ctx.drawImage(img, vpCx - imgSizePx / 2, vpCy - imgSizePx / 2, imgSizePx, imgSizePx);
+      ctx.drawImage(img, vpCx - drawW / 2, vpCy - drawH / 2, drawW, drawH);
       ctx.restore();
     }
   }
@@ -232,11 +241,12 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
   }
 
   // Draw Rotated FOV Overlay Frames
+  const visibleFrames = payload.frames.slice(0, 4);
   ctx.save();
   ctx.translate(vpCx, vpCy);
   ctx.rotate((payload.rotationDeg * Math.PI) / 180);
 
-  for (const frame of payload.frames.slice(0, 4)) {
+  for (const frame of visibleFrames) {
     const chColor = palette.channels[frame.channelIndex] ?? palette.channels[0];
     const nativeW = Math.max(8, frame.widthDeg * pxPerDeg);
     const nativeH = Math.max(8, frame.heightDeg * pxPerDeg);
@@ -269,19 +279,69 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
     ctx.lineWidth = hasMosaic ? 2 : 2.75;
     ctx.setLineDash([]);
     ctx.strokeRect(-nativeW / 2, -nativeH / 2, nativeW, nativeH);
+    ctx.restore();
+  }
+  ctx.restore();
 
-    // Label tag on top-left corner
+  // Draw Upright Anti-Collision Corner Frame Labels matching SVG Viewport
+  ctx.save();
+  ctx.font = `600 13px ${palette.fontMono}`;
+  const labelLayoutInputs: FrameLabelLayoutInput[] = visibleFrames.map((frame) => {
+    const hasMosaic =
+      Boolean(frame.showMosaic) && frame.mosaicWidthDeg !== undefined && frame.mosaicHeightDeg !== undefined;
     const activeW = hasMosaic ? (frame.mosaicWidthDeg ?? frame.widthDeg) : frame.widthDeg;
     const activeH = hasMosaic ? (frame.mosaicHeightDeg ?? frame.heightDeg) : frame.heightDeg;
-    const labelText = `${frame.shortLabel} · ${hasMosaic ? "2×2 · " : ""}${formatFovCompact(activeW, activeH)}`;
-    ctx.font = `600 13px ${palette.fontMono}`;
-    const tagW = Math.min(420, ctx.measureText(labelText).width + 26);
-    const tagX = (hasMosaic ? -mosaicW / 2 : -nativeW / 2) + 8;
-    const tagY = (hasMosaic ? -mosaicH / 2 : -nativeH / 2) + 8;
+    const tagText = `${frame.shortLabel} · ${hasMosaic ? "2×2 · " : ""}${formatFovCompact(activeW, activeH)}`;
+    const tagWidth = Math.min(420, Math.max(140, Math.ceil(ctx.measureText(tagText).width + 32)));
+    return {
+      id: frame.id,
+      channelIndex: frame.channelIndex,
+      tagText,
+      outerWidthPx: Math.max(10, activeW * pxPerDeg),
+      outerHeightPx: Math.max(10, activeH * pxPerDeg),
+      tagWidth,
+      tagHeight: 26,
+    };
+  });
+
+  const placedLabels = computeAntiCollisionFrameLabels({
+    items: labelLayoutInputs,
+    centerX: vpW / 2,
+    centerY: vpH / 2,
+    rotationDeg: payload.rotationDeg,
+    canvasWidth: vpW,
+    canvasHeight: vpH,
+    margin: { top: 28, bottom: 54, left: 16, right: 16 },
+    stepY: 30,
+  });
+
+  for (const lbl of placedLabels) {
+    const chColor = palette.channels[lbl.channelIndex] ?? palette.channels[0];
+    const absX = vpX + lbl.x;
+    const absY = vpY + lbl.y;
+
+    if (lbl.needsLeader) {
+      ctx.save();
+      ctx.strokeStyle = chColor;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(vpX + lbl.anchorX, vpY + lbl.anchorY);
+      ctx.lineTo(vpX + lbl.leaderEndX, vpY + lbl.leaderEndY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = chColor;
+      ctx.beginPath();
+      ctx.arc(vpX + lbl.anchorX, vpY + lbl.anchorY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
     ctx.fillStyle = palette.skyCanvas;
-    ctx.globalAlpha = 0.88;
-    drawRoundedRect(ctx, tagX, tagY, tagW, 24, 5);
+    ctx.globalAlpha = 0.92;
+    drawRoundedRect(ctx, absX, absY, lbl.width, lbl.height, 6);
     ctx.fill();
     ctx.globalAlpha = 1;
     ctx.lineWidth = 1.25;
@@ -289,8 +349,12 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
     ctx.stroke();
 
     ctx.fillStyle = chColor;
-    ctx.fillText(truncateText(ctx, labelText, tagW - 18), tagX + 10, tagY + 16);
-    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(absX + 12, absY + lbl.height / 2, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = chColor;
+    ctx.fillText(truncateText(ctx, lbl.tagText, lbl.width - 28), absX + 22, absY + 17.5);
   }
   ctx.restore();
 
@@ -434,7 +498,7 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
   ctx.font = `600 13px ${palette.fontMono}`;
   ctx.fillText("astrogearwiki.com/fov-simulator", 40, height - 22);
 
-  const rightStamp = `Ad-free Optical Reference · ${dateStamp}`;
+  const rightStamp = `Optical Reference · ${dateStamp}`;
   ctx.fillText(rightStamp, width - 40 - ctx.measureText(rightStamp).width, height - 22);
 
   const blob = await new Promise<Blob | null>((resolve) => {

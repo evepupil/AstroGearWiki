@@ -63,6 +63,22 @@ export const TARGET_IMAGE_FILL_FRACTION: Readonly<Record<string, number>> = {
   m51: 0.56,
 };
 
+/**
+ * Native width/height aspect ratios of the public-domain / CC real deep-sky target
+ * photographs so the elliptical radial feather mask hugs all 4 borders seamlessly
+ * while `preserveAspectRatio="xMidYMid meet"` guarantees zero stretching.
+ */
+export const TARGET_IMAGE_ASPECT_RATIO: Readonly<Record<string, number>> = {
+  m31: 1920 / 1261,
+  m42: 1920 / 1920,
+  m45: 1920 / 1384,
+  ngc7000: 1920 / 1316,
+  ngc2244: 1920 / 1634,
+  "full-moon": 1920 / 1825,
+  ic1805: 1920 / 1447,
+  m51: 1920 / 1332,
+};
+
 export const FOV_CHANNEL_CSS_VARS: readonly [string, string, string, string] = [
   "var(--fov-ch-1)",
   "var(--fov-ch-2)",
@@ -128,21 +144,274 @@ export function getTargetImageAngularDeg(target: DeepSkyTarget): number {
   return majorDeg / fillFraction;
 }
 
+export interface PositionedFrameLabel {
+  readonly frameId: string;
+  readonly channelIndex: FovChannelIndex;
+  readonly tagText: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly anchorX: number;
+  readonly anchorY: number;
+  readonly leaderEndX: number;
+  readonly leaderEndY: number;
+  readonly needsLeader: boolean;
+}
+
+export interface FrameLabelLayoutInput {
+  readonly id: string;
+  readonly channelIndex: FovChannelIndex;
+  readonly tagText: string;
+  readonly outerWidthPx: number;
+  readonly outerHeightPx: number;
+  readonly tagWidth: number;
+  readonly tagHeight: number;
+}
+
+type CornerSlot = "tl" | "tr" | "bl" | "br";
+
+const CORNER_PREFERENCE_BY_RANK: readonly (readonly CornerSlot[])[] = [
+  ["tl", "tr", "bl", "br"],
+  ["tr", "tl", "br", "bl"],
+  ["bl", "br", "tl", "tr"],
+  ["br", "bl", "tr", "tl"],
+];
+
+interface RectBox {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+function rectsOverlap(a: RectBox, b: RectBox, pad: number): boolean {
+  return (
+    a.x < b.x + b.width + pad && a.x + a.width + pad > b.x && a.y < b.y + b.height + pad && a.y + a.height + pad > b.y
+  );
+}
+
+function clampNum(value: number, min: number, max: number): number {
+  if (max < min) {
+    return min;
+  }
+  return Math.max(min, Math.min(max, value));
+}
+
+export function estimateMonospaceTagWidth(text: string, charPx = 6.7, paddingPx = 28, maxWidth = 340): number {
+  let textWidth = 0;
+  for (const ch of text) {
+    textWidth += ch.charCodeAt(0) > 0x2e7f ? charPx * 1.75 : charPx;
+  }
+  return Math.min(maxWidth, Math.max(118, Math.ceil(textWidth + paddingPx)));
+}
+
+/**
+ * Deterministic 4-corner docking + vertical stagger collision solver for up to 4
+ * concentric FOV overlay frames. Works in upright viewport coordinates so labels
+ * stay readable at any framing rotation and never overlap each other or HUD elements.
+ */
+export function computeAntiCollisionFrameLabels(params: {
+  readonly items: readonly FrameLabelLayoutInput[];
+  readonly centerX: number;
+  readonly centerY: number;
+  readonly rotationDeg: number;
+  readonly canvasWidth: number;
+  readonly canvasHeight: number;
+  readonly handleExclusion?: { readonly x: number; readonly y: number; readonly radius: number } | undefined;
+  readonly margin?:
+    { readonly top: number; readonly bottom: number; readonly left: number; readonly right: number } | undefined;
+  readonly stepY?: number | undefined;
+}): readonly PositionedFrameLabel[] {
+  const margin = params.margin ?? { top: 24, bottom: 48, left: 12, right: 12 };
+  const stepY = params.stepY ?? 26;
+  const pad = 5;
+  const rad = (params.rotationDeg * Math.PI) / 180;
+  const cos = Math.cos(rad);
+  const sin = Math.sin(rad);
+
+  const rotatePt = (dx: number, dy: number): { readonly x: number; readonly y: number } => ({
+    x: params.centerX + dx * cos - dy * sin,
+    y: params.centerY + dx * sin + dy * cos,
+  });
+
+  // Sort by outer frame area descending so outermost frames claim outer corners first.
+  const ranked = params.items
+    .map((item, originalIndex) => ({
+      item,
+      originalIndex,
+      area: item.outerWidthPx * item.outerHeightPx,
+    }))
+    .sort((a, b) => {
+      if (Math.abs(b.area - a.area) > 1) {
+        return b.area - a.area;
+      }
+      return a.originalIndex - b.originalIndex;
+    });
+
+  const placedBoxes: RectBox[] = [];
+  if (params.handleExclusion !== undefined) {
+    const r = params.handleExclusion.radius;
+    placedBoxes.push({
+      x: params.handleExclusion.x - r,
+      y: params.handleExclusion.y - r,
+      width: r * 2,
+      height: r * 2,
+    });
+  }
+
+  const staggerMultipliers = [0, 1, 2, 3, -1, -2, -3, 4, -4, 5, -5, 6, -6];
+  const resultsByIndex = new Array<PositionedFrameLabel>(params.items.length);
+
+  ranked.forEach((entry, rankIdx) => {
+    const { item, originalIndex } = entry;
+    const halfW = item.outerWidthPx / 2;
+    const halfH = item.outerHeightPx / 2;
+
+    const rawCorners = [
+      rotatePt(-halfW, -halfH),
+      rotatePt(halfW, -halfH),
+      rotatePt(-halfW, halfH),
+      rotatePt(halfW, halfH),
+    ];
+
+    // Map rotated corners to visual viewport quadrants (TL, TR, BL, BR).
+    const sortedByY = [...rawCorners].sort((a, b) => a.y - b.y);
+    const topPair = sortedByY.slice(0, 2).sort((a, b) => a.x - b.x);
+    const botPair = sortedByY.slice(2, 4).sort((a, b) => a.x - b.x);
+    const corners: Record<CornerSlot, { readonly x: number; readonly y: number }> = {
+      tl: topPair[0]!,
+      tr: topPair[1]!,
+      bl: botPair[0]!,
+      br: botPair[1]!,
+    };
+
+    const preferredCorners = CORNER_PREFERENCE_BY_RANK[rankIdx % CORNER_PREFERENCE_BY_RANK.length]!;
+    const minX = margin.left;
+    const maxX = Math.max(minX, params.canvasWidth - margin.right - item.tagWidth);
+    const minY = margin.top;
+    const maxY = Math.max(minY, params.canvasHeight - margin.bottom - item.tagHeight);
+
+    let chosenBox: RectBox | null = null;
+    let chosenCorner: { readonly x: number; readonly y: number } = corners[preferredCorners[0]!];
+
+    const buildXCandidates = (slot: CornerSlot, cornerX: number): readonly number[] => {
+      const isLeft = slot === "tl" || slot === "bl";
+      const primaryX = clampNum(isLeft ? cornerX : cornerX - item.tagWidth, minX, maxX);
+      const list = [primaryX];
+      if (params.handleExclusion !== undefined) {
+        const hx = params.handleExclusion.x;
+        const hr = params.handleExclusion.radius + pad + 2;
+        const nudged = isLeft ? clampNum(hx - hr - item.tagWidth, minX, maxX) : clampNum(hx + hr, minX, maxX);
+        if (Math.abs(nudged - primaryX) > 2 && Math.abs(nudged - primaryX) < 96) {
+          list.push(nudged);
+        }
+      }
+      return list;
+    };
+
+    // Pass 1: try direct zero-offset docking across preferred corners (with optional slight handle-clearing X nudge).
+    pass1: for (const slot of preferredCorners) {
+      const corner = corners[slot];
+      const isTop = slot === "tl" || slot === "tr";
+      const candY = clampNum(isTop ? corner.y - item.tagHeight - 6 : corner.y + 6, minY, maxY);
+      for (const candX of buildXCandidates(slot, corner.x)) {
+        const cand: RectBox = { x: candX, y: candY, width: item.tagWidth, height: item.tagHeight };
+        if (!placedBoxes.some((existing) => rectsOverlap(cand, existing, pad))) {
+          chosenBox = cand;
+          chosenCorner = corner;
+          break pass1;
+        }
+      }
+    }
+
+    // Pass 2: vertical stagger along outward direction if all direct corners collided.
+    if (chosenBox === null) {
+      pass2: for (const slot of preferredCorners) {
+        const corner = corners[slot];
+        const isTop = slot === "tl" || slot === "tr";
+        const baseY = isTop ? corner.y - item.tagHeight - 6 : corner.y + 6;
+        const outDirY = isTop ? -1 : 1;
+        const xCandidates = buildXCandidates(slot, corner.x);
+
+        for (const mult of staggerMultipliers) {
+          if (mult === 0) {
+            continue;
+          }
+          const candY = clampNum(baseY + mult * outDirY * stepY, minY, maxY);
+          for (const candX of xCandidates) {
+            const cand: RectBox = { x: candX, y: candY, width: item.tagWidth, height: item.tagHeight };
+            if (!placedBoxes.some((existing) => rectsOverlap(cand, existing, pad))) {
+              chosenBox = cand;
+              chosenCorner = corner;
+              break pass2;
+            }
+          }
+        }
+      }
+    }
+
+    // Guaranteed fallback scan if every preferred slot was saturated.
+    if (chosenBox === null) {
+      const fallbackCorner = corners[preferredCorners[0]!];
+      const isLeft = preferredCorners[0] === "tl" || preferredCorners[0] === "bl";
+      const baseX = clampNum(isLeft ? fallbackCorner.x : fallbackCorner.x - item.tagWidth, minX, maxX);
+      let fallbackY = minY;
+      for (let y = minY; y <= maxY; y += stepY) {
+        const cand: RectBox = { x: baseX, y, width: item.tagWidth, height: item.tagHeight };
+        if (!placedBoxes.some((existing) => rectsOverlap(cand, existing, pad))) {
+          fallbackY = y;
+          break;
+        }
+      }
+      chosenBox = { x: baseX, y: fallbackY, width: item.tagWidth, height: item.tagHeight };
+      chosenCorner = fallbackCorner;
+    }
+
+    placedBoxes.push(chosenBox);
+
+    const anchorX = clampNum(chosenCorner.x, 4, params.canvasWidth - 4);
+    const anchorY = clampNum(chosenCorner.y, 4, params.canvasHeight - 4);
+    const edgeGapX = Math.max(0, chosenBox.x - anchorX, anchorX - (chosenBox.x + chosenBox.width));
+    const edgeGapY = Math.max(0, chosenBox.y - anchorY, anchorY - (chosenBox.y + chosenBox.height));
+    const edgeDist = Math.hypot(edgeGapX, edgeGapY);
+    const leaderEndX = clampNum(anchorX, chosenBox.x + 6, chosenBox.x + chosenBox.width - 6);
+    const leaderEndY = clampNum(anchorY, chosenBox.y, chosenBox.y + chosenBox.height);
+
+    resultsByIndex[originalIndex] = {
+      frameId: item.id,
+      channelIndex: item.channelIndex,
+      tagText: item.tagText,
+      x: Math.round(chosenBox.x * 10) / 10,
+      y: Math.round(chosenBox.y * 10) / 10,
+      width: item.tagWidth,
+      height: item.tagHeight,
+      anchorX: Math.round(anchorX * 10) / 10,
+      anchorY: Math.round(anchorY * 10) / 10,
+      leaderEndX: Math.round(leaderEndX * 10) / 10,
+      leaderEndY: Math.round(leaderEndY * 10) / 10,
+      needsLeader: edgeDist > 12,
+    };
+  });
+
+  return resultsByIndex;
+}
+
 export function computeViewportSpanDeg(
   target: DeepSkyTarget,
   frames: readonly FovOverlayFrame[],
   zoomMultiplier = 1,
 ): { readonly spanWidthDeg: number; readonly spanHeightDeg: number } {
   const targetMaxDeg = Math.max(target.angularWidthDeg, target.angularHeightDeg, 0.1);
-  let maxNeededHeightDeg = targetMaxDeg * 1.45;
-  let maxNeededWidthDeg = targetMaxDeg * 1.45 * VIEWPORT_ASPECT;
+  let maxNeededHeightDeg = targetMaxDeg * 1.5;
+  let maxNeededWidthDeg = targetMaxDeg * 1.5 * VIEWPORT_ASPECT;
 
   for (const frame of frames) {
     const activeW = frame.showMosaic && frame.mosaicWidthDeg !== undefined ? frame.mosaicWidthDeg : frame.widthDeg;
     const activeH = frame.showMosaic && frame.mosaicHeightDeg !== undefined ? frame.mosaicHeightDeg : frame.heightDeg;
     const diag = Math.hypot(activeW, activeH);
-    maxNeededHeightDeg = Math.max(maxNeededHeightDeg, diag * 1.18, activeH * 1.38);
-    maxNeededWidthDeg = Math.max(maxNeededWidthDeg, diag * 1.18, activeW * 1.32);
+    maxNeededHeightDeg = Math.max(maxNeededHeightDeg, diag * 1.22, activeH * 1.52);
+    maxNeededWidthDeg = Math.max(maxNeededWidthDeg, diag * 1.22, activeW * 1.38);
   }
 
   const baseHeightDeg = Math.max(maxNeededHeightDeg, maxNeededWidthDeg / VIEWPORT_ASPECT, 0.12);
@@ -231,6 +500,9 @@ export function FovSkyViewport({
 
   const targetImgDeg = getTargetImageAngularDeg(target);
   const targetImgSizePx = targetImgDeg * pxPerDeg;
+  const targetAspect = TARGET_IMAGE_ASPECT_RATIO[target.id] ?? 1;
+  const targetImgW = targetAspect >= 1 ? targetImgSizePx : targetImgSizePx * targetAspect;
+  const targetImgH = targetAspect >= 1 ? targetImgSizePx / targetAspect : targetImgSizePx;
 
   const visibleFrames = frames.slice(0, 4);
 
@@ -322,12 +594,54 @@ export function FovSkyViewport({
   const targetEllipseRx = (target.angularWidthDeg * pxPerDeg) / 2;
   const targetEllipseRy = (target.angularHeightDeg * pxPerDeg) / 2;
 
+  const positionedLabels = React.useMemo(() => {
+    const rotRad = (rotationDeg * Math.PI) / 180;
+    const handleExclusion =
+      onRotationChange && visibleFrames.length > 0
+        ? {
+            x: CENTER_X + Math.sin(rotRad) * handleRadiusPx,
+            y: CENTER_Y - Math.cos(rotRad) * handleRadiusPx,
+            radius: 17,
+          }
+        : undefined;
+
+    const layoutItems: FrameLabelLayoutInput[] = visibleFrames.map((frame) => {
+      const hasMosaic =
+        Boolean(frame.showMosaic) && frame.mosaicWidthDeg !== undefined && frame.mosaicHeightDeg !== undefined;
+      const activeW = hasMosaic ? (frame.mosaicWidthDeg ?? frame.widthDeg) : frame.widthDeg;
+      const activeH = hasMosaic ? (frame.mosaicHeightDeg ?? frame.heightDeg) : frame.heightDeg;
+      const tagPrefix = hasMosaic ? `${labels.mosaicShort} · ` : "";
+      const tagText = `${frame.shortLabel} · ${tagPrefix}${formatFovCompact(activeW, activeH)}`;
+      return {
+        id: frame.id,
+        channelIndex: frame.channelIndex,
+        tagText,
+        outerWidthPx: Math.max(8, activeW * pxPerDeg),
+        outerHeightPx: Math.max(8, activeH * pxPerDeg),
+        tagWidth: estimateMonospaceTagWidth(tagText, 6.7, 28, 340),
+        tagHeight: 22,
+      };
+    });
+
+    return computeAntiCollisionFrameLabels({
+      items: layoutItems,
+      centerX: CENTER_X,
+      centerY: CENTER_Y,
+      rotationDeg,
+      canvasWidth: SVG_WIDTH,
+      canvasHeight: SVG_HEIGHT,
+      handleExclusion,
+      margin: { top: 24, bottom: 48, left: 14, right: 14 },
+      stepY: 26,
+    });
+  }, [visibleFrames, pxPerDeg, rotationDeg, handleRadiusPx, onRotationChange, labels.mosaicShort]);
+
   return (
-    <div className={cn("flex flex-col overflow-hidden rounded-lg border border-border bg-card", className)}>
+    <div className={cn("flex flex-col overflow-hidden rounded-xl border border-border bg-card", className)}>
       {/* Top Viewport HUD Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3.5 py-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span className="inline-flex items-center rounded-full bg-brand/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-brand">
+          <span className="inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-semibold text-foreground">
             {target.catalogCode}
           </span>
           <span className="truncate text-sm font-semibold text-foreground">{targetName}</span>
@@ -384,16 +698,17 @@ export function FovSkyViewport({
           <defs>
             <radialGradient id={`${maskId}-feather`} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="white" stopOpacity="1" />
-              <stop offset="76%" stopColor="white" stopOpacity="0.98" />
-              <stop offset="93%" stopColor="white" stopOpacity="0.45" />
+              <stop offset="72%" stopColor="white" stopOpacity="1" />
+              <stop offset="88%" stopColor="white" stopOpacity="0.62" />
+              <stop offset="96%" stopColor="white" stopOpacity="0.18" />
               <stop offset="100%" stopColor="white" stopOpacity="0" />
             </radialGradient>
             <mask id={`${maskId}-mask`}>
               <rect
-                x={CENTER_X - targetImgSizePx / 2}
-                y={CENTER_Y - targetImgSizePx / 2}
-                width={targetImgSizePx}
-                height={targetImgSizePx}
+                x={CENTER_X - targetImgW / 2}
+                y={CENTER_Y - targetImgH / 2}
+                width={targetImgW}
+                height={targetImgH}
                 fill={`url(#${maskId}-feather)`}
               />
             </mask>
@@ -414,10 +729,10 @@ export function FovSkyViewport({
             <g mask={`url(#${maskId}-mask)`}>
               <image
                 href={`/images/targets/${target.id}.webp`}
-                x={CENTER_X - targetImgSizePx / 2}
-                y={CENTER_Y - targetImgSizePx / 2}
-                width={targetImgSizePx}
-                height={targetImgSizePx}
+                x={CENTER_X - targetImgW / 2}
+                y={CENTER_Y - targetImgH / 2}
+                width={targetImgW}
+                height={targetImgH}
                 preserveAspectRatio="xMidYMid meet"
                 data-slot="sky-target-image"
               />
@@ -542,7 +857,7 @@ export function FovSkyViewport({
 
           {/* Up to 4 Channel FOV Vector Frames (0ms Instant Rotation) */}
           <g transform={`rotate(${String(rotationDeg)} ${String(CENTER_X)} ${String(CENTER_Y)})`}>
-            {visibleFrames.map((frame, index) => {
+            {visibleFrames.map((frame) => {
               const colorVar = FOV_CHANNEL_CSS_VARS[frame.channelIndex] ?? FOV_CHANNEL_CSS_VARS[0];
               const nativeW = Math.max(6, frame.widthDeg * pxPerDeg);
               const nativeH = Math.max(6, frame.heightDeg * pxPerDeg);
@@ -555,16 +870,6 @@ export function FovSkyViewport({
               const mosaicH = hasMosaic ? Math.max(8, (frame.mosaicHeightDeg ?? frame.heightDeg) * pxPerDeg) : nativeH;
               const mosaicX = CENTER_X - mosaicW / 2;
               const mosaicY = CENTER_Y - mosaicH / 2;
-
-              const activeW = hasMosaic ? (frame.mosaicWidthDeg ?? frame.widthDeg) : frame.widthDeg;
-              const activeH = hasMosaic ? (frame.mosaicHeightDeg ?? frame.heightDeg) : frame.heightDeg;
-              const tagPrefix = hasMosaic ? `${labels.mosaicShort} · ` : "";
-              const tagText = `${frame.shortLabel} · ${tagPrefix}${formatFovCompact(activeW, activeH)}`;
-              const tagWidth = Math.min(340, Math.max(120, tagText.length * 6.5 + 18));
-
-              // Stagger label corner positions slightly when multiple frames overlap closely.
-              const labelX = (hasMosaic ? mosaicX : nativeX) + 6;
-              const labelY = (hasMosaic ? mosaicY : nativeY) + 6 + (index % 2 === 1 ? 0 : 0);
 
               return (
                 <g key={frame.id}>
@@ -636,25 +941,6 @@ export function FovSkyViewport({
                       y2={nativeY + nativeH - Math.min(12, nativeH / 4)}
                     />
                   </g>
-
-                  {/* Top-Left Frame Dimension Tag */}
-                  <g transform={`translate(${String(labelX)} ${String(labelY)})`}>
-                    <rect
-                      x={0}
-                      y={0}
-                      width={tagWidth}
-                      height={20}
-                      rx={4}
-                      fill="var(--sky-canvas)"
-                      fillOpacity={0.86}
-                      stroke={colorVar}
-                      strokeWidth={1}
-                    />
-                    <circle cx={9} cy={10} r={3.2} fill={colorVar} />
-                    <text x={17} y={13.5} fill={colorVar} fontSize="11" fontWeight="600" fontFamily="var(--font-mono)">
-                      {tagText}
-                    </text>
-                  </g>
                 </g>
               );
             })}
@@ -694,6 +980,56 @@ export function FovSkyViewport({
                 <circle cx={CENTER_X} cy={CENTER_Y - handleRadiusPx} r={3.5} fill="var(--fov-ch-1)" />
               </g>
             ) : null}
+          </g>
+
+          {/* Upright Anti-Collision Corner Frame Labels (Never Overlap Each Other or HUD) */}
+          <g>
+            {positionedLabels.map((lbl) => {
+              const colorVar = FOV_CHANNEL_CSS_VARS[lbl.channelIndex] ?? FOV_CHANNEL_CSS_VARS[0];
+              return (
+                <g key={`label-${lbl.frameId}`}>
+                  {lbl.needsLeader ? (
+                    <>
+                      <line
+                        x1={lbl.anchorX}
+                        y1={lbl.anchorY}
+                        x2={lbl.leaderEndX}
+                        y2={lbl.leaderEndY}
+                        stroke={colorVar}
+                        strokeOpacity={0.78}
+                        strokeWidth={1.2}
+                        strokeDasharray="2.5 2.5"
+                      />
+                      <circle cx={lbl.anchorX} cy={lbl.anchorY} r={2.5} fill={colorVar} />
+                    </>
+                  ) : null}
+                  <g transform={`translate(${String(lbl.x)} ${String(lbl.y)})`}>
+                    <rect
+                      x={0}
+                      y={0}
+                      width={lbl.width}
+                      height={lbl.height}
+                      rx={5}
+                      fill="var(--sky-canvas)"
+                      fillOpacity={0.92}
+                      stroke={colorVar}
+                      strokeWidth={1.15}
+                    />
+                    <circle cx={10} cy={lbl.height / 2} r={3.2} fill={colorVar} />
+                    <text
+                      x={19}
+                      y={lbl.height / 2 + 3.8}
+                      fill={colorVar}
+                      fontSize="11"
+                      fontWeight="600"
+                      fontFamily="var(--font-mono)"
+                    >
+                      {lbl.tagText}
+                    </text>
+                  </g>
+                </g>
+              );
+            })}
           </g>
 
           {/* Bottom-Left Angular Scale Bar */}
@@ -820,7 +1156,7 @@ export function FovSkyViewport({
 
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground tabular-nums">
-            <CompassIcon className="size-3.5 text-brand" aria-hidden="true" />
+            <CompassIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
             <span>
               {labels.rotationLabel}: {rotationDeg}°
             </span>

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheckIcon } from "lucide-react";
 import { JsonLd } from "@/components/shell";
-import { Badge } from "@/components/ui";
 import { RigBuilderClient } from "@/features/rig-builder/RigBuilderClient";
 import { buildRigBuilderLabels } from "@/features/rig-builder/rig-labels";
 import { getAllInterfacePorts, getAllRuleOverrides, getItemsByCategory, getTranslator, localizePath } from "@/lib/data";
@@ -72,17 +70,12 @@ export function RigBuilderView({ locale }: RigBuilderViewProps) {
         </nav>
 
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="max-w-3xl space-y-1">
-            <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+          <div className="max-w-3xl space-y-1.5">
+            <h1 className="text-2xl sm:text-[28px] leading-tight font-semibold tracking-tight text-foreground">
               {t("rig.pageTitle")}
             </h1>
-            <p className="text-sm leading-6 text-muted-foreground md:text-base">{t("rig.pageSubtitle")}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground md:text-[15px]">{t("rig.pageSubtitle")}</p>
           </div>
-
-          <Badge variant="safe" className="py-1">
-            <ShieldCheckIcon className="size-3.5" aria-hidden="true" />
-            <span>{t("rig.cleanBadge")}</span>
-          </Badge>
         </div>
       </header>
 

@@ -13,7 +13,6 @@ export interface RigPngExportInput {
   readonly solution: BackfocusRigSolution;
   readonly labels: {
     readonly title: string;
-    readonly cleanBadge: string;
     readonly payloadHeading: string;
     readonly backfocusHeading: string;
     readonly spacerHeading: string;
@@ -111,6 +110,39 @@ function clipText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
   return `${text.slice(0, end)}…`;
 }
 
+function wrapCanvasLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+): readonly [string, string | null] {
+  const trimmed = text.trim();
+  if (ctx.measureText(trimmed).width <= maxWidth) {
+    return [trimmed, null];
+  }
+  const words = trimmed.split(/\s+/);
+  if (words.length <= 1) {
+    return [clipText(ctx, trimmed, maxWidth), null];
+  }
+  let bestSplit = 1;
+  let bestScore = Number.POSITIVE_INFINITY;
+  for (let i = 1; i < words.length; i += 1) {
+    const l1 = words.slice(0, i).join(" ");
+    const l2 = words.slice(i).join(" ");
+    const w1 = ctx.measureText(l1).width;
+    const w2 = ctx.measureText(l2).width;
+    const over = Math.max(0, w1 - maxWidth) + Math.max(0, w2 - maxWidth);
+    const score = over * 8 + Math.abs(w1 - w2);
+    if (score < bestScore) {
+      bestScore = score;
+      bestSplit = i;
+    }
+  }
+  return [
+    clipText(ctx, words.slice(0, bestSplit).join(" "), maxWidth),
+    clipText(ctx, words.slice(bestSplit).join(" "), maxWidth),
+  ];
+}
+
 function formatBudgetTotal(solution: BackfocusRigSolution, region: GeoRegion, locale: Locale): string {
   if (region === "EU" && solution.bom.totalPriceEur > 0) {
     return formatCurrency(solution.bom.totalPriceEur, "EUR", locale);
@@ -177,20 +209,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   ctx.fillStyle = palette.mutedForeground;
   ctx.font = `500 15px ${sansFont}`;
   const subtitle = `${input.ota.name}  •  ${input.mount.name}  •  ${input.camera.name}`;
-  ctx.fillText(clipText(ctx, subtitle, 1080), 116, 101);
-
-  // Clean zero-affiliate badge on top right
-  drawRoundedRect(ctx, width - 300, 62, 236, 34, 17);
-  ctx.fillStyle = palette.adapterBg;
-  ctx.fill();
-  ctx.strokeStyle = palette.adapterStroke;
-  ctx.lineWidth = 1.25;
-  ctx.stroke();
-  ctx.fillStyle = palette.adapterFg;
-  ctx.font = `600 13px ${sansFont}`;
-  ctx.textAlign = "center";
-  ctx.fillText(input.labels.cleanBadge, width - 182, 84);
-  ctx.textAlign = "left";
+  ctx.fillText(clipText(ctx, subtitle, 1280), 116, 101);
 
   // 2. Mount Payload Panel
   const payloadY = 144;
@@ -396,13 +415,23 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
     ctx.stroke();
 
     ctx.fillStyle = palette.foreground;
-    ctx.font = `600 13px ${sansFont}`;
+    ctx.font = `600 12.5px ${sansFont}`;
     ctx.textAlign = "center";
-    ctx.fillText(clipText(ctx, node.name, blockW - 16), bx + blockW / 2, axisY - 4);
+    const [line1, line2] = wrapCanvasLines(ctx, node.name, blockW - 14);
+    if (line2 !== null) {
+      ctx.fillText(line1, bx + blockW / 2, axisY - 12);
+      ctx.fillText(line2, bx + blockW / 2, axisY + 3);
+    } else {
+      ctx.fillText(line1, bx + blockW / 2, axisY - 5);
+    }
 
     ctx.fillStyle = node.role === "solved_spacer" ? palette.adapterFg : palette.mutedForeground;
     ctx.font = `700 13px ${monoFont}`;
-    ctx.fillText(node.role === "ota" ? "0.0 mm" : `${node.opticalLengthMm.toFixed(1)} mm`, bx + blockW / 2, axisY + 18);
+    ctx.fillText(
+      node.role === "ota" ? "0.0 mm" : `${node.opticalLengthMm.toFixed(1)} mm`,
+      bx + blockW / 2,
+      line2 !== null ? axisY + 21 : axisY + 17,
+    );
 
     // Port caption under block
     const portText = node.rearPort?.threadStandard ?? node.frontPort?.threadStandard ?? "";

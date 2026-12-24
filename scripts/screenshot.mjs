@@ -234,6 +234,12 @@ async function assertThemeApplied(page, expectedTheme) {
 
 async function scrollAndDecodeAllImages(page) {
   await page.evaluate(async () => {
+    // Force eager fetch on lazy images (including off-screen horizontal carousel slides) so every image URL is genuinely fetched and decoded.
+    for (const img of document.images) {
+      if (img.loading === "lazy") {
+        img.loading = "eager";
+      }
+    }
     const step = Math.max(240, Math.floor(window.innerHeight * 0.6));
     for (let y = 0; y <= document.body.scrollHeight; y += step) {
       window.scrollTo(0, y);
@@ -241,7 +247,7 @@ async function scrollAndDecodeAllImages(page) {
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(180);
 
   await page.evaluate(async () => {
     const imgs = [...document.images];

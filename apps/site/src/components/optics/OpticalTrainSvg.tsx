@@ -148,6 +148,38 @@ function truncateLabel(text: string, maxChars: number): string {
   return `${text.slice(0, Math.max(4, maxChars - 1))}…`;
 }
 
+function wrapHardwareName(name: string, maxCharsPerLine: number): readonly [string, string | null] {
+  const trimmed = name.trim();
+  if (trimmed.length <= maxCharsPerLine) {
+    return [trimmed, null];
+  }
+
+  const words = trimmed.split(/\s+/);
+  if (words.length <= 1) {
+    return [trimmed.slice(0, maxCharsPerLine), truncateLabel(trimmed.slice(maxCharsPerLine), maxCharsPerLine)];
+  }
+
+  let bestSplit = 1;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  for (let i = 1; i < words.length; i += 1) {
+    const line1 = words.slice(0, i).join(" ");
+    const line2 = words.slice(i).join(" ");
+    const overflow1 = Math.max(0, line1.length - maxCharsPerLine);
+    const overflow2 = Math.max(0, line2.length - maxCharsPerLine);
+    const balance = Math.abs(line1.length - line2.length);
+    const score = (overflow1 + overflow2) * 12 + balance;
+    if (score < bestScore) {
+      bestScore = score;
+      bestSplit = i;
+    }
+  }
+
+  const rawLine1 = words.slice(0, bestSplit).join(" ");
+  const rawLine2 = words.slice(bestSplit).join(" ");
+  return [truncateLabel(rawLine1, maxCharsPerLine), truncateLabel(rawLine2, maxCharsPerLine)];
+}
+
 export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, labels, className }: OpticalTrainSvgProps) {
   const junctions = React.useMemo<JunctionInspectData[]>(() => {
     const list: JunctionInspectData[] = [];
@@ -186,11 +218,12 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
 
   const activeJunction = activeJunctionIndex !== null ? (junctions[activeJunctionIndex] ?? null) : null;
 
-  // Compute deterministic horizontal block layout in SVG coordinate space
+  // Compute spacious horizontal block layout in SVG coordinate space
   const layout = React.useMemo(() => {
     const startX = 28;
-    const gapW = 54;
+    const gapW = 84;
     const centerY = 122;
+    const svgHeight = 296;
 
     const blocks: {
       readonly node: OpticalTrainNode;
@@ -202,23 +235,23 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
 
     let cursorX = startX;
     for (const node of solution.nodes) {
-      let width = 104;
-      let height = 74;
+      let width = 156;
+      let height = 84;
       if (node.role === "ota") {
-        width = 132;
-        height = 96;
+        width = 172;
+        height = 104;
       } else if (node.role === "reducer_flattener") {
-        width = 112;
-        height = 80;
+        width = 160;
+        height = 90;
       } else if (node.role === "camera") {
-        width = 134;
-        height = 88;
+        width = 178;
+        height = 98;
       } else if (node.role === "solved_spacer") {
-        width = Math.max(76, Math.min(118, 66 + Math.round(node.opticalLengthMm * 1.1)));
-        height = 66;
+        width = Math.max(146, Math.min(168, 140 + Math.round(node.opticalLengthMm * 0.6)));
+        height = 78;
       } else {
-        width = Math.max(96, Math.min(130, 82 + Math.round(node.opticalLengthMm * 1.1)));
-        height = 76;
+        width = Math.max(154, Math.min(176, 148 + Math.round(node.opticalLengthMm * 0.6)));
+        height = 86;
       }
 
       blocks.push({
@@ -231,17 +264,18 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
       cursorX += width + gapW;
     }
 
-    const totalWidth = Math.max(760, cursorX - gapW + 32);
+    const totalWidth = Math.max(820, cursorX - gapW + 32);
     const datumNodeIndex = solution.nodes.findIndex((n) => n.role === "reducer_flattener");
     const datumBlock = datumNodeIndex >= 0 ? blocks[datumNodeIndex] : blocks[0];
     const cameraBlock = blocks[blocks.length - 1];
-    const datumX = datumBlock !== undefined ? datumBlock.x + datumBlock.width : startX + 132;
-    const sensorPlaneX = cameraBlock !== undefined ? cameraBlock.x + cameraBlock.width - 22 : totalWidth - 48;
+    const datumX = datumBlock !== undefined ? datumBlock.x + datumBlock.width : startX + 172;
+    const sensorPlaneX = cameraBlock !== undefined ? cameraBlock.x + cameraBlock.width - 24 : totalWidth - 52;
 
     return {
       blocks,
       gapW,
       centerY,
+      svgHeight,
       totalWidth,
       datumX,
       sensorPlaneX,
@@ -303,8 +337,8 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <LayersIcon className="size-4.5 shrink-0 text-brand" aria-hidden="true" />
-            <CardTitle>{labels.heading}</CardTitle>
+            <LayersIcon className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <CardTitle className="text-base leading-snug font-semibold">{labels.heading}</CardTitle>
           </div>
           <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{ota.name}</span>
@@ -348,15 +382,15 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
         ) : (
           <div className="space-y-2.5">
             {isConditionalActive && solution.target.baseTargetMm !== null ? (
-              <div className="flex items-center gap-2 rounded-lg border border-status-adapter-stroke/60 bg-status-adapter-bg px-3 py-2 text-xs font-medium text-status-adapter-fg">
-                <WrenchIcon className="size-3.5 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 py-2 text-xs font-medium text-foreground">
+                <WrenchIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span>{labels.conditionalActiveTemplate.replace("{mm}", solution.target.baseTargetMm.toFixed(1))}</span>
               </div>
             ) : null}
 
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <div className="rounded-lg border border-border bg-secondary/40 px-3 py-2">
-                <div className="text-[var(--text-2xs)] text-muted-foreground">{labels.baseTarget}</div>
+                <div className="text-[11px] leading-4 text-muted-foreground">{labels.baseTarget}</div>
                 <div className="font-mono text-sm font-semibold tabular-nums text-foreground">
                   {solution.target.baseTargetMm !== null
                     ? formatMillimetersExact(solution.target.baseTargetMm, 2)
@@ -364,13 +398,13 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                 </div>
               </div>
               <div className="rounded-lg border border-border bg-secondary/40 px-3 py-2">
-                <div className="text-[var(--text-2xs)] text-muted-foreground">{labels.filterOffset}</div>
-                <div className="font-mono text-sm font-semibold tabular-nums text-brand">
+                <div className="text-[11px] leading-4 text-muted-foreground">{labels.filterOffset}</div>
+                <div className="font-mono text-sm font-semibold tabular-nums text-foreground">
                   +{solution.target.filterOffsetMm.toFixed(2)} mm
                 </div>
               </div>
               <div className="rounded-lg border border-border bg-secondary/40 px-3 py-2">
-                <div className="text-[var(--text-2xs)] text-muted-foreground">{labels.effectiveTarget}</div>
+                <div className="text-[11px] leading-4 text-muted-foreground">{labels.effectiveTarget}</div>
                 <div className="font-mono text-sm font-semibold tabular-nums text-foreground">
                   {solution.target.effectiveTargetMm !== null
                     ? formatMillimetersExact(solution.target.effectiveTargetMm, 2)
@@ -378,7 +412,7 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                 </div>
               </div>
               <div className="rounded-lg border border-border bg-secondary/40 px-3 py-2">
-                <div className="text-[var(--text-2xs)] text-muted-foreground">{labels.achievedDistance}</div>
+                <div className="text-[11px] leading-4 text-muted-foreground">{labels.achievedDistance}</div>
                 <div
                   className={cn(
                     "font-mono text-sm font-semibold tabular-nums",
@@ -397,8 +431,8 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
         {/* Horizontal SVG Optical Train Diagram */}
         <div className="overflow-x-auto rounded-lg border border-border bg-secondary/20 p-2">
           <svg
-            viewBox={`0 0 ${String(layout.totalWidth)} 248`}
-            className="h-auto min-w-[680px] w-full select-none"
+            viewBox={`0 0 ${String(layout.totalWidth)} ${String(layout.svgHeight)}`}
+            className="h-auto min-w-[780px] w-full select-none"
             role="img"
             aria-label={dynamicAriaSummary}
           >
@@ -427,8 +461,15 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
             </defs>
 
             {/* Subtle optical blueprint background grid */}
-            <rect x="0" y="0" width={layout.totalWidth} height="248" rx="8" fill="var(--card)" />
-            <rect x="0" y="0" width={layout.totalWidth} height="248" rx="8" fill="url(#agw-train-blueprint-grid)" />
+            <rect x="0" y="0" width={layout.totalWidth} height={layout.svgHeight} rx="8" fill="var(--card)" />
+            <rect
+              x="0"
+              y="0"
+              width={layout.totalWidth}
+              height={layout.svgHeight}
+              rx="8"
+              fill="url(#agw-train-blueprint-grid)"
+            />
 
             {/* Optical axis centerline */}
             <line
@@ -436,8 +477,8 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
               y1={layout.centerY}
               x2={layout.totalWidth - 14}
               y2={layout.centerY}
-              stroke="var(--brand)"
-              strokeOpacity="0.28"
+              stroke="var(--muted-foreground)"
+              strokeOpacity="0.34"
               strokeWidth="1"
               strokeDasharray="6 4"
             />
@@ -452,21 +493,25 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
               const hasIncomingError = node.incomingConnection?.blocking === true;
               const hasFilterGlass = filters.length > 0 && (node.slug.includes("filter") || node.slug.includes("efw"));
 
-              const blockFill = isSpacer
-                ? "var(--status-adapter-bg)"
-                : hasIncomingError
-                  ? "var(--status-danger-bg)"
+              const blockFill = hasIncomingError
+                ? "var(--status-danger-bg)"
+                : isSpacer
+                  ? "var(--secondary)"
                   : isCamera
                     ? "var(--secondary)"
                     : "var(--card)";
 
-              const blockStroke = isSpacer
-                ? "var(--status-adapter-stroke)"
-                : hasIncomingError
-                  ? "var(--status-danger-stroke)"
+              const blockStroke = hasIncomingError
+                ? "var(--status-danger-stroke)"
+                : isSpacer
+                  ? "var(--muted-foreground)"
                   : isOta || isReducer
-                    ? "var(--brand)"
+                    ? "var(--foreground)"
                     : "var(--foreground)";
+
+              const textCenterX = isCamera ? x + (width - 26) / 2 : x + width / 2;
+              const maxChars = isCamera ? 20 : isOta ? 22 : isSpacer ? 20 : 21;
+              const [nameLine1, nameLine2] = wrapHardwareName(node.name, maxChars);
 
               return (
                 <g key={`${node.role}-${node.slug}-${String(x)}`}>
@@ -476,13 +521,13 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                     y={y - 10}
                     textAnchor="middle"
                     fill="var(--muted-foreground)"
-                    fontSize="10"
+                    fontSize="10.5"
                     fontWeight="600"
                   >
                     {labels.roleLabels[node.role]}
                   </text>
 
-                  {/* Left precision 2px metal port flange (for non-OTA blocks) */}
+                  {/* Left precision 3px metal port flange (for non-OTA blocks) */}
                   {!isOta ? (
                     <rect
                       x={x - 3}
@@ -491,7 +536,7 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                       height="44"
                       rx="1"
                       fill={hasIncomingError ? "var(--status-danger-stroke)" : "var(--foreground)"}
-                      fillOpacity={hasIncomingError ? "1" : "0.7"}
+                      fillOpacity={hasIncomingError ? "1" : "0.65"}
                     />
                   ) : null}
 
@@ -501,11 +546,11 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                     y={y}
                     width={width}
                     height={height}
-                    rx={isOta || isCamera ? "6" : "3"}
+                    rx={isOta || isCamera ? "7" : "4"}
                     fill={blockFill}
                     stroke={blockStroke}
-                    strokeWidth={isSpacer || hasIncomingError ? "1.75" : "1.4"}
-                    strokeDasharray={isSpacer ? "4 2" : undefined}
+                    strokeWidth={hasIncomingError ? "1.8" : isOta || isReducer ? "1.5" : "1.35"}
+                    strokeDasharray={isSpacer ? "4 3" : undefined}
                   />
 
                   {/* Optical tube front aperture accents */}
@@ -515,8 +560,8 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                       y1={y + 8}
                       x2={x + 10}
                       y2={y + height - 8}
-                      stroke="var(--brand)"
-                      strokeOpacity="0.4"
+                      stroke="var(--muted-foreground)"
+                      strokeOpacity="0.45"
                       strokeWidth="2"
                     />
                   ) : null}
@@ -531,8 +576,9 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                         height={height - 12}
                         rx="1.5"
                         fill="var(--brand)"
-                        fillOpacity="0.2"
+                        fillOpacity="0.16"
                         stroke="var(--brand)"
+                        strokeOpacity="0.65"
                         strokeWidth="1"
                       />
                     </g>
@@ -542,30 +588,30 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                   {isCamera ? (
                     <g>
                       <line
-                        x1={x + width - 22}
+                        x1={x + width - 24}
                         y1={y + 6}
-                        x2={x + width - 22}
+                        x2={x + width - 24}
                         y2={y + height - 6}
                         stroke="var(--brand)"
                         strokeWidth="2.5"
                       />
                       <rect
-                        x={x + width - 26}
+                        x={x + width - 28}
                         y={layout.centerY - 14}
                         width="8"
                         height="28"
                         rx="1"
                         fill="var(--brand)"
-                        fillOpacity="0.22"
+                        fillOpacity="0.2"
                         stroke="var(--brand)"
                         strokeWidth="1"
                       />
                       <text
-                        x={x + width - 22}
-                        y={y - 22}
+                        x={x + width - 24}
+                        y={y - 24}
                         textAnchor="middle"
                         fill="var(--brand)"
-                        fontSize="9.5"
+                        fontSize="10"
                         fontWeight="700"
                       >
                         {labels.sensorPlaneLabel}
@@ -573,24 +619,49 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                     </g>
                   ) : null}
 
-                  {/* Component name */}
-                  <text
-                    x={isCamera ? x + (width - 24) / 2 : x + width / 2}
-                    y={layout.centerY - 5}
-                    textAnchor="middle"
-                    fill="var(--foreground)"
-                    fontSize="10.5"
-                    fontWeight="600"
-                  >
-                    {truncateLabel(node.name, isOta || isCamera ? 16 : 13)}
-                  </text>
+                  {/* Component name (2-line wrapped, crisp & readable without ugly truncation) */}
+                  {nameLine2 !== null ? (
+                    <>
+                      <text
+                        x={textCenterX}
+                        y={layout.centerY - 13}
+                        textAnchor="middle"
+                        fill="var(--foreground)"
+                        fontSize="10.5"
+                        fontWeight="600"
+                      >
+                        {nameLine1}
+                      </text>
+                      <text
+                        x={textCenterX}
+                        y={layout.centerY + 1}
+                        textAnchor="middle"
+                        fill="var(--foreground)"
+                        fontSize="10.5"
+                        fontWeight="600"
+                      >
+                        {nameLine2}
+                      </text>
+                    </>
+                  ) : (
+                    <text
+                      x={textCenterX}
+                      y={layout.centerY - 6}
+                      textAnchor="middle"
+                      fill="var(--foreground)"
+                      fontSize="11"
+                      fontWeight="600"
+                    >
+                      {nameLine1}
+                    </text>
+                  )}
 
                   {/* Optical length / flange readout */}
                   <text
-                    x={isCamera ? x + (width - 24) / 2 : x + width / 2}
-                    y={layout.centerY + 13}
+                    x={textCenterX}
+                    y={nameLine2 !== null ? layout.centerY + 19 : layout.centerY + 13}
                     textAnchor="middle"
-                    fill={isSpacer ? "var(--status-adapter-fg)" : "var(--muted-foreground)"}
+                    fill={hasIncomingError ? "var(--status-danger-fg)" : "var(--muted-foreground)"}
                     fontSize="11"
                     fontFamily="var(--font-mono)"
                     fontWeight="700"
@@ -607,18 +678,18 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                   {/* Camera tilt plate micro-tag */}
                   {isCamera ? (
                     <text
-                      x={x + (width - 24) / 2}
-                      y={layout.centerY + 29}
+                      x={textCenterX}
+                      y={nameLine2 !== null ? layout.centerY + 35 : layout.centerY + 29}
                       textAnchor="middle"
-                      fill={solution.target.tiltPlateRemoved ? "var(--status-adapter-fg)" : "var(--muted-foreground)"}
-                      fontSize="9"
+                      fill={solution.target.tiltPlateRemoved ? "var(--brand)" : "var(--muted-foreground)"}
+                      fontSize="9.5"
                       fontWeight="600"
                     >
                       {solution.target.tiltPlateRemoved ? labels.tiltRemovedBadge : labels.tiltInstalledBadge}
                     </text>
                   ) : null}
 
-                  {/* Right precision 2px metal port flange (for non-camera blocks) */}
+                  {/* Right precision 3px metal port flange (for non-camera blocks) */}
                   {!isCamera ? (
                     <rect
                       x={x + width}
@@ -627,14 +698,14 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                       height="44"
                       rx="1"
                       fill="var(--foreground)"
-                      fillOpacity="0.7"
+                      fillOpacity="0.65"
                     />
                   ) : null}
                 </g>
               );
             })}
 
-            {/* Junctions between consecutive nodes */}
+            {/* Junctions between consecutive nodes (staggered 2-track thread pills prevent collisions) */}
             {junctions.map((junction, idx) => {
               const leftBlock = layout.blocks[idx];
               const rightBlock = layout.blocks[idx + 1];
@@ -647,7 +718,10 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
               const isBlocking = junction.connection?.blocking === true;
               const isSelected = activeJunctionIndex === idx;
               const shortText = buildJunctionShortBadge(junction);
-              const badgeW = Math.max(54, Math.min(118, shortText.length * 6.2 + 12));
+              const badgeW = Math.max(70, Math.min(156, Math.ceil(shortText.length * 6.5 + 18)));
+              const pillY = idx % 2 === 0 ? layout.centerY + 62 : layout.centerY + 89;
+              const pillX = Math.max(12, Math.min(layout.totalWidth - badgeW - 12, midX - badgeW / 2));
+              const stemStartY = isBlocking ? layout.centerY + 38 : layout.centerY + 5;
 
               return (
                 <g
@@ -696,103 +770,124 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                         y1={layout.centerY}
                         x2={gapEndX}
                         y2={layout.centerY}
-                        stroke={isSelected ? "var(--brand)" : "var(--status-safe-stroke)"}
-                        strokeWidth={isSelected ? "2.5" : "1.8"}
+                        stroke={isSelected ? "var(--foreground)" : "var(--status-safe-stroke)"}
+                        strokeWidth={isSelected ? "2.4" : "1.8"}
                       />
                       <circle
                         cx={midX}
                         cy={layout.centerY}
                         r="4.5"
-                        fill={isSelected ? "var(--brand)" : "var(--status-safe-stroke)"}
+                        fill={isSelected ? "var(--foreground)" : "var(--status-safe-stroke)"}
                       />
                     </>
                   )}
 
+                  {/* Vertical stem from junction axis down to staggered thread pill */}
+                  <line
+                    x1={midX}
+                    y1={stemStartY}
+                    x2={midX}
+                    y2={pillY}
+                    stroke={
+                      isBlocking ? "var(--status-danger-stroke)" : isSelected ? "var(--foreground)" : "var(--border)"
+                    }
+                    strokeWidth={isSelected || isBlocking ? "1.3" : "1"}
+                    strokeDasharray={isSelected || isBlocking ? undefined : "2 2"}
+                  />
+
                   {/* Clickable thread spec micro-pill below junction */}
                   <rect
-                    x={midX - badgeW / 2}
-                    y={layout.centerY + 46}
+                    x={pillX}
+                    y={pillY}
                     width={badgeW}
-                    height={20}
-                    rx="10"
-                    fill={
-                      isBlocking ? "var(--status-danger-bg)" : isSelected ? "var(--brand)" : "var(--status-safe-bg)"
-                    }
+                    height={22}
+                    rx="11"
+                    fill={isBlocking ? "var(--status-danger-bg)" : isSelected ? "var(--primary)" : "var(--card)"}
                     stroke={
                       isBlocking
                         ? "var(--status-danger-stroke)"
                         : isSelected
-                          ? "var(--brand)"
+                          ? "var(--primary)"
                           : "var(--status-safe-stroke)"
                     }
-                    strokeWidth={isSelected ? "1.6" : "1"}
+                    strokeWidth={isSelected ? "1.6" : "1.15"}
                   />
                   <text
-                    x={midX}
-                    y={layout.centerY + 59.5}
+                    x={pillX + badgeW / 2}
+                    y={pillY + 14.5}
                     textAnchor="middle"
                     fill={
                       isBlocking
                         ? "var(--status-danger-fg)"
                         : isSelected
-                          ? "var(--brand-foreground)"
-                          : "var(--status-safe-fg)"
+                          ? "var(--primary-foreground)"
+                          : "var(--foreground)"
                     }
-                    fontSize="9.2"
+                    fontSize="9.8"
                     fontFamily="var(--font-mono)"
-                    fontWeight="700"
+                    fontWeight="600"
                   >
-                    {truncateLabel(shortText, 16)}
+                    {truncateLabel(shortText, 22)}
                   </text>
                 </g>
               );
             })}
 
-            {/* Filter +t/3 glass shift floating callout at top right if filter active */}
+            {/* Filter +t/3 glass shift floating callout at top if filter active */}
             {filterSummaryText !== null ? (
               <g>
-                <rect
-                  x={Math.max(24, layout.datumX)}
-                  y={10}
-                  width={236}
-                  height={22}
-                  rx="11"
-                  fill="var(--status-adapter-bg)"
-                  stroke="var(--status-adapter-stroke)"
-                  strokeWidth="1"
-                />
-                <text
-                  x={Math.max(24, layout.datumX) + 118}
-                  y={24.5}
-                  textAnchor="middle"
-                  fill="var(--status-adapter-fg)"
-                  fontSize="10"
-                  fontFamily="var(--font-mono)"
-                  fontWeight="600"
-                >
-                  {labels.filterGlassLabel}: {filterSummaryText}
-                </text>
+                {(() => {
+                  const calloutText = `${labels.filterGlassLabel}: ${filterSummaryText}`;
+                  const calloutW = Math.max(220, Math.min(320, Math.ceil(calloutText.length * 6.4 + 26)));
+                  const calloutX = Math.min(layout.totalWidth - calloutW - 16, Math.max(24, layout.datumX));
+                  return (
+                    <>
+                      <rect
+                        x={calloutX}
+                        y={12}
+                        width={calloutW}
+                        height={24}
+                        rx="12"
+                        fill="var(--secondary)"
+                        stroke="var(--border)"
+                        strokeWidth="1"
+                      />
+                      <text
+                        x={calloutX + calloutW / 2}
+                        y={27.5}
+                        textAnchor="middle"
+                        fill="var(--foreground)"
+                        fontSize="10.5"
+                        fontFamily="var(--font-mono)"
+                        fontWeight="600"
+                      >
+                        {calloutText}
+                      </text>
+                    </>
+                  );
+                })()}
               </g>
             ) : null}
 
             {/* Bottom Mechanical Backfocus Dimension Ruler */}
             <g>
-              <line x1={layout.datumX} y1={206} x2={layout.datumX} y2={228} stroke="var(--brand)" strokeWidth="1.5" />
+              <line x1={layout.datumX} y1={250} x2={layout.datumX} y2={274} stroke="var(--brand)" strokeWidth="1.5" />
               <line
                 x1={layout.sensorPlaneX}
-                y1={206}
+                y1={250}
                 x2={layout.sensorPlaneX}
-                y2={228}
+                y2={274}
                 stroke="var(--brand)"
                 strokeWidth="1.5"
               />
               <line
                 x1={layout.datumX}
-                y1={217}
+                y1={262}
                 x2={layout.sensorPlaneX}
-                y2={217}
-                stroke={solution.target.isStrict ? "var(--brand)" : "var(--status-adapter-stroke)"}
-                strokeWidth="1.5"
+                y2={262}
+                stroke={solution.target.isStrict ? "var(--foreground)" : "var(--muted-foreground)"}
+                strokeOpacity={0.7}
+                strokeWidth="1.4"
                 strokeDasharray={solution.target.isStrict ? undefined : "5 4"}
               />
               {/* Ruler label */}
@@ -802,25 +897,26 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                   solution.target.isStrict && solution.target.effectiveTargetMm !== null
                     ? `${labels.achievedDistance}: ${solution.achievedBackfocusMm.toFixed(2)} mm / ${labels.effectiveTarget}: ${solution.target.effectiveTargetMm.toFixed(2)} mm`
                     : `${labels.petzvalExemptTitle} (${labels.achievedDistance}: ${solution.achievedBackfocusMm.toFixed(2)} mm)`;
-                const pillW = Math.min(layout.totalWidth - 40, Math.max(210, rulerText.length * 6.4 + 24));
+                const pillW = Math.min(layout.totalWidth - 40, Math.max(230, Math.ceil(rulerText.length * 6.5 + 28)));
+                const clampedPillX = Math.max(20, Math.min(layout.totalWidth - pillW - 20, rulerMidX - pillW / 2));
                 return (
                   <g>
                     <rect
-                      x={rulerMidX - pillW / 2}
-                      y={206}
+                      x={clampedPillX}
+                      y={250}
                       width={pillW}
-                      height={22}
-                      rx="11"
+                      height={24}
+                      rx="12"
                       fill="var(--card)"
                       stroke="var(--border)"
-                      strokeWidth="1.1"
+                      strokeWidth="1.15"
                     />
                     <text
-                      x={rulerMidX}
-                      y={220.5}
+                      x={clampedPillX + pillW / 2}
+                      y={265.5}
                       textAnchor="middle"
                       fill="var(--foreground)"
-                      fontSize="10.5"
+                      fontSize="10.8"
                       fontFamily="var(--font-mono)"
                       fontWeight="600"
                     >
@@ -919,12 +1015,12 @@ export function OpticalTrainSvg({ solution, ota, reducer, filters, camera, label
                   type="button"
                   onClick={() => setSelectedJunctionIndex(idx)}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[var(--text-2xs)] font-medium transition-colors",
+                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] leading-4 font-medium transition-colors",
                     isBlocking
                       ? "border-status-danger-stroke bg-status-danger-bg text-status-danger-fg"
                       : isSelected
-                        ? "border-brand bg-brand text-brand-foreground"
-                        : "border-input bg-card text-foreground hover:border-brand",
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-input bg-card text-foreground hover:border-foreground/50 hover:bg-secondary/60",
                   )}
                 >
                   <span>#{idx + 1}</span>

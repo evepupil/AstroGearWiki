@@ -742,8 +742,8 @@ export function PayloadMeter({ mount, evaluation, unitSystem, labels, className 
       <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <GaugeIcon className="size-4.5 shrink-0 text-brand" aria-hidden="true" />
-            <CardTitle>{labels.heading}</CardTitle>
+            <GaugeIcon className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <CardTitle className="text-base leading-snug font-semibold">{labels.heading}</CardTitle>
             <Badge variant="outline">{driveLabel}</Badge>
           </div>
           <CardDescription className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -897,7 +897,7 @@ export function PayloadMeter({ mount, evaluation, unitSystem, labels, className 
                     (w) => w.code === "HARMONIC_TRIPOD_TIP_OVER_RISK" && w.severity === "caution",
                   )
                     ? "caution"
-                    : "adapter"
+                    : "secondary"
                 }
               >
                 <ShieldAlertIcon className="size-3" aria-hidden="true" />

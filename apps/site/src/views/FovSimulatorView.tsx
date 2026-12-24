@@ -22,6 +22,18 @@ const MICRO_UI_LABELS: Readonly<
       readonly dragToRotate: string;
       readonly targetIc1805: string;
       readonly targetM51: string;
+      readonly quickPresetsLabel: string;
+      readonly presetM31Smart: string;
+      readonly presetM42Orion: string;
+      readonly presetNgc7000Wide: string;
+      readonly presetCustomWide: string;
+      readonly targetOverviewHeading: string;
+      readonly targetTypeLabel: string;
+      readonly targetSizeLabel: string;
+      readonly targetMagLabel: string;
+      readonly targetCoordsLabel: string;
+      readonly targetFocalRangeLabel: string;
+      readonly targetCategories: Readonly<Record<string, string>>;
     }
   >
 > = {
@@ -32,6 +44,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "Drag handle to rotate framing",
     targetIc1805: "IC 1805 Heart Nebula",
     targetM51: "M51 Whirlpool Galaxy",
+    quickPresetsLabel: "Quick Scenarios",
+    presetM31Smart: "M31 Smart Compare",
+    presetM42Orion: "M42 Orion",
+    presetNgc7000Wide: "NGC 7000 Wide",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "Target Reference",
+    targetTypeLabel: "Object Type",
+    targetSizeLabel: "Angular Size",
+    targetMagLabel: "Magnitude",
+    targetCoordsLabel: "Coordinates",
+    targetFocalRangeLabel: "Typical Focal",
+    targetCategories: {
+      galaxy: "Spiral Galaxy",
+      emission_nebula: "Emission Nebula",
+      reflection_nebula: "Reflection Nebula",
+      open_cluster: "Open Cluster",
+      globular_cluster: "Globular Cluster",
+      supernova_remnant: "Supernova Remnant",
+      solar_system: "Solar System",
+    },
   },
   de: {
     customInputOption: "Benutzerdefinierte Werte...",
@@ -40,6 +72,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "Griff zum Drehen ziehen",
     targetIc1805: "IC 1805 Herznebel",
     targetM51: "M51 Whirlpool-Galaxie",
+    quickPresetsLabel: "Schnell-Szenarien",
+    presetM31Smart: "M31 Smart-Vergleich",
+    presetM42Orion: "M42 Orion",
+    presetNgc7000Wide: "NGC 7000 Weitfeld",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "Objekt-Übersicht",
+    targetTypeLabel: "Objekttyp",
+    targetSizeLabel: "Winkelgröße",
+    targetMagLabel: "Helligkeit",
+    targetCoordsLabel: "Koordinaten",
+    targetFocalRangeLabel: "Empf. Brennweite",
+    targetCategories: {
+      galaxy: "Spiralgalaxie",
+      emission_nebula: "Emissionsnebel",
+      reflection_nebula: "Reflexionsnebel",
+      open_cluster: "Offener Sternhaufen",
+      globular_cluster: "Kugelsternhaufen",
+      supernova_remnant: "Supernovaüberrest",
+      solar_system: "Sonnensystem",
+    },
   },
   fr: {
     customInputOption: "Paramètres personnalisés...",
@@ -48,6 +100,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "Glisser pour pivoter le cadrage",
     targetIc1805: "IC 1805 Nébuleuse du Cœur",
     targetM51: "M51 Galaxie du Tourbillon",
+    quickPresetsLabel: "Scénarios rapides",
+    presetM31Smart: "M31 Comparatif Smart",
+    presetM42Orion: "M42 Orion",
+    presetNgc7000Wide: "NGC 7000 Grand champ",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "Fiche de la cible",
+    targetTypeLabel: "Type d'objet",
+    targetSizeLabel: "Taille angulaire",
+    targetMagLabel: "Magnitude",
+    targetCoordsLabel: "Coordonnées",
+    targetFocalRangeLabel: "Focale typique",
+    targetCategories: {
+      galaxy: "Galaxie spirale",
+      emission_nebula: "Nébuleuse en émission",
+      reflection_nebula: "Nébuleuse par réflexion",
+      open_cluster: "Amas ouvert",
+      globular_cluster: "Amas globulaire",
+      supernova_remnant: "Rémanent de supernova",
+      solar_system: "Système solaire",
+    },
   },
   es: {
     customInputOption: "Parámetros personalizados...",
@@ -56,6 +128,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "Arrastra para rotar el encuadre",
     targetIc1805: "IC 1805 Nebulosa del Corazón",
     targetM51: "M51 Galaxia del Remolino",
+    quickPresetsLabel: "Escenarios rápidos",
+    presetM31Smart: "M31 Comparativa Smart",
+    presetM42Orion: "M42 Orión",
+    presetNgc7000Wide: "NGC 7000 Campo amplio",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "Referencia del objeto",
+    targetTypeLabel: "Tipo",
+    targetSizeLabel: "Tamaño angular",
+    targetMagLabel: "Magnitud",
+    targetCoordsLabel: "Coordenadas",
+    targetFocalRangeLabel: "Focal típica",
+    targetCategories: {
+      galaxy: "Galaxia espiral",
+      emission_nebula: "Nebulosa de emisión",
+      reflection_nebula: "Nebulosa de reflexión",
+      open_cluster: "Cúmulo abierto",
+      globular_cluster: "Cúmulo globular",
+      supernova_remnant: "Remanente de supernova",
+      solar_system: "Sistema solar",
+    },
   },
   ja: {
     customInputOption: "カスタム入力...",
@@ -64,6 +156,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "ドラッグして構図を回転",
     targetIc1805: "IC 1805 ハート星雲",
     targetM51: "M51 子持ち銀河",
+    quickPresetsLabel: "クイック構成",
+    presetM31Smart: "M31 スマート比較",
+    presetM42Orion: "M42 オリオン",
+    presetNgc7000Wide: "NGC 7000 広角",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "天体リファレンス",
+    targetTypeLabel: "天体種別",
+    targetSizeLabel: "視直径",
+    targetMagLabel: "視等級",
+    targetCoordsLabel: "赤経 / 赤緯",
+    targetFocalRangeLabel: "推奨焦点距離",
+    targetCategories: {
+      galaxy: "渦巻銀河",
+      emission_nebula: "散光星雲",
+      reflection_nebula: "反射星雲",
+      open_cluster: "散開星団",
+      globular_cluster: "球状星団",
+      supernova_remnant: "超新星残骸",
+      solar_system: "太陽系天体",
+    },
   },
   zh: {
     customInputOption: "自定义光学参数...",
@@ -72,6 +184,26 @@ const MICRO_UI_LABELS: Readonly<
     dragToRotate: "拖动手柄旋转构图",
     targetIc1805: "IC 1805 心脏星云",
     targetM51: "M51 涡状星系",
+    quickPresetsLabel: "快捷场景",
+    presetM31Smart: "M31 智能镜对比",
+    presetM42Orion: "M42 猎户座",
+    presetNgc7000Wide: "NGC 7000 广域拼接",
+    presetCustomWide: "RedCat 51 + ASI2600",
+    targetOverviewHeading: "目标天体速览",
+    targetTypeLabel: "天体类型",
+    targetSizeLabel: "视尺寸",
+    targetMagLabel: "视星等",
+    targetCoordsLabel: "天球坐标",
+    targetFocalRangeLabel: "建议焦距",
+    targetCategories: {
+      galaxy: "旋涡星系",
+      emission_nebula: "发射星云",
+      reflection_nebula: "反射星云",
+      open_cluster: "疏散星团",
+      globular_cluster: "球状星团",
+      supernova_remnant: "超新星遗迹",
+      solar_system: "太阳系天体",
+    },
   },
 };
 
@@ -192,8 +324,19 @@ export function FovSimulatorView({ locale }: FovSimulatorViewProps) {
   const labels: FovSimulatorLabels = {
     pageTitle: t("fov.pageTitle"),
     pageSubtitle: t("fov.pageSubtitle"),
-    cleanBadge: t("fov.cleanBadge"),
     rigBuilderLinkLabel: t("nav.rigBuilder"),
+    quickPresetsLabel: micro.quickPresetsLabel,
+    presetM31Smart: micro.presetM31Smart,
+    presetM42Orion: micro.presetM42Orion,
+    presetNgc7000Wide: micro.presetNgc7000Wide,
+    presetCustomWide: micro.presetCustomWide,
+    targetOverviewHeading: micro.targetOverviewHeading,
+    targetTypeLabel: micro.targetTypeLabel,
+    targetSizeLabel: micro.targetSizeLabel,
+    targetMagLabel: micro.targetMagLabel,
+    targetCoordsLabel: micro.targetCoordsLabel,
+    targetFocalRangeLabel: micro.targetFocalRangeLabel,
+    targetCategories: micro.targetCategories,
     tabSmart: t("fov.tabSmart"),
     tabCustom: t("fov.tabCustom"),
     targetLabel: t("fov.targetLabel"),

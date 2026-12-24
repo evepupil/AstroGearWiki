@@ -64,8 +64,19 @@ export interface CleanCameraDto {
 export interface FovSimulatorLabels {
   readonly pageTitle: string;
   readonly pageSubtitle: string;
-  readonly cleanBadge: string;
   readonly rigBuilderLinkLabel: string;
+  readonly quickPresetsLabel: string;
+  readonly presetM31Smart: string;
+  readonly presetM42Orion: string;
+  readonly presetNgc7000Wide: string;
+  readonly presetCustomWide: string;
+  readonly targetOverviewHeading: string;
+  readonly targetTypeLabel: string;
+  readonly targetSizeLabel: string;
+  readonly targetMagLabel: string;
+  readonly targetCoordsLabel: string;
+  readonly targetFocalRangeLabel: string;
+  readonly targetCategories: Readonly<Record<string, string>>;
   readonly tabSmart: string;
   readonly tabCustom: string;
   readonly targetLabel: string;

@@ -12,7 +12,6 @@ import {
   FileCodeIcon,
   PlusIcon,
   RotateCcwIcon,
-  ShieldCheckIcon,
   Trash2Icon,
   XIcon,
 } from "lucide-react";
@@ -773,22 +772,89 @@ export function FovSimulatorClient({
     }
   };
 
+  const quickScenarios = React.useMemo(
+    () => [
+      {
+        id: "m31-smart",
+        label: labels.presetM31Smart,
+        active: mode === "smart" && targetId === "m31" && mosaicMode === "native",
+        apply: () => {
+          setMode("smart");
+          setTargetId("m31");
+          setMosaicMode("native");
+          setSmartSlugs(initialSmartSlugs);
+          setRotationDeg(0);
+        },
+      },
+      {
+        id: "m42-orion",
+        label: labels.presetM42Orion,
+        active: mode === "smart" && targetId === "m42" && mosaicMode === "native",
+        apply: () => {
+          setMode("smart");
+          setTargetId("m42");
+          setMosaicMode("native");
+          setSmartSlugs(initialSmartSlugs);
+          setRotationDeg(0);
+        },
+      },
+      {
+        id: "ngc7000-wide",
+        label: labels.presetNgc7000Wide,
+        active: mode === "smart" && targetId === "ngc7000" && mosaicMode === "2x2",
+        apply: () => {
+          setMode("smart");
+          setTargetId("ngc7000");
+          setMosaicMode("2x2");
+          setSmartSlugs(initialSmartSlugs);
+          setRotationDeg(0);
+        },
+      },
+      {
+        id: "redcat-custom",
+        label: labels.presetCustomWide,
+        active:
+          mode === "custom" && otaMode === "catalog" && otaSlug === defaultOtaSlug && cameraSlug === defaultCameraSlug,
+        apply: () => {
+          setMode("custom");
+          setTargetId("m31");
+          setOtaMode("catalog");
+          setOtaSlug(defaultOtaSlug);
+          setReducerMode("none");
+          setReducerSlug("");
+          setCameraMode("catalog");
+          setCameraSlug(defaultCameraSlug);
+          setRotationDeg(0);
+        },
+      },
+    ],
+    [
+      labels.presetM31Smart,
+      labels.presetM42Orion,
+      labels.presetNgc7000Wide,
+      labels.presetCustomWide,
+      mode,
+      targetId,
+      mosaicMode,
+      initialSmartSlugs,
+      otaMode,
+      otaSlug,
+      defaultOtaSlug,
+      cameraSlug,
+      defaultCameraSlug,
+    ],
+  );
+
   return (
     <div className="container-wiki py-6 md:py-8">
       {/* Top Compact Workbench Header */}
       <div className="mb-5 flex flex-col gap-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2">
-              <Badge variant="safe" className="gap-1.5">
-                <ShieldCheckIcon className="size-3.5" aria-hidden="true" />
-                <span>{labels.cleanBadge}</span>
-              </Badge>
-            </div>
-            <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl sm:text-[28px] leading-tight font-semibold tracking-tight text-foreground">
               {labels.pageTitle}
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">{labels.pageSubtitle}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground md:text-[15px]">{labels.pageSubtitle}</p>
           </div>
 
           <Button asChild variant="outline" size="pill" className="shrink-0">
@@ -809,9 +875,19 @@ export function FovSimulatorClient({
               }
             }}
           >
-            <TabsList className="w-full max-w-md">
-              <TabsTrigger value="smart">{labels.tabSmart}</TabsTrigger>
-              <TabsTrigger value="custom">{labels.tabCustom}</TabsTrigger>
+            <TabsList className="w-full max-w-md border-border bg-secondary">
+              <TabsTrigger
+                value="smart"
+                className="data-[state=active]:bg-primary! data-[state=active]:text-primary-foreground! data-[state=active]:shadow-xs"
+              >
+                {labels.tabSmart}
+              </TabsTrigger>
+              <TabsTrigger
+                value="custom"
+                className="data-[state=active]:bg-primary! data-[state=active]:text-primary-foreground! data-[state=active]:shadow-xs"
+              >
+                {labels.tabCustom}
+              </TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
@@ -925,7 +1001,7 @@ export function FovSimulatorClient({
                                   {entry.item.specs.apertureMm}mm f/{entry.item.specs.focalRatio.toFixed(1)}
                                 </Badge>
                                 {entry.item.specs.eqModeSupported ? (
-                                  <Badge variant="adapter" className="text-[11px]">
+                                  <Badge variant="secondary" className="text-[11px]">
                                     {labels.verdictEqReady}
                                   </Badge>
                                 ) : null}
@@ -1033,7 +1109,7 @@ export function FovSimulatorClient({
                       {selectedOtaDto ? (
                         <Link
                           href={selectedOtaDto.href}
-                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground hover:border-brand hover:text-brand"
+                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground transition-colors hover:border-foreground/50 hover:bg-secondary/60"
                         >
                           <span className="truncate max-w-[200px]">{selectedOtaDto.name}</span>
                           <ExternalLinkIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -1042,7 +1118,7 @@ export function FovSimulatorClient({
                       {selectedReducerDto ? (
                         <Link
                           href={selectedReducerDto.href}
-                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground hover:border-brand hover:text-brand"
+                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground transition-colors hover:border-foreground/50 hover:bg-secondary/60"
                         >
                           <span className="truncate max-w-[200px]">{selectedReducerDto.name}</span>
                           <ExternalLinkIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -1051,7 +1127,7 @@ export function FovSimulatorClient({
                       {selectedCameraDto ? (
                         <Link
                           href={selectedCameraDto.href}
-                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground hover:border-brand hover:text-brand"
+                          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2.5 py-1 text-foreground transition-colors hover:border-foreground/50 hover:bg-secondary/60"
                         >
                           <span className="truncate max-w-[200px]">{selectedCameraDto.name}</span>
                           <ExternalLinkIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -1150,14 +1226,42 @@ export function FovSimulatorClient({
           </Card>
         </section>
 
-        {/* Left Sticky Control Card (360px on Desktop >=1024px, Below Results on Mobile) */}
-        <aside className="order-2 lg:sticky lg:top-[88px] lg:order-1">
+        {/* Left Sticky Control Column (360px on Desktop >=1024px, Below Results on Mobile) */}
+        <aside className="order-2 flex flex-col gap-4 lg:sticky lg:top-[88px] lg:order-1">
           <Card variant="workbench">
             <CardHeader className="px-4 py-3.5">
-              <CardTitle className="text-base">{mode === "smart" ? labels.tabSmart : labels.tabCustom}</CardTitle>
+              <CardTitle className="text-base leading-snug font-semibold">
+                {mode === "smart" ? labels.tabSmart : labels.tabCustom}
+              </CardTitle>
             </CardHeader>
 
-            <CardContent className="flex flex-col gap-5 p-4">
+            <CardContent className="flex flex-col gap-4 p-4">
+              {/* Quick Scene Presets */}
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                  {labels.quickPresetsLabel}
+                </span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {quickScenarios.map((scenario) => (
+                    <button
+                      key={scenario.id}
+                      type="button"
+                      onClick={scenario.apply}
+                      className={cn(
+                        "truncate rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors",
+                        scenario.active
+                          ? "border-primary bg-primary font-semibold text-primary-foreground"
+                          : "border-border bg-secondary/45 font-medium text-foreground hover:border-foreground/40 hover:bg-secondary",
+                      )}
+                    >
+                      {scenario.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <Separator />
+
               {/* Celestial Target Capsule Picker */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
@@ -1181,8 +1285,8 @@ export function FovSimulatorClient({
                         className={cn(
                           "rounded-full border px-2.5 py-1 text-xs transition-colors",
                           active
-                            ? "border-brand bg-brand font-semibold text-brand-foreground"
-                            : "border-input bg-card font-medium text-foreground hover:border-brand",
+                            ? "border-primary bg-primary font-semibold text-primary-foreground"
+                            : "border-input bg-card font-medium text-foreground hover:border-foreground/50 hover:bg-secondary/60",
                         )}
                       >
                         {target.catalogCode}
@@ -1507,8 +1611,8 @@ export function FovSimulatorClient({
                               className={cn(
                                 "rounded-md border py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors",
                                 active
-                                  ? "border-brand bg-brand text-brand-foreground"
-                                  : "border-input bg-card text-foreground hover:border-brand",
+                                  ? "border-primary bg-primary text-primary-foreground"
+                                  : "border-input bg-card text-foreground hover:border-foreground/50 hover:bg-secondary/60",
                               )}
                             >
                               {factor}×{factor}
@@ -1540,8 +1644,8 @@ export function FovSimulatorClient({
                               className={cn(
                                 "rounded-md border px-2 py-1.5 text-center text-xs transition-colors",
                                 active
-                                  ? "border-brand bg-brand font-semibold text-brand-foreground"
-                                  : "border-input bg-card font-medium text-foreground hover:border-brand",
+                                  ? "border-primary bg-primary font-semibold text-primary-foreground"
+                                  : "border-input bg-card font-medium text-foreground hover:border-foreground/50 hover:bg-secondary/60",
                               )}
                             >
                               {presetLabel}
@@ -1591,6 +1695,54 @@ export function FovSimulatorClient({
                   }}
                 />
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Compact Target Quick-Reference Card (Balances Left & Right Column Height) */}
+          <Card variant="workbench">
+            <CardHeader className="flex-row items-center justify-between gap-2 px-4 py-3">
+              <CardTitle className="text-sm leading-snug font-semibold">{labels.targetOverviewHeading}</CardTitle>
+              <span className="rounded-full border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] font-semibold text-foreground">
+                {activeTarget.catalogCode}
+              </span>
+            </CardHeader>
+            <CardContent className="space-y-2.5 p-4 pt-3 text-xs">
+              <div className="font-medium text-foreground">{activeTargetName}</div>
+              <dl className="divide-y divide-border/70">
+                <div className="flex items-baseline justify-between gap-3 py-1.5">
+                  <dt className="text-muted-foreground">{labels.targetTypeLabel}</dt>
+                  <dd className="text-right font-medium text-foreground">
+                    {labels.targetCategories[activeTarget.category] ?? activeTarget.category.replace(/_/g, " ")}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-1.5">
+                  <dt className="text-muted-foreground">{labels.targetSizeLabel}</dt>
+                  <dd className="font-mono font-semibold text-foreground tabular-nums">
+                    {activeTarget.angularWidthArcmin}&prime; × {activeTarget.angularHeightArcmin}&prime; (
+                    {activeTarget.angularWidthDeg.toFixed(2)}° × {activeTarget.angularHeightDeg.toFixed(2)}°)
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-1.5">
+                  <dt className="text-muted-foreground">{labels.targetMagLabel}</dt>
+                  <dd className="font-mono font-semibold text-foreground tabular-nums">
+                    {activeTarget.magnitude.toFixed(1)} mag
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 py-1.5">
+                  <dt className="text-muted-foreground">{labels.targetCoordsLabel}</dt>
+                  <dd className="font-mono text-right text-foreground tabular-nums">
+                    {activeTarget.raDisplay === "Ephemeris"
+                      ? activeTarget.raDisplay
+                      : `${activeTarget.raDisplay} · ${activeTarget.decDisplay}`}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 pt-1.5">
+                  <dt className="text-muted-foreground">{labels.targetFocalRangeLabel}</dt>
+                  <dd className="font-mono font-semibold text-foreground tabular-nums">
+                    {activeTarget.recommendedFocalLengthMm.min}–{activeTarget.recommendedFocalLengthMm.max} mm
+                  </dd>
+                </div>
+              </dl>
             </CardContent>
           </Card>
         </aside>

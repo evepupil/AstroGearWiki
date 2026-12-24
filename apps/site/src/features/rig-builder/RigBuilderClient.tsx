@@ -520,7 +520,6 @@ export function RigBuilderClient({
         solution,
         labels: {
           title: labels.pageTitle,
-          cleanBadge: labels.cleanBadge,
           payloadHeading: labels.payloadMeter.heading,
           backfocusHeading: labels.opticalTrain.heading,
           spacerHeading: labels.spacerSolutionHeading,
@@ -705,15 +704,15 @@ export function RigBuilderClient({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
                 isActive
-                  ? "border-brand bg-brand text-brand-foreground shadow-pill"
-                  : "border-input bg-card text-foreground hover:border-brand",
+                  ? "border-primary bg-primary text-primary-foreground shadow-pill"
+                  : "border-input bg-card text-foreground hover:border-foreground/50 hover:bg-secondary/60",
               )}
             >
               <span>{preset.labelByLocale[locale]}</span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.25 font-mono text-[var(--text-2xs)] tabular-nums",
-                  isActive ? "bg-brand-foreground/15 text-brand-foreground" : "bg-secondary text-muted-foreground",
+                  "rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums",
+                  isActive ? "bg-primary-foreground/15 text-primary-foreground" : "bg-secondary text-muted-foreground",
                 )}
               >
                 {preset.badge}
@@ -723,17 +722,14 @@ export function RigBuilderClient({
         })}
       </div>
 
-      {/* Main Responsive Two-Column Workbench (Mobile: Results First, Desktop >=1024px: 380px Sticky Left + Results Right) */}
+      {/* Main Responsive Two-Column Workbench (Mobile: Results First, Desktop >=1024px: 380px Left + Results Right) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start">
-        {/* LEFT CONTROL PANEL (order-2 on mobile, order-1 sticky on desktop) */}
-        <Card
-          variant="workbench"
-          className="order-2 lg:order-1 lg:sticky lg:top-[88px] lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto"
-        >
+        {/* LEFT CONTROL PANEL (order-2 on mobile, natural full-height flow on desktop so zero text is ever clipped) */}
+        <Card variant="workbench" className="order-2 lg:order-1">
           <CardHeader className="flex-row items-center justify-between gap-2 py-3.5">
             <div className="flex items-center gap-2">
-              <SlidersHorizontalIcon className="size-4 text-brand" aria-hidden="true" />
-              <CardTitle className="text-base">{labels.controlsHeading}</CardTitle>
+              <SlidersHorizontalIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+              <CardTitle className="text-base leading-snug font-semibold">{labels.controlsHeading}</CardTitle>
             </div>
             <Button
               variant="ghost"
@@ -748,7 +744,7 @@ export function RigBuilderClient({
             </Button>
           </CardHeader>
 
-          <CardContent className="space-y-5 p-4">
+          <CardContent className="space-y-5 p-4 pb-6">
             {/* Section 1: Mount & Counterweight */}
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -1061,7 +1057,7 @@ export function RigBuilderClient({
                     ))}
                   </SelectContent>
                 </Select>
-                <p className="text-[var(--text-2xs)] leading-4 text-muted-foreground">{labels.testAdapterHint}</p>
+                <p className="text-[11px] leading-4 text-muted-foreground">{labels.testAdapterHint}</p>
               </div>
             </section>
 
@@ -1110,7 +1106,7 @@ export function RigBuilderClient({
                     }}
                   />
                 </label>
-                <p className="mt-1.5 font-mono text-[var(--text-2xs)] tabular-nums text-muted-foreground">
+                <p className="mt-1.5 font-mono text-[11px] leading-4 tabular-nums text-muted-foreground">
                   {cameraSupportsTiltRemoval
                     ? state.removeTiltPlate
                       ? labels.tiltPlateRemovedTemplate.replace("{mm}", solution.target.cameraFlangeMm.toFixed(1))
@@ -1122,7 +1118,7 @@ export function RigBuilderClient({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-foreground">{labels.extraWeightLabel}</span>
-                  <span className="font-mono font-semibold tabular-nums text-brand">
+                  <span className="font-mono font-semibold tabular-nums text-foreground">
                     +{formatWeightValue(state.extraPayloadKg, unitSystem, 2)}
                   </span>
                 </div>
@@ -1170,8 +1166,8 @@ export function RigBuilderClient({
             <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <WrenchIcon className="size-4.5 shrink-0 text-brand" aria-hidden="true" />
-                  <CardTitle>{labels.spacerSolutionHeading}</CardTitle>
+                  <WrenchIcon className="size-4.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <CardTitle className="text-base leading-snug font-semibold">{labels.spacerSolutionHeading}</CardTitle>
                 </div>
                 <CardDescription>
                   {solution.status === "solved_exact"
@@ -1250,21 +1246,21 @@ export function RigBuilderClient({
                     return (
                       <div
                         key={`${spacer.slug}-${String(index)}`}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-status-adapter-stroke/50 bg-status-adapter-bg/45 px-3 py-2 text-sm"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-border bg-secondary/40 px-3 py-2 text-sm"
                       >
                         <div className="min-w-0">
                           <Link
                             href={href}
-                            className="line-clamp-1 font-medium text-foreground hover:text-brand hover:underline"
+                            className="line-clamp-1 font-medium text-foreground underline-offset-4 hover:underline"
                           >
                             {index + 1}. {spacer.name}
                           </Link>
-                          <div className="font-mono text-[var(--text-2xs)] text-muted-foreground">
+                          <div className="font-mono text-[11px] leading-4 text-muted-foreground">
                             {(fPort?.threadStandard ?? "").replace("x", "×")} →{" "}
                             {(rPort?.threadStandard ?? "").replace("x", "×")}
                           </div>
                         </div>
-                        <Badge variant="adapter" className="font-mono tabular-nums">
+                        <Badge variant="outline" className="font-mono tabular-nums">
                           {formatMillimetersExact(spacer.specs.opticalLengthMm, 1)}
                         </Badge>
                       </div>
@@ -1328,7 +1324,7 @@ export function RigBuilderClient({
                               )}
                             </TableCell>
                             <TableCell>
-                              <Badge variant={line.role === "solved_spacer" ? "adapter" : "secondary"}>
+                              <Badge variant={line.role === "solved_spacer" ? "outline" : "secondary"}>
                                 {roleDisplayMap[line.role] ?? line.role}
                               </Badge>
                             </TableCell>
@@ -1379,7 +1375,7 @@ export function RigBuilderClient({
                         <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums">
                           {formatWeightValue(solution.bom.totalWeightKg, unitSystem, 2)}
                         </TableCell>
-                        <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums text-brand">
+                        <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums text-foreground">
                           {totalBudgetDisplay}
                         </TableCell>
                       </TableRow>
