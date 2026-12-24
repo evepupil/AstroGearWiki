@@ -244,12 +244,10 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
           )}
         </div>
 
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
           {entry.title}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {entry.summary}
-        </p>
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">{entry.summary}</p>
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Button asChild variant="brand" size="sm">

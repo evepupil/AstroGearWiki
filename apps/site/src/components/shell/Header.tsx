@@ -3,21 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDownIcon, EyeIcon, GlobeIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, XIcon } from "lucide-react";
+import { EyeIcon, GlobeIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, XIcon } from "lucide-react";
 import { LOCALE_META, SUPPORTED_LOCALES } from "@astrogear/catalog";
-import {
-  Badge,
-  Button,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTitle,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Separator,
-  cn,
-} from "@/components/ui";
+import { BrandAvatar, ProductTile } from "@/components/catalog";
+import { Badge, Popover, PopoverContent, PopoverTrigger, Separator, cn } from "@/components/ui";
 import { localizePath, switchLocalePathname } from "@/lib/i18n";
 import type {
   EquipmentCategory,
@@ -34,6 +23,8 @@ export interface HeaderLabels {
   readonly siteTitle: string;
   readonly fovSimulator: string;
   readonly rigBuilder: string;
+  readonly rigBuilderShort: string;
+  readonly catalog: string;
   readonly smartTelescopes: string;
   readonly telescopes: string;
   readonly mounts: string;
@@ -46,11 +37,12 @@ export interface HeaderLabels {
   readonly guides: string;
   readonly glossary: string;
   readonly data: string;
+  readonly about: string;
   readonly menu: string;
   readonly openMenu: string;
   readonly closeMenu: string;
   readonly searchPlaceholder: string;
-  readonly searchShortcut: string;
+  readonly searchSubmit: string;
   readonly searchNoResults: string;
   readonly searchClear: string;
   readonly language: string;
@@ -116,7 +108,7 @@ function filterSearchResults(searchIndex: QuickSearchIndex, rawQuery: string): S
   const tokens = query.split(/\s+/).filter(Boolean);
   const matchesAll = (text: string): boolean => tokens.every((token) => text.includes(token));
 
-  const matchedBrands = searchIndex.brands.filter((entry) => matchesAll(entry.searchText)).slice(0, 3);
+  const matchedBrands = searchIndex.brands.filter((entry) => matchesAll(entry.searchText)).slice(0, 2);
   const matchedItems = searchIndex.items
     .filter((entry) => matchesAll(entry.searchText))
     .sort((a, b) => {
@@ -130,9 +122,9 @@ function filterSearchResults(searchIndex: QuickSearchIndex, rawQuery: string): S
       }
       return a.name.localeCompare(b.name);
     })
-    .slice(0, 8 - matchedBrands.length);
+    .slice(0, 7 - matchedBrands.length);
 
-  return [...matchedBrands, ...matchedItems];
+  return [...matchedItems, ...matchedBrands];
 }
 
 export function Header({ locale, labels, searchIndex }: HeaderProps) {
@@ -142,14 +134,11 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
 
   const [query, setQuery] = React.useState("");
   const [searchFocused, setSearchFocused] = React.useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
-  const [catalogMenuOpen, setCatalogMenuOpen] = React.useState(false);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
-  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [mainMenuOpen, setMainMenuOpen] = React.useState(false);
 
-  const desktopSearchInputRef = React.useRef<HTMLInputElement | null>(null);
-  const mobileSearchInputRef = React.useRef<HTMLInputElement | null>(null);
+  const searchInputRef = React.useRef<HTMLInputElement | null>(null);
   const searchContainerRef = React.useRef<HTMLDivElement | null>(null);
 
   const results = React.useMemo(() => filterSearchResults(searchIndex, query), [searchIndex, query]);
@@ -160,14 +149,7 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
     const onGlobalKeyDown = (event: KeyboardEvent) => {
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && !isEditableElement(event.target)) {
         event.preventDefault();
-        if (window.innerWidth < 640) {
-          setMobileSearchOpen(true);
-          window.requestAnimationFrame(() => {
-            mobileSearchInputRef.current?.focus();
-          });
-        } else {
-          desktopSearchInputRef.current?.focus();
-        }
+        searchInputRef.current?.focus();
       }
     };
     window.addEventListener("keydown", onGlobalKeyDown);
@@ -192,7 +174,6 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
     (entry: SearchResultEntry) => {
       setQuery("");
       setSearchFocused(false);
-      setMobileSearchOpen(false);
       router.push(entry.href);
     },
     [router],
@@ -202,7 +183,6 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
     if (event.key === "Escape") {
       event.preventDefault();
       setSearchFocused(false);
-      setMobileSearchOpen(false);
       event.currentTarget.blur();
       return;
     }
@@ -224,35 +204,34 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
     }
   };
 
+  const handleSearchSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const selected = results[clampedActiveIndex];
+    if (selected) {
+      navigateToResult(selected);
+    } else {
+      searchInputRef.current?.focus();
+    }
+  };
+
   const primaryNav = React.useMemo(
     () => [
-      { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator"), xlOnly: false },
-      { label: labels.rigBuilder, href: localizePath(locale, "/rig-builder"), xlOnly: false },
-      { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes"), xlOnly: true },
-      { label: labels.compare, href: localizePath(locale, "/compare"), xlOnly: false },
-    ],
-    [labels, locale],
-  );
-
-  const catalogNavLinks = React.useMemo(
-    () => [
-      { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes") },
-      { label: labels.telescopes, href: localizePath(locale, "/telescopes") },
-      { label: labels.mounts, href: localizePath(locale, "/mounts") },
-      { label: labels.cameras, href: localizePath(locale, "/cameras") },
-      { label: labels.accessories, href: localizePath(locale, "/accessories") },
-      { label: labels.backfocus, href: localizePath(locale, "/backfocus") },
-      { label: labels.brands, href: localizePath(locale, "/brands") },
-      { label: labels.countries, href: localizePath(locale, "/countries") },
-      { label: labels.guides, href: localizePath(locale, "/guides") },
-      { label: labels.glossary, href: localizePath(locale, "/glossary") },
-      { label: labels.data, href: localizePath(locale, "/data") },
+      { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator") },
+      { label: labels.rigBuilderShort, href: localizePath(locale, "/rig-builder") },
+      { label: labels.catalog, href: localizePath(locale, "/smart-telescopes") },
+      { label: labels.compare, href: localizePath(locale, "/compare") },
     ],
     [labels, locale],
   );
 
   const isNavActive = (href: string): boolean => {
     const normalizedCurrent = pathname.endsWith("/") ? pathname : `${pathname}/`;
+    if (href === localizePath(locale, "/smart-telescopes")) {
+      const catalogPaths = ["/smart-telescopes", "/telescopes", "/mounts", "/cameras", "/accessories"].map((p) =>
+        localizePath(locale, p),
+      );
+      return catalogPaths.some((p) => normalizedCurrent === p || normalizedCurrent.startsWith(p));
+    }
     return normalizedCurrent === href || normalizedCurrent.startsWith(href);
   };
 
@@ -263,62 +242,23 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
       { mode: "red-night", label: labels.themeRedNight, icon: <EyeIcon className="size-3.5" aria-hidden="true" /> },
     ];
 
-  const renderSearchResultsList = (listboxId: string) => (
-    <div id={listboxId} role="listbox" aria-label={labels.searchPlaceholder} className="max-h-80 overflow-y-auto p-1.5">
-      {results.length === 0 ? (
-        <div className="px-3 py-4 text-center text-sm text-muted-foreground">{labels.searchNoResults}</div>
-      ) : (
-        results.map((entry, index) => {
-          const active = index === clampedActiveIndex;
-          return (
-            <button
-              key={`${entry.kind}-${entry.slug}`}
-              type="button"
-              role="option"
-              aria-selected={active}
-              onMouseEnter={() => setActiveIndex(index)}
-              onClick={() => navigateToResult(entry)}
-              className={cn(
-                "flex w-full items-center justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-colors",
-                active ? "bg-secondary text-foreground" : "text-foreground hover:bg-secondary/60",
-              )}
-            >
-              <div className="min-w-0 flex-1">
-                <div className="truncate font-medium">
-                  {entry.kind === "item" ? `${entry.brandName} ${entry.name}`.trim() : entry.name}
-                </div>
-                <div className="truncate text-xs text-muted-foreground">
-                  {entry.kind === "item"
-                    ? labels.categoryLabels[entry.category]
-                    : `${labels.brands} · ${entry.countryCode}`}
-                </div>
-              </div>
-              {entry.isLegacy ? (
-                <Badge variant="legacy" className="text-[11px]">
-                  {labels.legacyLabel}
-                </Badge>
-              ) : null}
-            </button>
-          );
-        })
-      )}
-    </div>
-  );
-
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-sm">
-      <div className="container-wiki flex h-[var(--header-height)] items-center justify-between gap-2 sm:gap-3">
-        {/* Left: Optical Crosshair Brand Mark */}
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-[72px] max-w-[1168px] items-center justify-between gap-2.5 px-4 md:h-20 md:gap-4 md:px-6">
+        {/* Left: Brand Mark (logo icon always visible; wordmark >= md) */}
         <Link
           href={localizePath(locale, "/")}
-          className="flex shrink-0 items-center gap-2 rounded-md py-1 text-foreground transition-opacity hover:opacity-90"
+          aria-label={labels.siteTitle}
+          className="flex shrink-0 items-center gap-2 rounded-md py-1 text-foreground transition-opacity hover:opacity-85"
         >
           <OpticalReticleLogo />
-          <span className="text-[18px] leading-6 font-bold tracking-tight sm:text-[20px]">{labels.siteTitle}</span>
+          <span className="hidden text-[20px] leading-6 font-bold tracking-tight text-foreground md:inline lg:text-[21px]">
+            {labels.siteTitle}
+          </span>
         </Link>
 
-        {/* Center: Primary Navigation (>=1024px) */}
-        <nav aria-label="Primary" className="hidden min-w-0 items-center gap-0.5 lg:flex">
+        {/* Primary Navigation (4 concise links, monochrome, never wraps, >= lg) */}
+        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-5">
           {primaryNav.map((item) => {
             const active = isNavActive(item.href);
             return (
@@ -327,208 +267,142 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-2.5 py-1.5 text-sm leading-5 whitespace-nowrap transition-colors",
-                  item.xlOnly && "hidden xl:inline-flex",
-                  active
-                    ? "bg-secondary font-semibold text-brand"
-                    : "font-medium text-foreground/85 hover:bg-secondary/70 hover:text-foreground",
+                  "text-[15px] leading-5 whitespace-nowrap transition-colors",
+                  active ? "font-semibold text-foreground" : "font-normal text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
               </Link>
             );
           })}
-
-          <Popover open={catalogMenuOpen} onOpenChange={setCatalogMenuOpen}>
-            <PopoverTrigger asChild>
-              <button
-                type="button"
-                aria-expanded={catalogMenuOpen}
-                className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm leading-5 font-medium whitespace-nowrap transition-colors",
-                  catalogMenuOpen
-                    ? "bg-secondary text-brand"
-                    : "text-foreground/85 hover:bg-secondary/70 hover:text-foreground",
-                )}
-              >
-                <span>{labels.menu}</span>
-                <ChevronDownIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="start" className="w-60 p-1.5">
-              <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.wikiGroup}</div>
-              <div className="flex flex-col gap-0.5">
-                {catalogNavLinks.map((entry) => {
-                  const active = isNavActive(entry.href);
-                  return (
-                    <Link
-                      key={entry.href}
-                      href={entry.href}
-                      onClick={() => setCatalogMenuOpen(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "rounded-md px-2.5 py-1.5 text-sm transition-colors",
-                        active ? "bg-secondary font-semibold text-brand" : "text-foreground hover:bg-secondary/70",
-                      )}
-                    >
-                      {entry.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            </PopoverContent>
-          </Popover>
         </nav>
 
-        {/* Right: Quick Search + Units + Tri-State Theme + Locale + Mobile Drawer */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          {/* Desktop / Tablet Pill Quick Search (>=640px) */}
-          <div ref={searchContainerRef} className="relative hidden sm:block">
-            <div className="flex h-9 w-36 items-center gap-1.5 rounded-full border border-input bg-card px-2.5 shadow-pill transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25 xl:w-44 xl:px-3">
-              <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <input
-                ref={desktopSearchInputRef}
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setActiveIndex(0);
-                  setSearchFocused(true);
+        {/* Center: Wide Airbnb-Style Pill Quick Search (full placeholder visible, never truncated) */}
+        <div ref={searchContainerRef} className="relative min-w-0 flex-1 lg:max-w-[330px] xl:max-w-[360px]">
+          <form
+            role="search"
+            onSubmit={handleSearchSubmit}
+            className="flex h-10 w-full items-center rounded-full border border-input bg-card shadow-pill transition-shadow hover:shadow-float md:h-12"
+          >
+            <SearchIcon className="ml-3.5 size-4 shrink-0 text-muted-foreground md:hidden" aria-hidden="true" />
+            <input
+              ref={searchInputRef}
+              type="search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActiveIndex(0);
+                setSearchFocused(true);
+              }}
+              onFocus={() => setSearchFocused(true)}
+              onKeyDown={handleSearchKeyDown}
+              placeholder={labels.searchPlaceholder}
+              aria-label={labels.searchPlaceholder}
+              role="combobox"
+              aria-expanded={showDropdown}
+              aria-controls="header-quick-search-results"
+              aria-autocomplete="list"
+              autoComplete="off"
+              className="h-full min-w-0 flex-1 rounded-full bg-transparent px-2.5 text-sm font-medium text-foreground placeholder:font-medium placeholder:text-muted-foreground focus-visible:outline-none md:pl-5 [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  searchInputRef.current?.focus();
                 }}
-                onFocus={() => setSearchFocused(true)}
-                onKeyDown={handleSearchKeyDown}
-                placeholder={labels.searchPlaceholder}
-                aria-label={labels.searchPlaceholder}
-                role="combobox"
-                aria-expanded={showDropdown}
-                aria-controls="header-quick-search-results"
-                aria-autocomplete="list"
-                className="w-full min-w-0 bg-transparent text-xs leading-4 text-foreground outline-none placeholder:text-muted-foreground"
-              />
-              {query.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("");
-                    desktopSearchInputRef.current?.focus();
-                  }}
-                  aria-label={labels.searchClear}
-                  className="rounded-full p-0.5 text-muted-foreground hover:text-foreground"
-                >
-                  <XIcon className="size-3" aria-hidden="true" />
-                </button>
-              ) : (
-                <kbd className="hidden rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground md:inline-block">
-                  {labels.searchShortcut}
-                </kbd>
-              )}
-            </div>
-
-            {showDropdown ? (
-              <div className="agw-animate-pop absolute right-0 mt-2 w-80 rounded-xl border border-border bg-popover shadow-float">
-                {renderSearchResultsList("header-quick-search-results")}
-              </div>
+                aria-label={labels.searchClear}
+                className="mr-1 grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <XIcon className="size-3.5" aria-hidden="true" />
+              </button>
             ) : null}
-          </div>
-
-          {/* Mobile Search Icon Button (<640px) */}
-          <Button
-            variant="outline"
-            size="icon-sm"
-            className="rounded-full sm:hidden"
-            aria-label={labels.searchPlaceholder}
-            aria-expanded={mobileSearchOpen}
-            onClick={() => {
-              setMobileSearchOpen((prev) => {
-                const next = !prev;
-                if (next) {
-                  window.requestAnimationFrame(() => {
-                    mobileSearchInputRef.current?.focus();
-                  });
-                }
-                return next;
-              });
-            }}
-          >
-            <SearchIcon className="size-4" aria-hidden="true" />
-          </Button>
-
-          {/* Unit Toggle: mm/kg | in/lb (>=768px) */}
-          <div
-            role="group"
-            aria-label={labels.unitSystem}
-            className="hidden h-9 items-center rounded-full border border-input bg-secondary p-0.5 text-xs tabular-nums md:inline-flex"
-          >
             <button
-              type="button"
-              onClick={() => setUnitSystem("metric")}
-              aria-pressed={unitSystem === "metric"}
-              className={cn(
-                "h-full rounded-full px-2 font-medium whitespace-nowrap transition-colors",
-                unitSystem === "metric"
-                  ? "bg-card font-semibold text-foreground shadow-pill"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
+              type="submit"
+              aria-label={labels.searchSubmit}
+              className="mr-1.5 hidden size-9 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground transition hover:brightness-95 md:grid"
             >
-              {labels.metricShort}
+              <SearchIcon className="size-4" strokeWidth={2.75} aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              onClick={() => setUnitSystem("imperial")}
-              aria-pressed={unitSystem === "imperial"}
-              className={cn(
-                "h-full rounded-full px-2 font-medium whitespace-nowrap transition-colors",
-                unitSystem === "imperial"
-                  ? "bg-card font-semibold text-foreground shadow-pill"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {labels.imperialShort}
-            </button>
-          </div>
+          </form>
 
-          {/* Tri-State Theme Switcher: Light | Dark | Red Night (Always Visible) */}
-          <div
-            role="group"
-            aria-label={labels.theme}
-            className="inline-flex h-9 items-center rounded-full border border-input bg-secondary p-0.5"
-          >
-            {themeOptions.map((option) => {
-              const active = theme === option.mode;
-              return (
-                <button
-                  key={option.mode}
-                  type="button"
-                  onClick={() => setTheme(option.mode)}
-                  aria-label={option.label}
-                  aria-pressed={active}
-                  title={option.label}
-                  className={cn(
-                    "inline-flex size-7 items-center justify-center rounded-full transition-colors",
-                    active
-                      ? option.mode === "red-night"
-                        ? "bg-brand text-brand-foreground shadow-pill"
-                        : "bg-card text-brand shadow-pill"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.icon}
-                </button>
-              );
-            })}
-          </div>
+          {showDropdown ? (
+            <div className="agw-animate-pop absolute right-0 left-0 z-50 mt-2.5 w-full min-w-[290px] rounded-2xl border border-border bg-popover p-2 shadow-float md:left-0 md:w-[min(92vw,390px)]">
+              <div
+                id="header-quick-search-results"
+                role="listbox"
+                aria-label={labels.searchPlaceholder}
+                className="max-h-80 overflow-y-auto"
+              >
+                {results.length === 0 ? (
+                  <div className="px-3 py-5 text-center text-sm text-muted-foreground">{labels.searchNoResults}</div>
+                ) : (
+                  results.map((entry, index) => {
+                    const active = index === clampedActiveIndex;
+                    return (
+                      <button
+                        key={`${entry.kind}-${entry.slug}`}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onMouseEnter={() => setActiveIndex(index)}
+                        onClick={() => navigateToResult(entry)}
+                        className={cn(
+                          "flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors",
+                          active ? "bg-muted" : "hover:bg-muted/70",
+                        )}
+                      >
+                        {entry.kind === "item" ? (
+                          <ProductTile
+                            image={entry.image}
+                            fallbackCategory={entry.category}
+                            alt=""
+                            fit="contain"
+                            className="size-12 shrink-0 rounded-lg border border-border/50"
+                          />
+                        ) : (
+                          <BrandAvatar name={entry.name} icon={entry.icon} className="size-10 shrink-0" />
+                        )}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-foreground">{entry.name}</span>
+                          <span className="block truncate text-xs text-muted-foreground">
+                            {entry.kind === "item"
+                              ? `${entry.brandName} · ${labels.categoryLabels[entry.category]}`
+                              : `${labels.brands} · ${entry.countryCode}`}
+                          </span>
+                        </span>
+                        {entry.isLegacy ? (
+                          <Badge variant="legacy" className="text-[11px]">
+                            {labels.legacyLabel}
+                          </Badge>
+                        ) : null}
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          ) : null}
+        </div>
 
-          {/* 6-Language Switcher (>=640px) */}
-          <div className="hidden sm:block">
+        {/* Right Controls: Globe Language + Tri-State Theme (3 buttons preserved for screenshot.mjs) + Main Menu */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {/* Globe Language Switcher (>= md) */}
+          <div className="hidden md:block">
             <Popover open={localeMenuOpen} onOpenChange={setLocaleMenuOpen}>
               <PopoverTrigger asChild>
-                <Button variant="outline" size="pill-sm" className="h-9 px-2.5" aria-label={labels.language}>
-                  <GlobeIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                  <span className="font-mono text-xs font-semibold uppercase">{locale}</span>
-                </Button>
+                <button
+                  type="button"
+                  aria-label={labels.language}
+                  className="grid size-10 place-items-center rounded-full text-foreground transition-colors hover:bg-muted data-[state=open]:bg-muted"
+                >
+                  <GlobeIcon className="size-4" strokeWidth={2} aria-hidden="true" />
+                </button>
               </PopoverTrigger>
-              <PopoverContent align="end" className="w-44 p-1.5">
-                <div className="px-2 py-1 text-xs font-semibold text-muted-foreground">{labels.language}</div>
+              <PopoverContent align="end" sideOffset={10} className="w-56 rounded-2xl p-2 shadow-float">
+                <div className="px-2.5 py-1.5 text-xs font-semibold text-muted-foreground">{labels.language}</div>
                 <div className="flex flex-col gap-0.5">
                   {SUPPORTED_LOCALES.map((targetLocale) => {
                     const active = targetLocale === locale;
@@ -540,8 +414,8 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
                         onClick={() => setLocaleMenuOpen(false)}
                         aria-current={active ? "true" : undefined}
                         className={cn(
-                          "flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors",
-                          active ? "bg-secondary font-semibold text-brand" : "text-foreground hover:bg-secondary/70",
+                          "flex items-center justify-between rounded-lg px-2.5 py-2 text-sm transition-colors",
+                          active ? "bg-muted font-semibold text-foreground" : "text-foreground hover:bg-muted/70",
                         )}
                       >
                         <span>{meta.nativeName}</span>
@@ -554,211 +428,187 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
             </Popover>
           </div>
 
-          {/* Mobile Drawer Trigger (<1024px) */}
-          <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="rounded-full lg:hidden"
-              aria-label={labels.openMenu}
-              onClick={() => setDrawerOpen(true)}
-            >
-              <MenuIcon className="size-4" aria-hidden="true" />
-            </Button>
+          {/* Tri-State Theme Switcher: Light | Dark | Red Night (Always Visible — 3 buttons for screenshot.mjs) */}
+          <div
+            role="group"
+            aria-label={labels.theme}
+            className="inline-flex h-9 items-center rounded-full border border-input bg-card p-0.5 md:h-10"
+          >
+            {themeOptions.map((option) => {
+              const active = theme === option.mode;
+              return (
+                <button
+                  key={option.mode}
+                  type="button"
+                  onClick={() => setTheme(option.mode)}
+                  aria-label={option.label}
+                  aria-pressed={active}
+                  title={option.label}
+                  className={cn(
+                    "inline-flex size-7 items-center justify-center rounded-full transition-colors md:size-8",
+                    active
+                      ? option.mode === "red-night"
+                        ? "bg-brand text-brand-foreground"
+                        : "bg-secondary text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {option.icon}
+                </button>
+              );
+            })}
+          </div>
 
-            <DialogContent
-              showCloseButton={false}
-              className="fixed top-0 right-0 left-auto h-dvh w-[min(320px,88vw)] max-w-none translate-x-0 translate-y-0 gap-0 overflow-y-auto rounded-none rounded-l-xl border-y-0 border-r-0 p-5"
+          {/* Main Menu Circular Button (contains Units, Region, All Catalog & Reference Links, Mobile Languages) */}
+          <Popover open={mainMenuOpen} onOpenChange={setMainMenuOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label={labels.openMenu}
+                className="grid size-9 place-items-center rounded-full border border-input bg-card text-foreground transition-shadow hover:shadow-float data-[state=open]:shadow-float md:size-10"
+              >
+                <MenuIcon className="size-4" strokeWidth={2.25} aria-hidden="true" />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent
+              align="end"
+              sideOffset={10}
+              className="max-h-[82vh] w-68 overflow-y-auto rounded-2xl p-2 shadow-float"
             >
-              <div className="flex items-center justify-between gap-2 pb-4">
-                <DialogTitle className="flex items-center gap-2 text-base font-bold">
-                  <OpticalReticleLogo />
-                  <span>{labels.siteTitle}</span>
-                </DialogTitle>
-                <DialogClose asChild>
-                  <Button variant="ghost" size="icon-sm" aria-label={labels.closeMenu}>
-                    <XIcon className="size-4" aria-hidden="true" />
-                  </Button>
-                </DialogClose>
+              {/* Workbenches & Core */}
+              <div className="flex flex-col gap-0.5">
+                <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.toolsGroup}</div>
+                {[
+                  { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator") },
+                  { label: labels.rigBuilder, href: localizePath(locale, "/rig-builder") },
+                  { label: labels.compare, href: localizePath(locale, "/compare") },
+                ].map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMainMenuOpen(false)}
+                    className="rounded-lg px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
 
-              <Separator className="mb-4" />
+              <Separator className="my-2" />
 
-              <div className="flex flex-col gap-5">
-                {/* Workbenches */}
-                <div className="flex flex-col gap-1">
-                  <div className="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    {labels.toolsGroup}
-                  </div>
+              {/* Catalog & Reference */}
+              <div className="flex flex-col gap-0.5">
+                <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.wikiGroup}</div>
+                {[
+                  { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes") },
+                  { label: labels.telescopes, href: localizePath(locale, "/telescopes") },
+                  { label: labels.mounts, href: localizePath(locale, "/mounts") },
+                  { label: labels.cameras, href: localizePath(locale, "/cameras") },
+                  { label: labels.accessories, href: localizePath(locale, "/accessories") },
+                  { label: labels.brands, href: localizePath(locale, "/brands") },
+                  { label: labels.countries, href: localizePath(locale, "/countries") },
+                  { label: labels.backfocus, href: localizePath(locale, "/backfocus") },
+                  { label: labels.guides, href: localizePath(locale, "/guides") },
+                  { label: labels.glossary, href: localizePath(locale, "/glossary") },
+                  { label: labels.data, href: localizePath(locale, "/data") },
+                  { label: labels.about, href: localizePath(locale, "/about") },
+                ].map((link) => (
                   <Link
-                    href={localizePath(locale, "/fov-simulator")}
-                    onClick={() => setDrawerOpen(false)}
-                    className="rounded-md px-2.5 py-2 text-sm font-medium text-foreground hover:bg-secondary"
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMainMenuOpen(false)}
+                    className="rounded-lg px-2.5 py-1.5 text-sm text-foreground transition-colors hover:bg-muted"
                   >
-                    {labels.fovSimulator}
+                    {link.label}
                   </Link>
-                  <Link
-                    href={localizePath(locale, "/rig-builder")}
-                    onClick={() => setDrawerOpen(false)}
-                    className="rounded-md px-2.5 py-2 text-sm font-medium text-foreground hover:bg-secondary"
-                  >
-                    {labels.rigBuilder}
-                  </Link>
-                </div>
+                ))}
+              </div>
 
-                {/* Catalog & Guides */}
-                <div className="flex flex-col gap-1">
-                  <div className="px-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    {labels.wikiGroup}
-                  </div>
-                  {[
-                    { label: labels.smartTelescopes, path: "/smart-telescopes" },
-                    { label: labels.telescopes, path: "/telescopes" },
-                    { label: labels.mounts, path: "/mounts" },
-                    { label: labels.cameras, path: "/cameras" },
-                    { label: labels.accessories, path: "/accessories" },
-                    { label: labels.compare, path: "/compare" },
-                    { label: labels.backfocus, path: "/backfocus" },
-                    { label: labels.brands, path: "/brands" },
-                    { label: labels.countries, path: "/countries" },
-                    { label: labels.guides, path: "/guides" },
-                    { label: labels.glossary, path: "/glossary" },
-                    { label: labels.data, path: "/data" },
-                  ].map((item) => (
-                    <Link
-                      key={item.path}
-                      href={localizePath(locale, item.path)}
-                      onClick={() => setDrawerOpen(false)}
-                      className="rounded-md px-2.5 py-1.5 text-sm text-foreground hover:bg-secondary"
+              <Separator className="my-2" />
+
+              {/* Preferences: Units + Shopping Region */}
+              <div className="flex flex-col gap-3 px-2.5 py-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-muted-foreground">{labels.unitSystem}</span>
+                  <div className="inline-flex h-8 items-center rounded-full border border-input bg-secondary p-0.5 text-xs tabular-nums">
+                    <button
+                      type="button"
+                      onClick={() => setUnitSystem("metric")}
+                      aria-pressed={unitSystem === "metric"}
+                      className={cn(
+                        "h-full rounded-full px-2.5 font-medium transition-colors",
+                        unitSystem === "metric" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                      )}
                     >
-                      {item.label}
-                    </Link>
-                  ))}
+                      {labels.metricShort}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setUnitSystem("imperial")}
+                      aria-pressed={unitSystem === "imperial"}
+                      className={cn(
+                        "h-full rounded-full px-2.5 font-medium transition-colors",
+                        unitSystem === "imperial" ? "bg-card text-foreground shadow-sm" : "text-muted-foreground",
+                      )}
+                    >
+                      {labels.imperialShort}
+                    </button>
+                  </div>
                 </div>
 
-                <Separator />
-
-                {/* Mobile Preferences: Units & Region */}
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-muted-foreground">{labels.unitSystem}</span>
-                    <div className="inline-flex h-8 items-center rounded-full border border-input bg-secondary p-0.5 text-xs tabular-nums">
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-xs font-semibold text-muted-foreground">{labels.region}</span>
+                  <div className="grid grid-cols-4 gap-1">
+                    {REGIONS.map((code) => (
                       <button
+                        key={code}
                         type="button"
-                        onClick={() => setUnitSystem("metric")}
+                        onClick={() => setRegion(code)}
+                        title={labels.regionLabels[code]}
+                        aria-pressed={region === code}
                         className={cn(
-                          "h-full rounded-full px-2.5 font-medium",
-                          unitSystem === "metric" ? "bg-card text-foreground shadow-pill" : "text-muted-foreground",
+                          "rounded-lg border py-1 text-xs font-semibold transition-colors",
+                          region === code
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-input bg-card text-foreground hover:border-foreground",
                         )}
                       >
-                        {labels.metricShort}
+                        {code}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setUnitSystem("imperial")}
-                        className={cn(
-                          "h-full rounded-full px-2.5 font-medium",
-                          unitSystem === "imperial" ? "bg-card text-foreground shadow-pill" : "text-muted-foreground",
-                        )}
-                      >
-                        {labels.imperialShort}
-                      </button>
-                    </div>
+                    ))}
                   </div>
+                </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-muted-foreground">{labels.region}</span>
-                    <div className="grid grid-cols-4 gap-1">
-                      {REGIONS.map((code) => (
-                        <button
-                          key={code}
-                          type="button"
-                          onClick={() => setRegion(code)}
-                          title={labels.regionLabels[code]}
+                {/* Mobile Languages (< md) */}
+                <div className="flex flex-col gap-1.5 md:hidden">
+                  <span className="text-xs font-semibold text-muted-foreground">{labels.language}</span>
+                  <div className="grid grid-cols-2 gap-1">
+                    {SUPPORTED_LOCALES.map((targetLocale) => {
+                      const active = targetLocale === locale;
+                      return (
+                        <Link
+                          key={targetLocale}
+                          href={switchLocalePathname(pathname, targetLocale)}
+                          onClick={() => setMainMenuOpen(false)}
                           className={cn(
-                            "rounded-md border py-1 text-xs font-semibold transition-colors",
-                            region === code
-                              ? "border-brand bg-brand text-brand-foreground"
-                              : "border-input bg-card text-foreground hover:border-brand",
+                            "flex items-center justify-between rounded-lg border px-2 py-1.5 text-xs font-medium",
+                            active
+                              ? "border-primary bg-secondary font-semibold text-foreground"
+                              : "border-border bg-card text-foreground hover:bg-muted",
                           )}
                         >
-                          {code}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Mobile 6-Language Grid */}
-                  <div className="flex flex-col gap-1.5">
-                    <span className="text-xs font-semibold text-muted-foreground">{labels.language}</span>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {SUPPORTED_LOCALES.map((targetLocale) => {
-                        const active = targetLocale === locale;
-                        return (
-                          <Link
-                            key={targetLocale}
-                            href={switchLocalePathname(pathname, targetLocale)}
-                            onClick={() => setDrawerOpen(false)}
-                            className={cn(
-                              "flex items-center justify-between rounded-md border px-2.5 py-1.5 text-xs font-medium",
-                              active
-                                ? "border-brand bg-secondary font-semibold text-brand"
-                                : "border-border bg-card text-foreground hover:bg-secondary/60",
-                            )}
-                          >
-                            <span>{LOCALE_META[targetLocale].nativeName}</span>
-                            <span className="font-mono uppercase text-muted-foreground">{targetLocale}</span>
-                          </Link>
-                        );
-                      })}
-                    </div>
+                          <span>{LOCALE_META[targetLocale].nativeName}</span>
+                          <span className="font-mono uppercase text-muted-foreground">{targetLocale}</span>
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
-            </DialogContent>
-          </Dialog>
+            </PopoverContent>
+          </Popover>
         </div>
       </div>
-
-      {/* Expandable Mobile Quick Search Bar (<640px) */}
-      {mobileSearchOpen ? (
-        <div className="border-t border-border bg-card px-5 py-3 sm:hidden">
-          <div className="flex h-10 items-center gap-2 rounded-full border border-input bg-background px-3.5 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25">
-            <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <input
-              ref={mobileSearchInputRef}
-              type="search"
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setActiveIndex(0);
-                setSearchFocused(true);
-              }}
-              onFocus={() => setSearchFocused(true)}
-              onKeyDown={handleSearchKeyDown}
-              placeholder={labels.searchPlaceholder}
-              aria-label={labels.searchPlaceholder}
-              className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                setQuery("");
-                setMobileSearchOpen(false);
-              }}
-              aria-label={labels.searchClear}
-              className="rounded-full p-1 text-muted-foreground hover:text-foreground"
-            >
-              <XIcon className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-          {query.trim().length > 0 ? (
-            <div className="mt-2 rounded-xl border border-border bg-popover shadow-float">
-              {renderSearchResultsList("mobile-quick-search-results")}
-            </div>
-          ) : null}
-        </div>
-      ) : null}
     </header>
   );
 }

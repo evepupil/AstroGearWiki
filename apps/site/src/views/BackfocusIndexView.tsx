@@ -94,15 +94,15 @@ export function BackfocusIndexView({ locale }: BackfocusIndexViewProps) {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
-            <Badge variant="brand" className="font-mono tabular-nums">
+            <Badge variant="secondary" className="font-mono tabular-nums">
               {editorial.curatedBackfocus.length}
             </Badge>
             <span className="text-xs font-medium text-muted-foreground">{t("rig.backfocusHeading")}</span>
           </div>
-          <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
             {t("backfocusPage.pageTitle")}
           </h1>
-          <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
+          <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
             {t("backfocusPage.pageSubtitle")}
           </p>
         </div>
@@ -129,31 +129,31 @@ export function BackfocusIndexView({ locale }: BackfocusIndexViewProps) {
               <span className="mr-1 text-xs font-semibold text-muted-foreground">{t("spec.backfocusMode")}:</span>
               <label
                 htmlFor="bf-mode-all"
-                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-brand peer-checked/all:border-brand peer-checked/all:bg-brand peer-checked/all:text-brand-foreground"
+                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground peer-checked/all:border-primary peer-checked/all:bg-primary peer-checked/all:text-primary-foreground"
               >
                 {t("common.all")} ({editorial.curatedBackfocus.length})
               </label>
               <label
                 htmlFor="bf-mode-petzval"
-                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-brand peer-checked/petzval:border-brand peer-checked/petzval:bg-brand peer-checked/petzval:text-brand-foreground"
+                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground peer-checked/petzval:border-primary peer-checked/petzval:bg-primary peer-checked/petzval:text-primary-foreground"
               >
                 {modeLabels.none_petzval}
               </label>
               <label
                 htmlFor="bf-mode-conditional"
-                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-brand peer-checked/conditional:border-brand peer-checked/conditional:bg-brand peer-checked/conditional:text-brand-foreground"
+                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground peer-checked/conditional:border-primary peer-checked/conditional:bg-primary peer-checked/conditional:text-primary-foreground"
               >
                 {modeLabels.conditional_reducer}
               </label>
               <label
                 htmlFor="bf-mode-strict"
-                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-brand peer-checked/strict:border-brand peer-checked/strict:bg-brand peer-checked/strict:text-brand-foreground"
+                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground peer-checked/strict:border-primary peer-checked/strict:bg-primary peer-checked/strict:text-primary-foreground"
               >
                 {modeLabels.strict_fixed}
               </label>
               <label
                 htmlFor="bf-mode-sct"
-                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-brand peer-checked/sct:border-brand peer-checked/sct:bg-brand peer-checked/sct:text-brand-foreground"
+                className="cursor-pointer rounded-full border border-input bg-card px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-foreground peer-checked/sct:border-primary peer-checked/sct:bg-primary peer-checked/sct:text-primary-foreground"
               >
                 {modeLabels.sct_native_or_reduced}
               </label>

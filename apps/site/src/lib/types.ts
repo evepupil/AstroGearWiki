@@ -1,5 +1,6 @@
 import type {
   Brand,
+  BrandMark,
   CameraItem,
   CatalogFilterOptions,
   CatalogItem,
@@ -18,6 +19,7 @@ import type {
   OpticalAccessoryItem,
   OpticalRuleOverride,
   OtaItem,
+  ProductImageMeta,
   RetailerProgram,
   RetailersConfig,
   SiteConfig,
@@ -27,6 +29,7 @@ import type {
 
 export type {
   Brand,
+  BrandMark,
   CameraItem,
   CatalogFilterOptions,
   CatalogItem,
@@ -45,6 +48,7 @@ export type {
   OpticalAccessoryItem,
   OpticalRuleOverride,
   OtaItem,
+  ProductImageMeta,
   RetailerProgram,
   RetailersConfig,
   SiteConfig,
@@ -145,6 +149,7 @@ export interface QuickSearchItemEntry {
   readonly href: string;
   readonly isLegacy: boolean;
   readonly searchText: string;
+  readonly image?: ProductImageMeta | undefined;
 }
 
 export interface QuickSearchBrandEntry {
@@ -155,6 +160,7 @@ export interface QuickSearchBrandEntry {
   readonly href: string;
   readonly isLegacy: boolean;
   readonly searchText: string;
+  readonly icon?: BrandMark | undefined;
 }
 
 export interface QuickSearchIndex {

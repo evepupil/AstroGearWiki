@@ -529,7 +529,7 @@ export function GearIllustration({
       </svg>
 
       {badgeText !== undefined && badgeText !== "" ? (
-        <span className="pointer-events-none absolute right-2.5 bottom-2 rounded-full border border-current/20 bg-card/85 px-2 py-0.5 font-mono text-[var(--text-2xs)] leading-[var(--leading-2xs)] font-medium text-foreground tabular-nums">
+        <span className="pointer-events-none absolute right-2.5 bottom-2 rounded-full border border-current/20 bg-card/85 px-2 py-0.5 font-mono text-[11px] leading-3.5 font-medium text-foreground tabular-nums">
           {badgeText}
         </span>
       ) : null}

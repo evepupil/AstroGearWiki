@@ -13,7 +13,7 @@ const buttonVariants = cva(
         brand: "bg-brand text-brand-foreground enabled:hover:brightness-[0.92]",
         default: "bg-primary text-primary-foreground enabled:hover:brightness-[0.92]",
         outline:
-          "border-input bg-card text-foreground enabled:hover:border-brand enabled:hover:bg-secondary/60 aria-expanded:bg-secondary",
+          "border-input bg-card text-foreground enabled:hover:border-foreground enabled:hover:bg-secondary/60 aria-expanded:bg-secondary",
         secondary: "bg-secondary text-secondary-foreground enabled:hover:brightness-95 aria-expanded:bg-secondary",
         ghost: "text-foreground enabled:hover:bg-secondary aria-expanded:bg-secondary",
         destructive:

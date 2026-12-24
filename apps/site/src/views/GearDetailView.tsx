@@ -8,13 +8,15 @@ import {
   encodeRigShareParams,
 } from "@astrogear/astro-core";
 import { buildItemFactSentence, computePercentile, isLegacyOrClosed, roundTo } from "@astrogear/catalog";
-import { ArrowRightIcon, CompassIcon, CrosshairIcon, ExternalLinkIcon, ScaleIcon, WrenchIcon } from "lucide-react";
+import { ArrowRightIcon, CrosshairIcon, ExternalLinkIcon, PlusIcon, ScaleIcon, WrenchIcon } from "lucide-react";
 import {
   BomAccessoryCard,
-  GearIllustration,
+  BrandAvatar,
   LegacyBanner,
+  PhotoLightbox,
   ProvenanceBadge,
   RegionalBuyCard,
+  ShareCopyButton,
   SpecTable,
   buildEnumLabels,
   buildProvenanceLabels,
@@ -23,25 +25,28 @@ import {
   type BomAccessoryEntry,
   type RegionalBuyCardLabels,
   type ReplacementLinkEntry,
+  type SpecPercentileMeta,
 } from "@/components/catalog";
 import { JsonLd } from "@/components/shell";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, StatusPill } from "@/components/ui";
+import { Button, StatusPill } from "@/components/ui";
 import {
+  getBackfocusPath,
   getBrandById,
   getBrandBySlug,
   getBrandPath,
   getCategoryPath,
   getComparePath,
+  getCountryPath,
   getEditorial,
   getGearCategorySegment,
   getGearPath,
   getInterfacePortById,
   getItemBySlug,
+  getItemsByBrandSlug,
   getItemsByCategory,
   getRetailersConfig,
   getSimilarItems,
   getTranslator,
-  getBackfocusPath,
   getVsPath,
   localizePath,
 } from "@/lib/data";
@@ -52,13 +57,6 @@ import type { CatalogItem, InterfacePort, Locale } from "@/lib/types";
 export interface GearDetailViewProps {
   readonly item: CatalogItem;
   readonly locale: Locale;
-}
-
-interface PercentileBarEntry {
-  readonly key: string;
-  readonly label: string;
-  readonly displayValue: string;
-  readonly percentile: number;
 }
 
 interface QuickHighlightMetric {
@@ -73,6 +71,17 @@ const CATEGORY_NAV_KEYS: Readonly<Record<CatalogItem["category"], string>> = {
   camera: "nav.cameras",
   optical_accessory: "nav.accessories",
   filter: "nav.accessories",
+};
+
+const DETAIL_EXTRA_COPY: Readonly<
+  Record<Locale, { readonly viewPhoto: string; readonly madeBy: string; readonly compareShort: string }>
+> = {
+  en: { viewPhoto: "View photo", madeBy: "Made by", compareShort: "Compare" },
+  de: { viewPhoto: "Foto ansehen", madeBy: "Hersteller", compareShort: "Vergleichen" },
+  fr: { viewPhoto: "Voir la photo", madeBy: "Fabriqué par", compareShort: "Comparer" },
+  es: { viewPhoto: "Ver foto", madeBy: "Fabricado por", compareShort: "Comparar" },
+  ja: { viewPhoto: "写真を拡大", madeBy: "メーカー", compareShort: "比較" },
+  zh: { viewPhoto: "查看大图", madeBy: "制造商", compareShort: "加入对比" },
 };
 
 export function buildGearDetailMetadata(item: CatalogItem, locale: Locale): Metadata {
@@ -91,109 +100,73 @@ export function buildGearDetailMetadata(item: CatalogItem, locale: Locale): Meta
   });
 }
 
-function getIllustrationSubType(item: CatalogItem): string | undefined {
-  switch (item.category) {
-    case "ota":
-      return item.specs.opticalDesign;
-    case "mount":
-      return item.specs.driveType;
-    case "camera":
-      return item.specs.cameraType;
-    case "optical_accessory":
-      return item.specs.accessoryType;
-    case "filter":
-      return item.specs.filterType;
-    case "smart_telescope":
-      return undefined;
+function formatHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
   }
 }
 
-function computeItemPercentiles(
+function computePercentilesByKey(
   item: CatalogItem,
   peers: readonly CatalogItem[],
-  t: (key: string) => string,
-): readonly PercentileBarEntry[] {
+  t: (key: string, values?: Record<string, string | number>) => string,
+): Readonly<Record<string, SpecPercentileMeta>> {
+  const result: Record<string, SpecPercentileMeta> = {};
+  if (peers.length < 5) {
+    return result;
+  }
+
+  const record = (key: string, value: number, peerValues: readonly number[]) => {
+    const pct = Math.round(computePercentile(value, peerValues));
+    result[key] = {
+      percentile: pct,
+      label: t("detail.percentileLabel", { pct }),
+    };
+  };
+
   switch (item.category) {
     case "smart_telescope": {
       const smartPeers = peers.filter(
         (p): p is Extract<CatalogItem, { category: "smart_telescope" }> => p.category === "smart_telescope",
       );
-      return [
-        {
-          key: "aperture",
-          label: t("spec.aperture"),
-          displayValue: `${String(item.specs.apertureMm)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.apertureMm,
-              smartPeers.map((p) => p.specs.apertureMm),
-            ),
-          ),
-        },
-        {
-          key: "focalLength",
-          label: t("spec.focalLength"),
-          displayValue: `${String(item.specs.focalLengthMm)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.focalLengthMm,
-              smartPeers.map((p) => p.specs.focalLengthMm),
-            ),
-          ),
-        },
-        {
-          key: "weight",
-          label: t("common.weight"),
-          displayValue: `${roundTo(item.specs.totalWeightKg, 2).toFixed(2)} kg`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.totalWeightKg,
-              smartPeers.map((p) => p.specs.totalWeightKg),
-            ),
-          ),
-        },
-      ];
+      record(
+        "aperture",
+        item.specs.apertureMm,
+        smartPeers.map((p) => p.specs.apertureMm),
+      );
+      record(
+        "focalLength",
+        item.specs.focalLengthMm,
+        smartPeers.map((p) => p.specs.focalLengthMm),
+      );
+      record(
+        "weight",
+        item.specs.totalWeightKg,
+        smartPeers.map((p) => p.specs.totalWeightKg),
+      );
+      break;
     }
-
     case "ota": {
       const otaPeers = peers.filter((p): p is Extract<CatalogItem, { category: "ota" }> => p.category === "ota");
-      return [
-        {
-          key: "aperture",
-          label: t("spec.aperture"),
-          displayValue: `${String(item.specs.apertureMm)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.apertureMm,
-              otaPeers.map((p) => p.specs.apertureMm),
-            ),
-          ),
-        },
-        {
-          key: "focalLength",
-          label: t("spec.focalLength"),
-          displayValue: `${String(item.specs.focalLengthMm)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.focalLengthMm,
-              otaPeers.map((p) => p.specs.focalLengthMm),
-            ),
-          ),
-        },
-        {
-          key: "imageCircle",
-          label: t("spec.imageCircle"),
-          displayValue: `${String(item.specs.imageCircleMm)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.imageCircleMm,
-              otaPeers.map((p) => p.specs.imageCircleMm),
-            ),
-          ),
-        },
-      ];
+      record(
+        "aperture",
+        item.specs.apertureMm,
+        otaPeers.map((p) => p.specs.apertureMm),
+      );
+      record(
+        "focalLength",
+        item.specs.focalLengthMm,
+        otaPeers.map((p) => p.specs.focalLengthMm),
+      );
+      record(
+        "imageCircle",
+        item.specs.imageCircleMm,
+        otaPeers.map((p) => p.specs.imageCircleMm),
+      );
+      break;
     }
-
     case "mount": {
       const mountPeers = peers.filter((p): p is Extract<CatalogItem, { category: "mount" }> => p.category === "mount");
       const getPayload = (m: Extract<CatalogItem, { category: "mount" }>): number =>
@@ -201,91 +174,137 @@ function computeItemPercentiles(
           ? (m.specs.harmonicWithCwKg ?? m.specs.harmonicNoCwKg ?? 0)
           : (m.specs.ratedPayloadKg ?? 0);
       const myPayload = getPayload(item);
-      return [
-        {
-          key: "payload",
-          label: t("catalog.sortPayload"),
-          displayValue: `${roundTo(myPayload, 1).toFixed(1)} kg`,
-          percentile: Math.round(computePercentile(myPayload, mountPeers.map(getPayload))),
-        },
-        {
-          key: "headWeight",
-          label: t("spec.headWeight"),
-          displayValue: `${roundTo(item.specs.mountHeadWeightKg, 1).toFixed(1)} kg`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.mountHeadWeightKg,
-              mountPeers.map((p) => p.specs.mountHeadWeightKg),
-            ),
-          ),
-        },
-      ];
+      if (item.specs.driveType === "harmonic") {
+        record("harmonicWithCw", myPayload, mountPeers.map(getPayload));
+      } else {
+        record("ratedPayload", myPayload, mountPeers.map(getPayload));
+      }
+      record(
+        "headWeight",
+        item.specs.mountHeadWeightKg,
+        mountPeers.map((p) => p.specs.mountHeadWeightKg),
+      );
+      break;
     }
-
     case "camera": {
       const camPeers = peers.filter((p): p is Extract<CatalogItem, { category: "camera" }> => p.category === "camera");
-      return [
-        {
-          key: "diagonal",
-          label: t("spec.sensorDiagonal"),
-          displayValue: `${roundTo(item.specs.diagonalMm, 1).toFixed(1)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.diagonalMm,
-              camPeers.map((p) => p.specs.diagonalMm),
-            ),
-          ),
-        },
-        {
-          key: "pixelSize",
-          label: t("spec.pixelSize"),
-          displayValue: `${roundTo(item.specs.pixelSizeUm, 2).toFixed(2)} μm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.pixelSizeUm,
-              camPeers.map((p) => p.specs.pixelSizeUm),
-            ),
-          ),
-        },
-      ];
+      record(
+        "diagonal",
+        item.specs.diagonalMm,
+        camPeers.map((p) => p.specs.diagonalMm),
+      );
+      record(
+        "pixelSize",
+        item.specs.pixelSizeUm,
+        camPeers.map((p) => p.specs.pixelSizeUm),
+      );
+      break;
     }
-
     case "optical_accessory": {
       const accPeers = peers.filter(
         (p): p is Extract<CatalogItem, { category: "optical_accessory" }> => p.category === "optical_accessory",
       );
-      return [
-        {
-          key: "opticalLength",
-          label: t("spec.opticalLength"),
-          displayValue: `${roundTo(item.specs.opticalLengthMm, 1).toFixed(1)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.opticalLengthMm,
-              accPeers.map((p) => p.specs.opticalLengthMm),
-            ),
-          ),
-        },
-      ];
+      record(
+        "opticalLength",
+        item.specs.opticalLengthMm,
+        accPeers.map((p) => p.specs.opticalLengthMm),
+      );
+      break;
     }
-
     case "filter": {
       const filterPeers = peers.filter(
         (p): p is Extract<CatalogItem, { category: "filter" }> => p.category === "filter",
       );
-      return [
-        {
-          key: "thickness",
-          label: t("spec.thickness"),
-          displayValue: `${roundTo(item.specs.thicknessMm, 2).toFixed(2)} mm`,
-          percentile: Math.round(
-            computePercentile(
-              item.specs.thicknessMm,
-              filterPeers.map((p) => p.specs.thicknessMm),
-            ),
-          ),
-        },
-      ];
+      record(
+        "thickness",
+        item.specs.thicknessMm,
+        filterPeers.map((p) => p.specs.thicknessMm),
+      );
+      break;
+    }
+  }
+
+  return result;
+}
+
+function buildOpticalHeadline(
+  item: CatalogItem,
+  categoryLabel: string,
+  enumLabels: Readonly<Record<string, string>>,
+): {
+  readonly headline: string;
+  readonly subline: string;
+  readonly sidebarHero: string;
+  readonly sidebarHeroSub: string;
+} {
+  const el = (key: string, fallback: string): string => enumLabels[key] ?? fallback;
+
+  switch (item.category) {
+    case "smart_telescope": {
+      const s = item.specs;
+      return {
+        headline: categoryLabel,
+        subline: `${roundTo(s.apertureMm, 0)} mm · ${formatFocalRatio(s.focalRatio)} · ${formatFovDimensions(s.nativeFovWdeg, s.nativeFovHdeg, 1)} · ${roundTo(s.totalWeightKg, 2)} kg`,
+        sidebarHero: `${roundTo(s.apertureMm, 0)} mm`,
+        sidebarHeroSub: `${formatFocalRatio(s.focalRatio)} · ${s.sensorName}`,
+      };
+    }
+    case "ota": {
+      const s = item.specs;
+      const design = el(`design.${s.opticalDesign}`, s.opticalDesign);
+      return {
+        headline: design,
+        subline: `${roundTo(s.apertureMm, 0)} mm · ${roundTo(s.focalLengthMm, 0)} mm (${formatFocalRatio(s.focalRatio)}) · ${roundTo(s.imageCircleMm, 0)} mm IC`,
+        sidebarHero: `${roundTo(s.apertureMm, 0)} mm`,
+        sidebarHeroSub: `${roundTo(s.focalLengthMm, 0)} mm · ${formatFocalRatio(s.focalRatio)}`,
+      };
+    }
+    case "mount": {
+      const s = item.specs;
+      const drive = el(`driveType.${s.driveType}`, s.driveType);
+      const payload =
+        s.driveType === "harmonic" ? (s.harmonicWithCwKg ?? s.harmonicNoCwKg ?? 0) : (s.ratedPayloadKg ?? 0);
+      return {
+        headline: drive,
+        subline: `${roundTo(payload, 1)} kg max payload · ${roundTo(s.mountHeadWeightKg, 1)} kg head`,
+        sidebarHero: `${roundTo(payload, 1)} kg`,
+        sidebarHeroSub: drive,
+      };
+    }
+    case "camera": {
+      const s = item.specs;
+      const camType = el(`cameraType.${s.cameraType}`, s.cameraType);
+      const color = el(`colorType.${s.colorType}`, s.colorType);
+      return {
+        headline: `${camType} · ${color}`,
+        subline: `${s.sensorName} · ${roundTo(s.pixelSizeUm, 2).toFixed(2)} μm · ${roundTo(s.flangeDistanceMm, 1)} mm flange`,
+        sidebarHero: s.sensorName,
+        sidebarHeroSub: `${roundTo(s.diagonalMm, 1)} mm · ${roundTo(s.pixelSizeUm, 2).toFixed(2)} μm`,
+      };
+    }
+    case "optical_accessory": {
+      const s = item.specs;
+      const accType = el(`accessoryType.${s.accessoryType}`, s.accessoryType);
+      return {
+        headline: accType,
+        subline:
+          s.magnificationFactor !== undefined && s.magnificationFactor !== null
+            ? `${roundTo(s.magnificationFactor, 2)}× · ${roundTo(s.opticalLengthMm, 1)} mm optical length`
+            : `${roundTo(s.opticalLengthMm, 1)} mm optical length`,
+        sidebarHero: `${roundTo(s.opticalLengthMm, 1)} mm`,
+        sidebarHeroSub: accType,
+      };
+    }
+    case "filter": {
+      const s = item.specs;
+      const filterType = el(`filterType.${s.filterType}`, s.filterType);
+      const shiftMm = s.thicknessMm * (1 - 1 / s.refractiveIndex);
+      return {
+        headline: filterType,
+        subline: `${el(`filterSize.${s.sizeSpec}`, s.sizeSpec)} · ${roundTo(s.thicknessMm, 2)} mm glass · +${formatMillimetersExact(shiftMm, 2)}`,
+        sidebarHero: `${roundTo(s.thicknessMm, 2)} mm`,
+        sidebarHeroSub: `+${formatMillimetersExact(shiftMm, 2)} shift`,
+      };
     }
   }
 }
@@ -342,7 +361,8 @@ function buildQuickSummaryMetrics(
         { label: t("spec.opticalLength"), value: `${roundTo(item.specs.opticalLengthMm, 1).toFixed(1)} mm` },
         ...(item.specs.magnificationFactor !== undefined && item.specs.magnificationFactor !== null
           ? [{ label: t("spec.magnification"), value: `${roundTo(item.specs.magnificationFactor, 2)}×` }]
-          : []),
+          : [{ label: t("common.weight"), value: item.weightKg ? `${roundTo(item.weightKg, 2)} kg` : "—" }]),
+        { label: t("spec.rearPort"), value: item.specs.rearPortId.replace(/_/g, " ").toUpperCase() },
       ];
     case "filter": {
       const shiftMm = item.specs.thicknessMm * (1 - 1 / item.specs.refractiveIndex);
@@ -377,7 +397,6 @@ function buildWorkbenchLinks(
       });
       return { fovHref: `${fovBase}?${fovQuery}`, rigHref: null };
     }
-
     case "ota": {
       const fovQuery = encodeFovShareParams({
         mode: "custom",
@@ -390,13 +409,9 @@ function buildWorkbenchLinks(
         targetId: DEFAULT_TARGET_ID,
         rotationDeg: 0,
       });
-      const rigQuery = encodeRigShareParams({
-        ...DEFAULT_RIG_BUILDER_STATE,
-        otaSlug: item.slug,
-      });
+      const rigQuery = encodeRigShareParams({ ...DEFAULT_RIG_BUILDER_STATE, otaSlug: item.slug });
       return { fovHref: `${fovBase}?${fovQuery}`, rigHref: `${rigBase}?${rigQuery}` };
     }
-
     case "camera": {
       const fovQuery = encodeFovShareParams({
         mode: "custom",
@@ -407,21 +422,13 @@ function buildWorkbenchLinks(
         targetId: DEFAULT_TARGET_ID,
         rotationDeg: 0,
       });
-      const rigQuery = encodeRigShareParams({
-        ...DEFAULT_RIG_BUILDER_STATE,
-        cameraSlug: item.slug,
-      });
+      const rigQuery = encodeRigShareParams({ ...DEFAULT_RIG_BUILDER_STATE, cameraSlug: item.slug });
       return { fovHref: `${fovBase}?${fovQuery}`, rigHref: `${rigBase}?${rigQuery}` };
     }
-
     case "mount": {
-      const rigQuery = encodeRigShareParams({
-        ...DEFAULT_RIG_BUILDER_STATE,
-        mountSlug: item.slug,
-      });
+      const rigQuery = encodeRigShareParams({ ...DEFAULT_RIG_BUILDER_STATE, mountSlug: item.slug });
       return { fovHref: null, rigHref: `${rigBase}?${rigQuery}` };
     }
-
     case "optical_accessory": {
       const isReducer = item.specs.accessoryType === "reducer_flattener";
       const compatibleOta = item.specs.compatibleOtaSlugs[0];
@@ -450,12 +457,8 @@ function buildWorkbenchLinks(
         : null;
       return { fovHref, rigHref: `${rigBase}?${rigQuery}` };
     }
-
     case "filter": {
-      const rigQuery = encodeRigShareParams({
-        ...DEFAULT_RIG_BUILDER_STATE,
-        filterSlugs: [item.slug],
-      });
+      const rigQuery = encodeRigShareParams({ ...DEFAULT_RIG_BUILDER_STATE, filterSlugs: [item.slug] });
       return { fovHref: null, rigHref: `${rigBase}?${rigQuery}` };
     }
   }
@@ -466,9 +469,7 @@ function selectBomAccessories(item: CatalogItem): readonly CatalogItem[] {
   const seen = new Set<string>([item.slug]);
 
   const tryPushSlug = (slug: string): void => {
-    if (seen.has(slug) || chosen.length >= 4) {
-      return;
-    }
+    if (seen.has(slug) || chosen.length >= 4) return;
     const candidate = getItemBySlug(slug);
     if (candidate !== undefined && candidate.lifecycleStatus === "active") {
       seen.add(slug);
@@ -477,9 +478,7 @@ function selectBomAccessories(item: CatalogItem): readonly CatalogItem[] {
   };
 
   if (item.category === "ota") {
-    for (const reducerSlug of item.specs.conditionalReducerSlugs) {
-      tryPushSlug(reducerSlug);
-    }
+    for (const reducerSlug of item.specs.conditionalReducerSlugs) tryPushSlug(reducerSlug);
     tryPushSlug("svbony-sv165-30mm-guidescope");
     tryPushSlug("svbony-sv220-dual-band-2in");
     tryPushSlug("svbony-m48-spacer-15mm");
@@ -514,15 +513,11 @@ function collectPortsById(item: CatalogItem): Record<string, InterfacePort> {
   const register = (id: string | undefined): void => {
     if (id === undefined) return;
     const port = getInterfacePortById(id);
-    if (port !== undefined) {
-      ports[id] = port;
-    }
+    if (port !== undefined) ports[id] = port;
   };
-  if (item.category === "ota") {
-    register(item.specs.rearPortId);
-  } else if (item.category === "camera") {
-    register(item.specs.frontPortId);
-  } else if (item.category === "optical_accessory") {
+  if (item.category === "ota") register(item.specs.rearPortId);
+  else if (item.category === "camera") register(item.specs.frontPortId);
+  else if (item.category === "optical_accessory") {
     register(item.specs.frontPortId);
     register(item.specs.rearPortId);
   }
@@ -532,8 +527,11 @@ function collectPortsById(item: CatalogItem): Record<string, InterfacePort> {
 export function GearDetailView({ item, locale }: GearDetailViewProps) {
   const translator = getTranslator(locale);
   const { t } = translator;
+  const extra = DETAIL_EXTRA_COPY[locale];
+
   const brand = getBrandById(item.brandId);
   const brandName = brand?.name ?? item.brandId;
+  const brandItemsCount = brand ? getItemsByBrandSlug(brand.slug).length : 0;
   const retailersConfig = getRetailersConfig();
   const editorial = getEditorial(locale);
 
@@ -558,9 +556,15 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
     includeDiscontinued: false,
     includeLegacy: false,
   });
-  const percentileBars = computeItemPercentiles(item, categoryPeers, t);
+  const percentilesByKey = computePercentilesByKey(item, categoryPeers, t);
   const factSentence = buildItemFactSentence(item, brandName);
   const enumLabels = buildEnumLabels(translator);
+  const segment = getGearCategorySegment(item.category);
+  const categoryHref = getCategoryPath(item.category, locale);
+  const categoryLabel = t(CATEGORY_NAV_KEYS[item.category]);
+  const detailPathname = `/gear/${segment}/${item.slug}`;
+
+  const opticalHeadline = buildOpticalHeadline(item, categoryLabel, enumLabels);
   const quickSummaryMetrics = buildQuickSummaryMetrics(item, t, enumLabels);
   const { fovHref, rigHref } = buildWorkbenchLinks(item, locale);
 
@@ -591,11 +595,6 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
     .slice(0, 6);
 
   const similarItems = getSimilarItems(item, 4);
-
-  const segment = getGearCategorySegment(item.category);
-  const categoryHref = getCategoryPath(item.category, locale);
-  const categoryLabel = t(CATEGORY_NAV_KEYS[item.category]);
-  const detailPathname = `/gear/${segment}/${item.slug}`;
 
   const provenanceLabels = buildProvenanceLabels(translator);
   const specTableLabels = buildSpecTableLabels(translator);
@@ -653,24 +652,25 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
   });
 
   const portsById = collectPortsById(item);
+  const verifiedDate = item.provenance.verifiedAt.slice(0, 10);
 
   return (
-    <div className="container-wiki py-8">
+    <div className="container-wiki py-6 md:py-8">
       <JsonLd data={[breadcrumbJsonLd, productJsonLd]} />
 
       {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href={localizePath(locale, "/")} className="transition-colors hover:text-brand">
+      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+        <Link href={localizePath(locale, "/")} className="transition-colors hover:text-foreground">
           {t("nav.home")}
         </Link>
         <span aria-hidden="true">/</span>
-        <Link href={categoryHref} className="transition-colors hover:text-brand">
+        <Link href={categoryHref} className="transition-colors hover:text-foreground">
           {categoryLabel}
         </Link>
         {brand !== undefined ? (
           <>
             <span aria-hidden="true">/</span>
-            <Link href={getBrandPath(brand.slug, locale)} className="transition-colors hover:text-brand">
+            <Link href={getBrandPath(brand.slug, locale)} className="transition-colors hover:text-foreground">
               {brand.name}
             </Link>
           </>
@@ -679,58 +679,49 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
         <span className="truncate font-medium text-foreground">{item.name}</span>
       </nav>
 
-      {/* Main 2-column grid (Desktop 1fr + 360px sticky right rail) */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        {/* Left Column */}
-        <div className="flex min-w-0 flex-col gap-6">
-          {/* Header Block */}
-          <header className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              {brand !== undefined ? (
-                <Link href={getBrandPath(brand.slug, locale)}>
-                  <Badge variant="secondary" className="transition-colors hover:border-brand hover:text-brand">
-                    {brand.name}
-                  </Badge>
-                </Link>
-              ) : (
-                <Badge variant="secondary">{brandName}</Badge>
-              )}
+      {/* Title Row (grinderwiki product-desktop.png: 28px H1 + subtle non-active status + Share & Compare right) */}
+      <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <h1 className="min-w-0 text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
+            {item.name}
+          </h1>
+          {isLegacy ? (
+            <StatusPill tone="legacy" size="sm">
+              {t(`lifecycle.${item.lifecycleStatus}`)}
+            </StatusPill>
+          ) : item.lifecycleStatus === "discontinued" ? (
+            <StatusPill tone="caution" size="sm">
+              {t("lifecycle.discontinued")}
+            </StatusPill>
+          ) : null}
+        </div>
 
-              {isLegacy ? (
-                <StatusPill tone="legacy" size="sm">
-                  {t(`lifecycle.${item.lifecycleStatus}`)}
-                </StatusPill>
-              ) : item.lifecycleStatus === "discontinued" ? (
-                <StatusPill tone="caution" size="sm">
-                  {t("lifecycle.discontinued")}
-                </StatusPill>
-              ) : (
-                <StatusPill tone="safe" size="sm">
-                  {t("lifecycle.active")}
-                </StatusPill>
-              )}
+        <div className="flex shrink-0 items-center gap-1">
+          <ShareCopyButton shareLabel={t("common.share")} copiedLabel={t("common.copied")} />
+          <Link
+            href={getComparePath([item.slug], locale)}
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            <PlusIcon className="size-4" aria-hidden="true" />
+            <span className="underline underline-offset-2">{extra.compareShort}</span>
+          </Link>
+        </div>
+      </header>
 
-              <ProvenanceBadge provenance={item.provenance} labels={provenanceLabels} />
+      {/* Full-Width Hero Product Photo Stage + "View photo" Lightbox */}
+      <div className="mb-8">
+        <PhotoLightbox
+          image={item.image}
+          alt={`${brandName} ${item.name}`}
+          fallbackCategory={item.category}
+          viewPhotoLabel={extra.viewPhoto}
+          closeLabel={t("common.close")}
+        />
+      </div>
 
-              {!isLegacy && item.officialUrl !== undefined ? (
-                <a
-                  href={item.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
-                >
-                  <span>{t("common.openOfficialSite")}</span>
-                  <ExternalLinkIcon className="size-3 shrink-0" aria-hidden="true" />
-                </a>
-              ) : null}
-            </div>
-
-            <h1 className="line-clamp-2 min-w-0 text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
-              {item.name}
-            </h1>
-          </header>
-
-          {/* Legacy / Discontinued Banner */}
+      {/* Legacy / Discontinued Dashed Banner (preserves main section.border-dashed for screenshot.mjs) */}
+      {isLegacy || item.lifecycleStatus === "discontinued" ? (
+        <div className="mb-8">
           <LegacyBanner
             item={item}
             brand={brand}
@@ -739,206 +730,227 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
             locale={locale}
             translator={translator}
           />
+        </div>
+      ) : null}
 
-          {/* Blueprint Visual + Top Fact Summary + Category Percentiles */}
-          <Card>
-            <CardContent className="flex flex-col gap-5 p-5">
-              <GearIllustration
-                category={item.category}
-                subType={getIllustrationSubType(item)}
-                label={`${brandName} ${item.name}`}
-                size="lg"
-              />
+      {/* Main 2-Column Layout: Left Encyclopedia Content + Right 360px Sticky Card */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+        {/* Left Column */}
+        <div className="flex min-w-0 flex-col gap-7">
+          {/* Optical Summary Line */}
+          <div className="border-b border-border pb-6">
+            <h2 className="text-xl leading-7 font-semibold tracking-tight text-foreground sm:text-[22px]">
+              {opticalHeadline.headline}
+            </h2>
+            <p className="mt-1 text-[15px] leading-6 text-muted-foreground tabular-nums">{opticalHeadline.subline}</p>
+          </div>
 
-              <div className="flex flex-col gap-2">
-                <h2 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  {t("detail.factSummaryHeading")}
-                </h2>
-                <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-foreground">{factSentence}</p>
-                {item.notes !== undefined && item.notes !== "" ? (
-                  <p className="text-sm leading-5 text-muted-foreground">{item.notes}</p>
-                ) : null}
-              </div>
-
-              {percentileBars.length > 0 ? (
-                <div className="grid grid-cols-1 gap-3 border-t border-border pt-4 sm:grid-cols-3">
-                  {percentileBars.map((bar) => (
-                    <div key={bar.key} className="flex min-w-0 flex-col gap-1.5 rounded-md bg-secondary/45 p-3">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-xs text-muted-foreground">{bar.label}</span>
-                        <span className="shrink-0 font-mono text-xs font-semibold text-foreground tabular-nums">
-                          {bar.displayValue}
-                        </span>
-                      </div>
-                      <div
-                        className="h-1.5 w-full overflow-hidden rounded-full bg-border"
-                        role="progressbar"
-                        aria-valuenow={bar.percentile}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                        aria-label={`${bar.label}: ${t("detail.percentileLabel", { pct: bar.percentile })}`}
+          {/* Made by <Brand> Row (grinderwiki host-row pattern with 40px BrandAvatar) */}
+          {brand !== undefined ? (
+            <div className="flex items-center gap-4 border-b border-border pb-6">
+              <BrandAvatar name={brand.name} icon={brand.icon} className="size-10" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] leading-5 font-medium text-foreground">
+                  {extra.madeBy}{" "}
+                  <Link
+                    href={getBrandPath(brand.slug, locale)}
+                    className="underline decoration-foreground/40 underline-offset-2 hover:decoration-foreground"
+                  >
+                    {brand.name}
+                  </Link>
+                </p>
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+                  <Link
+                    href={getCountryPath(brand.countryCode, locale)}
+                    className="hover:text-foreground hover:underline"
+                  >
+                    {t(`country.${brand.countryCode}`)}
+                  </Link>
+                  <span aria-hidden="true">·</span>
+                  <span>{t("summary.itemCount", { count: brandItemsCount })}</span>
+                  {!isLegacy && (item.officialUrl ?? brand.websiteUrl) ? (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <a
+                        href={item.officialUrl ?? brand.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-foreground"
                       >
-                        <div
-                          className="h-full rounded-full bg-brand"
-                          style={{ width: `${Math.max(4, Math.min(100, bar.percentile))}%` }}
-                        />
-                      </div>
-                      <span className="text-[var(--text-2xs)] leading-[var(--leading-2xs)] text-muted-foreground tabular-nums">
-                        {t("detail.percentileLabel", { pct: bar.percentile })}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </CardContent>
-          </Card>
+                        <span>{formatHost(item.officialUrl ?? brand.websiteUrl ?? "")}</span>
+                        <ExternalLinkIcon className="size-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+              </div>
+            </div>
+          ) : null}
 
-          {/* Strongly-Typed Grouped Spec Table */}
-          <SpecTable item={item} portsById={portsById} labels={specTableLabels} />
+          {/* Fact Sentence + Verification Date */}
+          <div className="flex flex-col gap-3 border-b border-border pb-6">
+            <p className="text-base leading-7 text-foreground">{factSentence}</p>
+            {item.notes !== undefined && item.notes !== "" ? (
+              <p className="text-sm leading-6 text-muted-foreground">{item.notes}</p>
+            ) : null}
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-sm text-muted-foreground">
+              <span>{t("common.verifiedAt", { date: verifiedDate })}</span>
+              <ProvenanceBadge provenance={item.provenance} labels={provenanceLabels} />
+            </div>
+          </div>
+
+          {/* Grouped 2-Column Spec Table with inline 40x4px Percentile Tracks */}
+          <SpecTable item={item} portsById={portsById} labels={specTableLabels} percentilesByKey={percentilesByKey} />
 
           {/* Related Backfocus Recipes */}
           {relatedBackfocus.length > 0 ? (
-            <Card>
-              <CardHeader className="py-3.5">
-                <CardTitle className="flex items-center gap-2 text-base font-semibold">
-                  <WrenchIcon className="size-4 text-brand" aria-hidden="true" />
-                  <span>{t("home.curatedBackfocusHeading")}</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2">
+            <section className="flex flex-col gap-3 border-t border-border pt-6">
+              <h2 className="text-xl leading-7 font-semibold tracking-tight text-foreground">
+                {t("home.curatedBackfocusHeading")}
+              </h2>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {relatedBackfocus.map((combo) => (
                   <Link
                     key={combo.slug}
                     href={getBackfocusPath(combo.slug, locale)}
-                    className="flex min-w-0 flex-col justify-between gap-1.5 rounded-lg border border-border bg-secondary/35 p-3 transition-colors hover:border-brand hover:bg-secondary/70"
+                    className="group flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/50"
                   >
-                    <span className="line-clamp-2 text-sm font-semibold text-foreground">{combo.title}</span>
-                    <span className="line-clamp-2 text-xs leading-4 text-muted-foreground">{combo.summary}</span>
+                    <span className="line-clamp-2 text-sm font-medium text-foreground group-hover:underline">
+                      {combo.title}
+                    </span>
+                    <span className="line-clamp-2 text-xs leading-5 text-muted-foreground">{combo.summary}</span>
                   </Link>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </section>
           ) : null}
 
-          {/* Related Head-to-Head Comparisons & Quick Compare Links */}
+          {/* Related Comparisons & Similar Models */}
           {relatedVs.length > 0 || similarItems.length > 0 ? (
-            <Card>
-              <CardHeader className="py-3.5">
-                <CardTitle className="flex items-center gap-2 text-base font-semibold">
-                  <ScaleIcon className="size-4 text-brand" aria-hidden="true" />
-                  <span>{t("compare.curatedPairsHeading")}</span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-4 p-4">
-                {relatedVs.length > 0 ? (
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {relatedVs.map((pair) => (
-                      <Link
-                        key={pair.slug}
-                        href={getVsPath(pair.slug, locale)}
-                        className="flex min-w-0 flex-col justify-between gap-1.5 rounded-lg border border-border bg-secondary/35 p-3 transition-colors hover:border-brand hover:bg-secondary/70"
-                      >
-                        <span className="line-clamp-2 text-sm font-semibold text-foreground">{pair.title}</span>
-                        <span className="line-clamp-2 text-xs leading-4 text-muted-foreground">{pair.verdict}</span>
-                      </Link>
-                    ))}
-                  </div>
-                ) : null}
+            <section className="flex flex-col gap-4 border-t border-border pt-6">
+              <h2 className="text-xl leading-7 font-semibold tracking-tight text-foreground">
+                {t("compare.curatedPairsHeading")}
+              </h2>
 
-                {similarItems.length > 0 ? (
-                  <div className="flex flex-col gap-2">
-                    <div className="flex flex-wrap gap-2">
-                      {similarItems.map((peer) => (
-                        <Link
-                          key={peer.slug}
-                          href={getComparePath([item.slug, peer.slug], locale)}
-                          className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand hover:text-brand"
-                        >
-                          <span className="truncate">
-                            {t("compare.vsTitle", { left: item.name, right: peer.name })}
-                          </span>
-                          <ArrowRightIcon className="size-3 shrink-0 text-brand" aria-hidden="true" />
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-              </CardContent>
-            </Card>
+              {relatedVs.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {relatedVs.map((pair) => (
+                    <Link
+                      key={pair.slug}
+                      href={getVsPath(pair.slug, locale)}
+                      className="group flex min-w-0 flex-col justify-between gap-1.5 rounded-xl border border-border bg-card p-4 transition-colors hover:border-foreground/50"
+                    >
+                      <span className="line-clamp-2 text-sm font-medium text-foreground group-hover:underline">
+                        {pair.title}
+                      </span>
+                      <span className="line-clamp-2 text-xs leading-5 text-muted-foreground">{pair.verdict}</span>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+
+              {similarItems.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {similarItems.map((peer) => (
+                    <Link
+                      key={peer.slug}
+                      href={getComparePath([item.slug, peer.slug], locale)}
+                      className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-input bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+                    >
+                      <span className="truncate">{t("compare.vsTitle", { left: item.name, right: peer.name })}</span>
+                      <ArrowRightIcon className="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </section>
           ) : null}
         </div>
 
-        {/* Right Column (360px desktop sticky sidebar) */}
-        <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[88px] lg:self-start">
-          {/* Core Summary + Interactive Workbench Launchers */}
-          <Card>
-            <CardHeader className="py-3.5">
-              <CardTitle className="flex items-center gap-1.5 text-base font-semibold">
-                <CompassIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
-                <span>{t("detail.quickActionsHeading")}</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4 p-4">
-              <dl className="grid grid-cols-2 gap-2.5">
-                {quickSummaryMetrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="flex min-w-0 flex-col gap-0.5 rounded-md border border-border/80 bg-secondary/45 px-2.5 py-2"
-                  >
-                    <dt className="truncate text-[var(--text-2xs)] leading-[var(--leading-2xs)] text-muted-foreground">
-                      {metric.label}
-                    </dt>
-                    <dd className="truncate font-mono text-xs leading-4 font-semibold text-foreground tabular-nums">
-                      {metric.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+        {/* Right Column (360px sticky Airbnb/grinderwiki spec & action rail) */}
+        <aside className="flex min-w-0 flex-col gap-5 lg:sticky lg:top-[96px] lg:self-start">
+          {/* Floating Core Specs + Workbench Launcher Card */}
+          <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-float">
+            <div className="flex items-baseline gap-2">
+              <span className="text-[22px] leading-7 font-semibold text-foreground tabular-nums">
+                {opticalHeadline.sidebarHero}
+              </span>
+              <span className="truncate text-sm text-muted-foreground">{opticalHeadline.sidebarHeroSub}</span>
+            </div>
 
-              <div className="flex flex-col gap-2">
-                {fovHref !== null ? (
-                  <Button asChild variant="brand" size="lg" className="w-full justify-between">
-                    <Link href={fovHref}>
-                      <span className="flex items-center gap-2 truncate">
-                        <CrosshairIcon className="size-4 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{t("common.openInFov")}</span>
-                      </span>
-                      <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                ) : null}
+            {/* 2x2 Fine-Bordered Spec Grid (grinderwiki product-desktop.png exact pattern) */}
+            <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-input">
+              {quickSummaryMetrics.slice(0, 4).map((metric, idx) => (
+                <div
+                  key={metric.label}
+                  className={
+                    idx === 0
+                      ? "flex min-w-0 flex-col gap-0.5 border-r border-b border-input px-3 py-2.5"
+                      : idx === 1
+                        ? "flex min-w-0 flex-col gap-0.5 border-b border-input px-3 py-2.5"
+                        : idx === 2
+                          ? "flex min-w-0 flex-col gap-0.5 border-r border-input px-3 py-2.5"
+                          : "flex min-w-0 flex-col gap-0.5 px-3 py-2.5"
+                  }
+                >
+                  <dt className="truncate text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                    {metric.label}
+                  </dt>
+                  <dd className="truncate text-sm leading-5 font-medium text-foreground tabular-nums">
+                    {metric.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-                {rigHref !== null ? (
-                  <Button
-                    asChild
-                    variant={fovHref === null ? "brand" : "outline"}
-                    size="lg"
-                    className="w-full justify-between"
-                  >
-                    <Link href={rigHref}>
-                      <span className="flex items-center gap-2 truncate">
-                        <WrenchIcon className="size-4 shrink-0" aria-hidden="true" />
-                        <span className="truncate">{t("common.openInRig")}</span>
-                      </span>
-                      <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                ) : null}
-
-                <Button asChild variant="outline" size="default" className="w-full justify-between">
-                  <Link href={getComparePath([item.slug], locale)}>
+            <div className="flex flex-col gap-2">
+              {fovHref !== null ? (
+                <Button
+                  asChild
+                  variant="brand"
+                  size="lg"
+                  className="h-11 w-full justify-between rounded-xl font-semibold"
+                >
+                  <Link href={fovHref}>
                     <span className="flex items-center gap-2 truncate">
-                      <ScaleIcon className="size-4 shrink-0" aria-hidden="true" />
-                      <span className="truncate">{t("common.compareNow")}</span>
+                      <CrosshairIcon className="size-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{t("common.openInFov")}</span>
                     </span>
                     <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />
                   </Link>
                 </Button>
-              </div>
-            </CardContent>
-          </Card>
+              ) : null}
 
-          {/* Regional Buy Card (or Active Replacement Card for Legacy/Discontinued) */}
+              {rigHref !== null ? (
+                <Button
+                  asChild
+                  variant={fovHref === null ? "brand" : "outline"}
+                  size="lg"
+                  className="h-11 w-full justify-between rounded-xl font-semibold"
+                >
+                  <Link href={rigHref}>
+                    <span className="flex items-center gap-2 truncate">
+                      <WrenchIcon className="size-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{t("common.openInRig")}</span>
+                    </span>
+                    <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                </Button>
+              ) : null}
+
+              <Button asChild variant="outline" size="default" className="h-10 w-full justify-between rounded-xl">
+                <Link href={getComparePath([item.slug], locale)}>
+                  <span className="flex items-center gap-2 truncate">
+                    <ScaleIcon className="size-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{t("common.compareNow")}</span>
+                  </span>
+                  <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          {/* Regional Buy Card (full store names, zero truncation; zero sponsored on legacy) */}
           <RegionalBuyCard
             item={item}
             brand={brand}
@@ -949,7 +961,7 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
             labels={buyCardLabels}
           />
 
-          {/* Essential BOM Optical Accessories (SVBONY 10% + Astroshop 10%, zero sponsored on legacy) */}
+          {/* Essential BOM Optical Accessories */}
           <BomAccessoryCard
             item={item}
             brand={brand}

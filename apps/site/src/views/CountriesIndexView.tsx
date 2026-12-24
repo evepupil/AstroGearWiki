@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { isLegacyOrClosed } from "@astrogear/catalog";
-import { ChevronRightIcon, GlobeIcon } from "lucide-react";
+import { ChevronRightIcon } from "lucide-react";
+import { BrandAvatar, ImageStrip } from "@/components/catalog";
 import { JsonLd } from "@/components/shell";
-import { Badge, Card, CardContent, CardHeader, CardTitle, StatusPill } from "@/components/ui";
 import {
   getAllItems,
   getAvailableCountryCodes,
@@ -14,7 +14,7 @@ import {
   localizePath,
 } from "@/lib/data";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import type { Locale } from "@/lib/types";
+import type { CatalogItem, Locale } from "@/lib/types";
 
 export function buildCountriesIndexMetadata(locale: Locale): Metadata {
   const { t } = getTranslator(locale);
@@ -24,6 +24,27 @@ export function buildCountriesIndexMetadata(locale: Locale): Metadata {
     title: t("country.pageTitle"),
     description: t("country.pageSubtitle"),
   });
+}
+
+function pickShowcase(brandIds: Set<string>, allItems: readonly CatalogItem[]): CatalogItem[] {
+  const candidates = allItems
+    .filter((item) => brandIds.has(item.brandId) && !isLegacyOrClosed(item.lifecycleStatus))
+    .sort((a, b) => (a.image ? 0 : 1) - (b.image ? 0 : 1) || a.name.localeCompare(b.name));
+
+  const picked: CatalogItem[] = [];
+  const seenBrands = new Set<string>();
+  for (const item of candidates) {
+    if (picked.length >= 3) break;
+    if (!seenBrands.has(item.brandId)) {
+      picked.push(item);
+      seenBrands.add(item.brandId);
+    }
+  }
+  for (const item of candidates) {
+    if (picked.length >= 3) break;
+    if (!picked.some((p) => p.slug === item.slug)) picked.push(item);
+  }
+  return picked;
 }
 
 export interface CountriesIndexViewProps {
@@ -41,12 +62,12 @@ export function CountriesIndexView({ locale }: CountriesIndexViewProps) {
   ];
 
   return (
-    <div className="container-wiki py-8">
+    <div className="container-wiki py-6 md:py-8">
       <JsonLd data={buildBreadcrumbJsonLd(breadcrumbs, locale)} />
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href={localizePath(locale, "/")} className="hover:text-brand">
+      <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+        <Link href={localizePath(locale, "/")} className="hover:text-foreground">
           {t("nav.home")}
         </Link>
         <ChevronRightIcon className="size-3.5" aria-hidden="true" />
@@ -55,83 +76,59 @@ export function CountriesIndexView({ locale }: CountriesIndexViewProps) {
 
       {/* Header */}
       <header className="mb-8 flex flex-col gap-2">
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
           {t("country.pageTitle")}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {t("country.pageSubtitle")}
-        </p>
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">{t("country.pageSubtitle")}</p>
       </header>
 
-      {/* Country Grid */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {/* Country Grid with 3-up real ImageStrip + BrandAvatar chips */}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {countryCodes.map((code) => {
           const brands = getBrandsByCountry(code);
           const brandIds = new Set(brands.map((b) => b.id));
           const itemCount = allItems.filter((item) => brandIds.has(item.brandId)).length;
-          const activeCount = brands.filter((b) => !isLegacyOrClosed(b.lifecycleStatus)).length;
-          const legacyCount = brands.length - activeCount;
+          const showcase = pickShowcase(brandIds, allItems);
 
           return (
-            <Card key={code} className="transition-colors hover:border-brand">
-              <CardHeader className="gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="flex items-center gap-2 text-lg">
-                    <GlobeIcon className="size-4 text-brand" aria-hidden="true" />
-                    <Link href={getCountryPath(code, locale)} className="hover:text-brand">
-                      {t(`country.${code}`)}
-                    </Link>
-                  </CardTitle>
-                  <Badge variant="brand" className="font-mono">
-                    {code}
-                  </Badge>
-                </div>
-                <p className="text-sm leading-5 text-muted-foreground">{t(`country.${code}.desc`)}</p>
-              </CardHeader>
-              <CardContent className="flex flex-1 flex-col gap-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <Badge variant="outline" className="font-mono tabular-nums">
-                    {activeCount} {t("nav.brands")}
-                  </Badge>
-                  <Badge variant="secondary" className="font-mono tabular-nums">
-                    {t("summary.itemCount", { count: itemCount })}
-                  </Badge>
-                  {legacyCount > 0 && (
-                    <StatusPill tone="legacy" size="sm">
-                      {legacyCount} {t("detail.legacyBannerTitle")}
-                    </StatusPill>
-                  )}
-                </div>
+            <article key={code} className="group flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
+              <Link href={getCountryPath(code, locale)} className="block">
+                <ImageStrip items={showcase} />
+              </Link>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {brands.map((brand) => {
-                    const legacy = isLegacyOrClosed(brand.lifecycleStatus);
-                    return (
-                      <Link
-                        key={brand.slug}
-                        href={getBrandPath(brand.slug, locale)}
-                        className={
-                          legacy
-                            ? "rounded-full border border-dashed border-status-legacy-stroke bg-status-legacy-bg px-2.5 py-0.5 text-xs text-status-legacy-fg hover:border-brand"
-                            : "rounded-full border border-border bg-secondary/50 px-2.5 py-0.5 text-xs font-medium text-foreground hover:border-brand hover:text-brand"
-                        }
-                      >
-                        {brand.name}
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-auto border-t border-border pt-3">
-                  <Link
-                    href={getCountryPath(code, locale)}
-                    className="text-xs font-semibold text-brand hover:underline"
-                  >
-                    {t("common.showAll")} ({t(`country.${code}`)}) →
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="text-lg font-semibold text-foreground">
+                  <Link href={getCountryPath(code, locale)} className="hover:underline">
+                    {t(`country.${code}`)}
                   </Link>
-                </div>
-              </CardContent>
-            </Card>
+                </h2>
+                <span className="text-xs font-medium text-muted-foreground tabular-nums">
+                  {t("summary.itemCount", { count: itemCount })}
+                </span>
+              </div>
+
+              <p className="text-sm leading-5 text-muted-foreground">{t(`country.${code}.desc`)}</p>
+
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                {brands.map((brand) => {
+                  const legacy = isLegacyOrClosed(brand.lifecycleStatus);
+                  return (
+                    <Link
+                      key={brand.slug}
+                      href={getBrandPath(brand.slug, locale)}
+                      className={
+                        legacy
+                          ? "inline-flex items-center gap-1.5 rounded-full border border-dashed border-status-legacy-stroke bg-status-legacy-bg py-0.5 pr-2.5 pl-1 text-xs text-status-legacy-fg"
+                          : "inline-flex items-center gap-1.5 rounded-full border border-input bg-background py-0.5 pr-2.5 pl-1 text-xs font-medium text-foreground transition-colors hover:border-foreground"
+                      }
+                    >
+                      <BrandAvatar name={brand.name} icon={brand.icon} className="size-5 text-[9px]" />
+                      <span>{brand.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </article>
           );
         })}
       </div>

@@ -349,6 +349,7 @@ export function getQuickSearchIndex(locale: Locale = DEFAULT_LOCALE): QuickSearc
       href: getGearPath(item, locale),
       isLegacy: isLegacyOrClosed(item.lifecycleStatus),
       searchText: `${brandName} ${item.name} ${item.slug} ${item.category} ${portTokens.join(" ")}`.toLowerCase(),
+      ...(item.image !== undefined ? { image: item.image } : {}),
     };
   });
 
@@ -360,6 +361,7 @@ export function getQuickSearchIndex(locale: Locale = DEFAULT_LOCALE): QuickSearc
     href: getBrandPath(brand.slug, locale),
     isLegacy: isLegacyOrClosed(brand.lifecycleStatus),
     searchText: `${brand.name} ${brand.slug} ${brand.countryCode}`.toLowerCase(),
+    ...(brand.icon !== undefined ? { icon: brand.icon } : {}),
   }));
 
   const index: QuickSearchIndex = { items, brands };

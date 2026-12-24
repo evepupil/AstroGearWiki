@@ -10,6 +10,7 @@ import {
   SlidersHorizontalIcon,
   WrenchIcon,
 } from "lucide-react";
+import { ProductTile } from "@/components/catalog";
 import { JsonLd } from "@/components/shell";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, StatusPill } from "@/components/ui";
 import {
@@ -161,7 +162,7 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
       {/* Header + Action CTAs */}
       <header className="mb-6 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+          <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
             {entry.title}
           </h1>
           <div className="flex flex-wrap items-center gap-2">
@@ -191,15 +192,15 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
         </div>
 
         {/* Objective Verdict Card */}
-        <Card variant="workbench" className="border-brand/30">
+        <Card variant="workbench">
           <CardHeader className="py-3.5">
             <CardTitle className="flex items-center gap-2 text-base">
-              <ArrowLeftRightIcon className="size-4 text-brand" aria-hidden="true" />
+              <ArrowLeftRightIcon className="size-4 text-muted-foreground" aria-hidden="true" />
               <span>{t("compare.verdictHeading")}</span>
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
-            <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-foreground">{entry.verdict}</p>
+            <p className="text-base leading-6 text-foreground">{entry.verdict}</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {items.map((item, idx) => {
                 const brand = idx === 0 ? leftBrand : rightBrand;
@@ -208,13 +209,22 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
                 return (
                   <div
                     key={item.slug}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-border bg-secondary/40 px-4 py-3"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3"
                   >
-                    <div className="min-w-0">
+                    <Link href={getGearPath(item, locale)} className="shrink-0">
+                      <ProductTile
+                        image={item.image}
+                        fallbackCategory={item.category}
+                        alt={item.name}
+                        fit="contain"
+                        className="size-16 rounded-lg border border-border/60"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1">
                       <span className="text-xs text-muted-foreground">{brand?.name ?? item.brandId}</span>
                       <Link
                         href={getGearPath(item, locale)}
-                        className="line-clamp-1 block text-sm font-semibold text-foreground hover:text-brand"
+                        className="line-clamp-1 block text-sm font-semibold text-foreground hover:underline"
                       >
                         {item.name}
                       </Link>

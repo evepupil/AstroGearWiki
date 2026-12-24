@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { filterActiveCatalogItems } from "@astrogear/catalog";
 import { buildEnumLabels, type GearCardLabels } from "@/components/catalog";
 import { JsonLd } from "@/components/shell";
-import { Badge, cn } from "@/components/ui";
 import {
   GearDirectoryClient,
   type DirectoryBrandOption,
   type DirectoryItemEntry,
+  type DirectorySiblingNav,
   type GearDirectoryLabels,
 } from "@/features/gear-directory";
 import {
@@ -80,15 +78,54 @@ const EXTRA_DIR_LABELS: Readonly<
     {
       readonly opticalAccessories: string;
       readonly filters: string;
+      readonly showItemsTemplate: string;
+      readonly cardView: string;
+      readonly tableView: string;
     }
   >
 > = {
-  en: { opticalAccessories: "Optical Accessories", filters: "Filters" },
-  de: { opticalAccessories: "Optisches Zubehör", filters: "Filter" },
-  fr: { opticalAccessories: "Accessoires optiques", filters: "Filtres" },
-  es: { opticalAccessories: "Accesorios ópticos", filters: "Filtros" },
-  ja: { opticalAccessories: "光学アクセサリー", filters: "フィルター" },
-  zh: { opticalAccessories: "光路配件", filters: "天文滤镜" },
+  en: {
+    opticalAccessories: "Optical Accessories",
+    filters: "Filters",
+    showItemsTemplate: "Show {count} items",
+    cardView: "Card view",
+    tableView: "Table view",
+  },
+  de: {
+    opticalAccessories: "Optisches Zubehör",
+    filters: "Filter",
+    showItemsTemplate: "{count} Modelle anzeigen",
+    cardView: "Kartenansicht",
+    tableView: "Tabellenansicht",
+  },
+  fr: {
+    opticalAccessories: "Accessoires optiques",
+    filters: "Filtres",
+    showItemsTemplate: "Afficher {count} modèles",
+    cardView: "Vue cartes",
+    tableView: "Vue tableau",
+  },
+  es: {
+    opticalAccessories: "Accesorios ópticos",
+    filters: "Filtros",
+    showItemsTemplate: "Mostrar {count} modelos",
+    cardView: "Vista tarjetas",
+    tableView: "Vista tabla",
+  },
+  ja: {
+    opticalAccessories: "光学アクセサリー",
+    filters: "フィルター",
+    showItemsTemplate: "{count}件を表示",
+    cardView: "カード表示",
+    tableView: "テーブル表示",
+  },
+  zh: {
+    opticalAccessories: "光路配件",
+    filters: "天文滤镜",
+    showItemsTemplate: "显示 {count} 款",
+    cardView: "卡片视图",
+    tableView: "表格视图",
+  },
 };
 
 export function buildDirectoryMetadata(segment: DirectoryCategorySegment, locale: Locale): Metadata {
@@ -146,7 +183,6 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
   const brandById = new Map(allBrands.map((b) => [b.id, b]));
 
   const items: CatalogItem[] = spec.categories.flatMap((category) => getItemsByCategory(category));
-  const activeCount = filterActiveCatalogItems(items, { includeDiscontinued: false, includeLegacy: false }).length;
 
   const entries: DirectoryItemEntry[] = items.map((item) => {
     const brandName = brandById.get(item.brandId)?.name ?? item.brandId;
@@ -163,6 +199,12 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
     .filter((brand) => brandIdSet.has(brand.id))
     .map((brand) => ({ id: brand.id, name: brand.name }))
     .sort((a, b) => a.name.localeCompare(b.name));
+
+  const siblings: DirectorySiblingNav[] = ALL_DIRECTORY_SEGMENTS.map((seg) => ({
+    segment: seg,
+    label: t(DIRECTORY_META_SPECS[seg].navKey),
+    href: localizePath(locale, `/${seg}`),
+  }));
 
   const enumLabels = buildEnumLabels(translator);
   const extraDir = EXTRA_DIR_LABELS[locale];
@@ -201,9 +243,15 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
   };
 
   const directoryLabels: GearDirectoryLabels = {
+    title: t(spec.titleKey),
+    description: t(spec.descKey),
     searchPlaceholder: t("nav.searchPlaceholder"),
     searchClear: t("nav.searchClear"),
     allOption: t("common.all"),
+    filtersButton: t("common.filters"),
+    showItemsTemplate: extraDir.showItemsTemplate,
+    cardViewLabel: extraDir.cardView,
+    tableViewLabel: extraDir.tableView,
     filterBrand: t("catalog.filterBrand"),
     filterOpticalDesign: t("catalog.filterOpticalDesign"),
     filterDriveType: t("catalog.filterDriveType"),
@@ -237,6 +285,7 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
     compareNow: t("common.compareNow"),
     selectItemsHint: t("compare.selectItemsHint"),
     maxCompareReached: t("catalog.maxCompareReached"),
+    closeLabel: t("common.close"),
     enumLabels,
     card: cardLabels,
   };
@@ -250,62 +299,16 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
   );
 
   return (
-    <div className="container-wiki py-8">
+    <>
       <JsonLd data={breadcrumbJsonLd} />
-
-      <div className="mb-6 flex flex-col gap-4">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href={localizePath(locale, "/")} className="transition-colors hover:text-brand">
-            {t("nav.home")}
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="font-medium text-foreground">{t(spec.titleKey)}</span>
-        </nav>
-
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
-                {t(spec.titleKey)}
-              </h1>
-              <Badge variant="secondary" className="font-mono tabular-nums">
-                {t("summary.itemCount", { count: activeCount })}
-              </Badge>
-            </div>
-            <p className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">{t(spec.descKey)}</p>
-          </div>
-        </div>
-
-        {/* Sibling category navigation pills */}
-        <nav aria-label={t("nav.wikiGroup")} className="flex flex-wrap items-center gap-2">
-          {ALL_DIRECTORY_SEGMENTS.map((seg) => {
-            const active = seg === segment;
-            return (
-              <Link
-                key={seg}
-                href={localizePath(locale, `/${seg}`)}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "inline-flex h-8 items-center rounded-full border px-3.5 text-xs font-medium transition-colors",
-                  active
-                    ? "border-brand bg-brand font-semibold text-brand-foreground"
-                    : "border-input bg-card text-foreground hover:border-brand hover:text-brand",
-                )}
-              >
-                {t(DIRECTORY_META_SPECS[seg].navKey)}
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-
       <GearDirectoryClient
         segment={segment}
         locale={locale}
+        siblings={siblings}
         entries={entries}
         brands={brands}
         labels={directoryLabels}
       />
-    </div>
+    </>
   );
 }

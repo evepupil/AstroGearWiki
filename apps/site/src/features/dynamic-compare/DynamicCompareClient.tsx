@@ -13,6 +13,7 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
+import { ProductTile } from "@/components/catalog";
 import { useSitePreferences } from "@/components/shell";
 import {
   Badge,
@@ -316,8 +317,8 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
                   onClick={() => handleCategoryChange(cat)}
                   className={
                     active
-                      ? "rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-pill transition-colors"
-                      : "rounded-full border border-input bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand"
+                      ? "rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-pill transition-colors"
+                      : "rounded-full border border-input bg-card px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-foreground"
                   }
                 >
                   {uiLabels.compareLabels.categoryLabels[cat]}
@@ -454,15 +455,28 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
                       scope="col"
                       className="min-w-44 border-r border-border/60 bg-card px-3.5 py-3 text-left align-top last:border-r-0"
                     >
-                      <div className="flex flex-col gap-1">
-                        <span className="text-xs font-medium text-muted-foreground">{brand?.name ?? item.brandId}</span>
-                        <Link
-                          href={getGearPath(item, locale)}
-                          className="line-clamp-2 text-sm font-semibold text-foreground transition-colors hover:text-brand"
-                        >
-                          {item.name}
+                      <div className="flex flex-col gap-2">
+                        <Link href={getGearPath(item, locale)} className="block">
+                          <ProductTile
+                            image={item.image}
+                            fallbackCategory={item.category}
+                            alt={item.name}
+                            fit="contain"
+                            className="h-24 w-full rounded-lg border border-border/60"
+                          />
                         </Link>
-                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-xs font-medium text-muted-foreground">
+                            {brand?.name ?? item.brandId}
+                          </span>
+                          <Link
+                            href={getGearPath(item, locale)}
+                            className="line-clamp-2 text-sm font-semibold text-foreground transition-colors hover:underline"
+                          >
+                            {item.name}
+                          </Link>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
                           {isLegacy && (
                             <StatusPill tone="legacy" size="sm">
                               {uiLabels.compareLabels.lifecycleLabels[item.lifecycleStatus]}
@@ -470,7 +484,7 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
                           )}
                           <Link
                             href={getGearPath(item, locale)}
-                            className="text-xs font-medium text-brand hover:underline"
+                            className="text-xs font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground"
                           >
                             {uiLabels.viewDetails} →
                           </Link>

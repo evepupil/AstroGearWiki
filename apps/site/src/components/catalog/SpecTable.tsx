@@ -2,17 +2,7 @@
 
 import { isFieldPresent, resolveNullableField, roundTo, type FieldValue, type MissingReason } from "@astrogear/catalog";
 import { useSitePreferences } from "@/components/shell";
-import {
-  Badge,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Table,
-  TableBody,
-  TableCell,
-  TableRow,
-} from "@/components/ui";
+import { Badge, cn } from "@/components/ui";
 import {
   formatFocalRatio,
   formatFovDimensions,
@@ -22,6 +12,11 @@ import {
 } from "@/lib/format";
 import type { CatalogItem, InterfacePort, UnitSystem } from "@/lib/types";
 import { ProvenanceBadge, type ProvenanceBadgeLabels } from "./ProvenanceBadge";
+
+export interface SpecPercentileMeta {
+  readonly percentile: number;
+  readonly label: string;
+}
 
 export interface SpecTableLabels {
   readonly heading: string;
@@ -50,11 +45,13 @@ export interface SpecTableProps {
   readonly item: CatalogItem;
   readonly portsById: Readonly<Record<string, InterfacePort>>;
   readonly labels: SpecTableLabels;
+  readonly percentilesByKey?: Readonly<Record<string, SpecPercentileMeta>> | undefined;
 }
 
 interface SpecRow {
   readonly key: string;
   readonly label: string;
+  readonly hint?: string | undefined;
   readonly field: FieldValue<string>;
   readonly numeric?: boolean | undefined;
   readonly fieldSourceKey?: string | undefined;
@@ -65,6 +62,20 @@ interface SpecGroup {
   readonly title: string;
   readonly rows: readonly SpecRow[];
 }
+
+const SPEC_TOOLTIP_HINTS: Readonly<Record<string, string>> = {
+  aperture: "Clear objective diameter controlling light-gathering power and resolving limit.",
+  focalLength: "Effective focal length determining magnification and field of view.",
+  focalRatio: "Focal length divided by aperture; lower f-numbers collect extended nebula light faster.",
+  imageCircle: "Corrected flat-field diameter at the focal plane without severe edge vignetting or coma.",
+  nativeBackfocus: "Required mechanical distance from rear optics shoulder to camera sensor plane.",
+  reducedBackfocus: "Required backfocus distance when the dedicated reducer/flattener is installed.",
+  flangeDistance: "Mechanical distance from camera front thread shoulder to the image sensor surface.",
+  filterOffset: "Refractive focus shift (+t/3) added to mechanical backfocus by glass filter thickness.",
+  harmonicNoCw: "Rated payload without counterweight shaft on strain-wave harmonic drives.",
+  harmonicWithCw: "Rated payload with counterweight bar and weight installed.",
+  pixelSize: "Physical pixel pitch in microns; governs sampling arcsec/pixel with focal length.",
+};
 
 function presentText(value: string): FieldValue<string> {
   return { status: "present", value };
@@ -183,11 +194,7 @@ function buildSpecGroups(
           id: "sensor",
           title: labels.groupTitles.sensor,
           rows: [
-            {
-              key: "sensorName",
-              label: sl("sensorName"),
-              field: presentText(s.sensorName),
-            },
+            { key: "sensorName", label: sl("sensorName"), field: presentText(s.sensorName) },
             {
               key: "sensorSize",
               label: sl("sensorSize"),
@@ -220,11 +227,7 @@ function buildSpecGroups(
               field: formatWeightField(s.totalWeightKg, unitSystem),
               numeric: true,
             },
-            {
-              key: "eqMode",
-              label: sl("eqMode"),
-              field: formatBool(s.eqModeSupported, labels),
-            },
+            { key: "eqMode", label: sl("eqMode"), field: formatBool(s.eqModeSupported, labels) },
             {
               key: "batteryHours",
               label: sl("batteryHours"),
@@ -395,12 +398,7 @@ function buildSpecGroups(
               numeric: true,
               fieldSourceKey: "ratedPayloadKg",
             },
-            {
-              key: "photoRatio",
-              label: sl("photoRatio"),
-              field: photoRatioField,
-              numeric: true,
-            },
+            { key: "photoRatio", label: sl("photoRatio"), field: photoRatioField, numeric: true },
             {
               key: "harmonicNoCw",
               label: sl("harmonicNoCw"),
@@ -443,16 +441,8 @@ function buildSpecGroups(
               field: isFieldPresent(peField) ? presentText(`±${roundTo(peField.value, 1)}"`) : peField,
               numeric: true,
             },
-            {
-              key: "goto",
-              label: sl("goto"),
-              field: formatBool(s.gotoSupported, labels),
-            },
-            {
-              key: "tripodRequired",
-              label: sl("tripodRequired"),
-              field: formatBool(s.tripodRequired, labels),
-            },
+            { key: "goto", label: sl("goto"), field: formatBool(s.gotoSupported, labels) },
+            { key: "tripodRequired", label: sl("tripodRequired"), field: formatBool(s.tripodRequired, labels) },
           ],
         },
       ];
@@ -477,11 +467,7 @@ function buildSpecGroups(
               label: sl("colorType"),
               field: presentText(el(`colorType.${s.colorType}`, s.colorType)),
             },
-            {
-              key: "sensorName",
-              label: sl("sensorName"),
-              field: presentText(s.sensorName),
-            },
+            { key: "sensorName", label: sl("sensorName"), field: presentText(s.sensorName) },
             {
               key: "sensorSize",
               label: sl("sensorSize"),
@@ -491,7 +477,7 @@ function buildSpecGroups(
               numeric: true,
             },
             {
-              key: "sensorDiagonal",
+              key: "diagonal",
               label: sl("sensorDiagonal"),
               field: formatLengthField(s.diagonalMm, unitSystem, "undisclosed", 2),
               numeric: true,
@@ -508,12 +494,7 @@ function buildSpecGroups(
               field: presentText(`${roundTo(s.pixelSizeUm, 2).toFixed(2)} μm`),
               numeric: true,
             },
-            {
-              key: "bitDepth",
-              label: sl("bitDepth"),
-              field: presentText(`${String(s.bitDepth)}-bit`),
-              numeric: true,
-            },
+            { key: "bitDepth", label: sl("bitDepth"), field: presentText(`${String(s.bitDepth)}-bit`), numeric: true },
             {
               key: "qePeak",
               label: sl("qePeak"),
@@ -533,11 +514,7 @@ function buildSpecGroups(
               numeric: true,
               fieldSourceKey: "flangeDistanceMm",
             },
-            {
-              key: "tiltPlate",
-              label: sl("tiltPlate"),
-              field: formatBool(s.hasRemovableTiltPlate, labels),
-            },
+            { key: "tiltPlate", label: sl("tiltPlate"), field: formatBool(s.hasRemovableTiltPlate, labels) },
             {
               key: "flangeWithoutTilt",
               label: sl("flangeWithoutTilt"),
@@ -683,83 +660,120 @@ function buildSpecGroups(
   }
 }
 
-export function SpecTable({ item, portsById, labels }: SpecTableProps) {
+/**
+ * Clean 2-column grouped specifications aligned with wiki-tpl / grinderwiki:
+ * - Dashed underline labels with accessible hover explanation
+ * - Compact provenance badges
+ * - 40x4px category percentile scale bar under ranked numeric rows
+ */
+export function SpecTable({ item, portsById, labels, percentilesByKey }: SpecTableProps) {
   const { unitSystem } = useSitePreferences();
   const groups = buildSpecGroups(item, portsById, unitSystem, labels);
 
   return (
-    <section aria-labelledby="specs-heading" className="flex flex-col gap-4">
+    <section aria-labelledby="specs-heading" className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2
           id="specs-heading"
-          className="text-[var(--text-xl)] leading-[var(--leading-xl)] font-semibold tracking-tight text-foreground"
+          className="text-xl leading-7 font-semibold tracking-tight text-foreground md:text-[22px]"
         >
           {labels.heading}
         </h2>
-        <Badge variant="outline" className="font-mono tabular-nums">
+        <Badge variant="outline" className="font-mono text-xs tabular-nums">
           {unitSystem === "metric" ? labels.metricUnit : labels.imperialUnit}
         </Badge>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-card">
         {groups.map((group) => (
-          <Card key={group.id}>
-            <CardHeader className="flex-row items-center justify-between gap-2 py-3">
-              <CardTitle className="text-[var(--text-lg)] leading-[var(--leading-lg)]">{group.title}</CardTitle>
+          <div key={group.id} className="p-5 sm:p-6">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3 className="text-base leading-6 font-semibold text-foreground">{group.title}</h3>
               <ProvenanceBadge provenance={item.provenance} labels={labels.provenance} />
-            </CardHeader>
-            <CardContent className="p-0">
-              <Table>
-                <TableBody>
-                  {group.rows.map((row) => {
-                    const fieldSource =
-                      row.fieldSourceKey !== undefined ? item.provenance.fieldSources?.[row.fieldSourceKey] : undefined;
-                    return (
-                      <TableRow key={row.key}>
-                        <TableCell className="w-[46%] min-w-0 font-medium text-muted-foreground sm:w-[42%]">
-                          <div className="flex items-center gap-1.5">
-                            <span className="min-w-0 break-words">{row.label}</span>
-                            {fieldSource !== undefined ? (
-                              <ProvenanceBadge
-                                provenance={item.provenance}
-                                fieldProvenance={fieldSource}
-                                labels={labels.provenance}
-                                compact
-                              />
-                            ) : null}
-                          </div>
-                        </TableCell>
-                        <TableCell className="min-w-0 text-right">
-                          {isFieldPresent(row.field) ? (
-                            <span
-                              className={
-                                row.numeric
-                                  ? "font-mono text-sm font-medium text-foreground tabular-nums"
-                                  : "text-sm font-medium text-foreground break-words"
-                              }
-                            >
-                              {row.field.value}
-                            </span>
-                          ) : (
-                            <span
-                              data-missing-reason={row.field.reason}
-                              className={
-                                row.field.reason === "conflicting"
-                                  ? "inline-flex items-center rounded-full border border-dashed border-status-caution-stroke bg-status-caution-bg px-2 py-0.5 text-xs font-medium text-status-caution-fg"
-                                  : "text-xs text-muted-foreground italic"
-                              }
-                            >
-                              {labels.missingReasons[row.field.reason]}
-                            </span>
+            </div>
+
+            <dl className="grid grid-cols-1 gap-x-10 gap-y-4 sm:grid-cols-2">
+              {group.rows.map((row) => {
+                const fieldSource =
+                  row.fieldSourceKey !== undefined ? item.provenance.fieldSources?.[row.fieldSourceKey] : undefined;
+                const tooltip = row.hint ?? SPEC_TOOLTIP_HINTS[row.key];
+                const percentileMeta = percentilesByKey?.[row.key];
+
+                return (
+                  <div
+                    key={row.key}
+                    className="flex min-w-0 flex-col gap-1 border-b border-border/60 pb-3 last:border-b-0 sm:border-b-0 sm:pb-0"
+                  >
+                    <dt className="text-xs leading-4 text-muted-foreground">
+                      <span
+                        title={tooltip}
+                        className={cn(
+                          tooltip !== undefined &&
+                            "cursor-help underline decoration-muted-foreground/45 decoration-dashed underline-offset-4",
+                        )}
+                      >
+                        {row.label}
+                      </span>
+                    </dt>
+
+                    <dd className="flex flex-wrap items-center gap-1.5">
+                      {isFieldPresent(row.field) ? (
+                        <span
+                          className={cn(
+                            "text-[15px] leading-5 font-medium text-foreground",
+                            row.numeric && "tabular-nums",
                           )}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+                        >
+                          {row.field.value}
+                        </span>
+                      ) : (
+                        <span
+                          data-missing-reason={row.field.reason}
+                          className={
+                            row.field.reason === "conflicting"
+                              ? "inline-flex items-center rounded-full border border-dashed border-status-caution-stroke bg-status-caution-bg px-2 py-0.5 text-xs font-medium text-status-caution-fg"
+                              : "text-sm text-muted-foreground"
+                          }
+                        >
+                          {labels.missingReasons[row.field.reason]}
+                        </span>
+                      )}
+
+                      {fieldSource !== undefined ? (
+                        <ProvenanceBadge
+                          provenance={item.provenance}
+                          fieldProvenance={fieldSource}
+                          labels={labels.provenance}
+                          compact
+                        />
+                      ) : null}
+                    </dd>
+
+                    {percentileMeta !== undefined ? (
+                      <div className="mt-0.5 flex items-center gap-2">
+                        <div
+                          className="relative h-1 w-10 shrink-0 rounded-full bg-input"
+                          role="progressbar"
+                          aria-valuenow={percentileMeta.percentile}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`${row.label}: ${percentileMeta.label}`}
+                        >
+                          <span
+                            className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground"
+                            style={{ left: `${Math.max(8, Math.min(92, percentileMeta.percentile))}%` }}
+                          />
+                        </div>
+                        <span className="text-[13px] leading-4 text-muted-foreground tabular-nums">
+                          {percentileMeta.label}
+                        </span>
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         ))}
       </div>
     </section>

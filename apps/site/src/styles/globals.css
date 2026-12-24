@@ -9,9 +9,9 @@
 @custom-variant red-night (&:where([data-theme="red-night"], [data-theme="red-night"] *));
 
 @theme inline {
-  --font-sans: "Figtree", ui-sans-serif, system-ui, "Noto Sans SC", "Hiragino Sans", sans-serif;
-  --font-heading: "Figtree", ui-sans-serif, system-ui, "Noto Sans SC", "Hiragino Sans", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Base Colors */
   --color-background: var(--background);
@@ -21,6 +21,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-tile: var(--tile);
+  --color-tile-inverse: var(--tile-inverse);
   --color-sky-canvas: var(--sky-canvas);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -30,6 +31,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -70,6 +72,13 @@
   --shadow-float: var(--shadow-float);
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -91,7 +100,14 @@
   background-color: var(--tile);
 }
 
+/* Guarantee dark & red-night product tiles override per-photo light background colors */
+html[data-theme="dark"] .product-tile-surface,
+html[data-theme="red-night"] .product-tile-surface {
+  background-color: var(--tile) !important;
+}
+
 .equipment-tile img,
+[data-slot="equipment-image"] img,
 [data-slot="equipment-image"] {
   filter: var(--equipment-image-filter);
 }
@@ -139,11 +155,25 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Japanese fallback stack (wiki-tpl standard) */
+  html:lang(ja) {
+    font-family:
+      "Figtree", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP",
+      sans-serif;
+  }
+
+  /* Simplified Chinese fallback stack (wiki-tpl standard) */
+  html:lang(zh) {
+    font-family:
+      "Figtree", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC",
+      "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
+    font-size: 15px;
+    line-height: 22px;
     min-height: 100dvh;
   }
 

@@ -1,37 +1,39 @@
-/* AstroGearWiki Design Tokens — Direction A: Optical Blueprint White Cards + Tri-State (Light / Dark / Red Night) */
+/* AstroGearWiki Design Tokens — wiki-tpl Monochrome Restraint + Tri-State (Light / Dark / Red Night) */
 
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* 1.1 Base Surfaces & Text */
+  /* 1.1 Base Surfaces & Text (aligned with wiki-tpl) */
   --background: #f5f5f5;
+  --foreground: #222222;
   --card: #ffffff;
-  --card-foreground: #1f2937;
+  --card-foreground: #222222;
   --popover: #ffffff;
-  --popover-foreground: #1f2937;
+  --popover-foreground: #222222;
+  --primary: #222222;
+  --primary-foreground: #ffffff;
+  --secondary: #ebebeb;
+  --secondary-foreground: #222222;
+  --muted: #ebebeb;
+  --muted-foreground: #6a6a6a;
+  --accent: #ebebeb;
+  --accent-foreground: #222222;
+  --destructive: #c13515;
+  --border: #e8e8e8;
+  --input: #dddddd;
+  --input-hover: #b0b0b0;
+  --ring: #222222;
+
+  /* Product & Brand Mark Surfaces */
   --tile: #ffffff;
+  --tile-inverse: #222222;
   --sky-canvas: #0b101b;
   --sky-hud-fg: #f8fafc;
 
-  --foreground: #1f2937;
-  --primary: #1f2937;
-  --primary-foreground: #ffffff;
-  --muted-foreground: #64748b;
-
-  --border: #e5e7eb;
-  --input: #d1d5db;
-  --input-hover: #94a3b8;
-  --secondary: #eef1f5;
-  --secondary-foreground: #1f2937;
-  --muted: #eef1f5;
-  --accent: #eef1f5;
-  --accent-foreground: #1f2937;
-
-  /* Brand Indigo & Focus Ring */
+  /* Brand Accent (restrained: logo mark, search submit button, primary page CTA only) */
   --brand: #1d4ed8;
   --brand-foreground: #ffffff;
-  --ring: #1d4ed8;
 
   /* 1.2 Optical Diagnostics & Payload Semantic Tokens */
   --status-safe-fg: #166534;
@@ -50,9 +52,9 @@
   --status-danger-bg: #fee2e2;
   --status-danger-stroke: #dc2626;
 
-  --status-legacy-fg: #475569;
-  --status-legacy-bg: #f1f5f9;
-  --status-legacy-stroke: #64748b;
+  --status-legacy-fg: #525252;
+  --status-legacy-bg: #f0f0f0;
+  --status-legacy-stroke: #737373;
 
   /* 4-Channel FOV Overlay Colors */
   --fov-ch-1: #3b82f6;
@@ -64,7 +66,7 @@
   --equipment-image-filter: none;
   --sky-image-filter: none;
 
-  /* 1.3 Typography Scale */
+  /* 1.3 Typography Scale (reference custom properties) */
   --text-2xs: 0.6875rem;
   --leading-2xs: 0.875rem;
   --text-xs: 0.75rem;
@@ -82,7 +84,7 @@
   --text-2xl: 1.75rem;
   --leading-2xl: 2.125rem;
 
-  /* 1.4 Spacing, Container, Radii & Shadows (4px grid) */
+  /* 1.4 Spacing, Container, Radii & Shadows (wiki-tpl 1168px 5-column proportion) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -92,8 +94,8 @@
   --space-8: 32px;
   --space-10: 40px;
 
-  --container-max: 1280px;
-  --header-height: 72px;
+  --container-max: 1168px;
+  --header-height: 80px;
 
   --radius-port: 2px;
   --radius-sm: 6px;
@@ -102,7 +104,7 @@
   --radius-xl: 16px;
   --radius-pill: 9999px;
 
-  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.05);
   --shadow-float: 0 6px 20px rgb(0 0 0 / 0.12);
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -110,32 +112,34 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #0f1420;
-  --card: #161e2e;
-  --card-foreground: #e5ecf6;
-  --popover: #1b2538;
-  --popover-foreground: #e5ecf6;
-  --tile: #e8ecf2;
+  --background: #121212;
+  --foreground: #ededed;
+  --card: #1c1c1c;
+  --card-foreground: #ededed;
+  --popover: #1f1f1f;
+  --popover-foreground: #ededed;
+  --primary: #ededed;
+  --primary-foreground: #121212;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ededed;
+  --muted: #2a2a2a;
+  --muted-foreground: #a3a3a3;
+  --accent: #2a2a2a;
+  --accent-foreground: #ededed;
+  --destructive: #ff6b57;
+  --border: #2b2b2b;
+  --input: #3d3d3d;
+  --input-hover: #666666;
+  --ring: #ededed;
+
+  /* Product photos are mostly white-background studio shots: use #ececec + dark:mix-blend-multiply */
+  --tile: #ececec;
+  --tile-inverse: #222222;
   --sky-canvas: #070b12;
-  --sky-hud-fg: #e5ecf6;
-
-  --foreground: #e5ecf6;
-  --primary: #e5ecf6;
-  --primary-foreground: #0f1420;
-  --muted-foreground: #94a3b8;
-
-  --border: #243049;
-  --input: #334155;
-  --input-hover: #64748b;
-  --secondary: #1e293b;
-  --secondary-foreground: #e5ecf6;
-  --muted: #1e293b;
-  --accent: #1e293b;
-  --accent-foreground: #e5ecf6;
+  --sky-hud-fg: #ededed;
 
   --brand: #60a5fa;
-  --brand-foreground: #081122;
-  --ring: #60a5fa;
+  --brand-foreground: #0b1120;
 
   --status-safe-fg: #4ade80;
   --status-safe-bg: #052e16;
@@ -153,9 +157,9 @@
   --status-danger-bg: #450a0a;
   --status-danger-stroke: #ef4444;
 
-  --status-legacy-fg: #cbd5e1;
-  --status-legacy-bg: #1e293b;
-  --status-legacy-stroke: #94a3b8;
+  --status-legacy-fg: #d4d4d4;
+  --status-legacy-bg: #262626;
+  --status-legacy-stroke: #737373;
 
   --fov-ch-1: #3b82f6;
   --fov-ch-2: #f59e0b;
@@ -165,7 +169,7 @@
   --equipment-image-filter: none;
   --sky-image-filter: none;
 
-  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px rgb(0 0 0 / 0.25);
   --shadow-float: 0 6px 20px rgb(0 0 0 / 0.45);
 }
 
@@ -174,31 +178,32 @@
 
   /* Astronomical Red Night Vision: zero blue/green/white glare to protect scotopic dark adaptation */
   --background: #0a0202;
+  --foreground: #dc2626;
   --card: #140404;
   --card-foreground: #dc2626;
   --popover: #1c0606;
   --popover-foreground: #dc2626;
-  --tile: #240808;
-  --sky-canvas: #050101;
-  --sky-hud-fg: #ef4444;
-
-  --foreground: #dc2626;
   --primary: #dc2626;
   --primary-foreground: #140404;
-  --muted-foreground: #991b1b;
-
-  --border: #3b0a0a;
-  --input: #521010;
-  --input-hover: #7f1d1d;
   --secondary: #220707;
   --secondary-foreground: #dc2626;
   --muted: #220707;
+  --muted-foreground: #991b1b;
   --accent: #2c0909;
   --accent-foreground: #ef4444;
+  --destructive: #ef4444;
+  --border: #3b0a0a;
+  --input: #521010;
+  --input-hover: #7f1d1d;
+  --ring: #ef4444;
+
+  --tile: #240808;
+  --tile-inverse: #140404;
+  --sky-canvas: #050101;
+  --sky-hud-fg: #ef4444;
 
   --brand: #b91c1c;
   --brand-foreground: #ffe4e6;
-  --ring: #ef4444;
 
   /* Red-shifted optical semantic palette paired with dual-coded icons and stroke patterns */
   --status-safe-fg: #ef4444;
@@ -228,7 +233,7 @@
   --fov-ch-4: #b91c1c;
 
   /* Automatic dimming and red tint on product photography and sky targets */
-  --equipment-image-filter: brightness(0.55) sepia(1) hue-rotate(-50deg) saturate(3.4) contrast(1.05);
+  --equipment-image-filter: brightness(0.5) sepia(1) hue-rotate(-50deg) saturate(3.6) contrast(1.05);
   --sky-image-filter: brightness(0.65) sepia(1) hue-rotate(-50deg) saturate(3.2);
 
   --shadow-pill: 0 1px 2px rgb(0 0 0 / 0.5);

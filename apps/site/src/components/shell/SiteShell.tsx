@@ -10,15 +10,57 @@ export interface SiteShellProps {
   readonly children: ReactNode;
 }
 
+const SHORT_NAV_LABELS: Readonly<
+  Record<
+    Locale,
+    {
+      readonly rigShort: string;
+      readonly catalog: string;
+      readonly searchPlaceholder: string;
+      readonly searchSubmit: string;
+    }
+  >
+> = {
+  en: {
+    rigShort: "Rig Builder",
+    catalog: "Catalog",
+    searchPlaceholder: "Search gear, brands...",
+    searchSubmit: "Search",
+  },
+  de: {
+    rigShort: "Rig-Planer",
+    catalog: "Katalog",
+    searchPlaceholder: "Geräte, Marken suchen...",
+    searchSubmit: "Suchen",
+  },
+  fr: {
+    rigShort: "Configurateur",
+    catalog: "Catalogue",
+    searchPlaceholder: "Chercher un équipement...",
+    searchSubmit: "Rechercher",
+  },
+  es: {
+    rigShort: "Configurador",
+    catalog: "Catálogo",
+    searchPlaceholder: "Buscar equipos, marcas...",
+    searchSubmit: "Buscar",
+  },
+  ja: { rigShort: "機材構成", catalog: "カタログ", searchPlaceholder: "機材・ブランドを検索...", searchSubmit: "検索" },
+  zh: { rigShort: "配单器", catalog: "器材库", searchPlaceholder: "搜索器材、品牌...", searchSubmit: "搜索" },
+};
+
 export function SiteShell({ locale, children }: SiteShellProps) {
   const translator = getTranslator(locale);
   const { t } = translator;
   const searchIndex = getQuickSearchIndex(locale);
+  const shortNav = SHORT_NAV_LABELS[locale];
 
   const headerLabels: HeaderLabels = {
     siteTitle: t("site.title"),
     fovSimulator: t("nav.fovSimulator"),
     rigBuilder: t("nav.rigBuilder"),
+    rigBuilderShort: translator.has("nav.rigBuilderShort") ? t("nav.rigBuilderShort") : shortNav.rigShort,
+    catalog: translator.has("nav.catalog") ? t("nav.catalog") : shortNav.catalog,
     smartTelescopes: t("nav.smartTelescopes"),
     telescopes: t("nav.telescopes"),
     mounts: t("nav.mounts"),
@@ -31,11 +73,14 @@ export function SiteShell({ locale, children }: SiteShellProps) {
     guides: t("nav.guides"),
     glossary: t("nav.glossary"),
     data: t("nav.data"),
+    about: t("nav.about"),
     menu: t("nav.menu"),
     openMenu: t("nav.openMenu"),
     closeMenu: t("nav.closeMenu"),
-    searchPlaceholder: t("nav.searchPlaceholder"),
-    searchShortcut: t("nav.searchShortcut"),
+    searchPlaceholder: translator.has("nav.searchPlaceholderShort")
+      ? t("nav.searchPlaceholderShort")
+      : shortNav.searchPlaceholder,
+    searchSubmit: shortNav.searchSubmit,
     searchNoResults: t("nav.searchNoResults"),
     searchClear: t("nav.searchClear"),
     language: t("nav.language"),

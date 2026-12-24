@@ -79,12 +79,10 @@ export function CompareView({ locale }: CompareViewProps) {
 
       {/* Page Header */}
       <header className="mb-6 flex flex-col gap-2">
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
           {t("compare.pageTitle")}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {t("compare.pageSubtitle")}
-        </p>
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">{t("compare.pageSubtitle")}</p>
       </header>
 
       {/* Interactive 2-4 Item Comparison Matrix */}
@@ -95,7 +93,7 @@ export function CompareView({ locale }: CompareViewProps) {
         <div className="flex flex-col gap-1">
           <h2
             id="curated-vs-heading"
-            className="text-[var(--text-xl)] leading-[var(--leading-xl)] font-bold text-foreground"
+            className="text-xl leading-7 font-semibold tracking-tight text-foreground md:text-[22px]"
           >
             {t("compare.curatedPairsHeading")}
           </h2>
@@ -105,16 +103,16 @@ export function CompareView({ locale }: CompareViewProps) {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {editorial.curatedVs.map((pair) => (
             <Link key={pair.slug} href={getVsPath(pair.slug, locale)} className="group block">
-              <Card className="h-full transition-colors group-hover:border-brand">
+              <Card className="h-full rounded-xl transition-colors group-hover:border-foreground/50">
                 <CardHeader className="gap-2 pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="outline">{categoryBadgeLabel(pair.category)}</Badge>
                     <ArrowLeftRightIcon
-                      className="size-4 text-muted-foreground transition-colors group-hover:text-brand"
+                      className="size-4 text-muted-foreground transition-colors group-hover:text-foreground"
                       aria-hidden="true"
                     />
                   </div>
-                  <CardTitle className="line-clamp-2 text-base group-hover:text-brand">{pair.title}</CardTitle>
+                  <CardTitle className="line-clamp-2 text-base group-hover:underline">{pair.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="pt-3">
                   <p className="line-clamp-3 text-sm leading-5 text-muted-foreground">{pair.verdict}</p>

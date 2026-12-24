@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { LOCALE_META } from "@astrogear/catalog";
+import { GlobeIcon } from "lucide-react";
 import { localizePath } from "@/lib/i18n";
 import type { SiteTranslator } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
@@ -10,6 +12,7 @@ export interface FooterProps {
 
 export function Footer({ locale, translator }: FooterProps) {
   const { t } = translator;
+  const localeMeta = LOCALE_META[locale];
 
   const footerLinks = [
     { label: t("nav.about"), href: localizePath(locale, "/about") },
@@ -24,24 +27,31 @@ export function Footer({ locale, translator }: FooterProps) {
   ];
 
   return (
-    <footer className="mt-16 border-t border-border bg-card text-sm text-muted-foreground">
-      <div className="container-wiki flex flex-col gap-5 py-8">
-        <nav aria-label={t("nav.legalGroup")} className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {footerLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-foreground/85 transition-colors hover:text-brand"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+    <footer className="mt-14 border-t border-border bg-background text-sm text-muted-foreground">
+      <div className="container-wiki flex flex-col gap-4 py-7">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <nav aria-label={t("nav.legalGroup")} className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm text-muted-foreground underline-offset-2 transition-colors hover:text-foreground hover:underline"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="flex flex-col gap-1.5 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
+          <p className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-foreground">
+            <GlobeIcon className="size-4" strokeWidth={2} aria-hidden="true" />
+            <span>{localeMeta.nativeName}</span>
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
           <p>{t("legal.disclosureSummary")}</p>
           <p>{t("legal.disclaimerSummary")}</p>
-          <p className="pt-1 text-foreground/75">{t("site.copyright", { year: 2026 })}</p>
+          <p className="pt-0.5 text-foreground/75">{t("site.copyright", { year: 2026 })}</p>
         </div>
       </div>
     </footer>

@@ -5,7 +5,7 @@ import { routeAffiliateLinks, type RoutedAffiliateLink } from "@astrogear/astro-
 import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog";
 import { ArchiveIcon, ArrowRightIcon, ExternalLinkIcon, InfoIcon, ShieldAlertIcon } from "lucide-react";
 import { useSitePreferences } from "@/components/shell";
-import { Badge, Button, Card, CardContent, CardFooter, CardHeader, CardTitle, StatusPill, cn } from "@/components/ui";
+import { Button, Card, CardContent, CardFooter, CardHeader, CardTitle, StatusPill, cn } from "@/components/ui";
 import { formatItemReferencePrice } from "@/lib/format";
 import { localizePath } from "@/lib/i18n";
 import type { Brand, CatalogItem, GeoRegion, Locale, RetailersConfig } from "@/lib/types";
@@ -49,10 +49,6 @@ export interface RegionalBuyCardProps {
   readonly labels: RegionalBuyCardLabels;
 }
 
-function formatAffiliateButtonText(template: string, storeName: string): string {
-  return template.replace("{store}", storeName);
-}
-
 function getRoleBadgeText(link: RoutedAffiliateLink, labels: RegionalBuyCardLabels): string | null {
   if (link.buttonRole === "primary") {
     return labels.primaryChannel;
@@ -84,7 +80,7 @@ export function RegionalBuyCard({
   // Hard gate: never render any buy button or rel="sponsored" link for bankrupt_legacy / closed_acquired / discontinued
   if (isBlocked) {
     return (
-      <Card className="border-dashed border-status-legacy-stroke bg-status-legacy-bg/60">
+      <Card className="rounded-2xl border-dashed border-status-legacy-stroke bg-status-legacy-bg/60">
         <CardHeader className="py-3.5">
           <div className="flex items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-1.5 text-base font-semibold">
@@ -108,13 +104,13 @@ export function RegionalBuyCard({
                 <Link
                   key={replacement.slug}
                   href={replacement.href}
-                  className="flex min-w-0 items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-brand hover:text-brand"
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-border bg-card px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-xs text-muted-foreground">{replacement.brandName}</span>
                     <span className="line-clamp-2 leading-5">{replacement.name}</span>
                   </span>
-                  <ArrowRightIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                  <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -147,12 +143,12 @@ export function RegionalBuyCard({
   const visibleLinks = routed.links.slice(0, 4);
 
   return (
-    <Card>
+    <Card className="rounded-2xl">
       <CardHeader className="gap-3 py-4">
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-base font-semibold">{labels.buyHeading}</CardTitle>
           {referencePrice !== null ? (
-            <span className="font-mono text-base font-semibold text-foreground tabular-nums">{referencePrice}</span>
+            <span className="text-base font-semibold text-foreground tabular-nums">{referencePrice}</span>
           ) : null}
         </div>
 
@@ -173,7 +169,7 @@ export function RegionalBuyCard({
                 className={cn(
                   "rounded-full px-2 py-1 text-xs leading-4 font-medium transition-colors",
                   active
-                    ? "bg-brand font-semibold text-brand-foreground shadow-pill"
+                    ? "bg-card font-semibold text-foreground shadow-pill"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -184,57 +180,64 @@ export function RegionalBuyCard({
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-2.5 p-4">
+      <CardContent className="flex flex-col gap-2 p-4">
         {visibleLinks.map((link) => {
           const roleBadge = getRoleBadgeText(link, labels);
           const isPrimary = link.buttonRole === "primary";
           return (
-            <div key={link.retailerId} className="flex flex-col gap-1">
-              <Button
-                asChild
-                variant={isPrimary ? "brand" : "outline"}
-                size="lg"
-                className={cn("w-full justify-between px-3.5", link.demoted && "opacity-75")}
-              >
-                <a href={link.url} target="_blank" rel={link.rel}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="truncate">
-                      {formatAffiliateButtonText(labels.affiliateButtonTemplate, link.retailerName)}
-                    </span>
+            <a
+              key={link.retailerId}
+              href={link.url}
+              target="_blank"
+              rel={link.rel}
+              className={cn(
+                "flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors",
+                isPrimary
+                  ? "border-transparent bg-primary text-primary-foreground hover:opacity-90"
+                  : "border-input bg-card text-foreground hover:border-foreground hover:bg-secondary/50",
+                link.demoted && "opacity-75",
+              )}
+            >
+              <span className="flex min-w-0 flex-col">
+                <span className="text-sm leading-5 font-semibold break-words">{link.retailerName}</span>
+                {roleBadge !== null && !link.demoted ? (
+                  <span
+                    className={cn(
+                      "text-[11px] leading-4",
+                      isPrimary ? "text-primary-foreground/80" : "text-muted-foreground",
+                    )}
+                  >
+                    {roleBadge}
                   </span>
-                  <span className="flex shrink-0 items-center gap-1.5">
-                    {roleBadge !== null && !link.demoted ? (
-                      <Badge variant={isPrimary ? "secondary" : "outline"} className="px-2 py-0 text-[var(--text-2xs)]">
-                        {roleBadge}
-                      </Badge>
-                    ) : null}
-                    <ExternalLinkIcon className="size-3.5 shrink-0" aria-hidden="true" />
-                  </span>
-                </a>
-              </Button>
-            </div>
+                ) : null}
+              </span>
+              <ExternalLinkIcon className="size-4 shrink-0 opacity-80" aria-hidden="true" />
+            </a>
           );
         })}
 
         {region === "NA" && hasHpsDemoted ? (
-          <div className="mt-1 flex items-start gap-2 rounded-md border border-status-adapter-stroke/40 bg-status-adapter-bg/70 px-3 py-2 text-xs leading-4 text-status-adapter-fg">
+          <div className="mt-1 flex items-start gap-2 rounded-lg border border-border bg-secondary/60 px-3 py-2 text-xs leading-4 text-muted-foreground">
             <InfoIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             <span>{labels.hpsZeroCommissionNotice}</span>
           </div>
         ) : null}
 
         {region === "UK" ? (
-          <div className="mt-1 flex items-start gap-2 rounded-md border border-status-adapter-stroke/40 bg-status-adapter-bg/70 px-3 py-2 text-xs leading-4 text-status-adapter-fg">
+          <div className="mt-1 flex items-start gap-2 rounded-lg border border-border bg-secondary/60 px-3 py-2 text-xs leading-4 text-muted-foreground">
             <ShieldAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             <span>{labels.ukBrexitNotice}</span>
           </div>
         ) : null}
       </CardContent>
 
-      <CardFooter className="flex-col items-start gap-1 py-3 text-[var(--text-2xs)] leading-4 text-muted-foreground">
+      <CardFooter className="flex-col items-start gap-1 py-3 text-[11px] leading-4 text-muted-foreground">
         <p>
           {labels.ftcInlineDisclosure}{" "}
-          <Link href={localizePath(locale, "/disclosure")} className="font-medium text-brand hover:underline">
+          <Link
+            href={localizePath(locale, "/disclosure")}
+            className="font-medium text-foreground underline underline-offset-2"
+          >
             {labels.disclosureLinkLabel}
           </Link>
         </p>
