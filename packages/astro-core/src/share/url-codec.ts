@@ -228,7 +228,7 @@ export function decodeFovShareParams(
     };
   }
 
-  const rawMode = params.get("m");
+  const rawMode = params.get("m") ?? params.get("mode");
   let mode: "smart" | "custom";
   if (rawMode === null || rawMode === "s" || rawMode === "smart") {
     mode = "smart";
@@ -243,7 +243,7 @@ export function decodeFovShareParams(
     };
   }
 
-  const rawTarget = params.get("t");
+  const rawTarget = params.get("t") ?? params.get("target");
   let targetId = DEFAULT_TARGET_ID;
   if (rawTarget !== null && rawTarget !== "") {
     if (getDeepSkyTargetById(rawTarget) !== undefined) {
@@ -253,26 +253,28 @@ export function decodeFovShareParams(
     }
   }
 
-  const rotCheck = parseBoundedNumber(params.get("r"), 0, 359);
+  const rawRotation = params.get("r") ?? params.get("rotation");
+  const rotCheck = parseBoundedNumber(rawRotation, 0, 359);
   if (rotCheck.invalid) {
-    issues.push(`Invalid rotation angle "${params.get("r") ?? ""}"`);
+    issues.push(`Invalid rotation angle "${rawRotation ?? ""}"`);
   }
   const rotationDeg = rotCheck.value !== undefined ? Math.round(rotCheck.value) : 0;
 
   if (mode === "smart") {
-    const smartList = parseSlugList(params.get("s"), 4, allowlist?.smartTelescopes);
+    const rawScopes = params.get("s") ?? params.get("scopes");
+    const smartList = parseSlugList(rawScopes, 4, allowlist?.smartTelescopes);
     if (smartList.invalid) {
       issues.push("One or more smart telescope slugs were invalid or exceeded limit");
     }
     let smartSlugs: readonly string[] = smartList.slugs;
     if (smartSlugs.length === 0) {
-      if (params.has("s")) {
+      if (params.has("s") || params.has("scopes")) {
         issues.push("No valid smart telescope slugs found; fell back to default preset");
       }
       smartSlugs = DEFAULT_FOV_SMART_STATE.smartSlugs;
     }
 
-    const rawMosaic = params.get("ms");
+    const rawMosaic = params.get("ms") ?? params.get("mosaic");
     let mosaic: "native" | "2x2" = "native";
     if (rawMosaic === null || rawMosaic === "" || rawMosaic === "native") {
       mosaic = "native";
@@ -296,7 +298,7 @@ export function decodeFovShareParams(
   }
 
   // Track B: custom optical chain
-  const rawOta = params.get("o");
+  const rawOta = params.get("o") ?? params.get("ota");
   let otaSlug: string | undefined;
   if (rawOta !== null && rawOta !== "") {
     if (isValidSlug(rawOta, allowlist?.otas)) {
@@ -306,7 +308,7 @@ export function decodeFovShareParams(
     }
   }
 
-  const rawReducer = params.get("rd");
+  const rawReducer = params.get("rd") ?? params.get("reducer");
   let reducerSlug: string | undefined;
   if (rawReducer !== null && rawReducer !== "") {
     if (isValidSlug(rawReducer, allowlist?.accessories)) {
@@ -316,7 +318,7 @@ export function decodeFovShareParams(
     }
   }
 
-  const rawCamera = params.get("c");
+  const rawCamera = params.get("c") ?? params.get("cam") ?? params.get("camera");
   let cameraSlug: string | undefined;
   if (rawCamera !== null && rawCamera !== "") {
     if (isValidSlug(rawCamera, allowlist?.cameras)) {
@@ -368,13 +370,20 @@ export function decodeFovShareParams(
 
   if (!hasOta) {
     otaSlug = DEFAULT_FOV_CUSTOM_STATE.otaSlug;
-    if (params.has("o") || params.has("ap") || params.has("flm")) {
+    if (params.has("o") || params.has("ota") || params.has("ap") || params.has("flm")) {
       issues.push("Fell back to default OTA");
     }
   }
   if (!hasCamera) {
     cameraSlug = DEFAULT_FOV_CUSTOM_STATE.cameraSlug;
-    if (params.has("c") || params.has("sw") || params.has("sh") || params.has("px")) {
+    if (
+      params.has("c") ||
+      params.has("cam") ||
+      params.has("camera") ||
+      params.has("sw") ||
+      params.has("sh") ||
+      params.has("px")
+    ) {
       issues.push("Fell back to default camera");
     }
   }
@@ -453,7 +462,7 @@ export function decodeRigShareParams(
   }
 
   let otaSlug = DEFAULT_RIG_BUILDER_STATE.otaSlug;
-  const rawOta = params.get("o");
+  const rawOta = params.get("o") ?? params.get("ota");
   if (rawOta !== null && rawOta !== "") {
     if (isValidSlug(rawOta, allowlist?.otas)) {
       otaSlug = rawOta;
@@ -463,7 +472,7 @@ export function decodeRigShareParams(
   }
 
   let mountSlug = DEFAULT_RIG_BUILDER_STATE.mountSlug;
-  const rawMount = params.get("mt");
+  const rawMount = params.get("mt") ?? params.get("mount");
   if (rawMount !== null && rawMount !== "") {
     if (isValidSlug(rawMount, allowlist?.mounts)) {
       mountSlug = rawMount;
@@ -473,7 +482,7 @@ export function decodeRigShareParams(
   }
 
   let cameraSlug = DEFAULT_RIG_BUILDER_STATE.cameraSlug;
-  const rawCamera = params.get("c");
+  const rawCamera = params.get("c") ?? params.get("cam") ?? params.get("camera");
   if (rawCamera !== null && rawCamera !== "") {
     if (isValidSlug(rawCamera, allowlist?.cameras)) {
       cameraSlug = rawCamera;
@@ -483,7 +492,7 @@ export function decodeRigShareParams(
   }
 
   let reducerSlug: string | undefined;
-  const rawReducer = params.get("rd");
+  const rawReducer = params.get("rd") ?? params.get("reducer");
   if (rawReducer !== null && rawReducer !== "") {
     if (isValidSlug(rawReducer, allowlist?.accessories)) {
       reducerSlug = rawReducer;
@@ -492,20 +501,20 @@ export function decodeRigShareParams(
     }
   }
 
-  const accList = parseSlugList(params.get("ax"), 8, allowlist?.accessories);
+  const accList = parseSlugList(params.get("ax") ?? params.get("accessories"), 8, allowlist?.accessories);
   if (accList.invalid) {
     issues.push("One or more accessory slugs were invalid");
   }
 
-  const filterList = parseSlugList(params.get("fl"), 4, allowlist?.filters);
+  const filterList = parseSlugList(params.get("fl") ?? params.get("filters"), 4, allowlist?.filters);
   if (filterList.invalid) {
     issues.push("One or more filter slugs were invalid");
   }
 
-  const tpCheck = parseBooleanFlag(params.get("tp"), false);
+  const tpCheck = parseBooleanFlag(params.get("tp") ?? params.get("tilt"), false);
   if (tpCheck.invalid) issues.push("Invalid removeTiltPlate flag");
 
-  const cwCheck = parseBooleanFlag(params.get("cw"), false);
+  const cwCheck = parseBooleanFlag(params.get("cw") ?? params.get("counterweight"), false);
   if (cwCheck.invalid) issues.push("Invalid useCounterweight flag");
 
   const cwkCheck = parseBoundedNumber(params.get("cwk"), 0, 100);

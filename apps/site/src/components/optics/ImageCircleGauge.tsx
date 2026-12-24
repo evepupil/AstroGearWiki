@@ -93,8 +93,8 @@ export function ImageCircleGauge({
         </StatusPill>
       </div>
 
-      <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center">
-        <div className="w-full max-w-[280px] shrink-0 overflow-hidden rounded-md border border-border bg-secondary/40">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-full max-w-[260px] shrink-0 overflow-hidden rounded-md border border-border bg-secondary/40">
           <svg
             viewBox={`0 0 ${String(svgW)} ${String(svgH)}`}
             role="img"
@@ -193,24 +193,24 @@ export function ImageCircleGauge({
         </div>
 
         {/* Tabular Telemetry Readout */}
-        <div className="flex min-w-0 flex-1 flex-col gap-2 text-xs">
+        <div className="flex w-full min-w-0 flex-col gap-1.5 text-xs">
           {vignetting !== null ? (
             <>
-              <div className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5">
                 <span className="text-muted-foreground">{labels.imageCircleLabel}</span>
-                <span className="font-mono font-semibold text-foreground tabular-nums">
+                <span className="shrink-0 whitespace-nowrap font-mono font-semibold text-foreground tabular-nums">
                   Ø {vignetting.imageCircleMm.toFixed(1)} mm
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5">
                 <span className="text-muted-foreground">{labels.sensorDiagonalLabel}</span>
-                <span className="font-mono font-semibold text-foreground tabular-nums">
+                <span className="shrink-0 whitespace-nowrap font-mono font-semibold text-foreground tabular-nums">
                   {vignetting.sensorDiagonalMm.toFixed(1)} mm
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-2 border-b border-border pb-1.5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5">
                 <span className="text-muted-foreground">{labels.coveragePctText}</span>
-                <span className="font-mono font-semibold text-foreground tabular-nums">
+                <span className="shrink-0 whitespace-nowrap font-mono font-semibold text-foreground tabular-nums">
                   {vignetting.coverageRatioPct.toFixed(1)}%
                 </span>
               </div>

@@ -227,6 +227,23 @@ describe("L2 Share URL codec & clean CloudyNights/Reddit Markdown export", () =>
     expect(unknownOtaRig.recoveredFromInvalidInput).toBe(true);
     expect(unknownOtaRig.state.otaSlug).toBe(DEFAULT_RIG_BUILDER_STATE.otaSlug);
     expect(unknownOtaRig.state.mountSlug).toBe("zwo-am5n");
+
+    // Readable long-form corrupt params also recover cleanly with recovery notice
+    const corruptLongFov = decodeFovShareParams("?mode=broken&target=nope&scopes=bad", {
+      smartTelescopes: new Set(["zwo-seestar-s50", "dwarflab-dwarf-3"]),
+    });
+    expect(corruptLongFov.recoveredFromInvalidInput).toBe(true);
+    expect(corruptLongFov.state).toEqual(DEFAULT_FOV_SMART_STATE);
+
+    const corruptLongRig = decodeRigShareParams("?ota=bad&mount=bad&cam=bad", {
+      otas: new Set(["william-optics-redcat-51-wifd", "askar-fra400"]),
+      mounts: new Set(["zwo-am5n"]),
+      cameras: new Set(["zwo-asi2600mc-pro"]),
+    });
+    expect(corruptLongRig.recoveredFromInvalidInput).toBe(true);
+    expect(corruptLongRig.state.otaSlug).toBe(DEFAULT_RIG_BUILDER_STATE.otaSlug);
+    expect(corruptLongRig.state.mountSlug).toBe(DEFAULT_RIG_BUILDER_STATE.mountSlug);
+    expect(corruptLongRig.state.cameraSlug).toBe(DEFAULT_RIG_BUILDER_STATE.cameraSlug);
   });
 
   it("exports clean zero-commercial-link Markdown tables for CloudyNights and Reddit", () => {

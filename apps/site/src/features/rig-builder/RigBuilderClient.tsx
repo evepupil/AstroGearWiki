@@ -83,6 +83,7 @@ import { RIG_BUILDER_PRESETS } from "./presets";
 import type { RigBuilderLabels } from "./rig-labels";
 
 const NONE_VALUE = "__none__";
+const INITIAL_RIG_STATE: RigBuilderShareState = RIG_BUILDER_PRESETS[0]?.state ?? DEFAULT_RIG_BUILDER_STATE;
 
 const urlSearchListeners = new Set<() => void>();
 
@@ -202,7 +203,7 @@ export function RigBuilderClient({
   const decodedUrl = React.useMemo(() => {
     if (urlSearch.length <= 1) {
       return {
-        state: DEFAULT_RIG_BUILDER_STATE,
+        state: INITIAL_RIG_STATE,
         recoveredFromInvalidInput: false,
         issues: [] as readonly string[],
       };
@@ -224,7 +225,7 @@ export function RigBuilderClient({
       const currentDecoded =
         window.location.search.length > 1
           ? decodeRigShareParams(window.location.search, lookups.allowlist).state
-          : DEFAULT_RIG_BUILDER_STATE;
+          : INITIAL_RIG_STATE;
       const nextState = typeof updater === "function" ? updater(currentDecoded) : updater;
       const encoded = encodeRigShareParams(nextState);
       const nextUrl = `${window.location.pathname}?${encoded}`;
@@ -739,7 +740,7 @@ export function RigBuilderClient({
               size="xs"
               onClick={() => {
                 setDismissedRecoverySearch(null);
-                setState(DEFAULT_RIG_BUILDER_STATE);
+                setState(INITIAL_RIG_STATE);
               }}
             >
               <RotateCcwIcon className="size-3.5" aria-hidden="true" />
@@ -1331,16 +1332,20 @@ export function RigBuilderClient({
                                 {roleDisplayMap[line.role] ?? line.role}
                               </Badge>
                             </TableCell>
-                            <TableCell className="text-center font-mono tabular-nums">{line.quantity}</TableCell>
-                            <TableCell className="text-right font-mono tabular-nums text-muted-foreground">
+                            <TableCell className="text-center font-mono whitespace-nowrap tabular-nums">
+                              {line.quantity}
+                            </TableCell>
+                            <TableCell className="text-right font-mono whitespace-nowrap tabular-nums text-muted-foreground">
                               {nodeMatch !== undefined && line.role !== "ota"
                                 ? formatMillimetersExact(nodeMatch.opticalLengthMm * line.quantity, 1)
                                 : "—"}
                             </TableCell>
-                            <TableCell className="text-right font-mono tabular-nums">
+                            <TableCell className="text-right font-mono whitespace-nowrap tabular-nums">
                               {line.totalWeightKg !== null ? formatWeightValue(line.totalWeightKg, unitSystem, 2) : "—"}
                             </TableCell>
-                            <TableCell className="text-right font-mono tabular-nums">{priceText ?? "—"}</TableCell>
+                            <TableCell className="text-right font-mono whitespace-nowrap tabular-nums">
+                              {priceText ?? "—"}
+                            </TableCell>
                           </TableRow>
                         );
                       })}
@@ -1353,10 +1358,12 @@ export function RigBuilderClient({
                           </TableCell>
                           <TableCell className="text-center font-mono tabular-nums">1</TableCell>
                           <TableCell className="text-right font-mono tabular-nums text-muted-foreground">—</TableCell>
-                          <TableCell className="text-right font-mono tabular-nums">
+                          <TableCell className="text-right font-mono whitespace-nowrap tabular-nums">
                             {formatWeightValue(state.extraPayloadKg, unitSystem, 2)}
                           </TableCell>
-                          <TableCell className="text-right font-mono tabular-nums text-muted-foreground">—</TableCell>
+                          <TableCell className="text-right font-mono whitespace-nowrap tabular-nums text-muted-foreground">
+                            —
+                          </TableCell>
                         </TableRow>
                       ) : null}
                     </TableBody>
@@ -1369,10 +1376,10 @@ export function RigBuilderClient({
                             {formatWeightValue(solution.bom.imagingPayloadKg, unitSystem, 2)})
                           </span>
                         </TableCell>
-                        <TableCell className="text-right font-mono font-semibold tabular-nums">
+                        <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums">
                           {formatWeightValue(solution.bom.totalWeightKg, unitSystem, 2)}
                         </TableCell>
-                        <TableCell className="text-right font-mono font-semibold tabular-nums text-brand">
+                        <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums text-brand">
                           {totalBudgetDisplay}
                         </TableCell>
                       </TableRow>

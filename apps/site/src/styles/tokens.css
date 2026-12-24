@@ -12,6 +12,7 @@
   --popover-foreground: #1f2937;
   --tile: #ffffff;
   --sky-canvas: #0b101b;
+  --sky-hud-fg: #f8fafc;
 
   --foreground: #1f2937;
   --primary: #1f2937;
@@ -116,6 +117,7 @@
   --popover-foreground: #e5ecf6;
   --tile: #e8ecf2;
   --sky-canvas: #070b12;
+  --sky-hud-fg: #e5ecf6;
 
   --foreground: #e5ecf6;
   --primary: #e5ecf6;
@@ -178,6 +180,7 @@
   --popover-foreground: #dc2626;
   --tile: #240808;
   --sky-canvas: #050101;
+  --sky-hud-fg: #ef4444;
 
   --foreground: #dc2626;
   --primary: #dc2626;

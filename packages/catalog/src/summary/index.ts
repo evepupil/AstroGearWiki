@@ -68,6 +68,64 @@ export function computeCategoryMetricStats<T>(
   };
 }
 
+const OPTICAL_DESIGN_LABELS: Readonly<Record<string, string>> = {
+  refractor_petzval: "Petzval astrograph",
+  refractor_triplet: "APO triplet refractor",
+  refractor_doublet: "ED doublet refractor",
+  refractor_quadruplet: "quadruplet astrograph",
+  newtonian: "Newtonian reflector",
+  sct: "Schmidt-Cassegrain (SCT)",
+  sct_edgehd: "EdgeHD aplanatic SCT",
+  sct_acf: "ACF coma-free SCT",
+  rasa: "Rowe-Ackermann Schmidt Astrograph (RASA)",
+  rc: "Ritchey-Chrétien (RC)",
+  maksutov: "Maksutov-Cassegrain",
+  hypergraph: "hyperbolic astrograph",
+  camera_lens: "telephoto lens",
+};
+
+const DRIVE_TYPE_LABELS: Readonly<Record<string, string>> = {
+  harmonic: "harmonic strain-wave",
+  german_worm: "German equatorial (worm-drive)",
+  fork_altaz: "fork alt-azimuth",
+  star_tracker: "portable star tracker",
+  center_balanced: "center-balanced equatorial",
+};
+
+const CAMERA_TYPE_LABELS: Readonly<Record<string, string>> = {
+  cooled_astro: "cooled astronomy",
+  uncooled_planetary: "planetary / guide",
+  mirrorless: "mirrorless",
+  dslr: "DSLR",
+};
+
+const ACCESSORY_TYPE_LABELS: Readonly<Record<string, string>> = {
+  reducer_flattener: "reducer/flattener",
+  barlow: "Barlow lens",
+  oag: "off-axis guider (OAG)",
+  filter_wheel: "electronic filter wheel",
+  filter_drawer: "filter drawer",
+  spacer: "extension spacer",
+  adapter: "thread adapter",
+  rotator: "camera rotator",
+  focuser: "electronic focuser",
+  guide_scope: "guide scope",
+};
+
+const FILTER_TYPE_LABELS: Readonly<Record<string, string>> = {
+  dual_narrowband: "dual-narrowband",
+  narrowband_ha: "H-alpha narrowband",
+  narrowband_oiii: "OIII narrowband",
+  narrowband_sii: "SII narrowband",
+  broadband_lp: "light-pollution",
+  lrgb: "LRGB",
+  uv_ir_cut: "UV/IR cut",
+};
+
+function formatEnumLabel(value: string, map: Readonly<Record<string, string>>): string {
+  return map[value] ?? value.replace(/_/g, " ");
+}
+
 export function buildItemFactSentence(item: CatalogItem, brandName: string): string {
   const prefix = `${brandName} ${item.name}`;
 
@@ -85,21 +143,24 @@ export function buildItemFactSentence(item: CatalogItem, brandName: string): str
           : s.backfocusMode === "conditional_reducer"
             ? `native Petzval framing, ${String(s.reducedBackfocusMm ?? 55)}mm backfocus with reducer`
             : `${String(s.nativeBackfocusMm ?? 55)}mm native backfocus`;
-      return `${prefix} is a ${String(s.apertureMm)}mm f/${String(s.focalRatio)} (${String(s.focalLengthMm)}mm) ${s.opticalDesign} OTA with a ${String(s.imageCircleMm)}mm image circle and ${bfSummary}.`;
+      const designLabel = formatEnumLabel(s.opticalDesign, OPTICAL_DESIGN_LABELS);
+      return `${prefix} is a ${String(s.apertureMm)}mm f/${String(s.focalRatio)} (${String(s.focalLengthMm)}mm) ${designLabel} OTA with a ${String(s.imageCircleMm)}mm image circle and ${bfSummary}.`;
     }
     case "mount": {
       const s = item.specs;
       if (s.driveType === "harmonic") {
         return `${prefix} is a ${String(s.mountHeadWeightKg)} kg harmonic drive mount rated for ${String(s.harmonicNoCwKg ?? 0)} kg without counterweight and ${String(s.harmonicWithCwKg ?? 0)} kg with counterweight.`;
       }
-      return `${prefix} is a ${String(s.mountHeadWeightKg)} kg ${s.driveType} mount with a ${String(s.ratedPayloadKg ?? 0)} kg rated payload.`;
+      const driveLabel = formatEnumLabel(s.driveType, DRIVE_TYPE_LABELS);
+      return `${prefix} is a ${String(s.mountHeadWeightKg)} kg ${driveLabel} mount with a ${String(s.ratedPayloadKg ?? 0)} kg rated payload.`;
     }
     case "camera": {
       const s = item.specs;
       const flangeSummary = s.hasRemovableTiltPlate
         ? `${String(s.flangeDistanceMm)}mm flange (${String(s.flangeWithoutTiltMm ?? s.flangeDistanceMm)}mm without tilt plate)`
         : `${String(s.flangeDistanceMm)}mm flange distance`;
-      return `${prefix} is a ${s.colorType.toUpperCase()} ${s.cameraType} camera with a ${s.sensorName} sensor (${String(s.sensorWidthMm)}×${String(s.sensorHeightMm)}mm, ${String(s.pixelSizeUm)}μm pixels) and ${flangeSummary}.`;
+      const camLabel = formatEnumLabel(s.cameraType, CAMERA_TYPE_LABELS);
+      return `${prefix} is a ${s.colorType.toUpperCase()} ${camLabel} camera with a ${s.sensorName} sensor (${String(s.sensorWidthMm)}×${String(s.sensorHeightMm)}mm, ${String(s.pixelSizeUm)}μm pixels) and ${flangeSummary}.`;
     }
     case "optical_accessory": {
       const s = item.specs;
@@ -107,11 +168,13 @@ export function buildItemFactSentence(item: CatalogItem, brandName: string): str
         s.magnificationFactor !== undefined && s.magnificationFactor !== null
           ? `, ${String(s.magnificationFactor)}x factor`
           : "";
-      return `${prefix} is an optical ${s.accessoryType} with ${String(s.opticalLengthMm)}mm optical length${magSummary}.`;
+      const accLabel = formatEnumLabel(s.accessoryType, ACCESSORY_TYPE_LABELS);
+      return `${prefix} is an optical ${accLabel} with ${String(s.opticalLengthMm)}mm optical length${magSummary}.`;
     }
     case "filter": {
       const s = item.specs;
-      return `${prefix} is a ${s.sizeSpec} ${s.filterType} astronomical filter (${String(s.thicknessMm)}mm thick, n=${String(s.refractiveIndex)}).`;
+      const filterLabel = formatEnumLabel(s.filterType, FILTER_TYPE_LABELS);
+      return `${prefix} is a ${s.sizeSpec} ${filterLabel} astronomical filter (${String(s.thicknessMm)}mm thick, n=${String(s.refractiveIndex)}).`;
     }
   }
 }

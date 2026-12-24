@@ -714,17 +714,17 @@ export function FovSkyViewport({
               y1={4}
               x2={scaleBar.barPx}
               y2={4}
-              stroke="var(--brand-foreground)"
+              stroke="var(--sky-hud-fg)"
               strokeOpacity={0.9}
               strokeWidth={1.75}
             />
-            <line x1={0} y1={-1} x2={0} y2={8} stroke="var(--brand-foreground)" strokeOpacity={0.9} strokeWidth={1.5} />
+            <line x1={0} y1={-1} x2={0} y2={8} stroke="var(--sky-hud-fg)" strokeOpacity={0.9} strokeWidth={1.5} />
             <line
               x1={scaleBar.barPx}
               y1={-1}
               x2={scaleBar.barPx}
               y2={8}
-              stroke="var(--brand-foreground)"
+              stroke="var(--sky-hud-fg)"
               strokeOpacity={0.9}
               strokeWidth={1.5}
             />
@@ -732,7 +732,7 @@ export function FovSkyViewport({
               x={scaleBar.barPx / 2}
               y={-4}
               textAnchor="middle"
-              fill="var(--brand-foreground)"
+              fill="var(--sky-hud-fg)"
               fillOpacity={0.92}
               fontSize="10.5"
               fontFamily="var(--font-mono)"
@@ -758,7 +758,7 @@ export function FovSkyViewport({
               x={66}
               y={14.5}
               textAnchor="middle"
-              fill="var(--brand-foreground)"
+              fill="var(--sky-hud-fg)"
               fillOpacity={0.9}
               fontSize="10.5"
               fontFamily="var(--font-mono)"

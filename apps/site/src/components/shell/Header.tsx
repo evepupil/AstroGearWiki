@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { EyeIcon, GlobeIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, EyeIcon, GlobeIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, XIcon } from "lucide-react";
 import { LOCALE_META, SUPPORTED_LOCALES } from "@astrogear/catalog";
 import {
   Badge,
@@ -46,6 +46,7 @@ export interface HeaderLabels {
   readonly guides: string;
   readonly glossary: string;
   readonly data: string;
+  readonly menu: string;
   readonly openMenu: string;
   readonly closeMenu: string;
   readonly searchPlaceholder: string;
@@ -143,6 +144,7 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
   const [searchFocused, setSearchFocused] = React.useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState(0);
+  const [catalogMenuOpen, setCatalogMenuOpen] = React.useState(false);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
@@ -224,12 +226,27 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
 
   const primaryNav = React.useMemo(
     () => [
-      { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator") },
-      { label: labels.rigBuilder, href: localizePath(locale, "/rig-builder") },
+      { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator"), xlOnly: false },
+      { label: labels.rigBuilder, href: localizePath(locale, "/rig-builder"), xlOnly: false },
+      { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes"), xlOnly: true },
+      { label: labels.compare, href: localizePath(locale, "/compare"), xlOnly: false },
+    ],
+    [labels, locale],
+  );
+
+  const catalogNavLinks = React.useMemo(
+    () => [
       { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes") },
       { label: labels.telescopes, href: localizePath(locale, "/telescopes") },
       { label: labels.mounts, href: localizePath(locale, "/mounts") },
-      { label: labels.compare, href: localizePath(locale, "/compare") },
+      { label: labels.cameras, href: localizePath(locale, "/cameras") },
+      { label: labels.accessories, href: localizePath(locale, "/accessories") },
+      { label: labels.backfocus, href: localizePath(locale, "/backfocus") },
+      { label: labels.brands, href: localizePath(locale, "/brands") },
+      { label: labels.countries, href: localizePath(locale, "/countries") },
+      { label: labels.guides, href: localizePath(locale, "/guides") },
+      { label: labels.glossary, href: localizePath(locale, "/glossary") },
+      { label: labels.data, href: localizePath(locale, "/data") },
     ],
     [labels, locale],
   );
@@ -310,7 +327,8 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-2.5 py-1.5 text-sm leading-5 whitespace-nowrap transition-colors xl:px-3",
+                  "rounded-full px-2.5 py-1.5 text-sm leading-5 whitespace-nowrap transition-colors",
+                  item.xlOnly && "hidden xl:inline-flex",
                   active
                     ? "bg-secondary font-semibold text-brand"
                     : "font-medium text-foreground/85 hover:bg-secondary/70 hover:text-foreground",
@@ -320,13 +338,53 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
               </Link>
             );
           })}
+
+          <Popover open={catalogMenuOpen} onOpenChange={setCatalogMenuOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-expanded={catalogMenuOpen}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-sm leading-5 font-medium whitespace-nowrap transition-colors",
+                  catalogMenuOpen
+                    ? "bg-secondary text-brand"
+                    : "text-foreground/85 hover:bg-secondary/70 hover:text-foreground",
+                )}
+              >
+                <span>{labels.menu}</span>
+                <ChevronDownIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-60 p-1.5">
+              <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.wikiGroup}</div>
+              <div className="flex flex-col gap-0.5">
+                {catalogNavLinks.map((entry) => {
+                  const active = isNavActive(entry.href);
+                  return (
+                    <Link
+                      key={entry.href}
+                      href={entry.href}
+                      onClick={() => setCatalogMenuOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                        active ? "bg-secondary font-semibold text-brand" : "text-foreground hover:bg-secondary/70",
+                      )}
+                    >
+                      {entry.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </PopoverContent>
+          </Popover>
         </nav>
 
         {/* Right: Quick Search + Units + Tri-State Theme + Locale + Mobile Drawer */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Desktop / Tablet Pill Quick Search (>=640px) */}
           <div ref={searchContainerRef} className="relative hidden sm:block">
-            <div className="flex h-9 w-44 items-center gap-1.5 rounded-full border border-input bg-card px-3 shadow-pill transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25 xl:w-56">
+            <div className="flex h-9 w-36 items-center gap-1.5 rounded-full border border-input bg-card px-2.5 shadow-pill transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25 xl:w-44 xl:px-3">
               <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
               <input
                 ref={desktopSearchInputRef}
@@ -461,43 +519,40 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
           </div>
 
           {/* 6-Language Switcher (>=640px) */}
-          <Popover open={localeMenuOpen} onOpenChange={setLocaleMenuOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                size="pill-sm"
-                className="hidden h-9 px-2.5 sm:inline-flex"
-                aria-label={labels.language}
-              >
-                <GlobeIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold uppercase">{locale}</span>
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-44 p-1.5">
-              <div className="px-2 py-1 text-xs font-semibold text-muted-foreground">{labels.language}</div>
-              <div className="flex flex-col gap-0.5">
-                {SUPPORTED_LOCALES.map((targetLocale) => {
-                  const active = targetLocale === locale;
-                  const meta = LOCALE_META[targetLocale];
-                  return (
-                    <Link
-                      key={targetLocale}
-                      href={switchLocalePathname(pathname, targetLocale)}
-                      onClick={() => setLocaleMenuOpen(false)}
-                      aria-current={active ? "true" : undefined}
-                      className={cn(
-                        "flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors",
-                        active ? "bg-secondary font-semibold text-brand" : "text-foreground hover:bg-secondary/70",
-                      )}
-                    >
-                      <span>{meta.nativeName}</span>
-                      <span className="font-mono text-xs uppercase text-muted-foreground">{targetLocale}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-            </PopoverContent>
-          </Popover>
+          <div className="hidden sm:block">
+            <Popover open={localeMenuOpen} onOpenChange={setLocaleMenuOpen}>
+              <PopoverTrigger asChild>
+                <Button variant="outline" size="pill-sm" className="h-9 px-2.5" aria-label={labels.language}>
+                  <GlobeIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                  <span className="font-mono text-xs font-semibold uppercase">{locale}</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-44 p-1.5">
+                <div className="px-2 py-1 text-xs font-semibold text-muted-foreground">{labels.language}</div>
+                <div className="flex flex-col gap-0.5">
+                  {SUPPORTED_LOCALES.map((targetLocale) => {
+                    const active = targetLocale === locale;
+                    const meta = LOCALE_META[targetLocale];
+                    return (
+                      <Link
+                        key={targetLocale}
+                        href={switchLocalePathname(pathname, targetLocale)}
+                        onClick={() => setLocaleMenuOpen(false)}
+                        aria-current={active ? "true" : undefined}
+                        className={cn(
+                          "flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors",
+                          active ? "bg-secondary font-semibold text-brand" : "text-foreground hover:bg-secondary/70",
+                        )}
+                      >
+                        <span>{meta.nativeName}</span>
+                        <span className="font-mono text-xs uppercase text-muted-foreground">{targetLocale}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </PopoverContent>
+            </Popover>
+          </div>
 
           {/* Mobile Drawer Trigger (<1024px) */}
           <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>

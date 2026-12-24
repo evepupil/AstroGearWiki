@@ -152,12 +152,12 @@ export function SamplingRuler({
               <div
                 key={tier}
                 className={cn(
-                  "flex min-h-8 items-center justify-center rounded-sm px-1 text-center text-[10px] leading-tight font-medium",
+                  "flex min-h-9 items-center justify-center rounded-sm px-0.5 py-1 text-center text-[9.5px] leading-[1.15] font-medium",
                   getTierSegmentClasses(tier, active),
                   active && "ring-1 ring-foreground/40 font-semibold",
                 )}
               >
-                <span className="line-clamp-2">{tierLabels[tier] ?? tier}</span>
+                <span className="line-clamp-2 [overflow-wrap:anywhere]">{tierLabels[tier] ?? tier}</span>
               </div>
             );
           })}

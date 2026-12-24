@@ -31,6 +31,7 @@ export function SiteShell({ locale, children }: SiteShellProps) {
     guides: t("nav.guides"),
     glossary: t("nav.glossary"),
     data: t("nav.data"),
+    menu: t("nav.menu"),
     openMenu: t("nav.openMenu"),
     closeMenu: t("nav.closeMenu"),
     searchPlaceholder: t("nav.searchPlaceholder"),

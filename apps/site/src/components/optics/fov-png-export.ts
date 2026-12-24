@@ -40,6 +40,7 @@ interface ExportPalette {
   readonly brand: string;
   readonly brandForeground: string;
   readonly skyCanvas: string;
+  readonly skyHudFg: string;
   readonly skyImageFilter: string;
   readonly channels: readonly [string, string, string, string];
   readonly fontSans: string;
@@ -62,6 +63,7 @@ function resolveExportPalette(): ExportPalette {
     brand: readCssToken(style, "--brand", "royalblue"),
     brandForeground: readCssToken(style, "--brand-foreground", "white"),
     skyCanvas: readCssToken(style, "--sky-canvas", "midnightblue"),
+    skyHudFg: readCssToken(style, "--sky-hud-fg", "white"),
     skyImageFilter: readCssToken(style, "--sky-image-filter", "none"),
     channels: [
       readCssToken(style, "--fov-ch-1", "dodgerblue"),
@@ -301,13 +303,13 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
   drawRoundedRect(ctx, vpX + 18, vpY + vpH - 46, barPx + 24, 32, 6);
   ctx.fill();
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = palette.brandForeground;
+  ctx.strokeStyle = palette.skyHudFg;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(vpX + 30, vpY + vpH - 22);
   ctx.lineTo(vpX + 30 + barPx, vpY + vpH - 22);
   ctx.stroke();
-  ctx.fillStyle = palette.brandForeground;
+  ctx.fillStyle = palette.skyHudFg;
   ctx.font = `600 12px ${palette.fontMono}`;
   ctx.fillText(barLabel, vpX + 30 + barPx / 2 - ctx.measureText(barLabel).width / 2, vpY + vpH - 29);
   ctx.restore();
