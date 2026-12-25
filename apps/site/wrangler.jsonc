@@ -4,6 +4,12 @@
   "name": "astrogearwiki",
   "compatibility_date": "2026-12-24",
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "astrogearwiki.com",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",

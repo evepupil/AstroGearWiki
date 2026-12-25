@@ -9,9 +9,12 @@ import {
   buildIndexNowBatches,
   buildTrailingHreflangAlternates,
   deployToCloudflareWorkers,
+  discoverIndexNowKey,
+  isValidIndexNowHexKey,
   localizeRoutePath,
   submitIndexNow,
   validateWranglerConfigFile,
+  verifyIndexNowKeyFile,
   verifyStaticOutput,
   writeWranglerConfig,
 } from "../index.js";
@@ -177,6 +180,31 @@ describe("verify-output & deploy helpers", () => {
     expect(validation.valid).toBe(true);
     expect(validation.config?.name).toBe("astrogearwiki");
     expect(validation.config?.assets.directory).toBe("./out");
+    expect(validation.config?.routes).toEqual([{ pattern: "astrogearwiki.com", custom_domain: true }]);
+
+    const badRoutesPath = join(root, "wrangler-bad-routes.jsonc");
+    await writeFile(
+      badRoutesPath,
+      JSON.stringify({
+        name: "astrogearwiki",
+        compatibility_date: "2026-12-24",
+        routes: [{ pattern: "", custom_domain: "yes" }],
+        assets: { directory: "./out" },
+      }),
+      "utf8",
+    );
+    const badValidation = await validateWranglerConfigFile(badRoutesPath);
+    expect(badValidation.valid).toBe(false);
+    expect(badValidation.errors.some((err) => err.includes("routes[0]"))).toBe(true);
+
+    const validKey = "4435b17918b0e1c4b4f21eea3aa1817c";
+    expect(isValidIndexNowHexKey(validKey)).toBe(true);
+    expect(isValidIndexNowHexKey("not-a-hex-key")).toBe(false);
+    await writeFile(join(outDir, `${validKey}.txt`), `${validKey}\n`, "utf8");
+    expect(await verifyIndexNowKeyFile(outDir, validKey)).toBe(true);
+    expect(await discoverIndexNowKey(outDir)).toBe(validKey);
+    await writeFile(join(outDir, "0123456789abcdef0123456789abcdef.txt"), "wrong-content", "utf8");
+    expect(await verifyIndexNowKeyFile(outDir, "0123456789abcdef0123456789abcdef")).toBe(false);
 
     const deployDry = await deployToCloudflareWorkers({ configPath, outDir, dryRun: true });
     expect(deployDry.dryRun).toBe(true);

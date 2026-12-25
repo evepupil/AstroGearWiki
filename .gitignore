@@ -8,6 +8,7 @@ out/
 dist/
 /build/
 next-env.d.ts
+.wrangler/
 
 # Testing & Coverage
 coverage/

@@ -4,8 +4,10 @@ import { join, relative, resolve } from "node:path";
 import {
   collectUrlsFromSitemaps,
   deployToCloudflareWorkers,
+  discoverIndexNowKey,
   renderWranglerJsonc,
   submitIndexNow,
+  verifyIndexNowKeyFile,
   verifyStaticOutput,
   writeWranglerConfig,
 } from "@astrogear/build";
@@ -34,7 +36,11 @@ export async function runDeployCommand(args: readonly string[] = []): Promise<nu
   const publicDir = resolve(readFlagValue(args, "--public") ?? resolve(WORKSPACE_ROOT, "apps", "site", "public"));
   const catalogCorePath = resolve(WORKSPACE_ROOT, "apps", "site", "src", "generated", "catalog-core.json");
   const envName = readFlagValue(args, "--env");
-  const indexNowKey = readFlagValue(args, "--indexnow-key") ?? process.env["INDEXNOW_KEY"];
+  const explicitIndexNowKey = readFlagValue(args, "--indexnow-key") ?? process.env["INDEXNOW_KEY"];
+  const indexNowKey =
+    explicitIndexNowKey?.trim() !== undefined && explicitIndexNowKey.trim() !== ""
+      ? explicitIndexNowKey.trim()
+      : ((await discoverIndexNowKey(outDir)) ?? (await discoverIndexNowKey(publicDir)) ?? undefined);
 
   const site = SiteConfigSchema.parse(JSON.parse(await readFile(join(CONTENT_DIR, "site.json"), "utf8")) as unknown);
 
@@ -91,6 +97,21 @@ export async function runDeployCommand(args: readonly string[] = []): Promise<nu
 
   if (includeIndexNow) {
     const sitemapSourceDir = existsSync(join(outDir, "sitemap.xml")) ? outDir : publicDir;
+    if (!dryRun) {
+      if (indexNowKey === undefined) {
+        console.error(
+          "[deploy] IndexNow live submission requires a 32-hex <key>.txt file in apps/site/public & apps/site/out (or --indexnow-key / INDEXNOW_KEY).",
+        );
+        return 1;
+      }
+      const keyFilePresent = await verifyIndexNowKeyFile(sitemapSourceDir, indexNowKey);
+      if (!keyFilePresent) {
+        console.error(
+          `[deploy] IndexNow key verification file missing or mismatched at ${relative(WORKSPACE_ROOT, join(sitemapSourceDir, `${indexNowKey}.txt`))}.`,
+        );
+        return 1;
+      }
+    }
     const urls = await collectUrlsFromSitemaps(sitemapSourceDir);
     const indexNowResult = await submitIndexNow({
       domain: site.domain,
@@ -98,8 +119,11 @@ export async function runDeployCommand(args: readonly string[] = []): Promise<nu
       dryRun,
       ...(indexNowKey !== undefined ? { key: indexNowKey } : {}),
     });
+    const keyLocation = indexNowResult.batches[0]?.keyLocation ?? "(none)";
+    const statusSummary =
+      indexNowResult.httpStatuses.length > 0 ? indexNowResult.httpStatuses.map(String).join(",") : "n/a";
     console.log(
-      `  IndexNow        : host=${indexNowResult.host}, accepted=${String(indexNowResult.acceptedUrlCount)}, rejected=${String(indexNowResult.rejectedUrlCount)}, batches=${String(indexNowResult.batches.length)}, dryRun=${String(indexNowResult.dryRun)}`,
+      `  IndexNow        : host=${indexNowResult.host}, accepted=${String(indexNowResult.acceptedUrlCount)}, rejected=${String(indexNowResult.rejectedUrlCount)}, batches=${String(indexNowResult.batches.length)}, http=${statusSummary}, keyLocation=${keyLocation}, dryRun=${String(indexNowResult.dryRun)}`,
     );
     for (const warning of indexNowResult.warnings) {
       console.log(`  [indexnow] ${warning}`);

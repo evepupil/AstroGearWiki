@@ -6,10 +6,18 @@ import { dirname, resolve } from "node:path";
 export type WranglerHtmlHandling = "auto-trailing-slash" | "force-trailing-slash" | "drop-trailing-slash" | "none";
 export type WranglerNotFoundHandling = "404-page" | "single-page-application" | "none";
 
+export interface WranglerRouteConfig {
+  readonly pattern: string;
+  readonly custom_domain?: boolean;
+  readonly zone_name?: string;
+  readonly zone_id?: string;
+}
+
 export interface WranglerStaticConfig {
   readonly name: string;
   readonly compatibility_date: string;
   readonly workers_dev?: boolean;
+  readonly routes?: readonly WranglerRouteConfig[];
   readonly assets: {
     readonly directory: string;
     readonly html_handling?: WranglerHtmlHandling;
@@ -37,6 +45,7 @@ function parseWranglerStaticConfig(value: unknown): {
   const name = rec["name"];
   const compatibilityDate = rec["compatibility_date"];
   const workersDev = rec["workers_dev"];
+  const routesRaw = rec["routes"];
   const assetsRaw = rec["assets"];
 
   if (typeof name !== "string" || name.trim() === "") {
@@ -47,6 +56,47 @@ function parseWranglerStaticConfig(value: unknown): {
   }
   if (workersDev !== undefined && typeof workersDev !== "boolean") {
     errors.push("workers_dev: must be a boolean");
+  }
+
+  let parsedRoutes: WranglerRouteConfig[] | undefined;
+  if (routesRaw !== undefined) {
+    if (!Array.isArray(routesRaw)) {
+      errors.push("routes: must be an array");
+    } else {
+      parsedRoutes = [];
+      for (const [idx, entry] of routesRaw.entries()) {
+        if (typeof entry !== "object" || entry === null || Array.isArray(entry)) {
+          errors.push(`routes[${String(idx)}]: must be an object`);
+          continue;
+        }
+        const routeRec = entry as Record<string, unknown>;
+        const pattern = routeRec["pattern"];
+        const customDomain = routeRec["custom_domain"];
+        const zoneName = routeRec["zone_name"];
+        const zoneId = routeRec["zone_id"];
+
+        if (typeof pattern !== "string" || pattern.trim() === "") {
+          errors.push(`routes[${String(idx)}].pattern: must be a non-empty string`);
+          continue;
+        }
+        if (customDomain !== undefined && typeof customDomain !== "boolean") {
+          errors.push(`routes[${String(idx)}].custom_domain: must be a boolean`);
+        }
+        if (zoneName !== undefined && (typeof zoneName !== "string" || zoneName.trim() === "")) {
+          errors.push(`routes[${String(idx)}].zone_name: must be a non-empty string`);
+        }
+        if (zoneId !== undefined && (typeof zoneId !== "string" || zoneId.trim() === "")) {
+          errors.push(`routes[${String(idx)}].zone_id: must be a non-empty string`);
+        }
+
+        parsedRoutes.push({
+          pattern: pattern.trim(),
+          ...(typeof customDomain === "boolean" ? { custom_domain: customDomain } : {}),
+          ...(typeof zoneName === "string" && zoneName.trim() !== "" ? { zone_name: zoneName.trim() } : {}),
+          ...(typeof zoneId === "string" && zoneId.trim() !== "" ? { zone_id: zoneId.trim() } : {}),
+        });
+      }
+    }
   }
 
   let directory = "";
@@ -90,6 +140,7 @@ function parseWranglerStaticConfig(value: unknown): {
       name: name as string,
       compatibility_date: compatibilityDate as string,
       ...(workersDev !== undefined ? { workers_dev: workersDev as boolean } : {}),
+      ...(parsedRoutes !== undefined ? { routes: parsedRoutes } : {}),
       assets: {
         directory,
         ...(htmlHandling !== undefined ? { html_handling: htmlHandling } : {}),
@@ -104,6 +155,7 @@ export interface BuildWranglerConfigOptions {
   readonly workerName?: string;
   readonly compatibilityDate?: string;
   readonly assetsDirectory?: string;
+  readonly routes?: readonly WranglerRouteConfig[];
 }
 
 export interface WorkersDeployOptions {
@@ -180,10 +232,26 @@ export function stripJsoncComments(jsonc: string): string {
   return result.replace(/,\s*([}\]])/g, "$1");
 }
 
+export const DEFAULT_WRANGLER_ROUTES: readonly WranglerRouteConfig[] = [
+  {
+    pattern: "astrogearwiki.com",
+    custom_domain: true,
+  },
+];
+
 export function renderWranglerJsonc(options: BuildWranglerConfigOptions = {}): string {
   const workerName = options.workerName ?? "astrogearwiki";
   const compatibilityDate = options.compatibilityDate ?? "2026-12-24";
   const assetsDirectory = options.assetsDirectory ?? "./out";
+  const routes = options.routes ?? DEFAULT_WRANGLER_ROUTES;
+
+  const routesBlock =
+    routes.length > 0
+      ? `  "routes": ${JSON.stringify(routes, null, 2)
+          .split("\n")
+          .map((line, index) => (index === 0 ? line : `  ${line}`))
+          .join("\n")},\n`
+      : "";
 
   return `{
   // Cloudflare Workers Static Assets configuration for AstroGearWiki
@@ -191,7 +259,7 @@ export function renderWranglerJsonc(options: BuildWranglerConfigOptions = {}): s
   "name": "${workerName}",
   "compatibility_date": "${compatibilityDate}",
   "workers_dev": true,
-  "assets": {
+${routesBlock}  "assets": {
     "directory": "${assetsDirectory}",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

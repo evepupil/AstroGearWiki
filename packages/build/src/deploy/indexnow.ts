@@ -4,6 +4,43 @@ import { join } from "node:path";
 
 export const DEFAULT_INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 export const MAX_INDEXNOW_URLS_PER_BATCH = 10_000;
+const INDEXNOW_HEX_KEY_REGEX = /^[0-9a-f]{32}$/;
+const INDEXNOW_KEY_FILE_REGEX = /^([0-9a-f]{32})\.txt$/;
+
+export function isValidIndexNowHexKey(key: string): boolean {
+  return INDEXNOW_HEX_KEY_REGEX.test(key.trim());
+}
+
+export async function verifyIndexNowKeyFile(dir: string, key: string): Promise<boolean> {
+  const trimmed = key.trim();
+  if (trimmed === "") {
+    return false;
+  }
+  const keyFilePath = join(dir, `${trimmed}.txt`);
+  if (!existsSync(keyFilePath)) {
+    return false;
+  }
+  const content = (await readFile(keyFilePath, "utf8")).trim();
+  return content === trimmed;
+}
+
+export async function discoverIndexNowKey(dir: string): Promise<string | null> {
+  if (!existsSync(dir)) {
+    return null;
+  }
+  const entries = (await readdir(dir)).sort((a, b) => a.localeCompare(b));
+  for (const name of entries) {
+    const match = INDEXNOW_KEY_FILE_REGEX.exec(name);
+    if (match === null) {
+      continue;
+    }
+    const candidateKey = match[1];
+    if (candidateKey !== undefined && (await verifyIndexNowKeyFile(dir, candidateKey))) {
+      return candidateKey;
+    }
+  }
+  return null;
+}
 
 export interface IndexNowPayload {
   readonly host: string;
