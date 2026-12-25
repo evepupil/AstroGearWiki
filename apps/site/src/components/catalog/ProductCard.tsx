@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { isLegacyOrClosed, roundTo } from "@astrogear/catalog";
+import { isLegacyOrClosed, roundTo } from "@astrogear/catalog/runtime";
 import { CheckIcon, PlusIcon } from "lucide-react";
-import { useSitePreferences } from "@/components/shell";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import { cn } from "@/components/ui";
 import {
   formatFocalRatio,
@@ -21,6 +21,29 @@ export interface ProductCardLabels {
   readonly maxCompareReached: string;
   readonly lifecycleLabels: Readonly<Record<LifecycleStatus, string>>;
   readonly enumLabels: Readonly<Record<string, string>>;
+}
+
+export interface GearCardLabels extends ProductCardLabels {
+  readonly viewDetails: string;
+  readonly metricLabels: {
+    readonly aperture: string;
+    readonly focalLength: string;
+    readonly nativeFov: string;
+    readonly weight: string;
+    readonly imageCircle: string;
+    readonly driveType: string;
+    readonly payload: string;
+    readonly headWeight: string;
+    readonly sensor: string;
+    readonly pixelSize: string;
+    readonly flange: string;
+    readonly type: string;
+    readonly opticalLength: string;
+    readonly factor: string;
+    readonly size: string;
+    readonly thickness: string;
+    readonly filterOffset: string;
+  };
 }
 
 export interface ProductCardProps {

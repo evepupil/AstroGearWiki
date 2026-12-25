@@ -2,14 +2,15 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog";
-import { routeAffiliateLinks } from "@astrogear/astro-core";
+import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog/runtime";
+import { routeAffiliateLinks } from "@astrogear/astro-core/affiliate";
 import { ArchiveIcon, ExternalLinkIcon, GlobeIcon, InfoIcon, ShoppingBagIcon, SparklesIcon } from "lucide-react";
-import { useSitePreferences } from "@/components/shell";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, StatusPill } from "@/components/ui";
-import { getBrandById, getBrandPath, getGearPath, getItemBySlug, getRetailersConfig } from "@/lib/data";
+import { getConfiguredAffiliateIds } from "@/lib/affiliate-env";
 import { formatItemReferencePrice } from "@/lib/format";
-import type { Brand, CatalogItem, GeoRegion, Locale } from "@/lib/types";
+import { getBrandPath, getGearPath } from "@/lib/routes";
+import type { Brand, CatalogItem, GeoRegion, Locale, RetailersConfig } from "@/lib/types";
 
 const REGIONS: readonly GeoRegion[] = ["EU", "NA", "UK", "JP"];
 
@@ -37,6 +38,8 @@ export interface EditorialBuyCardLabels {
 export interface EditorialBuyCardProps {
   readonly item: CatalogItem;
   readonly brand?: Brand | undefined;
+  readonly retailersConfig: RetailersConfig;
+  readonly replacementItems?: readonly CatalogItem[] | undefined;
   readonly locale: Locale;
   readonly labels: EditorialBuyCardLabels;
   readonly recommendedAccessories?: readonly CatalogItem[] | undefined;
@@ -50,41 +53,37 @@ function formatButtonLabel(template: string, storeName: string): string {
 export function EditorialBuyCard({
   item,
   brand,
+  retailersConfig,
+  replacementItems = [],
   locale,
   labels,
   recommendedAccessories,
   compact = false,
 }: EditorialBuyCardProps) {
   const { region, setRegion } = useSitePreferences();
-  const retailersConfig = React.useMemo(() => getRetailersConfig(), []);
-  const resolvedBrand = brand ?? getBrandById(item.brandId);
+  const affiliateIds = React.useMemo(() => getConfiguredAffiliateIds(), []);
 
   const routed = React.useMemo(
     () =>
       routeAffiliateLinks({
         item,
-        brand: resolvedBrand,
+        brand,
         region,
         retailersConfig,
+        affiliateIds,
         recommendedAccessories,
       }),
-    [item, resolvedBrand, region, retailersConfig, recommendedAccessories],
+    [item, brand, region, retailersConfig, affiliateIds, recommendedAccessories],
   );
 
   const referencePrice = formatItemReferencePrice(item, region, locale);
   const isLegacy =
-    isLegacyOrClosed(item.lifecycleStatus) ||
-    (resolvedBrand !== undefined && isLegacyOrClosed(resolvedBrand.lifecycleStatus));
-
-  const replacementItems = React.useMemo(
-    () =>
-      routed.replacementItemSlugs
-        .map((slug) => getItemBySlug(slug))
-        .filter((entry): entry is CatalogItem => entry !== undefined),
-    [routed.replacementItemSlugs],
-  );
+    isLegacyOrClosed(item.lifecycleStatus) || (brand !== undefined && isLegacyOrClosed(brand.lifecycleStatus));
 
   if (routed.buyButtonsBlocked || isLegacy || !shouldShowBuyButtons(item)) {
+    const cleanNotice = labels.legacyNoticeTemplate
+      .replace("{status}", item.lifecycleStatus.replace(/_/g, " "))
+      .replace(/\(([^()]*\([^()]*\)[^()]*)\)/g, "$1");
     return (
       <Card variant="subtle" className="border-dashed border-status-legacy-stroke/70">
         <CardHeader className="py-3.5">
@@ -99,11 +98,7 @@ export function EditorialBuyCard({
           </div>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 pt-4 text-sm">
-          <p className="text-muted-foreground">
-            {isLegacy
-              ? labels.legacyNoticeTemplate.replace("{status}", item.lifecycleStatus.replace(/_/g, " "))
-              : labels.discontinuedBanner}
-          </p>
+          <p className="text-muted-foreground">{isLegacy ? cleanNotice : labels.discontinuedBanner}</p>
 
           {(replacementItems.length > 0 || routed.replacementBrandSlug !== null) && (
             <div className="flex flex-col gap-2 rounded-md border border-border bg-card p-3">
@@ -136,14 +131,15 @@ export function EditorialBuyCard({
     );
   }
 
+  const visibleLinks = routed.links.slice(0, 3);
+  const hasVisibleHpsDemoted = visibleLinks.some((link) => link.isZeroCommissionFlagged || link.demoted);
+
   return (
     <Card>
       <CardHeader className={compact ? "gap-2.5 px-4 py-3.5" : "gap-3"}>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-medium text-muted-foreground">
-              {resolvedBrand?.name ?? labels.buyHeading}
-            </span>
+            <span className="text-xs font-medium text-muted-foreground">{brand?.name ?? labels.buyHeading}</span>
             <CardTitle className="text-base">
               <Link href={getGearPath(item, locale)} className="transition-colors hover:text-brand">
                 {item.name}
@@ -182,7 +178,7 @@ export function EditorialBuyCard({
 
       <CardContent className={compact ? "flex flex-col gap-3 p-4" : "flex flex-col gap-3.5"}>
         <div className="flex flex-col gap-2">
-          {routed.links.slice(0, 3).map((link) => {
+          {visibleLinks.map((link) => {
             const isPrimary = link.buttonRole === "primary";
             const roleLabel =
               link.buttonRole === "primary"
@@ -214,7 +210,7 @@ export function EditorialBuyCard({
           })}
         </div>
 
-        {routed.hasDualButtonNaPair && (
+        {region === "NA" && hasVisibleHpsDemoted && (
           <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
             <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-status-adapter-fg" aria-hidden="true" />
             <span>{labels.hpsZeroCommissionNotice}</span>
@@ -262,9 +258,15 @@ export function EditorialBuyCard({
   );
 }
 
+export interface KitBuyItemEntry {
+  readonly item: CatalogItem;
+  readonly brand?: Brand | undefined;
+}
+
 export interface BackfocusKitBuyCardProps {
-  readonly mainItems: readonly CatalogItem[];
-  readonly accessoryItems: readonly CatalogItem[];
+  readonly mainItems: readonly KitBuyItemEntry[];
+  readonly accessoryItems: readonly KitBuyItemEntry[];
+  readonly retailersConfig: RetailersConfig;
   readonly locale: Locale;
   readonly labels: EditorialBuyCardLabels;
   readonly kitHeading: string;
@@ -273,42 +275,52 @@ export interface BackfocusKitBuyCardProps {
 export function BackfocusKitBuyCard({
   mainItems,
   accessoryItems,
+  retailersConfig,
   locale,
   labels,
   kitHeading,
 }: BackfocusKitBuyCardProps) {
   const { region, setRegion } = useSitePreferences();
-  const retailersConfig = React.useMemo(() => getRetailersConfig(), []);
+  const affiliateIds = React.useMemo(() => getConfiguredAffiliateIds(), []);
 
   const routedMain = React.useMemo(
     () =>
-      mainItems.map((item) => {
-        const brand = getBrandById(item.brandId);
+      mainItems.map(({ item, brand }) => {
         const result = routeAffiliateLinks({
           item,
           brand,
           region,
           retailersConfig,
+          affiliateIds,
         });
         return { item, brand, result };
       }),
-    [mainItems, region, retailersConfig],
+    [mainItems, region, retailersConfig, affiliateIds],
   );
 
   const routedAccessories = React.useMemo(
     () =>
-      accessoryItems.map((item) => {
-        const brand = getBrandById(item.brandId);
+      accessoryItems.map(({ item, brand }) => {
         const result = routeAffiliateLinks({
           item,
           brand,
           region,
           retailersConfig,
+          affiliateIds,
         });
         return { item, brand, result };
       }),
-    [accessoryItems, region, retailersConfig],
+    [accessoryItems, region, retailersConfig, affiliateIds],
   );
+
+  const hasVisibleHpsDemoted =
+    routedMain.some((entry) =>
+      entry.result.links.slice(0, 2).some((link) => link.isZeroCommissionFlagged || link.demoted),
+    ) ||
+    routedAccessories.some((entry) => {
+      const top = entry.result.links[0];
+      return top !== undefined && (top.isZeroCommissionFlagged || top.demoted);
+    });
 
   return (
     <Card>
@@ -443,7 +455,7 @@ export function BackfocusKitBuyCard({
           </div>
         )}
 
-        {region === "NA" && (
+        {region === "NA" && hasVisibleHpsDemoted && (
           <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
             <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-status-adapter-fg" aria-hidden="true" />
             <span>{labels.hpsZeroCommissionNotice}</span>

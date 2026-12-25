@@ -126,10 +126,10 @@ export function GuideDetailView({ locale, guideSlug }: GuideDetailViewProps) {
               <span className="text-muted-foreground">{t("guides.updatedAt", { date: guide.updatedAt })}</span>
             </div>
 
-            <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
               {guide.title}
             </h1>
-            <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">{guide.summary}</p>
+            <p className="text-base leading-[26px] text-muted-foreground">{guide.summary}</p>
           </header>
 
           {/* Guide Sections */}
@@ -143,7 +143,7 @@ export function GuideDetailView({ locale, guideSlug }: GuideDetailViewProps) {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-3">
-                  <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-foreground">{section.body}</p>
+                  <p className="text-base leading-[26px] text-foreground">{section.body}</p>
                 </CardContent>
               </Card>
             ))}

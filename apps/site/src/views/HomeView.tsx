@@ -142,6 +142,7 @@ export function buildHomeMetadata(locale: Locale): Metadata {
     pathname: "/",
     title: `${t("site.title")} — ${t("site.tagline")}`,
     description: t("site.description"),
+    absoluteTitle: true,
   });
 }
 
@@ -469,7 +470,7 @@ export function HomeView({ locale }: HomeViewProps) {
         href={localizePath(locale, "/telescopes")}
         previousLabel={extra.previous}
         nextLabel={extra.next}
-        slides={otaShelf.map((item) => ({
+        slides={otaShelf.map((item, idx) => ({
           key: item.slug,
           node: (
             <ProductCard
@@ -477,6 +478,7 @@ export function HomeView({ locale }: HomeViewProps) {
               brandName={brandById.get(item.brandId)?.name ?? item.brandId}
               href={getGearPath(item, locale)}
               labels={cardLabels}
+              priority={idx < 5}
             />
           ),
         }))}
@@ -487,7 +489,7 @@ export function HomeView({ locale }: HomeViewProps) {
         href={localizePath(locale, "/mounts")}
         previousLabel={extra.previous}
         nextLabel={extra.next}
-        slides={mountShelf.map((item) => ({
+        slides={mountShelf.map((item, idx) => ({
           key: item.slug,
           node: (
             <ProductCard
@@ -495,6 +497,7 @@ export function HomeView({ locale }: HomeViewProps) {
               brandName={brandById.get(item.brandId)?.name ?? item.brandId}
               href={getGearPath(item, locale)}
               labels={cardLabels}
+              priority={idx < 5}
             />
           ),
         }))}
@@ -505,7 +508,7 @@ export function HomeView({ locale }: HomeViewProps) {
         href={localizePath(locale, "/cameras")}
         previousLabel={extra.previous}
         nextLabel={extra.next}
-        slides={cameraShelf.map((item) => ({
+        slides={cameraShelf.map((item, idx) => ({
           key: item.slug,
           node: (
             <ProductCard
@@ -513,6 +516,7 @@ export function HomeView({ locale }: HomeViewProps) {
               brandName={brandById.get(item.brandId)?.name ?? item.brandId}
               href={getGearPath(item, locale)}
               labels={cardLabels}
+              priority={idx < 5}
             />
           ),
         }))}

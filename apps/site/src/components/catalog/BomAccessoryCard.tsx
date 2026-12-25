@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { routeAffiliateLinks } from "@astrogear/astro-core";
-import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog";
+import { routeAffiliateLinks } from "@astrogear/astro-core/affiliate";
+import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog/runtime";
 import { ArrowUpRightIcon, ExternalLinkIcon } from "lucide-react";
-import { useSitePreferences } from "@/components/shell";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui";
+import { getConfiguredAffiliateIds } from "@/lib/affiliate-env";
 import { formatLengthValue } from "@/lib/format";
-import { localizePath } from "@/lib/i18n";
+import { localizePath } from "@/lib/routes";
 import type { Brand, CatalogItem, Locale, RetailersConfig } from "@/lib/types";
 
 export interface BomAccessoryEntry {
@@ -28,7 +29,7 @@ export interface BomAccessoryCardLabels {
 export interface BomAccessoryCardProps {
   readonly item: CatalogItem;
   readonly brand?: Brand | undefined;
-  readonly retailersConfig: RetailersConfig;
+  readonly retailersConfig?: RetailersConfig | undefined;
   readonly accessories: readonly BomAccessoryEntry[];
   readonly locale: Locale;
   readonly labels: BomAccessoryCardLabels;
@@ -60,8 +61,8 @@ export function BomAccessoryCard({ item, brand, retailersConfig, accessories, lo
     (brand !== undefined && isLegacyOrClosed(brand.lifecycleStatus)) ||
     !shouldShowBuyButtons(item);
 
-  // On bankrupt_legacy / closed_acquired / discontinued pages: NEVER render rel="sponsored" or external affiliate links.
-  if (isLegacyOrRetired) {
+  // On bankrupt_legacy / closed_acquired / discontinued pages (or missing retailersConfig): NEVER render rel="sponsored" or external affiliate links.
+  if (isLegacyOrRetired || retailersConfig === undefined) {
     return (
       <Card className="rounded-2xl">
         <CardHeader className="py-3.5">
@@ -98,6 +99,7 @@ export function BomAccessoryCard({ item, brand, retailersConfig, accessories, lo
     brand,
     region,
     retailersConfig,
+    affiliateIds: getConfiguredAffiliateIds(),
     recommendedAccessories: accessories.map((entry) => entry.item),
   });
 

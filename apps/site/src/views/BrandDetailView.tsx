@@ -21,7 +21,8 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { CatalogItem, EquipmentCategory, Locale } from "@/lib/types";
 
 export function buildBrandDetailMetadata(locale: Locale, brandSlug: string): Metadata {
-  const { t } = getTranslator(locale);
+  const translator = getTranslator(locale);
+  const { t } = translator;
   const brand = getBrandBySlug(brandSlug);
   if (!brand) {
     return buildPageMetadata({
@@ -35,12 +36,14 @@ export function buildBrandDetailMetadata(locale: Locale, brandSlug: string): Met
 
   const countryName = t(`country.${brand.countryCode}`);
   const items = getItemsByBrandSlug(brand.slug);
+  const brandNoteKey = `brandNotes.${brand.slug}`;
+  const localizedNote = translator.has(brandNoteKey) ? t(brandNoteKey) : brand.notes;
   return buildPageMetadata({
     locale,
     pathname: `/brands/${brand.slug}`,
     title: `${brand.name} — ${countryName}`,
     description:
-      brand.notes ??
+      localizedNote ??
       `${brand.name} (${countryName}) — ${t("summary.itemCount", { count: items.length })}. ${t("site.shortTagline")}`,
   });
 }
@@ -181,7 +184,13 @@ export function BrandDetailView({ locale, brandSlug }: BrandDetailViewProps) {
           </div>
         </div>
 
-        {brand.notes ? <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{brand.notes}</p> : null}
+        {(() => {
+          const brandNoteKey = `brandNotes.${brand.slug}`;
+          const localizedNote = translator.has(brandNoteKey) ? t(brandNoteKey) : brand.notes;
+          return localizedNote ? (
+            <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{localizedNote}</p>
+          ) : null;
+        })()}
 
         {/* Archived / Bankrupt Manufacturer Notice — Zero affiliate buttons */}
         {isLegacy ? (

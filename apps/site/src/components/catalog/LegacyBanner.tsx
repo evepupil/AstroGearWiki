@@ -32,9 +32,14 @@ export function LegacyBanner({
   }
 
   const statusLabel = t(`lifecycle.${item.lifecycleStatus}`);
-  const noticeText = legacy ? t("warning.legacyNotice", { status: statusLabel }) : t("detail.discontinuedBanner");
+  const rawLegacyNotice = t("warning.legacyNotice", { status: statusLabel });
+  // Prevent double parentheses if a locale template wraps {status} in parens when statusLabel already contains parens
+  const cleanLegacyNotice = rawLegacyNotice.replace(/\(([^()]*\([^()]*\)[^()]*)\)/g, "$1");
+  const noticeText = legacy ? cleanLegacyNotice : t("detail.discontinuedBanner");
 
-  const compatibilityNote = brand?.notes ?? item.notes;
+  const brandNoteKey = brand !== undefined ? `brandNotes.${brand.slug}` : null;
+  const localizedBrandNote = brandNoteKey !== null && translator.has(brandNoteKey) ? t(brandNoteKey) : brand?.notes;
+  const compatibilityNote = localizedBrandNote ?? item.notes;
 
   return (
     <section

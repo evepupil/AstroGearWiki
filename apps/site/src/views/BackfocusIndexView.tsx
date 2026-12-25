@@ -37,6 +37,8 @@ function getBackfocusModeTone(mode: BackfocusMode): OpticalStatusTone {
       return "safe";
     case "conditional_reducer":
       return "adapter";
+    case "requires_corrector":
+      return "caution";
     case "strict_fixed":
       return "caution";
     case "sct_native_or_reduced":
@@ -45,12 +47,16 @@ function getBackfocusModeTone(mode: BackfocusMode): OpticalStatusTone {
 }
 
 export function BackfocusIndexView({ locale }: BackfocusIndexViewProps) {
-  const { t } = getTranslator(locale);
+  const translator = getTranslator(locale);
+  const { t } = translator;
   const editorial = getEditorial(locale);
 
   const modeLabels: Readonly<Record<BackfocusMode, string>> = {
     none_petzval: t("rig.backfocusMode.none_petzval"),
     conditional_reducer: t("rig.backfocusMode.conditional_reducer"),
+    requires_corrector: translator.has("rig.backfocusMode.requires_corrector")
+      ? t("rig.backfocusMode.requires_corrector")
+      : "Requires Flattener / Reducer",
     strict_fixed: t("rig.backfocusMode.strict_fixed"),
     sct_native_or_reduced: t("rig.backfocusMode.sct_native_or_reduced"),
   };

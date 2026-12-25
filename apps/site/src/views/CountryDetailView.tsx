@@ -225,7 +225,11 @@ export function CountryDetailView({ locale, countryCode }: CountryDetailViewProp
                       {t("lifecycle.bankrupt_legacy")}
                     </StatusPill>
                   </div>
-                  {brand.notes ? <p className="leading-5 text-muted-foreground">{brand.notes}</p> : null}
+                  {(() => {
+                    const noteKey = `brandNotes.${brand.slug}`;
+                    const localizedNote = translator.has(noteKey) ? t(noteKey) : brand.notes;
+                    return localizedNote ? <p className="leading-5 text-muted-foreground">{localizedNote}</p> : null;
+                  })()}
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <Link
                       href={getBrandPath(brand.slug, locale)}

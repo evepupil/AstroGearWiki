@@ -96,12 +96,10 @@ export function OpenDataView({ locale }: OpenDataViewProps) {
           </Badge>
         </div>
 
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
           {t("data.pageTitle")}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {t("data.pageSubtitle")}
-        </p>
+        <p className="max-w-3xl text-base leading-[26px] text-muted-foreground">{t("data.pageSubtitle")}</p>
       </header>
 
       {/* Dataset Snapshot KPI Strip */}

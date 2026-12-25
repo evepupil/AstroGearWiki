@@ -212,7 +212,7 @@ export function buildFovSimulatorMetadata(locale: Locale): Metadata {
   return buildPageMetadata({
     locale,
     pathname: "/fov-simulator",
-    title: `${t("fov.pageTitle")} | ${t("site.title")}`,
+    title: t("fov.pageTitle"),
     description: t("fov.pageSubtitle"),
   });
 }
@@ -266,6 +266,7 @@ function buildCleanReducers(locale: Locale): CleanReducerDto[] {
   return items
     .filter(
       (item) =>
+        item.lifecycleStatus === "active" &&
         (item.specs.accessoryType === "reducer_flattener" || item.specs.accessoryType === "barlow") &&
         item.specs.magnificationFactor !== undefined &&
         item.specs.magnificationFactor !== null,

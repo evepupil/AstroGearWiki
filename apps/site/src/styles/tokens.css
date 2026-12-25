@@ -176,55 +176,55 @@
 :root[data-theme="red-night"] {
   color-scheme: dark;
 
-  /* Astronomical Red Night Vision: zero blue/green/white glare to protect scotopic dark adaptation */
+  /* Astronomical Red Night Vision: zero blue/green/white glare while maintaining >=5.5:1 body contrast */
   --background: #0a0202;
-  --foreground: #dc2626;
+  --foreground: #ff6b6b;
   --card: #140404;
-  --card-foreground: #dc2626;
+  --card-foreground: #ff6b6b;
   --popover: #1c0606;
-  --popover-foreground: #dc2626;
-  --primary: #dc2626;
+  --popover-foreground: #ff6b6b;
+  --primary: #ef4444;
   --primary-foreground: #140404;
   --secondary: #220707;
-  --secondary-foreground: #dc2626;
+  --secondary-foreground: #ff6b6b;
   --muted: #220707;
-  --muted-foreground: #991b1b;
+  --muted-foreground: #e05252;
   --accent: #2c0909;
-  --accent-foreground: #ef4444;
-  --destructive: #ef4444;
-  --border: #3b0a0a;
-  --input: #521010;
-  --input-hover: #7f1d1d;
-  --ring: #ef4444;
+  --accent-foreground: #ff7a7a;
+  --destructive: #ff6b6b;
+  --border: #4a1010;
+  --input: #631616;
+  --input-hover: #991b1b;
+  --ring: #ff6b6b;
 
   --tile: #240808;
   --tile-inverse: #140404;
   --sky-canvas: #050101;
-  --sky-hud-fg: #ef4444;
+  --sky-hud-fg: #ff6b6b;
 
-  --brand: #b91c1c;
+  --brand: #dc2626;
   --brand-foreground: #ffe4e6;
 
   /* Red-shifted optical semantic palette paired with dual-coded icons and stroke patterns */
-  --status-safe-fg: #ef4444;
+  --status-safe-fg: #ff6b6b;
   --status-safe-bg: #220606;
-  --status-safe-stroke: #dc2626;
+  --status-safe-stroke: #ef4444;
 
-  --status-caution-fg: #f87171;
+  --status-caution-fg: #ff8080;
   --status-caution-bg: #2b0806;
-  --status-caution-stroke: #dc2626;
+  --status-caution-stroke: #ef4444;
 
   --status-adapter-fg: #fca5a5;
   --status-adapter-bg: #260707;
-  --status-adapter-stroke: #b91c1c;
+  --status-adapter-stroke: #dc2626;
 
   --status-danger-fg: #fca5a5;
   --status-danger-bg: #3b0a0a;
-  --status-danger-stroke: #ef4444;
+  --status-danger-stroke: #ff6b6b;
 
-  --status-legacy-fg: #991b1b;
+  --status-legacy-fg: #e05252;
   --status-legacy-bg: #1a0505;
-  --status-legacy-stroke: #7f1d1d;
+  --status-legacy-stroke: #991b1b;
 
   /* Red-spectrum FOV channels for field use */
   --fov-ch-1: #ef4444;

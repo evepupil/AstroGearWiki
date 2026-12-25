@@ -22,7 +22,7 @@ export function buildBrandsIndexMetadata(locale: Locale): Metadata {
   return buildPageMetadata({
     locale,
     pathname: "/brands",
-    title: `${t("nav.brands")} — ${t("site.title")}`,
+    title: t("nav.brands"),
     description: t("country.pageSubtitle"),
   });
 }

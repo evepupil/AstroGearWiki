@@ -32,7 +32,7 @@ import {
   type OpticalMathResult,
   type SmartCompareResult,
   type SmartFramingVerdict,
-} from "@astrogear/astro-core";
+} from "@astrogear/astro-core/clean";
 import {
   Badge,
   Button,
@@ -56,7 +56,7 @@ import {
   cn,
   type OpticalStatusTone,
 } from "@/components/ui";
-import { useSitePreferences } from "@/components/shell";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import {
   FOV_CHANNEL_CSS_VARS,
   FovSkyViewport,
@@ -611,10 +611,17 @@ export function FovSimulatorClient({
     });
   }, [reducers, otaMode, otaSlug]);
 
-  // Available smart scopes not yet in selection
+  const activeSmartTelescopes = React.useMemo(
+    () => smartTelescopes.filter((s) => s.lifecycleStatus === "active"),
+    [smartTelescopes],
+  );
+  const activeOtas = React.useMemo(() => otas.filter((o) => o.lifecycleStatus === "active"), [otas]);
+  const activeCameras = React.useMemo(() => cameras.filter((c) => c.lifecycleStatus === "active"), [cameras]);
+
+  // Available active smart scopes not yet in selection
   const availableSmartToAdd = React.useMemo(
-    () => smartTelescopes.filter((s) => !smartSlugs.includes(s.slug)),
-    [smartTelescopes, smartSlugs],
+    () => activeSmartTelescopes.filter((s) => !smartSlugs.includes(s.slug)),
+    [activeSmartTelescopes, smartSlugs],
   );
 
   // Handlers
@@ -1326,15 +1333,22 @@ export function FovSimulatorClient({
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                {smartTelescopes.map((scope) => {
-                                  const usedElsewhere = smartSlugs.includes(scope.slug) && scope.slug !== slug;
-                                  return (
-                                    <SelectItem key={scope.slug} value={scope.slug} disabled={usedElsewhere}>
-                                      {scope.name} ({scope.specs.nativeFovWdeg.toFixed(2)}°×
-                                      {scope.specs.nativeFovHdeg.toFixed(2)}°)
-                                    </SelectItem>
-                                  );
-                                })}
+                                {(() => {
+                                  const currentScope = smartBySlug.get(slug);
+                                  const options =
+                                    currentScope !== undefined && currentScope.lifecycleStatus !== "active"
+                                      ? [currentScope, ...activeSmartTelescopes]
+                                      : activeSmartTelescopes;
+                                  return options.map((scope) => {
+                                    const usedElsewhere = smartSlugs.includes(scope.slug) && scope.slug !== slug;
+                                    return (
+                                      <SelectItem key={scope.slug} value={scope.slug} disabled={usedElsewhere}>
+                                        {scope.name} ({scope.specs.nativeFovWdeg.toFixed(2)}°×
+                                        {scope.specs.nativeFovHdeg.toFixed(2)}°)
+                                      </SelectItem>
+                                    );
+                                  });
+                                })()}
                               </SelectContent>
                             </Select>
                             <Button
@@ -1416,11 +1430,18 @@ export function FovSimulatorClient({
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value={CUSTOM_OPTION_VALUE}>{labels.customInputOption}</SelectItem>
-                        {otas.map((ota) => (
-                          <SelectItem key={ota.slug} value={ota.slug}>
-                            {ota.name} ({ota.specs.apertureMm}/{ota.specs.focalLengthMm}mm)
-                          </SelectItem>
-                        ))}
+                        {(() => {
+                          const currentOta = otaMode === "catalog" ? otaBySlug.get(otaSlug) : undefined;
+                          const options =
+                            currentOta !== undefined && currentOta.lifecycleStatus !== "active"
+                              ? [currentOta, ...activeOtas]
+                              : activeOtas;
+                          return options.map((ota) => (
+                            <SelectItem key={ota.slug} value={ota.slug}>
+                              {ota.name} ({ota.specs.apertureMm}/{ota.specs.focalLengthMm}mm)
+                            </SelectItem>
+                          ));
+                        })()}
                       </SelectContent>
                     </Select>
 
@@ -1542,12 +1563,19 @@ export function FovSimulatorClient({
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value={CUSTOM_OPTION_VALUE}>{labels.customInputOption}</SelectItem>
-                        {cameras.map((cam) => (
-                          <SelectItem key={cam.slug} value={cam.slug}>
-                            {cam.name} ({cam.specs.sensorWidthMm.toFixed(1)}×{cam.specs.sensorHeightMm.toFixed(1)}mm,{" "}
-                            {cam.specs.pixelSizeUm}μm)
-                          </SelectItem>
-                        ))}
+                        {(() => {
+                          const currentCam = cameraMode === "catalog" ? cameraBySlug.get(cameraSlug) : undefined;
+                          const options =
+                            currentCam !== undefined && currentCam.lifecycleStatus !== "active"
+                              ? [currentCam, ...activeCameras]
+                              : activeCameras;
+                          return options.map((cam) => (
+                            <SelectItem key={cam.slug} value={cam.slug}>
+                              {cam.name} ({cam.specs.sensorWidthMm.toFixed(1)}×{cam.specs.sensorHeightMm.toFixed(1)}mm,{" "}
+                              {cam.specs.pixelSizeUm}μm)
+                            </SelectItem>
+                          ));
+                        })()}
                       </SelectContent>
                     </Select>
 

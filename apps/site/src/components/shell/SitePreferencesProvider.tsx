@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { LOCALE_META } from "@astrogear/catalog";
+import { LOCALE_META } from "@astrogear/catalog/runtime";
 import type { GeoRegion, Locale, ThemeMode, UnitSystem } from "@/lib/types";
 import { REGION_STORAGE_KEY, THEME_STORAGE_KEY, UNIT_STORAGE_KEY } from "./ThemeInitScript";
 

@@ -5,9 +5,39 @@ import { JsonLd } from "@/components/shell";
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { buildCompareLabels } from "@/features/dynamic-compare/compare-specs";
 import { DynamicCompareClient, type DynamicCompareUiLabels } from "@/features/dynamic-compare/DynamicCompareClient";
-import { getEditorial, getTranslator, getVsPath, localizePath } from "@/lib/data";
+import {
+  getAllBrands,
+  getAllInterfacePorts,
+  getAllItems,
+  getEditorial,
+  getTranslator,
+  getVsPath,
+  localizePath,
+} from "@/lib/data";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import type { EquipmentCategory, Locale } from "@/lib/types";
+import type { Brand, CatalogItem, EquipmentCategory, Locale } from "@/lib/types";
+
+function stripCompareItem<T extends CatalogItem>(item: T): T {
+  return {
+    ...item,
+    officialUrl: undefined,
+    notes: undefined,
+    skuHints: undefined,
+    provenance: {
+      sourceUrl: "",
+      sourceType: item.provenance.sourceType,
+      verifiedAt: item.provenance.verifiedAt,
+      confidence: item.provenance.confidence,
+    },
+  };
+}
+
+function stripCompareBrand(brand: Brand): Brand {
+  return {
+    ...brand,
+    notes: undefined,
+  };
+}
 
 export function buildCompareMetadata(locale: Locale): Metadata {
   const { t } = getTranslator(locale);
@@ -49,8 +79,13 @@ export function CompareView({ locale }: CompareViewProps) {
     specColumnLabel: t("detail.specsHeading"),
     noDifferencesFound: t("common.noMatches"),
     legacyNoticeShort: t("brand.legacyBrandNotice"),
+    ariaCategoriesLabel: t("nav.wikiGroup"),
     compareLabels: buildCompareLabels(t),
   };
+
+  const compareItems = getAllItems().map(stripCompareItem);
+  const compareBrands = getAllBrands().map(stripCompareBrand);
+  const comparePorts = getAllInterfacePorts();
 
   const categoryBadgeLabel = (cat: string): string => {
     const map: Record<EquipmentCategory, string> = {
@@ -86,7 +121,13 @@ export function CompareView({ locale }: CompareViewProps) {
       </header>
 
       {/* Interactive 2-4 Item Comparison Matrix */}
-      <DynamicCompareClient locale={locale} uiLabels={uiLabels} />
+      <DynamicCompareClient
+        locale={locale}
+        allItems={compareItems}
+        brands={compareBrands}
+        interfacePorts={comparePorts}
+        uiLabels={uiLabels}
+      />
 
       {/* Curated A vs B Quick-Entry Grid */}
       <section className="mt-12 flex flex-col gap-5" aria-labelledby="curated-vs-heading">

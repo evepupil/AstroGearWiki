@@ -220,8 +220,11 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
         ctx.moveTo(x, vpY);
         ctx.lineTo(x, vpY + vpH);
         ctx.stroke();
-        ctx.globalAlpha = 0.72;
-        ctx.fillText(formatAngularTick(deg), x + 5, vpY + 20);
+        // Keep X tick labels clear of the left Y-tick gutter and right edge
+        if (x >= vpX + 62 && x <= vpX + vpW - 48) {
+          ctx.globalAlpha = 0.72;
+          ctx.fillText(formatAngularTick(deg), x + 5, vpY + 22);
+        }
       }
     }
     for (let k = 1; k * gridStepDeg < maxHalfY; k += 1) {
@@ -233,8 +236,11 @@ export async function exportFovCanvasPng(payload: FovPngExportPayload): Promise<
         ctx.moveTo(vpX, y);
         ctx.lineTo(vpX + vpW, y);
         ctx.stroke();
-        ctx.globalAlpha = 0.72;
-        ctx.fillText(formatAngularTick(deg), vpX + 10, y - 5);
+        // Keep Y tick labels clear of the top border and the bottom-left scale bar
+        if (y >= vpY + 34 && y <= vpY + vpH - 60) {
+          ctx.globalAlpha = 0.72;
+          ctx.fillText(formatAngularTick(deg), vpX + 12, y + 4);
+        }
       }
     }
     ctx.restore();

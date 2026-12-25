@@ -13,6 +13,7 @@ import {
 import { JsonLd } from "@/components/shell";
 import { Badge, Card, CardContent, CardHeader, CardTitle, StatusPill } from "@/components/ui";
 import { getRetailersConfig, getSiteConfig, getTranslator, localizePath } from "@/lib/data";
+import type { SiteTranslator } from "@/lib/i18n";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 
@@ -30,14 +31,25 @@ const COMPLIANCE_META_KEYS: Readonly<
 
 const ALL_COMPLIANCE_KINDS: readonly CompliancePageKind[] = ["about", "contact", "disclosure", "disclaimer", "privacy"];
 
+function tr(
+  translator: SiteTranslator,
+  key: string,
+  fallback: string,
+  values?: Record<string, string | number>,
+): string {
+  return translator.has(key) ? translator.t(key, values) : fallback;
+}
+
 export function buildComplianceMetadata(locale: Locale, kind: CompliancePageKind): Metadata {
   const { t } = getTranslator(locale);
   const keys = COMPLIANCE_META_KEYS[kind];
+  const title = t(keys.titleKey);
   return buildPageMetadata({
     locale,
     pathname: `/${kind}`,
-    title: t(keys.titleKey),
+    title,
     description: t(keys.summaryKey),
+    absoluteTitle: title.includes("AstroGearWiki"),
   });
 }
 
@@ -47,7 +59,8 @@ export interface ComplianceViewProps {
 }
 
 export function ComplianceView({ locale, kind }: ComplianceViewProps) {
-  const { t } = getTranslator(locale);
+  const translator = getTranslator(locale);
+  const { t } = translator;
   const keys = COMPLIANCE_META_KEYS[kind];
   const site = getSiteConfig();
   const retailers = getRetailersConfig();
@@ -110,39 +123,51 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
         <header className="flex flex-col gap-3 border-b border-border pb-5">
           <div className="flex items-center gap-2.5">
             {renderIcon()}
-            <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
               {t(keys.titleKey)}
             </h1>
           </div>
-          <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-            {t(keys.summaryKey)}
-          </p>
+          <p className="text-base leading-[26px] text-muted-foreground">{t(keys.summaryKey)}</p>
         </header>
 
         {kind === "about" && (
           <div className="flex flex-col gap-5">
             <Card>
               <CardHeader>
-                <CardTitle>Engineering-First Specification Verification</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.about.engTitle", "Engineering-First Specification Verification")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>
-                  {site.siteName} maintains a structured, six-language optical and mechanical hardware specification
-                  reference covering smart telescopes, refractors, SCT/EdgeHD optical tubes, worm and strain-wave
-                  harmonic mounts, cooled CMOS cameras, DSLR/mirrorless flanges, thread adapters, and glass filters.
+                  {tr(
+                    translator,
+                    "compliance.about.engP1",
+                    `${site.siteName} maintains a structured, six-language optical and mechanical hardware specification reference covering smart telescopes, refractors, SCT/EdgeHD optical tubes, worm and strain-wave harmonic mounts, cooled CMOS cameras, DSLR/mirrorless flanges, thread adapters, and glass filters.`,
+                    { siteName: site.siteName },
+                  )}
                 </p>
                 <p>
-                  Every hardware entry records explicit provenance metadata ({t("detail.sourceApi")},{" "}
-                  {t("detail.sourceHtml")}, {t("detail.sourcePdf")}, or {t("detail.sourceManual")}) along with
-                  verification timestamps. Missing manufacturer measurements are distinguished as undisclosed,
-                  conflicting, or inapplicable to eliminate guesswork during rig assembly.
+                  {tr(
+                    translator,
+                    "compliance.about.engP2",
+                    `Every hardware entry records explicit provenance metadata (${t("detail.sourceApi")}, ${t("detail.sourceHtml")}, ${t("detail.sourcePdf")}, or ${t("detail.sourceManual")}) along with verification timestamps. Missing manufacturer measurements are distinguished as undisclosed, conflicting, or inapplicable to eliminate guesswork during rig assembly.`,
+                    {
+                      sourceApi: t("detail.sourceApi"),
+                      sourceHtml: t("detail.sourceHtml"),
+                      sourcePdf: t("detail.sourcePdf"),
+                      sourceManual: t("detail.sourceManual"),
+                    },
+                  )}
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Community-Clean Workbenches & Open Data</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.about.toolsTitle", "Community-Clean Workbenches & Open Data")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>{t("home.cleanToolsNote")}</p>
@@ -171,26 +196,44 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
           <div className="flex flex-col gap-5">
             <Card>
               <CardHeader>
-                <CardTitle>How to Report a Specification Correction</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.contact.howTitle", "How to Report a Specification Correction")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>
-                  Optical hardware manufacturers update focal reducers, rear thread pitches, flange distances, and model
-                  availability regularly. When reporting an update or broken PDF manual link, include:
+                  {tr(
+                    translator,
+                    "compliance.contact.howIntro",
+                    "Optical hardware manufacturers update focal reducers, rear thread pitches, flange distances, and model availability regularly. When reporting an update or broken PDF manual link, include:",
+                  )}
                 </p>
                 <ul className="list-disc space-y-1.5 pl-5 text-muted-foreground">
                   <li>
-                    <strong className="text-foreground">Model Slug or Page URL</strong> (for example,{" "}
-                    <code className="font-mono text-xs text-foreground">askar-fra400</code> or{" "}
-                    <code className="font-mono text-xs text-foreground">/backfocus/...</code>).
+                    <strong className="text-foreground">
+                      {tr(translator, "compliance.contact.liModelLabel", "Model Slug or Page URL")}
+                    </strong>{" "}
+                    {tr(translator, "compliance.contact.liModelDesc", "(for example, askar-fra400 or /backfocus/...).")}
                   </li>
                   <li>
-                    <strong className="text-foreground">Field & Observed Measurement</strong> (thread pitch, flange
-                    distance with/without tilt plate, harmonic counterweight-free limit, or glass thickness).
+                    <strong className="text-foreground">
+                      {tr(translator, "compliance.contact.liFieldLabel", "Field & Observed Measurement")}
+                    </strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.contact.liFieldDesc",
+                      "(thread pitch, flange distance with/without tilt plate, harmonic counterweight-free limit, or glass thickness).",
+                    )}
                   </li>
                   <li>
-                    <strong className="text-foreground">Official Source Reference</strong> (manufacturer PDF manual, CAD
-                    drawing, or product specification sheet).
+                    <strong className="text-foreground">
+                      {tr(translator, "compliance.contact.liSourceLabel", "Official Source Reference")}
+                    </strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.contact.liSourceDesc",
+                      "(manufacturer PDF manual, CAD drawing, or product specification sheet).",
+                    )}
                   </li>
                 </ul>
               </CardContent>
@@ -198,11 +241,17 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
 
             <Card variant="subtle">
               <CardHeader>
-                <CardTitle>Editorial & Dataset Contact</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.contact.editorialTitle", "Editorial & Dataset Contact")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-2 text-sm text-foreground">
                 <p>
-                  Editorial corrections & provenance audits:{" "}
+                  {tr(
+                    translator,
+                    "compliance.contact.editorialEmailLabel",
+                    "Editorial corrections & provenance audits:",
+                  )}{" "}
                   <a
                     href={`mailto:corrections@${site.domain}`}
                     className="font-mono font-semibold text-brand hover:underline"
@@ -211,17 +260,21 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
                   </a>
                 </p>
                 <p>
-                  Open dataset & licensing inquiries:{" "}
+                  {tr(translator, "compliance.contact.datasetEmailLabel", "Open dataset & licensing inquiries:")}{" "}
                   <a href={`mailto:data@${site.domain}`} className="font-mono font-semibold text-brand hover:underline">
                     data@{site.domain}
                   </a>
                 </p>
                 <p className="pt-1 text-xs text-muted-foreground">
-                  Before submitting, you may inspect the current normalized schema and provenance records on the{" "}
+                  {tr(
+                    translator,
+                    "compliance.contact.beforeSubmitPrefix",
+                    "Before submitting, you may inspect the current normalized schema and provenance records on the",
+                  )}{" "}
                   <Link href={localizePath(locale, "/data")} className="text-brand hover:underline">
                     {t("nav.data")}
                   </Link>{" "}
-                  page.
+                  {tr(translator, "compliance.contact.beforeSubmitSuffix", "page.")}
                 </p>
               </CardContent>
             </Card>
@@ -233,7 +286,13 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
             <Card className="border-brand/30">
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <CardTitle>FTC 16 CFR Part 255 & International Transparency Statement</CardTitle>
+                  <CardTitle>
+                    {tr(
+                      translator,
+                      "compliance.disclosure.ftcTitle",
+                      "FTC 16 CFR Part 255 & International Transparency Statement",
+                    )}
+                  </CardTitle>
                   <StatusPill tone="adapter" iconVariant="info">
                     rel=&quot;{retailers.relAttribute}&quot;
                   </StatusPill>
@@ -241,43 +300,77 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>{t("legal.disclosureSummary")}</p>
+                <p className="rounded-lg border border-border bg-secondary/50 px-3.5 py-2.5 font-medium text-foreground">
+                  {tr(
+                    translator,
+                    "compliance.disclosure.amazonAssociateNotice",
+                    "As an Amazon Associate I earn from qualifying purchases.",
+                  )}
+                </p>
                 <p>
-                  When you click outbound retailer buttons on equipment profile pages, head-to-head comparison pages (
-                  <code className="font-mono text-xs">/vs/...</code>), or backfocus recipe pages (
-                  <code className="font-mono text-xs">/backfocus/...</code>) and complete a qualifying purchase,{" "}
-                  {site.siteName} may earn an affiliate commission at zero additional cost to you. All outbound
-                  commercial links carry <code className="font-mono text-xs">{retailers.relAttribute}</code>.
+                  {tr(
+                    translator,
+                    "compliance.disclosure.p1",
+                    `When you click outbound retailer buttons on equipment profile pages, head-to-head comparison pages (/vs/...), or backfocus recipe pages (/backfocus/...) and complete a qualifying purchase, ${site.siteName} may earn an affiliate commission at zero additional cost to you. All outbound commercial links carry ${retailers.relAttribute}.`,
+                    { siteName: site.siteName, relAttribute: retailers.relAttribute },
+                  )}
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Regional Partner Routing (EU / NA / UK / JP)</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.disclosure.routingTitle", "Regional Partner Routing (EU / NA / UK / JP)")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
                   <li>
-                    <strong className="text-foreground">{t("detail.region.EU")}:</strong> Prioritizes Astroshop.eu and
-                    authorized European / direct manufacturer channels for regional warranty and VAT transparency.
+                    <strong className="text-foreground">{t("detail.region.EU")}:</strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.disclosure.euDesc",
+                      "Prioritizes Astroshop.eu and authorized European / direct manufacturer channels for regional warranty and VAT transparency.",
+                    )}
                   </li>
                   <li>
-                    <strong className="text-foreground">{t("detail.region.NA")}:</strong> Displays Agena Astro alongside
-                    High Point Scientific and official direct links, giving North American imagers transparent pricing
-                    and stock visibility.
+                    <strong className="text-foreground">{t("detail.region.NA")}:</strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.disclosure.naDesc",
+                      "Displays Agena Astro alongside High Point Scientific and official direct links, giving North American imagers transparent pricing and stock visibility.",
+                    )}
                   </li>
                   <li>
-                    <strong className="text-foreground">{t("detail.region.UK")}:</strong> Prioritizes UK-fulfilled
-                    channels to prevent unexpected cross-border EU import VAT on shipments above £135.
+                    <strong className="text-foreground">{t("detail.region.UK")}:</strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.disclosure.ukDesc",
+                      "Prioritizes UK-fulfilled channels to prevent unexpected cross-border EU import VAT on shipments above £135.",
+                    )}
                   </li>
                   <li>
-                    <strong className="text-foreground">{t("detail.region.JP")}:</strong> Prioritizes Amazon JP and
-                    official direct storefronts while excluding inflated cross-border marketplace listings.
+                    <strong className="text-foreground">{t("detail.region.JP")}:</strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.disclosure.jpDesc",
+                      "Prioritizes Amazon JP and official direct storefronts while excluding inflated cross-border marketplace listings.",
+                    )}
                   </li>
                   <li>
-                    <strong className="text-foreground">Archived Manufacturers (Orion / Meade):</strong> Bankrupt and
-                    discontinued legacy models never display affiliate purchase buttons; pages remain published solely
-                    for mechanical compatibility and Synta replacement lookup.
+                    <strong className="text-foreground">
+                      {tr(
+                        translator,
+                        "compliance.disclosure.legacyTitle",
+                        "Archived Manufacturers (Orion / Meade / Coronado):",
+                      )}
+                    </strong>{" "}
+                    {tr(
+                      translator,
+                      "compliance.disclosure.legacyDesc",
+                      "Bankrupt, closed, and discontinued legacy models never display affiliate purchase buttons; pages remain published solely for mechanical compatibility and active replacement lookup.",
+                    )}
                   </li>
                 </ul>
               </CardContent>
@@ -285,15 +378,26 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
 
             <Card variant="subtle">
               <CardHeader>
-                <CardTitle>Zero-Affiliate Community Workbench Boundary</CardTitle>
+                <CardTitle>
+                  {tr(
+                    translator,
+                    "compliance.disclosure.cleanBoundaryTitle",
+                    "Zero-Affiliate Community Workbench Boundary",
+                  )}
+                </CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-6 text-muted-foreground">
                 <p>
-                  Both interactive engineering tools—
-                  <strong className="text-foreground">{t("nav.fovSimulator")}</strong> and{" "}
-                  <strong className="text-foreground">{t("nav.rigBuilder")}</strong>—along with{" "}
-                  <strong className="text-foreground">{t("nav.data")}</strong> remain strictly free of ads, pop-ups, and
-                  affiliate purchase buttons so they can be shared neutrally in astronomy forums and user groups.
+                  {tr(
+                    translator,
+                    "compliance.disclosure.cleanBoundaryDesc",
+                    `Both interactive engineering tools—${t("nav.fovSimulator")} and ${t("nav.rigBuilder")}—along with ${t("nav.data")} remain strictly free of ads, pop-ups, and affiliate purchase buttons so they can be shared neutrally in astronomy forums and user groups.`,
+                    {
+                      fovSimulator: t("nav.fovSimulator"),
+                      rigBuilder: t("nav.rigBuilder"),
+                      openData: t("nav.data"),
+                    },
+                  )}
                 </p>
               </CardContent>
             </Card>
@@ -306,36 +410,47 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <AlertTriangleIcon className="size-4 text-status-caution-fg" aria-hidden="true" />
-                  <span>Mount Payload & Tripod Tip-Over Safety</span>
+                  <span>
+                    {tr(translator, "compliance.disclaimer.mountTitle", "Mount Payload & Tripod Tip-Over Safety")}
+                  </span>
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>{t("legal.disclaimerSummary")}</p>
                 <p className="text-muted-foreground">
-                  German equatorial worm mount photographic rules (50% safe / 60% caution / 65% overload) and
-                  strain-wave harmonic limits (counterweight-free vs. counterweight-assisted ratings) are engineering
-                  guidelines calculated from catalog specifications. Long optical tubes increase wind torque and moment
-                  arm; unbalanced harmonic setups on lightweight tripods carry tip-over risk. Always test balance,
-                  dovetail clamping bolts, cable snag clearance, and tripod ballast before slewing.
+                  {tr(
+                    translator,
+                    "compliance.disclaimer.mountBody",
+                    "German equatorial worm mount photographic rules (50% safe / 60% caution / 65% overload) and strain-wave harmonic limits (counterweight-free vs. counterweight-assisted ratings) are engineering guidelines calculated from catalog specifications. Long optical tubes increase wind torque and moment arm; unbalanced harmonic setups on lightweight tripods carry tip-over risk. Always test balance, dovetail clamping bolts, cable snag clearance, and tripod ballast before slewing.",
+                  )}
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader>
-                <CardTitle>Optical Backfocus, Filter Offsets & Mechanical Threads</CardTitle>
+                <CardTitle>
+                  {tr(
+                    translator,
+                    "compliance.disclaimer.opticalTitle",
+                    "Optical Backfocus, Filter Offsets & Mechanical Threads",
+                  )}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-muted-foreground">
                 <p>
-                  Calculated backfocus targets, <code className="font-mono text-xs text-foreground">+t/3</code> filter
-                  glass offsets, and minimum-part spacer stacks depend on nominal factory tolerances. Always inspect
-                  corner stars under real sky conditions and adjust with fine 0.1–0.5 mm shims when needed.
+                  {tr(
+                    translator,
+                    "compliance.disclaimer.opticalP1",
+                    "Calculated backfocus targets, +t/3 filter glass offsets, and minimum-part spacer stacks depend on nominal factory tolerances. Always inspect corner stars under real sky conditions and adjust with fine 0.1–0.5 mm shims when needed.",
+                  )}
                 </p>
                 <p>
-                  Never force aluminum threads if resistance is felt within the first half-turn. Verify diameter and
-                  pitch carefully—especially <code className="font-mono text-xs text-foreground">M42×0.75</code> (T2)
-                  versus vintage <code className="font-mono text-xs text-foreground">M42×1.0</code>,{" "}
-                  <code className="font-mono text-xs text-foreground">M68×1.0</code>, and 2&quot;-24 TPI SCT rear cells.
+                  {tr(
+                    translator,
+                    "compliance.disclaimer.opticalP2",
+                    'Never force aluminum threads if resistance is felt within the first half-turn. Verify diameter and pitch carefully—especially M42×0.75 (T2) versus vintage M42×1.0, M68×1.0, and 2"-24 TPI SCT rear cells.',
+                  )}
                 </p>
               </CardContent>
             </Card>
@@ -346,14 +461,19 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
           <div className="flex flex-col gap-5">
             <Card>
               <CardHeader>
-                <CardTitle>Client-Side Computation & Minimal Storage</CardTitle>
+                <CardTitle>
+                  {tr(translator, "compliance.privacy.clientTitle", "Client-Side Computation & Minimal Storage")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3 text-sm leading-6 text-foreground">
                 <p>{t("legal.privacySummary")}</p>
                 <p className="text-muted-foreground">
-                  {site.siteName} is served as a pure static site. Your FOV overlays, custom rig configurations, and
-                  comparison selections execute locally inside your browser without transmitting rig data to an
-                  application database.
+                  {tr(
+                    translator,
+                    "compliance.privacy.clientBody",
+                    `${site.siteName} is served as a pure static site. Your FOV overlays, custom rig configurations, and comparison selections execute locally inside your browser without transmitting rig data to an application database.`,
+                    { siteName: site.siteName },
+                  )}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   <Badge variant="outline" className="font-mono">
@@ -371,16 +491,25 @@ export function ComplianceView({ locale, kind }: ComplianceViewProps) {
 
             <Card variant="subtle">
               <CardHeader>
-                <CardTitle>Outbound Retailer & Official Manufacturer Links</CardTitle>
+                <CardTitle>
+                  {tr(
+                    translator,
+                    "compliance.privacy.outboundTitle",
+                    "Outbound Retailer & Official Manufacturer Links",
+                  )}
+                </CardTitle>
               </CardHeader>
               <CardContent className="text-sm leading-6 text-muted-foreground">
                 <p>
-                  Clicking an outbound official specification URL or regional retailer link transfers you to that
-                  external site, where the destination operator&apos;s privacy and cookie policies apply. See our{" "}
+                  {tr(
+                    translator,
+                    "compliance.privacy.outboundPrefix",
+                    "Clicking an outbound official specification URL or regional retailer link transfers you to that external site, where the destination operator's privacy and cookie policies apply. See our",
+                  )}{" "}
                   <Link href={localizePath(locale, "/disclosure")} className="font-semibold text-brand hover:underline">
                     {t("nav.disclosure")}
                   </Link>{" "}
-                  for full partner details.
+                  {tr(translator, "compliance.privacy.outboundSuffix", "for full partner details.")}
                 </p>
               </CardContent>
             </Card>

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { filterActiveCatalogItems, isLegacyOrClosed, roundTo } from "@astrogear/catalog";
+import { filterActiveCatalogItems, isLegacyOrClosed, roundTo } from "@astrogear/catalog/runtime";
 import {
   CameraIcon,
   CheckIcon,
@@ -18,8 +18,9 @@ import {
   TelescopeIcon,
   XIcon,
 } from "lucide-react";
-import { ProductCard, ProductTile, getCardTextSummary, type GearCardLabels } from "@/components/catalog";
-import { useSitePreferences } from "@/components/shell";
+import { ProductCard, getCardTextSummary, type GearCardLabels } from "@/components/catalog/ProductCard";
+import { ProductTile } from "@/components/catalog/ProductTile";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import {
   Button,
   Dialog,
@@ -37,7 +38,6 @@ import {
   Switch,
   cn,
 } from "@/components/ui";
-import { getComparePath } from "@/lib/data";
 import {
   formatFocalRatio,
   formatFovDimensions,
@@ -45,6 +45,7 @@ import {
   formatLengthValue,
   formatWeightValue,
 } from "@/lib/format";
+import { getComparePath } from "@/lib/routes";
 import type { CatalogItem, DirectoryCategorySegment, Locale } from "@/lib/types";
 
 export interface DirectoryItemEntry {
@@ -75,6 +76,10 @@ export interface GearDirectoryLabels {
   readonly showItemsTemplate: string;
   readonly cardViewLabel: string;
   readonly tableViewLabel: string;
+  readonly tableModelHeader: string;
+  readonly tableTypeHeader: string;
+  readonly tableKeySpecHeader: string;
+  readonly ariaViewMode: string;
   readonly filterBrand: string;
   readonly filterOpticalDesign: string;
   readonly filterDriveType: string;
@@ -674,7 +679,7 @@ export function GearDirectoryClient({ segment, locale, siblings, entries, brands
             {/* Card View / Table View Segmented Toggle */}
             <div
               role="group"
-              aria-label="View mode"
+              aria-label={labels.ariaViewMode}
               className="inline-flex h-9 items-center rounded-full border border-input bg-card p-0.5"
             >
               <button
@@ -744,21 +749,25 @@ export function GearDirectoryClient({ segment, locale, siblings, entries, brands
           /* Table View (wiki-tpl white 12px rounded container, 72px rows, 48px thumbnail) */
           <div className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="w-full overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-sm">
+              <table className="w-full min-w-[520px] border-collapse text-sm">
                 <thead className="border-b border-border bg-background/60">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-muted-foreground">Model</th>
-                    <th className="px-3 py-3 text-left text-xs font-medium text-muted-foreground">
-                      {labels.card.metricLabels.type}
+                    <th className="w-[175px] max-w-[175px] px-3 py-3 text-left text-xs font-medium text-muted-foreground sm:w-auto sm:max-w-none sm:px-4">
+                      {labels.tableModelHeader}
                     </th>
-                    <th className="px-3 py-3 text-right text-xs font-medium text-muted-foreground">{histSpec.label}</th>
-                    <th className="px-3 py-3 text-right text-xs font-medium text-muted-foreground">
+                    <th className="px-2.5 py-3 text-left text-xs font-medium text-muted-foreground sm:px-3">
+                      {labels.tableTypeHeader}
+                    </th>
+                    <th className="px-2.5 py-3 text-right text-xs font-medium text-muted-foreground sm:px-3">
+                      {segment === "accessories" ? labels.tableKeySpecHeader : histSpec.label}
+                    </th>
+                    <th className="px-2.5 py-3 text-right text-xs font-medium text-muted-foreground sm:px-3">
                       {labels.card.metricLabels.weight}
                     </th>
-                    <th className="px-3 py-3 text-right text-xs font-medium text-muted-foreground">
+                    <th className="px-2.5 py-3 text-right text-xs font-medium text-muted-foreground sm:px-3">
                       {labels.filterPrice}
                     </th>
-                    <th className="w-16 px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+                    <th className="w-14 px-3 py-3 text-right text-xs font-medium text-muted-foreground sm:w-16 sm:px-4">
                       {labels.compareNow}
                     </th>
                   </tr>
@@ -784,31 +793,37 @@ export function GearDirectoryClient({ segment, locale, siblings, entries, brands
                               : summary.headline;
 
                     return (
-                      <tr key={item.slug} className="h-[72px] transition-colors hover:bg-muted/50">
-                        <td className="px-4 py-2.5">
-                          <Link href={entry.href} className="flex items-center gap-3">
+                      <tr key={item.slug} className="min-h-[68px] transition-colors hover:bg-muted/50">
+                        <td className="max-w-[175px] px-3 py-2.5 sm:max-w-[260px] sm:px-4">
+                          <Link href={entry.href} className="flex items-center gap-2.5 sm:gap-3">
                             <ProductTile
                               image={item.image}
                               fallbackCategory={item.category}
                               alt=""
                               fit="contain"
-                              className="size-12 shrink-0 rounded-lg border border-border/50"
+                              className="size-10 shrink-0 rounded-lg border border-border/50 sm:size-12"
                             />
                             <span className="min-w-0">
-                              <span className="block truncate font-medium text-foreground hover:underline">
+                              <span className="line-clamp-2 leading-tight font-medium text-foreground hover:underline sm:truncate">
                                 {item.name}
                               </span>
                               <span className="block truncate text-xs text-muted-foreground">{entry.brandName}</span>
                             </span>
                           </Link>
                         </td>
-                        <td className="px-3 py-2.5 text-muted-foreground">{summary.line1.split(" · ")[1] ?? "—"}</td>
-                        <td className="px-3 py-2.5 text-right font-medium text-foreground tabular-nums">{keyMetric}</td>
-                        <td className="px-3 py-2.5 text-right text-foreground tabular-nums">
+                        <td className="px-2.5 py-2.5 text-muted-foreground sm:px-3">
+                          {summary.line1.split(" · ")[1] ?? "—"}
+                        </td>
+                        <td className="px-2.5 py-2.5 text-right font-medium whitespace-nowrap text-foreground tabular-nums sm:px-3">
+                          {keyMetric}
+                        </td>
+                        <td className="px-2.5 py-2.5 text-right whitespace-nowrap text-foreground tabular-nums sm:px-3">
                           {weight < Number.MAX_SAFE_INTEGER ? formatWeightValue(weight, unitSystem, 2) : "—"}
                         </td>
-                        <td className="px-3 py-2.5 text-right text-foreground tabular-nums">{price ?? "—"}</td>
-                        <td className="px-4 py-2.5 text-right">
+                        <td className="px-2.5 py-2.5 text-right whitespace-nowrap text-foreground tabular-nums sm:px-3">
+                          {price ?? "—"}
+                        </td>
+                        <td className="px-3 py-2.5 text-right sm:px-4">
                           <button
                             type="button"
                             disabled={!selected && selectedSlugs.length >= 4}
@@ -839,17 +854,17 @@ export function GearDirectoryClient({ segment, locale, siblings, entries, brands
         )}
       </div>
 
-      {/* Centered Filters Dialog (wiki-tpl: 12-bar distribution histogram + brands + facets + solid black Show N CTA) */}
+      {/* Centered Filters Dialog (wiki-tpl: 12-bar distribution histogram + brands + facets + sticky footer never clipped) */}
       <Dialog open={filterModalOpen} onOpenChange={setFilterModalOpen}>
         <DialogContent
           closeLabel={labels.closeLabel}
-          className="flex max-h-[85vh] max-w-xl flex-col gap-0 overflow-hidden rounded-2xl p-0"
+          className="max-h-[min(82vh,calc(100dvh-48px))] max-w-xl gap-0 overflow-hidden rounded-2xl !p-0"
         >
-          <DialogHeader className="border-b border-border px-6 py-4">
+          <DialogHeader className="shrink-0 border-b border-border px-6 py-4">
             <DialogTitle className="text-base font-semibold">{labels.filtersButton}</DialogTitle>
           </DialogHeader>
 
-          <div className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-5">
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-5">
             {/* Keyword filter inside modal */}
             <div className="relative">
               <SearchIcon
@@ -1137,7 +1152,7 @@ export function GearDirectoryClient({ segment, locale, siblings, entries, brands
             ) : null}
           </div>
 
-          <DialogFooter className="m-0 flex-row items-center justify-between rounded-b-2xl border-t border-border bg-card px-6 py-4">
+          <DialogFooter className="mx-0 mb-0 shrink-0 flex-row items-center justify-between rounded-b-2xl border-t border-border bg-card px-6 py-4 sm:justify-between">
             <button
               type="button"
               onClick={resetAllFilters}

@@ -111,6 +111,8 @@ interface ExtraLocaleStrings {
   readonly harmonicAddCwKit: string;
   readonly harmonicTorqueNear: string;
   readonly harmonicTorqueOver: string;
+  readonly harmonicOverCounterweighted: string;
+  readonly harmonicTorqueUnknown: string;
   readonly altAzOverLimit: string;
   readonly achievedDistance: string;
   readonly sensorPlaneLabel: string;
@@ -145,6 +147,10 @@ interface ExtraLocaleStrings {
   readonly bomQty: string;
   readonly bomExtraPayloadRow: string;
   readonly bomNeutralNote: string;
+  readonly needsFlattenerTitle: string;
+  readonly needsFlattenerNote: string;
+  readonly dedicatedReducerLabel: string;
+  readonly dedicatedReducerHint: string;
 }
 
 const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
@@ -182,6 +188,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "Install counterweight kit to unlock higher capacity",
     harmonicTorqueNear: "Net RA torque is approaching the recommended drive limit.",
     harmonicTorqueOver: "Net RA torque exceeds rated harmonic drive torque.",
+    harmonicOverCounterweighted: "Counterweight torque exceeds payload torque (over-counterweighted).",
+    harmonicTorqueUnknown: "Manufacturer max drive torque is undisclosed; verify balance conservatively.",
     altAzOverLimit: "Payload exceeds safe Alt-Az mechanical limit.",
     achievedDistance: "Achieved",
     sensorPlaneLabel: "Sensor",
@@ -216,6 +224,12 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "Qty",
     bomExtraPayloadRow: "Extra Guide Scope & Accessories",
     bomNeutralNote: "All component links point to neutral AstroGearWiki specification pages.",
+    needsFlattenerTitle: "Requires Flattener / Reducer",
+    needsFlattenerNote:
+      "Non-Petzval optical tube: add a compatible field flattener or focal reducer to establish a strict imaging backfocus plane.",
+    dedicatedReducerLabel: "Dedicated Reducer Match",
+    dedicatedReducerHint:
+      "Manufacturer-matched reducer threads directly into the OTA focuser drawtube via factory adapter step.",
   },
   de: {
     presetsHeading: "Schnellvorlagen",
@@ -251,6 +265,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "Gegengewichtsstange montieren für höhere Tragkraft",
     harmonicTorqueNear: "Netto-Drehmoment nahe der Antriebsgrenze.",
     harmonicTorqueOver: "Netto-Drehmoment überschreitet das zulässige Maximum.",
+    harmonicOverCounterweighted: "Gegengewichtsmoment übersteigt die Nutzlast (überkompensiert).",
+    harmonicTorqueUnknown: "Hersteller-Drehmomentlimit nicht angegeben; Balance konservativ prüfen.",
     altAzOverLimit: "Nutzlast überschreitet Alt-Az-Limit.",
     achievedDistance: "Erreicht",
     sensorPlaneLabel: "Sensor",
@@ -285,6 +301,11 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "Anz.",
     bomExtraPayloadRow: "Zusatzgewicht (Guiding & Zubehör)",
     bomNeutralNote: "Alle Links führen zu neutralen AstroGearWiki-Spezifikationsseiten.",
+    needsFlattenerTitle: "Flattener / Reducer nötig",
+    needsFlattenerNote:
+      "Kein Petzval-System: Wählen Sie einen passenden Flattener oder Reducer für einen definierten Backfokus.",
+    dedicatedReducerLabel: "Original-Reducer direkt",
+    dedicatedReducerHint: "Herstellerspezifischer Reducer wird direkt am Okularauszug des Teleskops verschraubt.",
   },
   fr: {
     presetsHeading: "Préréglages rapides",
@@ -320,6 +341,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "Ajouter une barre de contrepoids pour augmenter la limite",
     harmonicTorqueNear: "Le couple net approche la limite mécanique.",
     harmonicTorqueOver: "Le couple net dépasse le couple maximal autorisé.",
+    harmonicOverCounterweighted: "Le contrepoids dépasse le couple de la charge utile (sur-équilibré).",
+    harmonicTorqueUnknown: "Couple maximal non publié par le fabricant ; équilibrez avec prudence.",
     altAzOverLimit: "Charge supérieure à la limite Alt-Az.",
     achievedDistance: "Obtenu",
     sensorPlaneLabel: "Capteur",
@@ -354,6 +377,11 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "Qté",
     bomExtraPayloadRow: "Poids additionnel (guidage & accessoires)",
     bomNeutralNote: "Tous les liens renvoient vers les fiches neutres AstroGearWiki.",
+    needsFlattenerTitle: "Aplanisseur / Réducteur requis",
+    needsFlattenerNote:
+      "Tube non-Petzval : ajoutez un aplanisseur ou un réducteur dédié pour établir le tirage arrière.",
+    dedicatedReducerLabel: "Réducteur dédié direct",
+    dedicatedReducerHint: "Réducteur d'origine directement couplé au porte-oculaire du tube optique.",
   },
   es: {
     presetsHeading: "Ajustes rápidos",
@@ -389,6 +417,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "Instale kit de contrapeso para mayor capacidad",
     harmonicTorqueNear: "El par neto se acerca al límite del reductor.",
     harmonicTorqueOver: "El par neto supera el máximo nominal.",
+    harmonicOverCounterweighted: "El contrapeso supera el par de la carga útil (sobrecontrapesado).",
+    harmonicTorqueUnknown: "Par máximo no publicado por el fabricante; verifique el equilibrio con margen.",
     altAzOverLimit: "Carga por encima del límite Alt-Az.",
     achievedDistance: "Logrado",
     sensorPlaneLabel: "Sensor",
@@ -423,6 +453,11 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "Cant.",
     bomExtraPayloadRow: "Peso extra (guiado y accesorios)",
     bomNeutralNote: "Todos los enlaces apuntan a fichas técnicas neutrales de AstroGearWiki.",
+    needsFlattenerTitle: "Requiere aplanador / reductor",
+    needsFlattenerNote:
+      "Tubo no Petzval: seleccione un aplanador de campo o reductor compatible para fijar el backfocus.",
+    dedicatedReducerLabel: "Reductor dedicado directo",
+    dedicatedReducerHint: "Reductor oficial acoplado directamente al enfocador del tubo mediante adaptador de fábrica.",
   },
   ja: {
     presetsHeading: "クイックプリセット",
@@ -458,6 +493,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "CWキット装着で積載上限を拡張可能",
     harmonicTorqueNear: "正味RAトルクが推奨上限に近づいています。",
     harmonicTorqueOver: "正味RAトルクが定格上限を超過しています。",
+    harmonicOverCounterweighted: "カウンターウェイト側のトルクが鏡筒側を上回っています（過バランス）。",
+    harmonicTorqueUnknown: "定格最大トルクが非公開のため、余裕を持ってバランス調整してください。",
     altAzOverLimit: "経緯台の許容積載上限を超過しています。",
     achievedDistance: "実測光路長",
     sensorPlaneLabel: "センサー面",
@@ -492,6 +529,11 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "数量",
     bomExtraPayloadRow: "追加積載（ガイド鏡・ケーブル等）",
     bomNeutralNote: "全リンクは AstroGearWiki の中立スペックページへ接続されます。",
+    needsFlattenerTitle: "フラットナー / レデューサー必要",
+    needsFlattenerNote:
+      "非Petzval鏡筒です。周辺星像の補正と正確なバックフォーカス設定のため専用補正レンズを装着してください。",
+    dedicatedReducerLabel: "専用補正レンズ直結",
+    dedicatedReducerHint: "メーカー純正レデューサーが鏡筒フォーカサーへ専用規格で直接接続されます。",
   },
   zh: {
     presetsHeading: "快捷预设",
@@ -527,6 +569,8 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     harmonicAddCwKit: "加装重锤杆与重锤可解锁更高上限",
     harmonicTorqueNear: "净赤经力矩接近谐波驱动推荐上限。",
     harmonicTorqueOver: "净赤经力矩超过官方标称扭矩上限。",
+    harmonicOverCounterweighted: "重锤侧力矩已超过负载侧（过配重），建议减轻配重。",
+    harmonicTorqueUnknown: "官方未公布最大额定扭矩，请按保守余量校验平衡。",
     altAzOverLimit: "总载重超出经纬仪安全承载范围。",
     achievedDistance: "实配机械距",
     sensorPlaneLabel: "芯片平面",
@@ -561,6 +605,10 @@ const EXTRA_BY_LOCALE: Readonly<Record<Locale, ExtraLocaleStrings>> = {
     bomQty: "数量",
     bomExtraPayloadRow: "附加导星镜与附件重量",
     bomNeutralNote: "清单中全部器材名仅链接站内中立规格百科页，无任何返佣外链。",
+    needsFlattenerTitle: "需配平场 / 减焦镜",
+    needsFlattenerNote: "非 Petzval 光学镜筒：请加装配套平场镜或减焦镜，以确定严格的成像后截距基准面。",
+    dedicatedReducerLabel: "原厂专用减焦直连",
+    dedicatedReducerHint: "原厂专用减焦/平场镜通过配套接口直连大口径调焦座，无需额外通用变径环。",
   },
 };
 
@@ -684,6 +732,12 @@ export function buildRigBuilderLabels(locale: Locale, translator: SiteTranslator
         harmonicAddCwKit: ex.harmonicAddCwKit,
         harmonicTorqueNear: ex.harmonicTorqueNear,
         harmonicTorqueOver: ex.harmonicTorqueOver,
+        harmonicOverCounterweighted: translator.has("rig.payloadWarning.overCounterweighted")
+          ? t("rig.payloadWarning.overCounterweighted")
+          : ex.harmonicOverCounterweighted,
+        harmonicTorqueUnknown: translator.has("rig.payloadWarning.torqueLimitUnknown")
+          ? t("rig.payloadWarning.torqueLimitUnknown")
+          : ex.harmonicTorqueUnknown,
         altAzOverLimit: ex.altAzOverLimit,
       },
     },
@@ -698,6 +752,18 @@ export function buildRigBuilderLabels(locale: Locale, translator: SiteTranslator
       residualError: t("rig.residualErrorLabel"),
       petzvalExemptTitle: t("rig.backfocusMode.none_petzval"),
       petzvalExemptNote: t("rig.petzvalExemptNote"),
+      needsFlattenerTitle: translator.has("rig.threadStatus.needsFlattenerOrReducer")
+        ? t("rig.threadStatus.needsFlattenerOrReducer")
+        : ex.needsFlattenerTitle,
+      needsFlattenerNote: translator.has("rig.backfocusHint.needsFlattenerOrReducer")
+        ? t("rig.backfocusHint.needsFlattenerOrReducer")
+        : ex.needsFlattenerNote,
+      dedicatedReducerLabel: translator.has("rig.threadStatus.dedicatedReducerMatch")
+        ? t("rig.threadStatus.dedicatedReducerMatch")
+        : ex.dedicatedReducerLabel,
+      dedicatedReducerHint: translator.has("rig.backfocusHint.dedicatedReducerMatch")
+        ? t("rig.backfocusHint.dedicatedReducerMatch")
+        : ex.dedicatedReducerHint,
       conditionalNativeNote: t("rig.conditionalReducerNativeNote"),
       conditionalActiveTemplate: t("rig.conditionalReducerActiveNote"),
       sensorPlaneLabel: ex.sensorPlaneLabel,

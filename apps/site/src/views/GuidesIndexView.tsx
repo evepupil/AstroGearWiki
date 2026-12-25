@@ -45,12 +45,10 @@ export function GuidesIndexView({ locale }: GuidesIndexViewProps) {
 
       {/* Header */}
       <header className="mb-8 flex flex-col gap-2">
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
           {t("guides.pageTitle")}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {t("guides.pageSubtitle")}
-        </p>
+        <p className="max-w-3xl text-base leading-[26px] text-muted-foreground">{t("guides.pageSubtitle")}</p>
       </header>
 
       {/* 6 Structured Guides Grid */}

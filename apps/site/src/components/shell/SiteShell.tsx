@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { getQuickSearchIndex, getTranslator } from "@/lib/data";
+import { getTranslator } from "@/lib/data";
 import type { Locale } from "@/lib/types";
 import { Footer } from "./Footer";
 import { Header, type HeaderLabels } from "./Header";
@@ -52,7 +52,6 @@ const SHORT_NAV_LABELS: Readonly<
 export function SiteShell({ locale, children }: SiteShellProps) {
   const translator = getTranslator(locale);
   const { t } = translator;
-  const searchIndex = getQuickSearchIndex(locale);
   const shortNav = SHORT_NAV_LABELS[locale];
 
   const headerLabels: HeaderLabels = {
@@ -119,7 +118,7 @@ export function SiteShell({ locale, children }: SiteShellProps) {
       >
         {t("site.skipToContent")}
       </a>
-      <Header locale={locale} labels={headerLabels} searchIndex={searchIndex} />
+      <Header locale={locale} labels={headerLabels} />
       <main id="main-content" className="flex-1">
         {children}
       </main>

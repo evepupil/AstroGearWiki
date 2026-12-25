@@ -14,15 +14,27 @@ import i18nJa from "@/generated/i18n-ja.json";
 import i18nZh from "@/generated/i18n-zh.json";
 import { DEFAULT_LOCALE, createTranslator, localizePath } from "./i18n";
 import type { SiteTranslator } from "./i18n";
+import {
+  DIRECTORY_CATEGORY_SEGMENTS,
+  GEAR_CATEGORY_SEGMENTS,
+  getBackfocusPath,
+  getBrandPath,
+  getCategoryPath,
+  getComparePath,
+  getCountryPath,
+  getGearCategorySegment,
+  getGearPath,
+  getGuidePath,
+  getVsPath,
+  parseGearCategorySegment,
+} from "./routes";
 import type {
   Brand,
   CatalogCoreBundle,
   CatalogFilterOptions,
   CatalogItem,
-  DirectoryCategorySegment,
   EditorialBundle,
   EquipmentCategory,
-  GearCategorySegment,
   InterfacePort,
   Locale,
   MessageCatalog,
@@ -53,31 +65,19 @@ const EDITORIAL_BY_LOCALE: Readonly<Record<Locale, EditorialBundle>> = {
   zh: editorialZh,
 };
 
-export const GEAR_CATEGORY_SEGMENTS: Readonly<Record<EquipmentCategory, GearCategorySegment>> = {
-  smart_telescope: "smart-telescopes",
-  ota: "telescopes",
-  mount: "mounts",
-  camera: "cameras",
-  optical_accessory: "accessories",
-  filter: "filters",
-};
-
-export const DIRECTORY_CATEGORY_SEGMENTS: Readonly<Record<EquipmentCategory, DirectoryCategorySegment>> = {
-  smart_telescope: "smart-telescopes",
-  ota: "telescopes",
-  mount: "mounts",
-  camera: "cameras",
-  optical_accessory: "accessories",
-  filter: "accessories",
-};
-
-const SEGMENT_TO_CATEGORY: Readonly<Record<GearCategorySegment, EquipmentCategory>> = {
-  "smart-telescopes": "smart_telescope",
-  telescopes: "ota",
-  mounts: "mount",
-  cameras: "camera",
-  accessories: "optical_accessory",
-  filters: "filter",
+export {
+  DIRECTORY_CATEGORY_SEGMENTS,
+  GEAR_CATEGORY_SEGMENTS,
+  getBackfocusPath,
+  getBrandPath,
+  getCategoryPath,
+  getComparePath,
+  getCountryPath,
+  getGearCategorySegment,
+  getGearPath,
+  getGuidePath,
+  getVsPath,
+  parseGearCategorySegment,
 };
 
 const translatorCache = new Map<Locale, SiteTranslator>();
@@ -244,69 +244,6 @@ export function getInterfacePortById(id: string): InterfacePort | undefined {
 
 export function getAllRuleOverrides(): readonly OpticalRuleOverride[] {
   return catalogCoreData.ruleOverrides;
-}
-
-export function getGearCategorySegment(category: EquipmentCategory): GearCategorySegment {
-  return GEAR_CATEGORY_SEGMENTS[category];
-}
-
-export function parseGearCategorySegment(segment: string): EquipmentCategory | undefined {
-  if (Object.prototype.hasOwnProperty.call(SEGMENT_TO_CATEGORY, segment)) {
-    return SEGMENT_TO_CATEGORY[segment as GearCategorySegment];
-  }
-  return undefined;
-}
-
-export function getCategoryPath(category: EquipmentCategory, locale: Locale = DEFAULT_LOCALE): string {
-  const segment = DIRECTORY_CATEGORY_SEGMENTS[category];
-  return localizePath(locale, `/${segment}`);
-}
-
-export function getGearPath(item: Pick<CatalogItem, "category" | "slug">, locale?: Locale): string;
-export function getGearPath(category: EquipmentCategory, slug: string, locale?: Locale): string;
-export function getGearPath(
-  itemOrCategory: Pick<CatalogItem, "category" | "slug"> | EquipmentCategory,
-  slugOrLocale?: string,
-  maybeLocale?: Locale,
-): string {
-  if (typeof itemOrCategory === "string") {
-    const segment = GEAR_CATEGORY_SEGMENTS[itemOrCategory];
-    const slug = slugOrLocale ?? "";
-    const locale = maybeLocale ?? DEFAULT_LOCALE;
-    return localizePath(locale, `/gear/${segment}/${slug}`);
-  }
-  const segment = GEAR_CATEGORY_SEGMENTS[itemOrCategory.category];
-  const locale = (slugOrLocale as Locale | undefined) ?? DEFAULT_LOCALE;
-  return localizePath(locale, `/gear/${segment}/${itemOrCategory.slug}`);
-}
-
-export function getBrandPath(slug: string, locale: Locale = DEFAULT_LOCALE): string {
-  return localizePath(locale, `/brands/${slug}`);
-}
-
-export function getCountryPath(countryCode: string, locale: Locale = DEFAULT_LOCALE): string {
-  return localizePath(locale, `/countries/${countryCode.toLowerCase()}`);
-}
-
-export function getComparePath(slugs: readonly string[] = [], locale: Locale = DEFAULT_LOCALE): string {
-  const base = localizePath(locale, "/compare");
-  if (slugs.length === 0) {
-    return base;
-  }
-  const params = new URLSearchParams({ items: slugs.join(",") });
-  return `${base}?${params.toString()}`;
-}
-
-export function getVsPath(slug: string, locale: Locale = DEFAULT_LOCALE): string {
-  return localizePath(locale, `/vs/${slug}`);
-}
-
-export function getBackfocusPath(slug: string, locale: Locale = DEFAULT_LOCALE): string {
-  return localizePath(locale, `/backfocus/${slug}`);
-}
-
-export function getGuidePath(slug: string, locale: Locale = DEFAULT_LOCALE): string {
-  return localizePath(locale, `/guides/${slug}`);
 }
 
 export function getQuickSearchIndex(locale: Locale = DEFAULT_LOCALE): QuickSearchIndex {

@@ -69,6 +69,8 @@ export interface PayloadMeterLabels {
     readonly harmonicAddCwKit: string;
     readonly harmonicTorqueNear: string;
     readonly harmonicTorqueOver: string;
+    readonly harmonicOverCounterweighted: string;
+    readonly harmonicTorqueUnknown: string;
     readonly altAzOverLimit: string;
   };
 }
@@ -136,6 +138,10 @@ function resolveWarningCopy(warning: PayloadWarning, labels: PayloadMeterLabels,
       return labels.hints.harmonicTorqueNear;
     case "HARMONIC_TORQUE_LIMIT_EXCEEDED":
       return labels.hints.harmonicTorqueOver;
+    case "HARMONIC_OVER_COUNTERWEIGHTED":
+      return labels.hints.harmonicOverCounterweighted;
+    case "HARMONIC_TORQUE_LIMIT_UNKNOWN":
+      return labels.hints.harmonicTorqueUnknown;
     case "HARMONIC_TRIPOD_TIP_OVER_RISK":
       return labels.hints.tripodTipRisk;
     case "ALT_AZ_FIELD_ROTATION_LIMIT":
@@ -279,13 +285,13 @@ function GermanWormScaleSvg({
         strokeWidth="1.25"
       />
 
-      {/* Zone divider ticks */}
+      {/* Zone divider ticks (non-overlapping anchor offsets keep 50% / 60% / 65% crisp in kg & lb) */}
       {[
-        { pct: 0, x: gaugeLeft, label: "0%", kg: 0 },
-        { pct: 50, x: x50, label: "50%", kg: ratedKg * 0.5 },
-        { pct: 60, x: x60, label: "60%", kg: ratedKg * 0.6 },
-        { pct: 65, x: x65, label: "65%", kg: ratedKg * 0.65 },
-        { pct: 100, x: x100, label: "100%", kg: ratedKg },
+        { pct: 0, x: gaugeLeft, textX: gaugeLeft, anchor: "start" as const, label: "0%", kg: 0 },
+        { pct: 50, x: x50, textX: x50 - 3, anchor: "end" as const, label: "50%", kg: ratedKg * 0.5 },
+        { pct: 60, x: x60, textX: x60 - 2, anchor: "end" as const, label: "60%", kg: ratedKg * 0.6 },
+        { pct: 65, x: x65, textX: x65 + 3, anchor: "start" as const, label: "65%", kg: ratedKg * 0.65 },
+        { pct: 100, x: x100, textX: x100, anchor: "end" as const, label: "100%", kg: ratedKg },
       ].map((tick) => (
         <g key={tick.pct}>
           {tick.pct > 0 && tick.pct < 100 ? (
@@ -310,22 +316,22 @@ function GermanWormScaleSvg({
             />
           )}
           <text
-            x={tick.x}
+            x={tick.textX}
             y={gaugeTop + gaugeHeight + 19}
-            textAnchor={tick.pct === 0 ? "start" : tick.pct === 100 ? "end" : "middle"}
+            textAnchor={tick.anchor}
             fill="var(--foreground)"
-            fontSize="11"
+            fontSize="10.5"
             fontFamily="var(--font-mono)"
             fontWeight="600"
           >
             {tick.label}
           </text>
           <text
-            x={tick.x}
+            x={tick.textX}
             y={gaugeTop + gaugeHeight + 33}
-            textAnchor={tick.pct === 0 ? "start" : tick.pct === 100 ? "end" : "middle"}
+            textAnchor={tick.anchor}
             fill="var(--muted-foreground)"
-            fontSize="10"
+            fontSize="9.5"
             fontFamily="var(--font-mono)"
           >
             {formatWeightValue(tick.kg, unitSystem, 1)}

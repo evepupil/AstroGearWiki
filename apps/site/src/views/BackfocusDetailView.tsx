@@ -26,17 +26,20 @@ import {
   getAllInterfacePorts,
   getAllRuleOverrides,
   getBackfocusPath,
+  getBrandById,
   getEditorial,
   getGearPath,
   getItemBySlug,
   getItemsByCategory,
+  getRetailersConfig,
   getTranslator,
   localizePath,
 } from "@/lib/data";
 import { formatItemReferencePrice, formatMillimetersExact } from "@/lib/format";
+import type { SiteTranslator } from "@/lib/i18n";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { CatalogItem, FilterItem, Locale, OpticalAccessoryItem } from "@/lib/types";
-import { BackfocusKitBuyCard, type EditorialBuyCardLabels } from "./EditorialBuyCard";
+import { BackfocusKitBuyCard, type EditorialBuyCardLabels, type KitBuyItemEntry } from "./EditorialBuyCard";
 import { StaticOpticalChainDiagram } from "./StaticOpticalChainDiagram";
 
 export function buildBackfocusDetailMetadata(locale: Locale, comboSlug: string): Metadata {
@@ -81,7 +84,155 @@ function getSolverStatusTone(status: BackfocusRigSolution["status"]): OpticalSta
   }
 }
 
-function getSolverStatusText(solution: BackfocusRigSolution, t: ReturnType<typeof getTranslator>["t"]): string {
+const PORT_GENDER_FALLBACKS: Readonly<Record<Locale, Readonly<Record<string, string>>>> = {
+  en: {
+    male: "Male",
+    female: "Female",
+    bayonet_body: "Camera Bayonet",
+    bayonet_lens: "Lens Bayonet",
+    clamp: "Compression Clamp",
+    clamp_2in: '2" Clamp',
+    clamp_125in: '1.25" Clamp',
+    none: "None",
+  },
+  de: {
+    male: "Außengewinde",
+    female: "Innengewinde",
+    bayonet_body: "Kamera-Bajonett",
+    bayonet_lens: "Objektiv-Bajonett",
+    clamp: "Klemmhülse",
+    clamp_2in: '2"-Klemmung',
+    clamp_125in: '1,25"-Klemmung',
+    none: "Kein Anschluss",
+  },
+  fr: {
+    male: "Mâle",
+    female: "Femelle",
+    bayonet_body: "Baïonnette boîtier",
+    bayonet_lens: "Baïonnette objectif",
+    clamp: "Serrage annulaire",
+    clamp_2in: 'Serrage 2"',
+    clamp_125in: 'Serrage 1,25"',
+    none: "Aucun",
+  },
+  es: {
+    male: "Macho",
+    female: "Hembra",
+    bayonet_body: "Bayoneta de cámara",
+    bayonet_lens: "Bayoneta de lente",
+    clamp: "Abrazadera",
+    clamp_2in: 'Abrazadera 2"',
+    clamp_125in: 'Abrazadera 1,25"',
+    none: "Ninguno",
+  },
+  ja: {
+    male: "オス",
+    female: "メス",
+    bayonet_body: "カメラ側バヨネット",
+    bayonet_lens: "レンズ側バヨネット",
+    clamp: "スリーブ固定",
+    clamp_2in: "2インチ固定",
+    clamp_125in: "31.7mm固定",
+    none: "なし",
+  },
+  zh: {
+    male: "公口",
+    female: "母口",
+    bayonet_body: "机身卡口",
+    bayonet_lens: "镜头卡口",
+    clamp: "夹紧套筒",
+    clamp_2in: "2英寸夹紧口",
+    clamp_125in: "1.25英寸夹紧口",
+    none: "无螺纹口",
+  },
+};
+
+const EXTRA_BF_COPY: Readonly<
+  Record<
+    Locale,
+    {
+      readonly statusHeader: string;
+      readonly dedicatedReducerMatch: string;
+      readonly needsFlattenerOrReducer: string;
+      readonly needsFlattenerNote: string;
+      readonly noAdapter: string;
+      readonly diameterMismatch: string;
+    }
+  >
+> = {
+  en: {
+    statusHeader: "Status",
+    dedicatedReducerMatch: "Dedicated Reducer Match",
+    needsFlattenerOrReducer: "Requires Flattener / Reducer",
+    needsFlattenerNote:
+      "Non-Petzval optical tube: add a dedicated field flattener or focal reducer to establish a strict imaging backfocus plane.",
+    noAdapter: "Adapter Path Needed",
+    diameterMismatch: "Diameter Adapter Needed",
+  },
+  de: {
+    statusHeader: "Status",
+    dedicatedReducerMatch: "Original-Reducer direkt",
+    needsFlattenerOrReducer: "Flattener / Reducer nötig",
+    needsFlattenerNote:
+      "Kein Petzval-Design: Für ein ebenes Bildfeld wird ein passender Flattener oder Reducer benötigt.",
+    noAdapter: "Übergangsadapter nötig",
+    diameterMismatch: "Durchmesseradapter nötig",
+  },
+  fr: {
+    statusHeader: "Statut",
+    dedicatedReducerMatch: "Réducteur dédié direct",
+    needsFlattenerOrReducer: "Aplanisseur / Réducteur requis",
+    needsFlattenerNote:
+      "Tube non-Petzval : ajoutez un aplanisseur de champ ou un réducteur dédié pour fixer le backfocus.",
+    noAdapter: "Adaptateur requis",
+    diameterMismatch: "Bague de diamètre requise",
+  },
+  es: {
+    statusHeader: "Estado",
+    dedicatedReducerMatch: "Reductor dedicado directo",
+    needsFlattenerOrReducer: "Requiere aplanador / reductor",
+    needsFlattenerNote:
+      "Tubo no Petzval: añada un aplanador de campo o reductor dedicado para establecer el backfocus de imagen.",
+    noAdapter: "Requiere adaptador",
+    diameterMismatch: "Adaptador de diámetro",
+  },
+  ja: {
+    statusHeader: "状態",
+    dedicatedReducerMatch: "専用補正レンズ直結",
+    needsFlattenerOrReducer: "フラットナー / レデューサー必要",
+    needsFlattenerNote:
+      "非Petzval鏡筒です。周辺星像を補正しバックフォーカスを確定するため専用フラットナーまたはレデューサーを併用してください。",
+    noAdapter: "変換リングが必要",
+    diameterMismatch: "口径変換リングが必要",
+  },
+  zh: {
+    statusHeader: "状态",
+    dedicatedReducerMatch: "原厂专用减焦直连",
+    needsFlattenerOrReducer: "需配平场 / 减焦镜",
+    needsFlattenerNote: "非 Petzval 光学镜筒：需加装配套平场镜或减焦镜后，才能确定严格的成像后截距基准面。",
+    noAdapter: "缺少转接环路径",
+    diameterMismatch: "口径需转接环",
+  },
+};
+
+function formatLocalizedGender(gender: string, translator: SiteTranslator): string {
+  const key = `portGender.${gender}`;
+  if (translator.has(key)) {
+    return translator.t(key);
+  }
+  return PORT_GENDER_FALLBACKS[translator.locale][gender] ?? gender.replace(/_/g, " ");
+}
+
+function getSolverStatusText(solution: BackfocusRigSolution, translator: SiteTranslator): string {
+  const { t, locale } = translator;
+  const ex = EXTRA_BF_COPY[locale];
+
+  if (solution.target.resolutionReason === "needs_flattener_or_reducer") {
+    return translator.has("rig.threadStatus.needsFlattenerOrReducer")
+      ? t("rig.threadStatus.needsFlattenerOrReducer")
+      : ex.needsFlattenerOrReducer;
+  }
+
   switch (solution.status) {
     case "solved_exact":
       return t("rig.spacerExactMatch");
@@ -89,16 +240,35 @@ function getSolverStatusText(solution: BackfocusRigSolution, t: ReturnType<typeo
       return t("rig.spacerWithinTolerance", { mm: roundTo(solution.residualMm ?? 0, 2).toFixed(2) });
     case "petzval_exempt":
       return t("rig.backfocusMode.none_petzval");
-    case "thread_blocked":
-      return t("rig.threadStatus.pitchMismatch");
+    case "thread_blocked": {
+      const blockReason = solution.blockReason;
+      const firstIssueCode = solution.threadIssues[0]?.code;
+      if (blockReason === "pitch_mismatch" || firstIssueCode === "THREAD_PITCH_MISMATCH") {
+        return t("rig.threadStatus.pitchMismatch");
+      }
+      if (blockReason === "gender_conflict" || firstIssueCode === "GENDER_CONFLICT") {
+        return t("rig.threadStatus.genderConflict");
+      }
+      if (blockReason === "diameter_mismatch" || firstIssueCode === "DIAMETER_MISMATCH_NEEDS_ADAPTER") {
+        return translator.has("rig.threadStatus.diameterMismatch")
+          ? t("rig.threadStatus.diameterMismatch")
+          : t("rig.threadStatus.adapterNeeded");
+      }
+      return translator.has("rig.threadStatus.noAdapter") ? t("rig.threadStatus.noAdapter") : ex.noAdapter;
+    }
     case "insufficient_backfocus":
+      return translator.has("rig.threadStatus.insufficientBackfocus")
+        ? t("rig.threadStatus.insufficientBackfocus")
+        : t("rig.spacerNoSolution");
     case "no_solution_within_tolerance":
       return t("rig.spacerNoSolution");
   }
 }
 
 export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewProps) {
-  const { t } = getTranslator(locale);
+  const translator = getTranslator(locale);
+  const { t } = translator;
+  const extraBf = EXTRA_BF_COPY[locale];
   const editorial = getEditorial(locale);
   const entry = editorial.curatedBackfocus.find((item) => item.slug === comboSlug);
   if (!entry) {
@@ -157,6 +327,11 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
   if (reducerItem) {
     mainKitItems.push(reducerItem);
   }
+  const retailersConfig = getRetailersConfig();
+  const mainKitEntries: KitBuyItemEntry[] = mainKitItems.map((kitItem) => ({
+    item: kitItem,
+    brand: getBrandById(kitItem.brandId),
+  }));
 
   // Deduplicate solved spacers + filter + SVBONY accessory boost candidates
   const accessoryKitMap = new Map<string, CatalogItem>();
@@ -173,6 +348,10 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
     }
   }
   const accessoryKitItems = Array.from(accessoryKitMap.values());
+  const accessoryKitEntries: KitBuyItemEntry[] = accessoryKitItems.map((accItem) => ({
+    item: accItem,
+    brand: getBrandById(accItem.brandId),
+  }));
 
   const buyLabels: EditorialBuyCardLabels = {
     buyHeading: t("detail.buyHeading"),
@@ -211,7 +390,14 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
     .filter((c) => c.slug !== entry.slug && (c.otaSlug === entry.otaSlug || c.cameraSlug === entry.cameraSlug))
     .slice(0, 6);
 
-  const modeLabel = t(`rig.backfocusMode.${solution.target.backfocusMode}`);
+  const modeKey = `rig.backfocusMode.${solution.target.backfocusMode}`;
+  const modeLabel = translator.has(modeKey) ? t(modeKey) : extraBf.needsFlattenerOrReducer;
+  const needsFlattener = solution.target.resolutionReason === "needs_flattener_or_reducer";
+  const showShimNotice =
+    solution.status === "solved_within_tolerance" &&
+    solution.shimRecommendation.action === "add_shim" &&
+    solution.shimRecommendation.suggestedShimMm !== null &&
+    solution.shimRecommendation.suggestedShimMm <= 2.0;
 
   return (
     <div className="container-wiki py-8">
@@ -233,8 +419,10 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
       {/* Hero Header */}
       <header className="mb-6 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusPill tone={getSolverStatusTone(solution.status)}>{getSolverStatusText(solution, t)}</StatusPill>
-          <StatusPill tone={solution.target.isStrict ? "adapter" : "safe"} iconVariant="info">
+          <StatusPill tone={getSolverStatusTone(solution.status)}>
+            {getSolverStatusText(solution, translator)}
+          </StatusPill>
+          <StatusPill tone={solution.target.isStrict || needsFlattener ? "adapter" : "safe"} iconVariant="info">
             {modeLabel}
           </StatusPill>
           {solution.target.tiltPlateRemoved && (
@@ -279,7 +467,9 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                 <span className="font-mono text-xl font-bold text-foreground tabular-nums">
                   {solution.target.baseTargetMm !== null
                     ? formatMillimetersExact(solution.target.baseTargetMm, 2)
-                    : "Petzval"}
+                    : needsFlattener
+                      ? "—"
+                      : "Petzval"}
                 </span>
                 <span className="text-xs text-muted-foreground">{reducerItem ? reducerItem.name : otaItem.name}</span>
               </CardContent>
@@ -305,7 +495,9 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                 <span className="font-mono text-xl font-bold text-brand tabular-nums">
                   {solution.target.effectiveTargetMm !== null
                     ? formatMillimetersExact(solution.target.effectiveTargetMm, 2)
-                    : "∞ (Free)"}
+                    : needsFlattener
+                      ? extraBf.needsFlattenerOrReducer
+                      : "∞ (Free)"}
                 </span>
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">
                   {t("rig.sensorFlangeLabel")}: {solution.target.cameraFlangeMm.toFixed(1)} mm
@@ -330,27 +522,32 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
             </Card>
           </section>
 
-          {/* Conditional / Petzval / Shim Engineering Callout */}
+          {/* Conditional / Petzval / Flattener / Shim Engineering Callout */}
           {(solution.target.resolutionReason === "petzval_exempt" ||
             solution.target.resolutionReason === "conditional_reducer_exempt" ||
             solution.target.resolutionReason === "conditional_reducer_active" ||
-            solution.shimRecommendation.action === "add_shim") && (
+            needsFlattener ||
+            showShimNotice) && (
             <Card variant="subtle">
               <CardContent className="flex flex-col gap-1.5 p-4 text-sm text-foreground">
                 {solution.target.resolutionReason === "petzval_exempt" && <p>{t("rig.petzvalExemptNote")}</p>}
                 {solution.target.resolutionReason === "conditional_reducer_exempt" && (
                   <p>{t("rig.conditionalReducerNativeNote")}</p>
                 )}
+                {needsFlattener && (
+                  <p>
+                    {translator.has("rig.backfocusHint.needsFlattenerOrReducer")
+                      ? t("rig.backfocusHint.needsFlattenerOrReducer")
+                      : extraBf.needsFlattenerNote}
+                  </p>
+                )}
                 {solution.target.resolutionReason === "conditional_reducer_active" &&
                   solution.target.baseTargetMm !== null && (
                     <p>{t("rig.conditionalReducerActiveNote", { mm: solution.target.baseTargetMm.toFixed(1) })}</p>
                   )}
-                {solution.shimRecommendation.action === "add_shim" && (
+                {showShimNotice && solution.shimRecommendation.suggestedShimMm !== null && (
                   <p className="font-medium text-status-caution-fg">
-                    {t("rig.spacerMicroShimNote")}
-                    {solution.shimRecommendation.suggestedShimMm !== null
-                      ? ` (+${solution.shimRecommendation.suggestedShimMm.toFixed(1)} mm)`
-                      : ""}
+                    {t("rig.spacerMicroShimNote")} (+{solution.shimRecommendation.suggestedShimMm.toFixed(2)} mm)
                   </p>
                 )}
               </CardContent>
@@ -475,7 +672,9 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                         {t("spec.rearPort")} → {t("spec.frontPort")}
                       </th>
                       <th className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground uppercase">
-                        {t("catalog.filterLifecycle")}
+                        {translator.has("rig.threadTable.statusHeader")
+                          ? t("rig.threadTable.statusHeader")
+                          : extraBf.statusHeader}
                       </th>
                     </tr>
                   </thead>
@@ -483,9 +682,13 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                     {solution.nodes.slice(1).map((node, idx) => {
                       const prevNode = solution.nodes[idx];
                       const conn = node.incomingConnection;
+                      const isDedicatedReducer = conn === null && node.role === "reducer_flattener";
                       const tone: OpticalStatusTone = conn === null ? "adapter" : conn.compatible ? "safe" : "danger";
-                      const statusLabel =
-                        conn === null
+                      const statusLabel = isDedicatedReducer
+                        ? translator.has("rig.threadStatus.dedicatedReducerMatch")
+                          ? t("rig.threadStatus.dedicatedReducerMatch")
+                          : extraBf.dedicatedReducerMatch
+                        : conn === null
                           ? t("rig.threadStatus.ok")
                           : conn.code === "COMPATIBLE"
                             ? t("rig.threadStatus.ok")
@@ -493,7 +696,11 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                               ? t("rig.threadStatus.pitchMismatch")
                               : conn.code === "GENDER_CONFLICT"
                                 ? t("rig.threadStatus.genderConflict")
-                                : t("rig.threadStatus.adapterNeeded");
+                                : conn.code === "DIAMETER_MISMATCH_NEEDS_ADAPTER"
+                                  ? translator.has("rig.threadStatus.diameterMismatch")
+                                    ? t("rig.threadStatus.diameterMismatch")
+                                    : t("rig.threadStatus.adapterNeeded")
+                                  : t("rig.threadStatus.adapterNeeded");
 
                       return (
                         <tr key={`conn-${node.slug}-${String(idx)}`} className="border-b border-border last:border-b-0">
@@ -502,11 +709,11 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
                           </td>
                           <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground">
                             {conn
-                              ? `${conn.upstreamPort.threadStandard} (${conn.upstreamPort.gender}) → ${conn.downstreamPort.threadStandard} (${conn.downstreamPort.gender})`
-                              : `${prevNode?.rearPort?.threadStandard ?? "Dedicated"} → ${node.frontPort?.threadStandard ?? "Dedicated"}`}
+                              ? `${conn.upstreamPort.threadStandard.replace("x", "×")} (${formatLocalizedGender(conn.upstreamPort.gender, translator)}) → ${conn.downstreamPort.threadStandard.replace("x", "×")} (${formatLocalizedGender(conn.downstreamPort.gender, translator)})`
+                              : `${(prevNode?.rearPort?.threadStandard ?? "Dedicated").replace("x", "×")} → ${(node.frontPort?.threadStandard ?? "Dedicated").replace("x", "×")}`}
                           </td>
                           <td className="px-3 py-2.5">
-                            <StatusPill tone={tone} size="sm">
+                            <StatusPill tone={tone} size="sm" iconVariant={isDedicatedReducer ? "info" : "default"}>
                               {statusLabel}
                             </StatusPill>
                           </td>
@@ -523,8 +730,9 @@ export function BackfocusDetailView({ locale, comboSlug }: BackfocusDetailViewPr
         {/* Right Rail: Main Kit + Spacers/Filters Regional Compliant Buy Card */}
         <aside className="flex flex-col gap-4 lg:sticky lg:top-[calc(var(--header-height)+16px)] lg:self-start">
           <BackfocusKitBuyCard
-            mainItems={mainKitItems}
-            accessoryItems={accessoryKitItems}
+            mainItems={mainKitEntries}
+            accessoryItems={accessoryKitEntries}
+            retailersConfig={retailersConfig}
             locale={locale}
             labels={buyLabels}
             kitHeading={t("backfocusPage.buyKitHeading")}

@@ -7,8 +7,8 @@ import {
   encodeFovShareParams,
   getDeepSkyTargetById,
   type DeepSkyTarget,
-} from "@astrogear/astro-core";
-import { roundTo } from "@astrogear/catalog";
+} from "@astrogear/astro-core/clean";
+import { roundTo } from "@astrogear/catalog/runtime";
 import { ArrowRightIcon, CheckIcon, CrosshairIcon, WrenchIcon } from "lucide-react";
 import { Button, Switch, cn } from "@/components/ui";
 import { formatFovDimensions } from "@/lib/format";
@@ -274,7 +274,7 @@ export function HomeMiniFov({ smartScopes, fovBasePath, rigBasePath, labels }: H
                           className="grid size-4 shrink-0 place-items-center rounded-full border border-input"
                           style={
                             isSelected
-                              ? { backgroundColor: channelColor, borderColor: channelColor, color: "#ffffff" }
+                              ? { backgroundColor: channelColor, borderColor: channelColor, color: "var(--card)" }
                               : undefined
                           }
                         >
@@ -412,10 +412,10 @@ export function HomeMiniFov({ smartScopes, fovBasePath, rigBasePath, labels }: H
             {comparison.entries.slice(0, 3).map((entry, idx) => {
               const color = CHANNEL_COLORS[idx % CHANNEL_COLORS.length]!;
               const verdictText = !entry.activeFrame.isCropped
-                ? labels.fitsNative
-                : entry.framingVerdict === "cropped_use_mosaic"
+                ? mosaic && entry.activeModeApplied === "mosaic_2x2"
                   ? labels.fitsMosaic
-                  : labels.croppedTarget;
+                  : labels.fitsNative
+                : labels.croppedTarget;
               return (
                 <div
                   key={entry.item.slug}

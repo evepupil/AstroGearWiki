@@ -27,7 +27,7 @@ export default function GlobalNotFound() {
             </div>
             <div className="flex flex-col gap-1.5">
               <p className="font-mono text-xs font-semibold tracking-wider text-brand uppercase">HTTP 404</p>
-              <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+              <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
                 Target Not Found
               </h1>
               <p className="max-w-md text-sm leading-6 text-muted-foreground">

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { routeAffiliateLinks, type RoutedAffiliateLink } from "@astrogear/astro-core";
-import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog";
+import { routeAffiliateLinks, type RoutedAffiliateLink } from "@astrogear/astro-core/affiliate";
+import { isLegacyOrClosed, shouldShowBuyButtons } from "@astrogear/catalog/runtime";
 import { ArchiveIcon, ArrowRightIcon, ExternalLinkIcon, InfoIcon, ShieldAlertIcon } from "lucide-react";
-import { useSitePreferences } from "@/components/shell";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import { Button, Card, CardContent, CardFooter, CardHeader, CardTitle, StatusPill, cn } from "@/components/ui";
+import { getConfiguredAffiliateIds } from "@/lib/affiliate-env";
 import { formatItemReferencePrice } from "@/lib/format";
-import { localizePath } from "@/lib/i18n";
+import { localizePath } from "@/lib/routes";
 import type { Brand, CatalogItem, GeoRegion, Locale, RetailersConfig } from "@/lib/types";
 
 const REGIONS: readonly GeoRegion[] = ["EU", "NA", "UK", "JP"];
@@ -42,7 +43,7 @@ export interface RegionalBuyCardLabels {
 export interface RegionalBuyCardProps {
   readonly item: CatalogItem;
   readonly brand?: Brand | undefined;
-  readonly retailersConfig: RetailersConfig;
+  readonly retailersConfig?: RetailersConfig | undefined;
   readonly replacementItems: readonly ReplacementLinkEntry[];
   readonly categoryHref: string;
   readonly locale: Locale;
@@ -127,11 +128,16 @@ export function RegionalBuyCard({
     );
   }
 
+  if (retailersConfig === undefined) {
+    return null;
+  }
+
   const routed = routeAffiliateLinks({
     item,
     brand,
     region,
     retailersConfig,
+    affiliateIds: getConfiguredAffiliateIds(),
   });
 
   if (routed.buyButtonsBlocked) {
@@ -139,8 +145,8 @@ export function RegionalBuyCard({
   }
 
   const referencePrice = formatItemReferencePrice(item, region, locale);
-  const hasHpsDemoted = routed.links.some((link) => link.isZeroCommissionFlagged || link.demoted);
   const visibleLinks = routed.links.slice(0, 4);
+  const hasHpsDemoted = visibleLinks.some((link) => link.isZeroCommissionFlagged || link.demoted);
 
   return (
     <Card className="rounded-2xl">

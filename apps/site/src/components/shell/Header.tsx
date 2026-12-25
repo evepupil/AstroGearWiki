@@ -4,19 +4,13 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { EyeIcon, GlobeIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, XIcon } from "lucide-react";
-import { LOCALE_META, SUPPORTED_LOCALES } from "@astrogear/catalog";
-import { BrandAvatar, ProductTile } from "@/components/catalog";
+import { LOCALE_META, SUPPORTED_LOCALES } from "@astrogear/catalog/runtime";
+import { BrandAvatar } from "@/components/catalog/BrandAvatar";
+import { ProductTile } from "@/components/catalog/ProductTile";
 import { Badge, Popover, PopoverContent, PopoverTrigger, Separator, cn } from "@/components/ui";
-import { localizePath, switchLocalePathname } from "@/lib/i18n";
-import type {
-  EquipmentCategory,
-  GeoRegion,
-  Locale,
-  QuickSearchBrandEntry,
-  QuickSearchIndex,
-  QuickSearchItemEntry,
-  ThemeMode,
-} from "@/lib/types";
+import { localizePath, switchLocalePathname } from "@/lib/routes";
+import { getBrandPath, getGearPath } from "@/lib/routes";
+import type { BrandMark, EquipmentCategory, GeoRegion, Locale, ProductImageMeta, ThemeMode } from "@/lib/types";
 import { useSitePreferences } from "./SitePreferencesProvider";
 
 export interface HeaderLabels {
@@ -64,10 +58,62 @@ export interface HeaderLabels {
 export interface HeaderProps {
   readonly locale: Locale;
   readonly labels: HeaderLabels;
-  readonly searchIndex: QuickSearchIndex;
 }
 
-type SearchResultEntry = QuickSearchBrandEntry | QuickSearchItemEntry;
+interface StaticSearchItemEntry {
+  readonly kind: "item";
+  readonly slug: string;
+  readonly name: string;
+  readonly brandName: string;
+  readonly category: EquipmentCategory;
+  readonly isLegacy: boolean;
+  readonly searchText: string;
+  readonly image?: ProductImageMeta | undefined;
+}
+
+interface StaticSearchBrandEntry {
+  readonly kind: "brand";
+  readonly slug: string;
+  readonly name: string;
+  readonly countryCode: string;
+  readonly isLegacy: boolean;
+  readonly searchText: string;
+  readonly icon?: BrandMark | undefined;
+}
+
+interface StaticSearchIndex {
+  readonly items: readonly StaticSearchItemEntry[];
+  readonly brands: readonly StaticSearchBrandEntry[];
+}
+
+type SearchResultEntry =
+  (StaticSearchItemEntry & { readonly href: string }) | (StaticSearchBrandEntry & { readonly href: string });
+
+let cachedStaticSearchIndex: StaticSearchIndex | null = null;
+let pendingSearchIndexFetch: Promise<StaticSearchIndex | null> | null = null;
+
+function loadStaticSearchIndex(): Promise<StaticSearchIndex | null> {
+  if (cachedStaticSearchIndex !== null) {
+    return Promise.resolve(cachedStaticSearchIndex);
+  }
+  if (pendingSearchIndexFetch !== null) {
+    return pendingSearchIndexFetch;
+  }
+  pendingSearchIndexFetch = fetch("/search-index.json")
+    .then(async (res) => {
+      if (!res.ok) {
+        return null;
+      }
+      const data = (await res.json()) as StaticSearchIndex;
+      cachedStaticSearchIndex = data;
+      return data;
+    })
+    .catch(() => null)
+    .finally(() => {
+      pendingSearchIndexFetch = null;
+    });
+  return pendingSearchIndexFetch;
+}
 
 const REGIONS: readonly GeoRegion[] = ["EU", "NA", "UK", "JP"];
 
@@ -100,7 +146,14 @@ function isEditableElement(target: EventTarget | null): boolean {
   return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
 }
 
-function filterSearchResults(searchIndex: QuickSearchIndex, rawQuery: string): SearchResultEntry[] {
+function filterSearchResults(
+  searchIndex: StaticSearchIndex | null,
+  rawQuery: string,
+  locale: Locale,
+): SearchResultEntry[] {
+  if (searchIndex === null) {
+    return [];
+  }
   const query = rawQuery.trim().toLowerCase();
   if (query === "") {
     return [];
@@ -108,8 +161,11 @@ function filterSearchResults(searchIndex: QuickSearchIndex, rawQuery: string): S
   const tokens = query.split(/\s+/).filter(Boolean);
   const matchesAll = (text: string): boolean => tokens.every((token) => text.includes(token));
 
-  const matchedBrands = searchIndex.brands.filter((entry) => matchesAll(entry.searchText)).slice(0, 2);
-  const matchedItems = searchIndex.items
+  const matchedBrands: SearchResultEntry[] = searchIndex.brands
+    .filter((entry) => matchesAll(entry.searchText))
+    .slice(0, 2)
+    .map((entry) => ({ ...entry, href: getBrandPath(entry.slug, locale) }));
+  const matchedItems: SearchResultEntry[] = searchIndex.items
     .filter((entry) => matchesAll(entry.searchText))
     .sort((a, b) => {
       if (a.isLegacy !== b.isLegacy) {
@@ -122,18 +178,20 @@ function filterSearchResults(searchIndex: QuickSearchIndex, rawQuery: string): S
       }
       return a.name.localeCompare(b.name);
     })
-    .slice(0, 7 - matchedBrands.length);
+    .slice(0, 7 - matchedBrands.length)
+    .map((entry) => ({ ...entry, href: getGearPath(entry.category, entry.slug, locale) }));
 
   return [...matchedItems, ...matchedBrands];
 }
 
-export function Header({ locale, labels, searchIndex }: HeaderProps) {
+export function Header({ locale, labels }: HeaderProps) {
   const pathname = usePathname() || "/";
   const router = useRouter();
   const { theme, setTheme, unitSystem, setUnitSystem, region, setRegion } = useSitePreferences();
 
   const [query, setQuery] = React.useState("");
   const [searchFocused, setSearchFocused] = React.useState(false);
+  const [searchIndex, setSearchIndex] = React.useState<StaticSearchIndex | null>(() => cachedStaticSearchIndex);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [localeMenuOpen, setLocaleMenuOpen] = React.useState(false);
   const [mainMenuOpen, setMainMenuOpen] = React.useState(false);
@@ -141,7 +199,18 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
   const searchInputRef = React.useRef<HTMLInputElement | null>(null);
   const searchContainerRef = React.useRef<HTMLDivElement | null>(null);
 
-  const results = React.useMemo(() => filterSearchResults(searchIndex, query), [searchIndex, query]);
+  const ensureSearchIndexLoaded = React.useCallback(() => {
+    if (searchIndex !== null) {
+      return;
+    }
+    void loadStaticSearchIndex().then((loaded) => {
+      if (loaded !== null) {
+        setSearchIndex(loaded);
+      }
+    });
+  }, [searchIndex]);
+
+  const results = React.useMemo(() => filterSearchResults(searchIndex, query, locale), [searchIndex, query, locale]);
   const showDropdown = searchFocused && query.trim().length > 0;
   const clampedActiveIndex = results.length === 0 ? 0 : Math.min(activeIndex, results.length - 1);
 
@@ -293,8 +362,12 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
                 setQuery(event.target.value);
                 setActiveIndex(0);
                 setSearchFocused(true);
+                ensureSearchIndexLoaded();
               }}
-              onFocus={() => setSearchFocused(true)}
+              onFocus={() => {
+                setSearchFocused(true);
+                ensureSearchIndexLoaded();
+              }}
               onKeyDown={handleSearchKeyDown}
               placeholder={labels.searchPlaceholder}
               aria-label={labels.searchPlaceholder}
@@ -473,11 +546,11 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
             <PopoverContent
               align="end"
               sideOffset={10}
-              className="max-h-[82vh] w-68 overflow-y-auto rounded-2xl p-2 shadow-float"
+              className="max-h-[min(80vh,calc(100dvh-100px))] w-76 overflow-y-auto rounded-2xl p-2.5 shadow-float"
             >
               {/* Workbenches & Core */}
               <div className="flex flex-col gap-0.5">
-                <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.toolsGroup}</div>
+                <div className="px-2 py-1 text-xs font-semibold text-muted-foreground">{labels.toolsGroup}</div>
                 {[
                   { label: labels.fovSimulator, href: localizePath(locale, "/fov-simulator") },
                   { label: labels.rigBuilder, href: localizePath(locale, "/rig-builder") },
@@ -487,47 +560,49 @@ export function Header({ locale, labels, searchIndex }: HeaderProps) {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMainMenuOpen(false)}
-                    className="rounded-lg px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+                    className="rounded-lg px-2 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                   >
                     {link.label}
                   </Link>
                 ))}
               </div>
 
-              <Separator className="my-2" />
+              <Separator className="my-1.5" />
 
-              {/* Catalog & Reference */}
-              <div className="flex flex-col gap-0.5">
-                <div className="px-2.5 py-1 text-xs font-semibold text-muted-foreground">{labels.wikiGroup}</div>
-                {[
-                  { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes") },
-                  { label: labels.telescopes, href: localizePath(locale, "/telescopes") },
-                  { label: labels.mounts, href: localizePath(locale, "/mounts") },
-                  { label: labels.cameras, href: localizePath(locale, "/cameras") },
-                  { label: labels.accessories, href: localizePath(locale, "/accessories") },
-                  { label: labels.brands, href: localizePath(locale, "/brands") },
-                  { label: labels.countries, href: localizePath(locale, "/countries") },
-                  { label: labels.backfocus, href: localizePath(locale, "/backfocus") },
-                  { label: labels.guides, href: localizePath(locale, "/guides") },
-                  { label: labels.glossary, href: localizePath(locale, "/glossary") },
-                  { label: labels.data, href: localizePath(locale, "/data") },
-                  { label: labels.about, href: localizePath(locale, "/about") },
-                ].map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMainMenuOpen(false)}
-                    className="rounded-lg px-2.5 py-1.5 text-sm text-foreground transition-colors hover:bg-muted"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+              {/* Catalog & Reference (compact 2-column grid so region buttons never clip on 900px viewports) */}
+              <div className="flex flex-col gap-1">
+                <div className="px-2 py-0.5 text-xs font-semibold text-muted-foreground">{labels.wikiGroup}</div>
+                <div className="grid grid-cols-2 gap-0.5">
+                  {[
+                    { label: labels.smartTelescopes, href: localizePath(locale, "/smart-telescopes") },
+                    { label: labels.telescopes, href: localizePath(locale, "/telescopes") },
+                    { label: labels.mounts, href: localizePath(locale, "/mounts") },
+                    { label: labels.cameras, href: localizePath(locale, "/cameras") },
+                    { label: labels.accessories, href: localizePath(locale, "/accessories") },
+                    { label: labels.brands, href: localizePath(locale, "/brands") },
+                    { label: labels.countries, href: localizePath(locale, "/countries") },
+                    { label: labels.backfocus, href: localizePath(locale, "/backfocus") },
+                    { label: labels.guides, href: localizePath(locale, "/guides") },
+                    { label: labels.glossary, href: localizePath(locale, "/glossary") },
+                    { label: labels.data, href: localizePath(locale, "/data") },
+                    { label: labels.about, href: localizePath(locale, "/about") },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMainMenuOpen(false)}
+                      className="truncate rounded-lg px-2 py-1.5 text-sm text-foreground transition-colors hover:bg-muted"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
-              <Separator className="my-2" />
+              <Separator className="my-1.5" />
 
               {/* Preferences: Units + Shopping Region */}
-              <div className="flex flex-col gap-3 px-2.5 py-1.5">
+              <div className="flex flex-col gap-2.5 px-2 py-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-muted-foreground">{labels.unitSystem}</span>
                   <div className="inline-flex h-8 items-center rounded-full border border-input bg-secondary p-0.5 text-xs tabular-nums">

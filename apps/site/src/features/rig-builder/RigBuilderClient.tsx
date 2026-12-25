@@ -28,8 +28,8 @@ import {
   solveBackfocusRig,
   type RigBuilderShareState,
   type SlugAllowlist,
-} from "@astrogear/astro-core";
-import { isLegacyOrClosed } from "@astrogear/catalog";
+} from "@astrogear/astro-core/clean";
+import { isLegacyOrClosed } from "@astrogear/catalog/runtime";
 import { OpticalTrainSvg } from "@/components/optics/OpticalTrainSvg";
 import { PayloadMeter } from "@/components/optics/PayloadMeter";
 import { exportRigToPng } from "@/components/optics/rig-png-export";
@@ -65,8 +65,13 @@ import {
   TableRow,
   cn,
 } from "@/components/ui";
-import { formatCurrency, formatItemReferencePrice, formatMillimetersExact, formatWeightValue } from "@/lib/format";
-import { localizePath } from "@/lib/i18n";
+import {
+  computeRigBudgetDisplay,
+  formatItemReferencePrice,
+  formatMillimetersExact,
+  formatWeightValue,
+} from "@/lib/format";
+import { localizePath } from "@/lib/routes";
 import type {
   CameraItem,
   CatalogItem,
@@ -615,12 +620,7 @@ export function RigBuilderClient({
   }
   const fovHref = `${localizePath(locale, "/fov-simulator")}?${fovLinkParams.toString()}`;
 
-  const totalBudgetDisplay =
-    region === "EU" && solution.bom.totalPriceEur > 0
-      ? formatCurrency(solution.bom.totalPriceEur, "EUR", locale)
-      : region === "JP" && solution.bom.totalPriceJpy > 0
-        ? formatCurrency(solution.bom.totalPriceJpy, "JPY", locale)
-        : formatCurrency(solution.bom.totalPriceUsd, "USD", locale);
+  const totalBudget = computeRigBudgetDisplay(solution.bom.items, region, locale);
 
   const roleDisplayMap: Readonly<Record<string, string>> = {
     mount: labels.bomRoleMount,
@@ -1376,7 +1376,12 @@ export function RigBuilderClient({
                           {formatWeightValue(solution.bom.totalWeightKg, unitSystem, 2)}
                         </TableCell>
                         <TableCell className="text-right font-mono font-semibold whitespace-nowrap tabular-nums text-foreground">
-                          {totalBudgetDisplay}
+                          <span>{totalBudget.formatted}</span>
+                          {totalBudget.fxNote !== null ? (
+                            <span className="block text-[10px] font-normal text-muted-foreground">
+                              {totalBudget.fxNote}
+                            </span>
+                          ) : null}
                         </TableCell>
                       </TableRow>
                     </TableFooter>

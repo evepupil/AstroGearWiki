@@ -50,6 +50,11 @@ export function Footer({ locale, translator }: FooterProps) {
 
         <div className="flex flex-col gap-1 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
           <p>{t("legal.disclosureSummary")}</p>
+          <p>
+            {translator.has("compliance.disclosure.amazonAssociateNotice")
+              ? t("compliance.disclosure.amazonAssociateNotice")
+              : "As an Amazon Associate I earn from qualifying purchases."}
+          </p>
           <p>{t("legal.disclaimerSummary")}</p>
           <p className="pt-0.5 text-foreground/75">{t("site.copyright", { year: 2026 })}</p>
         </div>

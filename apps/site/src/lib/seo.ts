@@ -9,6 +9,7 @@ export interface PageMetadataInput {
   readonly pathname: string;
   readonly title: string;
   readonly description: string;
+  readonly absoluteTitle?: boolean | undefined;
   readonly ogType?: "website" | "article" | undefined;
   readonly noIndex?: boolean | undefined;
 }
@@ -38,7 +39,7 @@ export function buildPageMetadata(input: PageMetadataInput): Metadata {
   const localeMeta = LOCALE_META[input.locale];
 
   return {
-    title: input.title,
+    title: input.absoluteTitle === true ? { absolute: input.title } : input.title,
     description: input.description,
     alternates: {
       canonical: canonicalUrl,

@@ -10,23 +10,27 @@ import {
 import { buildItemFactSentence, computePercentile, isLegacyOrClosed, roundTo } from "@astrogear/catalog";
 import { ArrowRightIcon, CrosshairIcon, ExternalLinkIcon, PlusIcon, ScaleIcon, WrenchIcon } from "lucide-react";
 import {
-  BomAccessoryCard,
   BrandAvatar,
   LegacyBanner,
   PhotoLightbox,
   ProvenanceBadge,
-  RegionalBuyCard,
   ShareCopyButton,
   SpecTable,
   buildEnumLabels,
   buildProvenanceLabels,
   buildSpecTableLabels,
-  type BomAccessoryCardLabels,
-  type BomAccessoryEntry,
-  type RegionalBuyCardLabels,
-  type ReplacementLinkEntry,
   type SpecPercentileMeta,
 } from "@/components/catalog";
+import {
+  BomAccessoryCard,
+  type BomAccessoryCardLabels,
+  type BomAccessoryEntry,
+} from "@/components/catalog/BomAccessoryCard";
+import {
+  RegionalBuyCard,
+  type RegionalBuyCardLabels,
+  type ReplacementLinkEntry,
+} from "@/components/catalog/RegionalBuyCard";
 import { JsonLd } from "@/components/shell";
 import { Button, StatusPill } from "@/components/ui";
 import {
@@ -90,12 +94,12 @@ export function buildGearDetailMetadata(item: CatalogItem, locale: Locale): Meta
   const brand = getBrandById(item.brandId);
   const brandName = brand?.name ?? item.brandId;
   const segment = getGearCategorySegment(item.category);
-  const factSentence = buildItemFactSentence(item, brandName);
+  const factSentence = buildItemFactSentence(item, brandName, locale);
 
   return buildPageMetadata({
     locale,
     pathname: `/gear/${segment}/${item.slug}`,
-    title: `${item.name} — ${t("detail.specsHeading")} | ${t("site.title")}`,
+    title: `${item.name} — ${t("detail.specsHeading")}`,
     description: factSentence,
   });
 }
@@ -537,6 +541,8 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
 
   const isLegacy =
     isLegacyOrClosed(item.lifecycleStatus) || (brand !== undefined && isLegacyOrClosed(brand.lifecycleStatus));
+  const isCommercialBlocked = isLegacy || item.lifecycleStatus === "discontinued";
+  const clientRetailersConfig = isCommercialBlocked ? undefined : retailersConfig;
 
   const replacementItems: CatalogItem[] = item.replacementSlugs
     .map((slug) => getItemBySlug(slug))
@@ -557,7 +563,7 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
     includeLegacy: false,
   });
   const percentilesByKey = computePercentilesByKey(item, categoryPeers, t);
-  const factSentence = buildItemFactSentence(item, brandName);
+  const factSentence = buildItemFactSentence(item, brandName, locale);
   const enumLabels = buildEnumLabels(translator);
   const segment = getGearCategorySegment(item.category);
   const categoryHref = getCategoryPath(item.category, locale);
@@ -950,11 +956,11 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
             </div>
           </div>
 
-          {/* Regional Buy Card (full store names, zero truncation; zero sponsored on legacy) */}
+          {/* Regional Buy Card (full store names, zero truncation; zero sponsored or retailersConfig on legacy/discontinued) */}
           <RegionalBuyCard
             item={item}
             brand={brand}
-            retailersConfig={retailersConfig}
+            retailersConfig={clientRetailersConfig}
             replacementItems={replacementEntries}
             categoryHref={categoryHref}
             locale={locale}
@@ -965,7 +971,7 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
           <BomAccessoryCard
             item={item}
             brand={brand}
-            retailersConfig={retailersConfig}
+            retailersConfig={clientRetailersConfig}
             accessories={bomEntries}
             locale={locale}
             labels={bomCardLabels}

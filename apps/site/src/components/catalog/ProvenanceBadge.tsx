@@ -6,7 +6,7 @@ import {
   type FieldProvenance,
   type Provenance,
   type SourceType,
-} from "@astrogear/catalog";
+} from "@astrogear/catalog/runtime";
 import { AlertTriangleIcon, ExternalLinkIcon, FileTextIcon, ShieldCheckIcon } from "lucide-react";
 import {
   Popover,

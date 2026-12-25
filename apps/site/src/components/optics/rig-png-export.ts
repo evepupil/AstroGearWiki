@@ -1,5 +1,5 @@
 import type { BackfocusRigSolution, MountPayloadEvaluation } from "@astrogear/astro-core";
-import { formatCurrency, formatWeightValue } from "@/lib/format";
+import { computeRigBudgetDisplay, formatWeightValue } from "@/lib/format";
 import type { CameraItem, GeoRegion, Locale, MountItem, OtaItem, UnitSystem } from "@/lib/types";
 
 export interface RigPngExportInput {
@@ -143,14 +143,61 @@ function wrapCanvasLines(
   ];
 }
 
-function formatBudgetTotal(solution: BackfocusRigSolution, region: GeoRegion, locale: Locale): string {
-  if (region === "EU" && solution.bom.totalPriceEur > 0) {
-    return formatCurrency(solution.bom.totalPriceEur, "EUR", locale);
+function formatReadableThreadStandard(standard: string): string {
+  switch (standard) {
+    case "SCT_2in":
+      return '2" SCT';
+    case "SCT_3.29in":
+      return '3.29" SCT';
+    case "Clamp_2in":
+      return '2" Clamp';
+    case "Clamp_1.25in":
+      return '1.25" Clamp';
+    default:
+      return standard.replace(/_/g, " ").replace(/x/g, "×");
   }
-  if (region === "JP" && solution.bom.totalPriceJpy > 0) {
-    return formatCurrency(solution.bom.totalPriceJpy, "JPY", locale);
+}
+
+function formatReadablePayloadWarning(code: string): string {
+  switch (code) {
+    case "WORM_PHOTO_CAUTION_ZONE":
+      return "Photographic caution zone (50%–60% rated capacity)";
+    case "WORM_PHOTO_TIGHT_ZONE":
+      return "Tight photographic margin (60%–65% rated capacity)";
+    case "WORM_PHOTO_OVERLOAD":
+      return "Exceeds 65% photographic payload limit";
+    case "LONG_TUBE_WIND_AND_MOMENT_ARM":
+      return "Long optical tube increases wind load & moment arm";
+    case "LONG_FOCAL_GUIDING_SENSITIVITY":
+      return "Long focal length requires precise autoguiding";
+    case "HARMONIC_NEAR_CAPACITY":
+      return "Approaching harmonic drive payload limit (≥85%)";
+    case "HARMONIC_OVER_CAPACITY":
+      return "Exceeds active harmonic mount capacity";
+    case "HARMONIC_REQUIRES_COUNTERWEIGHT_KIT":
+      return "Counterweight kit required for this payload";
+    case "COUNTERWEIGHT_EXCEEDS_MAX":
+      return "Counterweight mass exceeds mount shaft limit";
+    case "HARMONIC_OVER_COUNTERWEIGHTED":
+      return "Counterweight exceeds balanced payload torque";
+    case "HARMONIC_TORQUE_NEAR_LIMIT":
+      return "Net RA torque approaching drive limit";
+    case "HARMONIC_TORQUE_LIMIT_EXCEEDED":
+      return "Net RA torque exceeds rated harmonic limit";
+    case "HARMONIC_TORQUE_LIMIT_UNKNOWN":
+      return "Rated harmonic drive torque not disclosed";
+    case "HARMONIC_TRIPOD_TIP_OVER_RISK":
+      return "High payload on harmonic head — verify tripod stability";
+    case "ALT_AZ_FIELD_ROTATION_LIMIT":
+      return "Alt-Az mount introduces field rotation on long exposures";
+    case "ALT_AZ_OVER_CAPACITY":
+      return "Payload exceeds safe Alt-Az capacity";
+    default:
+      return code
+        .toLowerCase()
+        .replace(/_/g, " ")
+        .replace(/^\w/, (c) => c.toUpperCase());
   }
-  return formatCurrency(solution.bom.totalPriceUsd, "USD", locale);
 }
 
 export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
@@ -159,7 +206,16 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   }
 
   const width = 1600;
-  const height = 1000;
+  const bottomY = 672;
+  const spacerRowStep = 28;
+  const bomRowStep = 26;
+  const spacerRowsNeeded = Math.max(1, input.solution.solvedSpacers.length);
+  const bomRowsNeeded = Math.max(1, input.solution.bom.items.length);
+  const spacerCardContentH = 72 + spacerRowsNeeded * spacerRowStep + 28;
+  const bomCardContentH = 70 + bomRowsNeeded * bomRowStep + 68;
+  const bottomH = Math.max(256, spacerCardContentH, bomCardContentH);
+  const height = bottomY + bottomH + 72;
+
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -317,7 +373,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   ctx.font = `500 14px ${sansFont}`;
   const warningText =
     input.evaluation.warnings.length > 0
-      ? input.evaluation.warnings.map((w) => w.code.replace(/_/g, " ")).join(" · ")
+      ? input.evaluation.warnings.map((w) => formatReadablePayloadWarning(w.code)).join(" · ")
       : "Within recommended mount envelope";
   ctx.fillText(clipText(ctx, warningText, 780), barX + 540, payloadY + 154);
 
@@ -438,7 +494,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
     if (portText !== "") {
       ctx.fillStyle = palette.mutedForeground;
       ctx.font = `500 11px ${monoFont}`;
-      ctx.fillText(portText.replace("x", "×"), bx + blockW / 2, by + bh + 18);
+      ctx.fillText(formatReadableThreadStandard(portText), bx + blockW / 2, by + bh + 18);
     }
     ctx.textAlign = "left";
   });
@@ -453,9 +509,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   ctx.font = `600 14px ${monoFont}`;
   ctx.fillText(clipText(ctx, bfSummaryText, trainAreaW), trainAreaX, trainY + trainH - 24);
 
-  // 4. Bottom Dual Summary Cards (Spacers Left + BOM Right)
-  const bottomY = 672;
-  const bottomH = 256;
+  // 4. Bottom Dual Summary Cards (Spacers Left + BOM Right — dynamic height renders ALL rows without truncation)
   const leftW = 640;
   const rightX = 40 + leftW + 24;
   const rightW = width - 80 - leftW - 24;
@@ -483,8 +537,8 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
           : input.labels.petzvalExempt;
     ctx.fillText(clipText(ctx, emptyLine, leftW - 56), 68, bottomY + 78);
   } else {
-    input.solution.solvedSpacers.slice(0, 6).forEach((spacer, idx) => {
-      const rowY = bottomY + 72 + idx * 28;
+    input.solution.solvedSpacers.forEach((spacer, idx) => {
+      const rowY = bottomY + 72 + idx * spacerRowStep;
       ctx.fillStyle = palette.foreground;
       ctx.font = `500 14px ${sansFont}`;
       ctx.fillText(`${String(idx + 1)}. ${clipText(ctx, spacer.name, leftW - 180)}`, 68, rowY);
@@ -496,7 +550,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
     });
   }
 
-  // Right Card: BOM Summary
+  // Right Card: BOM Summary (every item including camera & filters rendered in full)
   drawRoundedRect(ctx, rightX, bottomY, rightW, bottomH, 14);
   ctx.fillStyle = palette.card;
   ctx.fill();
@@ -508,8 +562,8 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   ctx.font = `700 17px ${sansFont}`;
   ctx.fillText(input.labels.bomHeading, rightX + 28, bottomY + 36);
 
-  input.solution.bom.items.slice(0, 6).forEach((item, idx) => {
-    const rowY = bottomY + 70 + idx * 24;
+  input.solution.bom.items.forEach((item, idx) => {
+    const rowY = bottomY + 70 + idx * bomRowStep;
     ctx.fillStyle = palette.foreground;
     ctx.font = `500 13px ${sansFont}`;
     const nameWithQty = item.quantity > 1 ? `${item.name} ×${String(item.quantity)}` : item.name;
@@ -524,6 +578,9 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   });
 
   // Totals bar at bottom of BOM card
+  const budget = computeRigBudgetDisplay(input.solution.bom.items, input.region, input.locale);
+  const budgetText = budget.fxNote !== null ? `${budget.formatted} (${budget.fxNote})` : budget.formatted;
+
   ctx.strokeStyle = palette.border;
   ctx.beginPath();
   ctx.moveTo(rightX + 28, bottomY + bottomH - 46);
@@ -539,11 +596,7 @@ export async function exportRigToPng(input: RigPngExportInput): Promise<void> {
   );
   ctx.fillStyle = palette.brand;
   ctx.textAlign = "right";
-  ctx.fillText(
-    `${input.labels.estimatedTotal}: ${formatBudgetTotal(input.solution, input.region, input.locale)}`,
-    rightX + rightW - 28,
-    bottomY + bottomH - 18,
-  );
+  ctx.fillText(`${input.labels.estimatedTotal}: ${budgetText}`, rightX + rightW - 28, bottomY + bottomH - 18);
   ctx.textAlign = "left";
 
   // 5. Footer Watermark

@@ -5,7 +5,36 @@ import { RigBuilderClient } from "@/features/rig-builder/RigBuilderClient";
 import { buildRigBuilderLabels } from "@/features/rig-builder/rig-labels";
 import { getAllInterfacePorts, getAllRuleOverrides, getItemsByCategory, getTranslator, localizePath } from "@/lib/data";
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebApplicationJsonLd } from "@/lib/seo";
-import type { CameraItem, FilterItem, Locale, MountItem, OpticalAccessoryItem, OtaItem } from "@/lib/types";
+import type {
+  CameraItem,
+  CatalogItem,
+  FilterItem,
+  Locale,
+  MountItem,
+  OpticalAccessoryItem,
+  OtaItem,
+} from "@/lib/types";
+
+/**
+ * Strip external provenance URLs, notes, skuHints, replacementSlugs, and image metadata
+ * before serializing catalog items into the clean /rig-builder client payload.
+ */
+function stripForCleanRigBuilder<T extends CatalogItem>(item: T): T {
+  return {
+    ...item,
+    officialUrl: undefined,
+    notes: undefined,
+    skuHints: undefined,
+    image: undefined,
+    replacementSlugs: [],
+    provenance: {
+      sourceUrl: "",
+      sourceType: "manual_verified",
+      verifiedAt: "",
+      confidence: item.provenance.confidence,
+    },
+  };
+}
 
 export const RIG_BUILDER_PATHNAME = "/rig-builder";
 
@@ -27,13 +56,21 @@ export function RigBuilderView({ locale }: RigBuilderViewProps) {
   const translator = getTranslator(locale);
   const { t } = translator;
 
-  const mounts = getItemsByCategory("mount").filter((item): item is MountItem => item.category === "mount");
-  const otas = getItemsByCategory("ota").filter((item): item is OtaItem => item.category === "ota");
-  const cameras = getItemsByCategory("camera").filter((item): item is CameraItem => item.category === "camera");
-  const accessories = getItemsByCategory("optical_accessory").filter(
-    (item): item is OpticalAccessoryItem => item.category === "optical_accessory",
-  );
-  const filters = getItemsByCategory("filter").filter((item): item is FilterItem => item.category === "filter");
+  const mounts = getItemsByCategory("mount")
+    .filter((item): item is MountItem => item.category === "mount")
+    .map(stripForCleanRigBuilder);
+  const otas = getItemsByCategory("ota")
+    .filter((item): item is OtaItem => item.category === "ota")
+    .map(stripForCleanRigBuilder);
+  const cameras = getItemsByCategory("camera")
+    .filter((item): item is CameraItem => item.category === "camera")
+    .map(stripForCleanRigBuilder);
+  const accessories = getItemsByCategory("optical_accessory")
+    .filter((item): item is OpticalAccessoryItem => item.category === "optical_accessory")
+    .map(stripForCleanRigBuilder);
+  const filters = getItemsByCategory("filter")
+    .filter((item): item is FilterItem => item.category === "filter")
+    .map(stripForCleanRigBuilder);
   const interfacePorts = getAllInterfacePorts();
   const ruleOverrides = getAllRuleOverrides();
 

@@ -123,6 +123,9 @@ export function buildEnumLabels(translator: SiteTranslator): Record<string, stri
     "backfocusMode.none_petzval": t("rig.backfocusMode.none_petzval"),
     "backfocusMode.strict_fixed": t("rig.backfocusMode.strict_fixed"),
     "backfocusMode.conditional_reducer": t("rig.backfocusMode.conditional_reducer"),
+    "backfocusMode.requires_corrector": translator.has("rig.backfocusMode.requires_corrector")
+      ? t("rig.backfocusMode.requires_corrector")
+      : "Requires Flattener / Reducer",
     "backfocusMode.sct_native_or_reduced": t("rig.backfocusMode.sct_native_or_reduced"),
     "driveType.german_worm": t("rig.payloadModeGerman"),
     "driveType.harmonic": t("rig.payloadModeHarmonic"),

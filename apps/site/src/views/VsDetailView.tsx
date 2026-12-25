@@ -28,6 +28,7 @@ import {
   getGearPath,
   getItemBySlug,
   getItemsByCategory,
+  getRetailersConfig,
   getTranslator,
   getVsPath,
   localizePath,
@@ -80,6 +81,13 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
 
   const leftBrand = getBrandById(leftItem.brandId);
   const rightBrand = getBrandById(rightItem.brandId);
+  const retailersConfig = getRetailersConfig();
+  const leftReplacements = leftItem.replacementSlugs
+    .map((slug) => getItemBySlug(slug))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined);
+  const rightReplacements = rightItem.replacementSlugs
+    .map((slug) => getItemBySlug(slug))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== undefined);
   const brandsById = new Map(getAllBrands().map((b) => [b.id, b]));
   const portsById = new Map(getAllInterfacePorts().map((p) => [p.id, p]));
   const localeMeta = LOCALE_META[locale];
@@ -340,6 +348,8 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
           <EditorialBuyCard
             item={leftItem}
             brand={leftBrand}
+            retailersConfig={retailersConfig}
+            replacementItems={leftReplacements}
             locale={locale}
             labels={buyLabels}
             recommendedAccessories={
@@ -349,6 +359,8 @@ export function VsDetailView({ locale, pairSlug }: VsDetailViewProps) {
           <EditorialBuyCard
             item={rightItem}
             brand={rightBrand}
+            retailersConfig={retailersConfig}
+            replacementItems={rightReplacements}
             locale={locale}
             labels={buyLabels}
             recommendedAccessories={

@@ -1,7 +1,13 @@
 "use client";
 
-import { isFieldPresent, resolveNullableField, roundTo, type FieldValue, type MissingReason } from "@astrogear/catalog";
-import { useSitePreferences } from "@/components/shell";
+import {
+  isFieldPresent,
+  resolveNullableField,
+  roundTo,
+  type FieldValue,
+  type MissingReason,
+} from "@astrogear/catalog/runtime";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import { Badge, cn } from "@/components/ui";
 import {
   formatFocalRatio,

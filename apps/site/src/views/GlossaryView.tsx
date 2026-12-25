@@ -76,12 +76,10 @@ export function GlossaryView({ locale }: GlossaryViewProps) {
           </Badge>
           <span className="text-xs font-medium text-muted-foreground">{t("nav.glossary")}</span>
         </div>
-        <h1 className="text-[var(--text-2xl)] leading-[var(--leading-2xl)] font-bold tracking-tight text-foreground">
+        <h1 className="text-2xl leading-tight font-bold tracking-tight text-foreground sm:text-[28px] sm:leading-[34px]">
           {t("glossary.pageTitle")}
         </h1>
-        <p className="max-w-3xl text-[var(--text-md)] leading-[var(--leading-md)] text-muted-foreground">
-          {t("glossary.pageSubtitle")}
-        </p>
+        <p className="max-w-3xl text-base leading-[26px] text-muted-foreground">{t("glossary.pageSubtitle")}</p>
       </header>
 
       {/* Pure CSS Named-Peer Category Filter + Term Anchor Index */}
@@ -156,7 +154,7 @@ export function GlossaryView({ locale }: GlossaryViewProps) {
                 </div>
               </CardHeader>
               <CardContent className="pt-3">
-                <p className="text-[var(--text-md)] leading-[var(--leading-md)] text-foreground">{term.definition}</p>
+                <p className="text-base leading-[26px] text-foreground">{term.definition}</p>
               </CardContent>
             </Card>
           ))}

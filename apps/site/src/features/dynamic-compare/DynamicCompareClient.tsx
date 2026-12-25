@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { isLegacyOrClosed } from "@astrogear/catalog";
+import { isLegacyOrClosed } from "@astrogear/catalog/runtime";
 import {
   ArrowLeftRightIcon,
   CompassIcon,
@@ -13,8 +13,8 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
-import { ProductTile } from "@/components/catalog";
-import { useSitePreferences } from "@/components/shell";
+import { ProductTile } from "@/components/catalog/ProductTile";
+import { useSitePreferences } from "@/components/shell/SitePreferencesProvider";
 import {
   Badge,
   Button,
@@ -30,8 +30,8 @@ import {
   StatusPill,
   Switch,
 } from "@/components/ui";
-import { getAllBrands, getAllInterfacePorts, getAllItems, getGearPath, getItemBySlug } from "@/lib/data";
-import type { CatalogItem, EquipmentCategory, Locale } from "@/lib/types";
+import { getGearPath } from "@/lib/routes";
+import type { Brand, CatalogItem, EquipmentCategory, InterfacePort, Locale } from "@/lib/types";
 import { buildCompareSpecRows, buildFovLinkForItems, buildRigLinkForItems, type CompareLabels } from "./compare-specs";
 
 const CATEGORY_ORDER: readonly EquipmentCategory[] = [
@@ -69,23 +69,30 @@ export interface DynamicCompareUiLabels {
   readonly specColumnLabel: string;
   readonly noDifferencesFound: string;
   readonly legacyNoticeShort: string;
+  readonly ariaCategoriesLabel: string;
   readonly compareLabels: CompareLabels;
 }
 
 export interface DynamicCompareClientProps {
   readonly locale: Locale;
+  readonly allItems: readonly CatalogItem[];
+  readonly brands: readonly Brand[];
+  readonly interfacePorts: readonly InterfacePort[];
   readonly initialSlugs?: readonly string[] | undefined;
   readonly uiLabels: DynamicCompareUiLabels;
 }
 
-function resolveInitialSelection(rawSlugs: readonly string[]): {
+function resolveInitialSelection(
+  rawSlugs: readonly string[],
+  itemsBySlug: ReadonlyMap<string, CatalogItem>,
+): {
   readonly category: EquipmentCategory;
   readonly slugs: string[];
 } {
   const validItems: CatalogItem[] = [];
   for (const slug of rawSlugs) {
     const cleaned = slug.trim().toLowerCase();
-    const item = getItemBySlug(cleaned);
+    const item = itemsBySlug.get(cleaned);
     if (item && !validItems.some((existing) => existing.slug === item.slug)) {
       validItems.push(item);
     }
@@ -142,12 +149,19 @@ function getServerUrlSearch(): string {
   return "";
 }
 
-export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: DynamicCompareClientProps) {
+export function DynamicCompareClient({
+  locale,
+  allItems,
+  brands,
+  interfacePorts,
+  initialSlugs,
+  uiLabels,
+}: DynamicCompareClientProps) {
   const { unitSystem, toggleUnitSystem, region } = useSitePreferences();
 
-  const allItems = React.useMemo(() => getAllItems(), []);
-  const brandsById = React.useMemo(() => new Map(getAllBrands().map((b) => [b.id, b])), []);
-  const portsById = React.useMemo(() => new Map(getAllInterfacePorts().map((p) => [p.id, p])), []);
+  const itemsBySlug = React.useMemo(() => new Map(allItems.map((item) => [item.slug, item])), [allItems]);
+  const brandsById = React.useMemo(() => new Map(brands.map((b) => [b.id, b])), [brands]);
+  const portsById = React.useMemo(() => new Map(interfacePorts.map((p) => [p.id, p])), [interfacePorts]);
 
   const urlSearch = React.useSyncExternalStore(subscribeUrlSearch, getClientUrlSearch, getServerUrlSearch);
 
@@ -156,11 +170,11 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
       const params = new URLSearchParams(urlSearch);
       const itemsParam = params.get("items");
       if (itemsParam) {
-        return resolveInitialSelection(itemsParam.split(","));
+        return resolveInitialSelection(itemsParam.split(","), itemsBySlug);
       }
     }
-    return resolveInitialSelection(initialSlugs ?? []);
-  }, [urlSearch, initialSlugs]);
+    return resolveInitialSelection(initialSlugs ?? [], itemsBySlug);
+  }, [urlSearch, initialSlugs, itemsBySlug]);
 
   const [overrideSelection, setOverrideSelection] = React.useState<{
     readonly category: EquipmentCategory;
@@ -187,9 +201,11 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
     notifyUrlSearchListeners();
   }, []);
 
-  const categoryItems = React.useMemo(() => {
+  // Default dropdowns strictly exclude bankrupt_legacy / closed_acquired / discontinued items;
+  // only items explicitly loaded via URL remain visible in their own slot for backward compatibility.
+  const activeCategoryItems = React.useMemo(() => {
     return allItems
-      .filter((item) => item.category === category)
+      .filter((item) => item.category === category && item.lifecycleStatus === "active")
       .slice()
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [allItems, category]);
@@ -197,26 +213,28 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
   const selectedItems = React.useMemo(() => {
     const resolved: CatalogItem[] = [];
     for (const slug of selectedSlugs) {
-      const item = getItemBySlug(slug);
+      const item = itemsBySlug.get(slug);
       if (item && item.category === category) {
         resolved.push(item);
       }
     }
     return resolved;
-  }, [selectedSlugs, category]);
+  }, [selectedSlugs, category, itemsBySlug]);
 
   const availableToAdd = React.useMemo(() => {
     const selectedSet = new Set(selectedSlugs);
-    return categoryItems.filter((item) => !selectedSet.has(item.slug));
-  }, [categoryItems, selectedSlugs]);
+    return activeCategoryItems.filter((item) => !selectedSet.has(item.slug));
+  }, [activeCategoryItems, selectedSlugs]);
 
   const handleCategoryChange = (nextCategory: EquipmentCategory) => {
-    const defaults = DEFAULT_SLUGS_BY_CATEGORY[nextCategory].filter((s) => getItemBySlug(s) !== undefined);
+    const defaults = DEFAULT_SLUGS_BY_CATEGORY[nextCategory].filter(
+      (s) => itemsBySlug.get(s)?.lifecycleStatus === "active",
+    );
     const fallback =
       defaults.length >= 2
         ? [...defaults]
         : allItems
-            .filter((item) => item.category === nextCategory)
+            .filter((item) => item.category === nextCategory && item.lifecycleStatus === "active")
             .slice(0, 2)
             .map((item) => item.slug);
     setAddCandidate("");
@@ -305,7 +323,7 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Equipment categories">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label={uiLabels.ariaCategoriesLabel}>
             {CATEGORY_ORDER.map((cat) => {
               const active = cat === category;
               return (
@@ -363,7 +381,12 @@ export function DynamicCompareClient({ locale, initialSlugs, uiLabels }: Dynamic
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {categoryItems.map((candidate) => {
+                      {item.lifecycleStatus !== "active" ? (
+                        <SelectItem key={item.slug} value={item.slug}>
+                          {item.name} ({uiLabels.compareLabels.lifecycleLabels[item.lifecycleStatus]})
+                        </SelectItem>
+                      ) : null}
+                      {activeCategoryItems.map((candidate) => {
                         const disabled = selectedSlugs.includes(candidate.slug) && candidate.slug !== item.slug;
                         return (
                           <SelectItem key={candidate.slug} value={candidate.slug} disabled={disabled}>

@@ -81,6 +81,10 @@ const EXTRA_DIR_LABELS: Readonly<
       readonly showItemsTemplate: string;
       readonly cardView: string;
       readonly tableView: string;
+      readonly tableModel: string;
+      readonly ariaViewMode: string;
+      readonly focalRatioCol: string;
+      readonly keySpecCol: string;
     }
   >
 > = {
@@ -90,6 +94,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "Show {count} items",
     cardView: "Card view",
     tableView: "Table view",
+    tableModel: "Model",
+    ariaViewMode: "Display view mode",
+    focalRatioCol: "Focal Ratio",
+    keySpecCol: "Key Spec",
   },
   de: {
     opticalAccessories: "Optisches Zubehör",
@@ -97,6 +105,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "{count} Modelle anzeigen",
     cardView: "Kartenansicht",
     tableView: "Tabellenansicht",
+    tableModel: "Modell",
+    ariaViewMode: "Ansichtsmodus",
+    focalRatioCol: "Öffnungsverhältnis",
+    keySpecCol: "Kerndaten",
   },
   fr: {
     opticalAccessories: "Accessoires optiques",
@@ -104,6 +116,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "Afficher {count} modèles",
     cardView: "Vue cartes",
     tableView: "Vue tableau",
+    tableModel: "Modèle",
+    ariaViewMode: "Mode d'affichage",
+    focalRatioCol: "Rapport f/D",
+    keySpecCol: "Spécification clé",
   },
   es: {
     opticalAccessories: "Accesorios ópticos",
@@ -111,6 +127,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "Mostrar {count} modelos",
     cardView: "Vista tarjetas",
     tableView: "Vista tabla",
+    tableModel: "Modelo",
+    ariaViewMode: "Modo de vista",
+    focalRatioCol: "Relación focal",
+    keySpecCol: "Dato clave",
   },
   ja: {
     opticalAccessories: "光学アクセサリー",
@@ -118,6 +138,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "{count}件を表示",
     cardView: "カード表示",
     tableView: "テーブル表示",
+    tableModel: "モデル",
+    ariaViewMode: "表示切替",
+    focalRatioCol: "F値",
+    keySpecCol: "主要仕様",
   },
   zh: {
     opticalAccessories: "光路配件",
@@ -125,6 +149,10 @@ const EXTRA_DIR_LABELS: Readonly<
     showItemsTemplate: "显示 {count} 款",
     cardView: "卡片视图",
     tableView: "表格视图",
+    tableModel: "型号",
+    ariaViewMode: "切换视图模式",
+    focalRatioCol: "焦比",
+    keySpecCol: "核心参数",
   },
 };
 
@@ -136,7 +164,7 @@ export function buildDirectoryMetadata(segment: DirectoryCategorySegment, locale
   return buildPageMetadata({
     locale,
     pathname: `/${segment}`,
-    title: `${t(spec.titleKey)} | ${t("site.title")}`,
+    title: t(spec.titleKey),
     description: t(spec.descKey),
   });
 }
@@ -252,6 +280,29 @@ export function DirectoryView({ segment, locale }: DirectoryViewProps) {
     showItemsTemplate: extraDir.showItemsTemplate,
     cardViewLabel: extraDir.cardView,
     tableViewLabel: extraDir.tableView,
+    tableModelHeader: translator.has("catalog.tableModel") ? t("catalog.tableModel") : extraDir.tableModel,
+    tableTypeHeader:
+      segment === "smart-telescopes"
+        ? translator.has("catalog.categoryTypeColumn.smart_telescope")
+          ? t("catalog.categoryTypeColumn.smart_telescope")
+          : extraDir.focalRatioCol
+        : segment === "telescopes"
+          ? translator.has("catalog.categoryTypeColumn.ota")
+            ? t("catalog.categoryTypeColumn.ota")
+            : t("catalog.filterOpticalDesign")
+          : segment === "mounts"
+            ? translator.has("catalog.categoryTypeColumn.mount")
+              ? t("catalog.categoryTypeColumn.mount")
+              : t("catalog.filterDriveType")
+            : segment === "cameras"
+              ? translator.has("catalog.categoryTypeColumn.camera")
+                ? t("catalog.categoryTypeColumn.camera")
+                : t("catalog.filterCameraType")
+              : translator.has("catalog.categoryTypeColumn.optical_accessory")
+                ? t("catalog.categoryTypeColumn.optical_accessory")
+                : t("catalog.filterAccessoryType"),
+    tableKeySpecHeader: extraDir.keySpecCol,
+    ariaViewMode: extraDir.ariaViewMode,
     filterBrand: t("catalog.filterBrand"),
     filterOpticalDesign: t("catalog.filterOpticalDesign"),
     filterDriveType: t("catalog.filterDriveType"),
