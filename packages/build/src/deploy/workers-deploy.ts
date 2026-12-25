@@ -357,6 +357,7 @@ export async function deployToCloudflareWorkers(options: WorkersDeployOptions): 
   const proc = spawnSync("pnpm", ["exec", ...args], {
     cwd: dirname(configPath),
     encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
     shell: process.platform === "win32",
   });
 

@@ -75,6 +75,9 @@ export async function runDeployCommand(args: readonly string[] = []): Promise<nu
   if (workersResult.stdout !== "") {
     console.log(`  Output          : ${workersResult.stdout}`);
   }
+  if (workersResult.stderr !== "") {
+    console.error(`  Stderr          : ${workersResult.stderr}`);
+  }
   if (!existsSync(configPath) && dryRun) {
     console.log("  Wrangler preview: (config file not yet written; pass --init-config to generate)");
     console.log(
