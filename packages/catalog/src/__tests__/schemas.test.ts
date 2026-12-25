@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
   BrandSchema,
+  buildItemFactSentence,
   CameraSpecsSchema,
   CatalogItemSchema,
   FilterSpecsSchema,
+  getItemFactMetadata,
   InterfacePortSchema,
   MountSpecsSchema,
   OpticalAccessorySpecsSchema,
   OtaSpecsSchema,
+  RetailerProgramSchema,
   SmartTelescopeSpecsSchema,
+  SUPPORTED_LOCALES,
   validateCatalogDatasetIntegrity,
   type Brand,
   type CatalogDataset,
@@ -321,5 +325,154 @@ describe("L1 six typed spec sub-table schemas", () => {
     const codes = issues.map((issue) => issue.code);
     expect(codes).toContain("ACTIVE_ITEM_UNDER_LEGACY_BRAND");
     expect(codes).toContain("UNKNOWN_PORT_ID");
+  });
+
+  it("supports requires_corrector OTA mode, camera frontPortWithoutTiltId integrity check, and retailer searchUrlTemplate", () => {
+    const bareTriplet = OtaSpecsSchema.safeParse({
+      opticalDesign: "refractor_triplet",
+      apertureMm: 100,
+      focalLengthMm: 550,
+      focalRatio: 5.5,
+      imageCircleMm: 44,
+      tubeLengthMm: 460,
+      backfocusMode: "requires_corrector",
+      nativeBackfocusMm: null,
+      conditionalReducerSlugs: [],
+      reducedBackfocusMm: null,
+      rearPortId: "m48x075-male",
+    });
+    expect(bareTriplet.success).toBe(true);
+
+    const retailer = RetailerProgramSchema.parse({
+      id: "amazon-us",
+      name: "Amazon US",
+      regions: ["NA"],
+      priority: 3,
+      commissionRatePct: 3,
+      cookieWindowDays: 1,
+      attributionModel: "session",
+      baseUrl: "https://www.amazon.com",
+      searchUrlTemplate: "https://www.amazon.com/s?k={query}",
+      supportedCategories: ["ota", "camera"],
+    });
+    expect(retailer.searchUrlTemplate).toBe("https://www.amazon.com/s?k={query}");
+
+    const brand: Brand = BrandSchema.parse({
+      id: "zwo",
+      slug: "zwo",
+      name: "ZWO",
+      countryCode: "CN",
+      crawlTrack: "zwo_api",
+      lifecycleStatus: "active",
+    });
+    const m42f: InterfacePort = InterfacePortSchema.parse({
+      id: "m42x075-female",
+      label: "M42x0.75 Female",
+      threadStandard: "M42x0.75",
+      diameterMm: 42,
+      pitchMm: 0.75,
+      gender: "female",
+    });
+
+    const camWithMissingNoTiltPort = CatalogItemSchema.parse({
+      id: "zwo-cam-bad-notilt",
+      slug: "zwo-cam-bad-notilt",
+      brandId: "zwo",
+      category: "camera",
+      name: "ASI Test",
+      lifecycleStatus: "active",
+      provenance: SAMPLE_PROVENANCE,
+      specs: {
+        cameraType: "cooled_cmos",
+        colorType: "osc",
+        sensorName: "IMX571",
+        sensorWidthMm: 23.5,
+        sensorHeightMm: 15.7,
+        diagonalMm: 28.3,
+        resolutionW: 6248,
+        resolutionH: 4176,
+        pixelSizeUm: 3.76,
+        bitDepth: 16,
+        flangeDistanceMm: 17.5,
+        hasRemovableTiltPlate: true,
+        flangeWithoutTiltMm: 12.5,
+        frontPortId: "m42x075-female",
+        frontPortWithoutTiltId: "nonexistent-m54-port",
+      },
+    });
+
+    const integrityIssues = validateCatalogDatasetIntegrity({
+      brands: [brand],
+      interfacePorts: [m42f],
+      ruleOverrides: [],
+      items: [camWithMissingNoTiltPort],
+    });
+    expect(integrityIssues.some((i) => i.code === "UNKNOWN_PORT_ID" && i.path.includes("frontPortWithoutTiltId"))).toBe(
+      true,
+    );
+  });
+
+  it("formats accurate enum labels and localized 6-language fact sentences in summary/index.ts", () => {
+    const edgehdItem = CatalogItemSchema.parse({
+      id: "celestron-edgehd-925",
+      slug: "celestron-edgehd-925",
+      brandId: "celestron",
+      category: "ota",
+      name: 'EdgeHD 9.25"',
+      lifecycleStatus: "active",
+      provenance: SAMPLE_PROVENANCE,
+      specs: {
+        opticalDesign: "edgehd",
+        apertureMm: 235,
+        focalLengthMm: 2350,
+        focalRatio: 10,
+        imageCircleMm: 42,
+        tubeLengthMm: 559,
+        backfocusMode: "sct_native_or_reduced",
+        nativeBackfocusMm: 146.05,
+        rearPortId: "sct-329in-male",
+      },
+    });
+    const camItem = CatalogItemSchema.parse({
+      id: "zwo-asi2600mc-pro",
+      slug: "zwo-asi2600mc-pro",
+      brandId: "zwo",
+      category: "camera",
+      name: "ASI2600MC Pro",
+      lifecycleStatus: "active",
+      provenance: SAMPLE_PROVENANCE,
+      specs: {
+        cameraType: "cooled_cmos",
+        colorType: "osc",
+        sensorName: "IMX571",
+        sensorWidthMm: 23.5,
+        sensorHeightMm: 15.7,
+        diagonalMm: 28.3,
+        resolutionW: 6248,
+        resolutionH: 4176,
+        pixelSizeUm: 3.76,
+        bitDepth: 16,
+        flangeDistanceMm: 17.5,
+        hasRemovableTiltPlate: true,
+        flangeWithoutTiltMm: 12.5,
+        frontPortId: "m42x075-female",
+      },
+    });
+
+    // English default remains backward-compatible and uses fixed enum keys (not raw "edgehd" or "cooled cmos")
+    const enOta = buildItemFactSentence(edgehdItem, "Celestron");
+    expect(enOta).toContain("EdgeHD aplanatic SCT");
+    const enCam = buildItemFactSentence(camItem, "ZWO");
+    expect(enCam).toContain("cooled CMOS astronomy");
+    expect(getItemFactMetadata(camItem, "ZWO", "zh").typeLabel).toContain("CMOS");
+
+    // Non-English locales produce distinct localized sentences (not English verbatim)
+    for (const locale of SUPPORTED_LOCALES) {
+      const sentence = buildItemFactSentence(camItem, "ZWO", locale);
+      expect(sentence.length).toBeGreaterThan(20);
+      if (locale !== "en") {
+        expect(sentence).not.toBe(enCam);
+      }
+    }
   });
 });

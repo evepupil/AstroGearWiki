@@ -1,9 +1,10 @@
 import type Database from "better-sqlite3";
 import { INITIAL_MIGRATION, type SqlMigration } from "./001-initial.js";
+import { CAMERA_FRONT_PORT_WITHOUT_TILT_MIGRATION } from "./002-camera-front-port-without-tilt.js";
 
 export type SqliteDatabase = Database.Database;
 
-export const ALL_MIGRATIONS: readonly SqlMigration[] = [INITIAL_MIGRATION];
+export const ALL_MIGRATIONS: readonly SqlMigration[] = [INITIAL_MIGRATION, CAMERA_FRONT_PORT_WITHOUT_TILT_MIGRATION];
 
 export function runMigrations(db: SqliteDatabase): number[] {
   db.exec(`
@@ -24,7 +25,11 @@ export function runMigrations(db: SqliteDatabase): number[] {
     }
 
     const applyTx = db.transaction(() => {
-      db.exec(migration.sql);
+      if (migration.apply !== undefined) {
+        migration.apply(db);
+      } else if (migration.sql.trim() !== "") {
+        db.exec(migration.sql);
+      }
       db.prepare("INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)").run(
         migration.version,
         migration.name,

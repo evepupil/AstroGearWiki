@@ -132,4 +132,84 @@ describe("L2 Mount payload safety engine", () => {
     expect(res.status).toBe("caution");
     expect(res.warnings.map((w) => w.code)).toContain("ALT_AZ_FIELD_ROTATION_LIMIT");
   });
+
+  it("blocks 0kg counterweight loophole, detects over-counterweighting reverse torque, unknown maxTorqueNm, and 80%-100% torque status escalation", () => {
+    const am5n = getSeedMount("zwo-am5n"); // noCw=15, withCw=20, maxCw=5, maxTorque=30
+
+    // 1. Ticking useCounterweight=true with 0kg MUST stay on 15kg no-CW limit
+    const zeroCwCheat = evaluateMountPayload({
+      mount: am5n,
+      payloadKg: 17.0,
+      useCounterweight: true,
+      counterweightKg: 0,
+    });
+    expect(zeroCwCheat.effectiveLimitKg).toBe(15);
+    expect(zeroCwCheat.status).toBe("danger");
+    expect(zeroCwCheat.counterweightCheck?.appliedLimitMode).toBe("no_counterweight");
+    expect(zeroCwCheat.counterweightCheck?.useCounterweight).toBe(false);
+
+    // 2. Over-counterweighting: 2kg payload + 5kg CW -> signedNetTorque < 0, netTorque = |signed|, warning emitted
+    const overCw = evaluateMountPayload({
+      mount: am5n,
+      payloadKg: 2.0,
+      useCounterweight: true,
+      counterweightKg: 5.0,
+    });
+    expect(overCw.torqueEstimate?.signedNetTorqueNm).toBeLessThan(0);
+    expect(overCw.torqueEstimate?.netTorqueNm).toBeGreaterThan(0);
+    expect(overCw.torqueEstimate?.overCounterweighted).toBe(true);
+    expect(overCw.status).toBe("caution");
+    expect(overCw.warnings.map((w) => w.code)).toContain("HARMONIC_OVER_COUNTERWEIGHTED");
+
+    // 3. Torque entering 80%-100% warning zone MUST escalate status even when payload weight is <85%
+    // AM5N maxTorque=30 -> 80% is 24Nm, 90% is 27Nm. 10kg * 9.80665 * 0.28m = 27.46 Nm (>90%) while weight is 10/15 = 66.7%
+    const highTorqueZone = evaluateMountPayload({
+      mount: am5n,
+      payloadKg: 10.0,
+      useCounterweight: false,
+      momentArmM: 0.28,
+    });
+    expect(highTorqueZone.utilizationPct).toBeLessThan(85);
+    expect(highTorqueZone.status).toBe("tight");
+    expect(highTorqueZone.warnings.map((w) => w.code)).toContain("HARMONIC_TORQUE_NEAR_LIMIT");
+
+    // 4. Unknown maxTorqueNm (null) emits HARMONIC_TORQUE_LIMIT_UNKNOWN and escalates status above reference threshold
+    const unknownTorqueMount = {
+      ...am5n.specs,
+      maxTorqueNm: null,
+    };
+    const unknownTorqueRes = evaluateMountPayload({
+      mount: unknownTorqueMount,
+      payloadKg: 10.0, // 19.61 Nm > 15 Nm reference
+      useCounterweight: false,
+    });
+    expect(unknownTorqueRes.torqueEstimate?.maxTorqueKnown).toBe(false);
+    expect(unknownTorqueRes.warnings.map((w) => w.code)).toContain("HARMONIC_TORQUE_LIMIT_UNKNOWN");
+    expect(unknownTorqueRes.status).toBe("tight");
+  });
+
+  it("respects per-mount recommendedPhotoRatioMax (e.g. 0.65 on CEM40) without self-contradiction and enforces >65% redline", () => {
+    const cem40Like = {
+      driveType: "german_worm" as const,
+      mountHeadWeightKg: 7.2,
+      ratedPayloadKg: 18.1,
+      recommendedPhotoRatioMin: 0.5,
+      recommendedPhotoRatioMax: 0.65,
+      tripodRequired: true,
+      gotoSupported: true,
+    };
+
+    // Exact 50% -> safe
+    expect(evaluateMountPayload({ mount: cem40Like, payloadKg: 9.05 }).status).toBe("safe");
+
+    // 62% is still within CEM40's 65% recommended max -> remainingCapacityKg > 0 and status="caution" (NOT contradicting "tight")
+    const at62 = evaluateMountPayload({ mount: cem40Like, payloadKg: 11.22 });
+    expect(at62.remainingCapacityKg).toBeGreaterThan(0);
+    expect(at62.status).toBe("caution");
+
+    // >65% -> strictly danger
+    const over65 = evaluateMountPayload({ mount: cem40Like, payloadKg: 12.0 });
+    expect(over65.status).toBe("danger");
+    expect(over65.warnings.map((w) => w.code)).toContain("WORM_PHOTO_OVERLOAD");
+  });
 });

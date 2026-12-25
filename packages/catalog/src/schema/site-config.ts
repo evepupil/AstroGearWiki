@@ -24,6 +24,7 @@ export const RetailerProgramSchema = z.object({
   cookieWindowDays: z.number().int().nonnegative(),
   attributionModel: z.enum(["first_click", "last_click", "direct", "session"]),
   baseUrl: z.url(),
+  searchUrlTemplate: z.string().min(1).optional(),
   affiliateParamTemplate: z.string().min(1).optional(),
   supportedCategories: z.array(EquipmentCategorySchema).min(1),
   blockedForHighTicketOta: z.boolean().default(false),

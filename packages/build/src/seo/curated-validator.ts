@@ -1,6 +1,14 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { CatalogDataset, CatalogItem } from "@astrogear/catalog";
+import { solveBackfocusRig } from "@astrogear/astro-core";
+import type {
+  CameraItem,
+  CatalogDataset,
+  CatalogItem,
+  FilterItem,
+  OpticalAccessoryItem,
+  OtaItem,
+} from "@astrogear/catalog";
 import {
   parseCuratedBackfocusFile,
   parseCuratedVsFile,
@@ -28,6 +36,9 @@ export interface CuratedValidationResult {
   };
 }
 
+export type CuratedValidationDataset = Pick<CatalogDataset, "items"> &
+  Partial<Pick<CatalogDataset, "interfacePorts" | "ruleOverrides">>;
+
 export async function loadCuratedContentFromDir(contentDir: string): Promise<LoadedCuratedContent> {
   const [vsRaw, bfRaw, glossaryRaw, guidesRaw] = await Promise.all([
     readFile(join(contentDir, "curated-vs.json"), "utf8"),
@@ -45,11 +56,14 @@ export async function loadCuratedContentFromDir(contentDir: string): Promise<Loa
 }
 
 export function validateCuratedContent(
-  dataset: Pick<CatalogDataset, "items">,
+  dataset: CuratedValidationDataset,
   curated: LoadedCuratedContent,
 ): CuratedValidationResult {
   const issues: CuratedValidationIssue[] = [];
   const itemBySlug = new Map<string, CatalogItem>(dataset.items.map((item) => [item.slug, item]));
+  const spacerLibrary: OpticalAccessoryItem[] = dataset.items.filter(
+    (item): item is OpticalAccessoryItem => item.category === "optical_accessory" && item.specs.isSpacerLibraryItem,
+  );
 
   // 1. Validate curated-vs.json
   const vsSlugs = new Set<string>();
@@ -114,7 +128,7 @@ export function validateCuratedContent(
     }
   }
 
-  // 2. Validate curated-backfocus.json
+  // 2. Validate curated-backfocus.json (existence + hard solvability gate)
   const comboSlugs = new Set<string>();
   for (const combo of curated.curatedBackfocus.combos) {
     if (comboSlugs.has(combo.slug)) {
@@ -129,6 +143,7 @@ export function validateCuratedContent(
     comboSlugs.add(combo.slug);
 
     const ota = itemBySlug.get(combo.otaSlug);
+    let validOta: OtaItem | null = null;
     if (ota === undefined) {
       issues.push({
         severity: "error",
@@ -145,9 +160,12 @@ export function validateCuratedContent(
         path: `combos.${combo.slug}.otaSlug`,
         message: `Backfocus combo "${combo.slug}" otaSlug "${combo.otaSlug}" has category "${ota.category}", expected "ota"`,
       });
+    } else {
+      validOta = ota;
     }
 
     const camera = itemBySlug.get(combo.cameraSlug);
+    let validCamera: CameraItem | null = null;
     if (camera === undefined) {
       issues.push({
         severity: "error",
@@ -164,11 +182,16 @@ export function validateCuratedContent(
         path: `combos.${combo.slug}.cameraSlug`,
         message: `Backfocus combo "${combo.slug}" cameraSlug "${combo.cameraSlug}" has category "${camera.category}", expected "camera"`,
       });
+    } else {
+      validCamera = camera;
     }
 
+    let validReducer: OpticalAccessoryItem | null = null;
+    let reducerInvalid = false;
     if (combo.reducerSlug !== null) {
       const reducer = itemBySlug.get(combo.reducerSlug);
       if (reducer === undefined) {
+        reducerInvalid = true;
         issues.push({
           severity: "error",
           sourceFile: "curated-backfocus.json",
@@ -177,6 +200,7 @@ export function validateCuratedContent(
           message: `Backfocus combo "${combo.slug}" references missing reducerSlug "${combo.reducerSlug}"`,
         });
       } else if (reducer.category !== "optical_accessory") {
+        reducerInvalid = true;
         issues.push({
           severity: "error",
           sourceFile: "curated-backfocus.json",
@@ -184,12 +208,17 @@ export function validateCuratedContent(
           path: `combos.${combo.slug}.reducerSlug`,
           message: `Backfocus combo "${combo.slug}" reducerSlug "${combo.reducerSlug}" has category "${reducer.category}", expected "optical_accessory"`,
         });
+      } else {
+        validReducer = reducer;
       }
     }
 
+    let validFilter: FilterItem | null = null;
+    let filterInvalid = false;
     if (combo.filterSlug !== null) {
       const filterItem = itemBySlug.get(combo.filterSlug);
       if (filterItem === undefined) {
+        filterInvalid = true;
         issues.push({
           severity: "error",
           sourceFile: "curated-backfocus.json",
@@ -198,12 +227,55 @@ export function validateCuratedContent(
           message: `Backfocus combo "${combo.slug}" references missing filterSlug "${combo.filterSlug}"`,
         });
       } else if (filterItem.category !== "filter") {
+        filterInvalid = true;
         issues.push({
           severity: "error",
           sourceFile: "curated-backfocus.json",
           code: "INVALID_FILTER_CATEGORY",
           path: `combos.${combo.slug}.filterSlug`,
           message: `Backfocus combo "${combo.slug}" filterSlug "${combo.filterSlug}" has category "${filterItem.category}", expected "filter"`,
+        });
+      } else {
+        validFilter = filterItem;
+      }
+    }
+
+    // Hard solvability gate: every curated backfocus guide must solve without thread_blocked / insufficient_backfocus
+    if (
+      dataset.interfacePorts !== undefined &&
+      validOta !== null &&
+      validCamera !== null &&
+      !reducerInvalid &&
+      !filterInvalid
+    ) {
+      const solution = solveBackfocusRig({
+        ota: validOta,
+        camera: validCamera,
+        reducerOrFlattener: validReducer,
+        filter: validFilter,
+        removeTiltPlate: combo.removeTiltPlate,
+        spacerLibrary,
+        ports: dataset.interfacePorts,
+        ruleOverrides: dataset.ruleOverrides,
+      });
+
+      const isSolvable =
+        (solution.status === "solved_exact" ||
+          solution.status === "solved_within_tolerance" ||
+          solution.status === "petzval_exempt") &&
+        solution.threadIssues.length === 0;
+
+      if (!isSolvable) {
+        const issueSummary =
+          solution.threadIssues.length > 0
+            ? solution.threadIssues.map((ti) => `${ti.code}(${ti.upstreamPort.id}->${ti.downstreamPort.id})`).join(", ")
+            : (solution.blockReason ?? solution.status);
+        issues.push({
+          severity: "error",
+          sourceFile: "curated-backfocus.json",
+          code: "UNSOLVABLE_BACKFOCUS_COMBO",
+          path: `combos.${combo.slug}`,
+          message: `Backfocus combo "${combo.slug}" is not solvable (status=${solution.status}, blockReason=${solution.blockReason ?? "none"}): ${issueSummary}`,
         });
       }
     }
@@ -265,7 +337,7 @@ export function validateCuratedContent(
 }
 
 export function assertCuratedContentValid(
-  dataset: Pick<CatalogDataset, "items">,
+  dataset: CuratedValidationDataset,
   curated: LoadedCuratedContent,
 ): CuratedValidationResult {
   const result = validateCuratedContent(dataset, curated);

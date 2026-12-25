@@ -5,7 +5,7 @@ import {
   type CameraItem,
   type OpticalAccessoryItem,
   type OtaItem,
-} from "@astrogear/catalog";
+} from "@astrogear/catalog/runtime";
 import { getDeepSkyTargetById, type DeepSkyTarget } from "./targets";
 
 export type BinningFactor = 1 | 2 | 3 | 4;
@@ -140,8 +140,19 @@ export function diagnoseSampling(
   seeingArcsec: number,
   nativeBin1ScaleArcsecPerPx?: number,
 ): SamplingDiagnosis {
-  if (imageScaleArcsecPerPx <= 0 || seeingArcsec <= 0) {
-    throw new RangeError("imageScaleArcsecPerPx and seeingArcsec must be positive numbers");
+  if (
+    !Number.isFinite(imageScaleArcsecPerPx) ||
+    imageScaleArcsecPerPx <= 0 ||
+    !Number.isFinite(seeingArcsec) ||
+    seeingArcsec <= 0
+  ) {
+    throw new RangeError("imageScaleArcsecPerPx and seeingArcsec must be finite positive numbers");
+  }
+  if (
+    nativeBin1ScaleArcsecPerPx !== undefined &&
+    (!Number.isFinite(nativeBin1ScaleArcsecPerPx) || nativeBin1ScaleArcsecPerPx <= 0)
+  ) {
+    throw new RangeError("nativeBin1ScaleArcsecPerPx must be a finite positive number");
   }
 
   const nyquistMin = seeingArcsec / 3;
@@ -177,8 +188,13 @@ export function diagnoseSampling(
 }
 
 export function diagnoseImageCircleVignetting(sensorDiagonalMm: number, imageCircleMm: number): VignettingDiagnosis {
-  if (sensorDiagonalMm <= 0 || imageCircleMm <= 0) {
-    throw new RangeError("sensorDiagonalMm and imageCircleMm must be positive numbers");
+  if (
+    !Number.isFinite(sensorDiagonalMm) ||
+    sensorDiagonalMm <= 0 ||
+    !Number.isFinite(imageCircleMm) ||
+    imageCircleMm <= 0
+  ) {
+    throw new RangeError("sensorDiagonalMm and imageCircleMm must be finite positive numbers");
   }
 
   const ratio = sensorDiagonalMm / imageCircleMm;
@@ -224,11 +240,30 @@ export function calculateOpticalFov(input: OpticalMathInput): OpticalMathResult 
   const binning: BinningFactor = input.binning ?? 1;
   const seeingArcsec = input.seeingArcsec ?? 2.5;
 
-  if (apertureMm <= 0 || nativeFocalLengthMm <= 0 || magnificationFactor <= 0) {
-    throw new RangeError("apertureMm, focalLengthMm, and magnificationFactor must be positive");
+  if (
+    !Number.isFinite(apertureMm) ||
+    apertureMm <= 0 ||
+    !Number.isFinite(nativeFocalLengthMm) ||
+    nativeFocalLengthMm <= 0 ||
+    !Number.isFinite(magnificationFactor) ||
+    magnificationFactor <= 0
+  ) {
+    throw new RangeError("apertureMm, focalLengthMm, and magnificationFactor must be finite positive numbers");
   }
-  if (sensorWidthMm <= 0 || sensorHeightMm <= 0 || pixelSizeUm <= 0) {
-    throw new RangeError("sensor dimensions and pixelSizeUm must be positive");
+  if (
+    !Number.isFinite(sensorWidthMm) ||
+    sensorWidthMm <= 0 ||
+    !Number.isFinite(sensorHeightMm) ||
+    sensorHeightMm <= 0 ||
+    !Number.isFinite(pixelSizeUm) ||
+    pixelSizeUm <= 0 ||
+    !Number.isFinite(sensorDiagonalMm) ||
+    sensorDiagonalMm <= 0
+  ) {
+    throw new RangeError("sensor dimensions and pixelSizeUm must be finite positive numbers");
+  }
+  if (!Number.isFinite(seeingArcsec) || seeingArcsec <= 0) {
+    throw new RangeError("seeingArcsec must be a finite positive number");
   }
 
   const effectiveFocalLengthMm = nativeFocalLengthMm * magnificationFactor;
@@ -246,10 +281,11 @@ export function calculateOpticalFov(input: OpticalMathInput): OpticalMathResult 
 
   const resolvedImageCircleMm =
     input.imageCircleOverrideMm !== undefined ? input.imageCircleOverrideMm : otaImageCircleMm;
+  if (resolvedImageCircleMm !== null && (!Number.isFinite(resolvedImageCircleMm) || resolvedImageCircleMm <= 0)) {
+    throw new RangeError("imageCircleMm must be a finite positive number when specified");
+  }
   const vignetting =
-    resolvedImageCircleMm !== null && resolvedImageCircleMm > 0
-      ? diagnoseImageCircleVignetting(sensorDiagonalMm, resolvedImageCircleMm)
-      : null;
+    resolvedImageCircleMm !== null ? diagnoseImageCircleVignetting(sensorDiagonalMm, resolvedImageCircleMm) : null;
 
   let targetFraming: OpticalTargetFraming | null = null;
   if (input.target !== undefined) {

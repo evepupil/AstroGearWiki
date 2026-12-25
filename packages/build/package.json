@@ -7,7 +7,6 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsx src/check-placeholder.ts",
     "test": "vitest run"
   },
   "dependencies": {

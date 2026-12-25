@@ -1,12 +1,11 @@
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { DEEP_SKY_TARGETS } from "@astrogear/astro-core";
 import { SUPPORTED_LOCALES } from "@astrogear/catalog";
-import { loadFullDataset, openCatalogDatabase } from "@astrogear/storage";
 import {
   MAX_CATALOG_CORE_BYTES,
   assertCuratedContentValid,
@@ -16,10 +15,7 @@ import {
   type CatalogCoreBundle,
   type EditorialLocaleBundle,
 } from "../index.js";
-
-const WORKSPACE_ROOT = resolve(import.meta.dirname, "..", "..", "..", "..");
-const CONTENT_DIR = join(WORKSPACE_ROOT, "content");
-const DB_PATH = join(WORKSPACE_ROOT, "workspace-data", "astrogear.sqlite");
+import { createSelfContainedBuildFixture } from "./fixtures/build-test-fixture.js";
 
 describe("catalog-export & curated-validator", () => {
   const tempDirs: string[] = [];
@@ -30,17 +26,18 @@ describe("catalog-export & curated-validator", () => {
     }
   });
 
-  it("exports catalog-core.json (<400KB), 6-locale i18n/editorial bundles, target WebPs, llms.txt, robots.txt, _headers, and sitemaps", async () => {
+  it("exports catalog-core.json (<400KB), 6-locale i18n/editorial bundles, target WebPs, llms.txt, robots.txt, _headers, and sitemaps without workspace-data", async () => {
     const tempRoot = await mkdtemp(join(tmpdir(), "astrogear-export-test-"));
     tempDirs.push(tempRoot);
 
+    const fixture = await createSelfContainedBuildFixture(tempRoot);
     const generatedDir = join(tempRoot, "generated");
     const publicDir = join(tempRoot, "public");
 
     const report = await runCatalogExport({
-      workspaceRoot: WORKSPACE_ROOT,
-      dbPath: DB_PATH,
-      contentDir: CONTENT_DIR,
+      workspaceRoot: tempRoot,
+      dbPath: fixture.dbPath,
+      contentDir: fixture.contentDir,
       generatedDir,
       publicDir,
       generatedAt: "2026-12-24T00:00:00.000Z",
@@ -48,8 +45,8 @@ describe("catalog-export & curated-validator", () => {
 
     expect(report.catalogCoreBytes).toBeGreaterThan(10_000);
     expect(report.catalogCoreBytes).toBeLessThan(MAX_CATALOG_CORE_BYTES);
-    expect(report.counts.items).toBeGreaterThanOrEqual(163);
-    expect(report.counts.brands).toBeGreaterThanOrEqual(15);
+    expect(report.counts.items).toBe(fixture.dataset.items.length);
+    expect(report.counts.brands).toBe(fixture.dataset.brands.length);
 
     const coreBundle = JSON.parse(await readFile(report.catalogCorePath, "utf8")) as CatalogCoreBundle;
     expect(coreBundle.generatedAt).toBe("2026-12-24T00:00:00.000Z");
@@ -77,7 +74,7 @@ describe("catalog-export & curated-validator", () => {
       expect(editorial.guides.length).toBe(report.counts.guides);
     }
 
-    // Verify all 8 target WebP images are valid WebP files (real aspect-preserved <=1200px or 800x800 synthetic fallback)
+    // Verify all 8 target WebP images are valid WebP files
     expect(report.targetImages?.files.length).toBe(DEEP_SKY_TARGETS.length);
     for (const target of DEEP_SKY_TARGETS) {
       const imgPath = join(publicDir, "images", "targets", `${target.id}.webp`);
@@ -103,8 +100,11 @@ describe("catalog-export & curated-validator", () => {
     expect(robotsTxt).toContain("Sitemap: https://astrogearwiki.com/sitemap.xml");
 
     const headersTxt = await readFile(join(publicDir, "_headers"), "utf8");
-    expect(headersTxt).toContain("https://*.workers.dev/*");
+    expect(headersTxt).toContain("https://:project.:subdomain.workers.dev/*");
+    expect(headersTxt).not.toContain("https://*.workers.dev/*");
     expect(headersTxt).toContain("X-Robots-Tag: noindex, nofollow");
+    expect(headersTxt).toContain("X-Frame-Options: DENY");
+    expect(headersTxt).toContain("/_next/static/*");
 
     const llmsTxt = await readFile(join(publicDir, "llms.txt"), "utf8");
     expect(llmsTxt).toContain("AstroGearWiki");
@@ -117,13 +117,13 @@ describe("catalog-export & curated-validator", () => {
     expect(llmsFullTxt).toContain("zwo-seestar-s50");
   }, 60_000);
 
-  it("curated-validator fails immediately when a curated slug is missing from dataset", async () => {
-    const db = openCatalogDatabase(DB_PATH, { readonly: true, runMigrations: false });
-    const dataset = loadFullDataset(db);
-    db.close();
+  it("curated-validator fails immediately on missing slugs AND unsolvable backfocus combos", async () => {
+    const tempRoot = await mkdtemp(join(tmpdir(), "astrogear-curated-val-"));
+    tempDirs.push(tempRoot);
 
-    const curated = await loadCuratedContentFromDir(CONTENT_DIR);
-    expect(validateCuratedContent(dataset, curated).valid).toBe(true);
+    const fixture = await createSelfContainedBuildFixture(tempRoot);
+    const curated = await loadCuratedContentFromDir(fixture.contentDir);
+    expect(validateCuratedContent(fixture.dataset, curated).valid).toBe(true);
 
     const firstVs = curated.curatedVs.pairs[0];
     const firstBf = curated.curatedBackfocus.combos[0];
@@ -152,11 +152,25 @@ describe("catalog-export & curated-validator", () => {
       },
     };
 
-    const result = validateCuratedContent(dataset, brokenCurated);
+    const result = validateCuratedContent(fixture.dataset, brokenCurated);
     expect(result.valid).toBe(false);
     expect(result.issues.map((i) => i.code)).toEqual(
       expect.arrayContaining(["MISSING_LEFT_SLUG", "MISSING_CAMERA_SLUG", "MISSING_GUIDE_RELATED_SLUG"]),
     );
-    expect(() => assertCuratedContentValid(dataset, brokenCurated)).toThrow(/Curated content validation failed/);
+    expect(() => assertCuratedContentValid(fixture.dataset, brokenCurated)).toThrow(
+      /Curated content validation failed/,
+    );
+
+    // Hard solvability gate: strip spacer library so a strict combo becomes thread_blocked / unsolvable
+    const datasetWithoutSpacers = {
+      ...fixture.dataset,
+      items: fixture.dataset.items.filter(
+        (item) => !(item.category === "optical_accessory" && item.specs.isSpacerLibraryItem),
+      ),
+    };
+    const unsolvableCheck = validateCuratedContent(datasetWithoutSpacers, curated);
+    expect(unsolvableCheck.valid).toBe(false);
+    expect(unsolvableCheck.issues.some((i) => i.code === "UNSOLVABLE_BACKFOCUS_COMBO")).toBe(true);
+    expect(() => assertCuratedContentValid(datasetWithoutSpacers, curated)).toThrow(/UNSOLVABLE_BACKFOCUS_COMBO/);
   });
 });

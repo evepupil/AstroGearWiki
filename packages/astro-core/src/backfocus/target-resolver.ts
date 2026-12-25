@@ -6,12 +6,13 @@ import {
   type OpticalAccessoryItem,
   type OpticalRuleOverride,
   type OtaItem,
-} from "@astrogear/catalog";
+} from "@astrogear/catalog/runtime";
 
 export type BackfocusResolutionReason =
   | "petzval_exempt"
   | "conditional_reducer_exempt"
   | "conditional_reducer_active"
+  | "needs_flattener_or_reducer"
   | "ota_strict_fixed"
   | "reducer_override"
   | "sct_native"
@@ -54,6 +55,8 @@ export interface ResolvedBackfocusTarget {
   readonly effectiveTargetMm: number | null;
   readonly cameraFlangeMm: number;
   readonly tiltPlateRemoved: boolean;
+  readonly effectiveCameraFrontPortId: string;
+  readonly cameraFrontPortChangedByTiltRemoval: boolean;
   readonly availableForTrainBeforeCameraMm: number | null;
   readonly notes: readonly string[];
 }
@@ -85,6 +88,28 @@ export function calculateFilterBackfocusOffsetMm(
   refractiveIndex = DEFAULT_FILTER_REFRACTIVE_INDEX,
 ): number {
   return roundTo(calculateFilterBackfocusOffsetExactMm(thicknessMm, refractiveIndex), 2);
+}
+
+/**
+ * Deduplicates filters passed via both `filters` and `filter` by slug so the same
+ * filter glass thickness is never double-counted.
+ */
+export function deduplicateFilters(filters?: readonly FilterItem[], filter?: FilterItem | null): FilterItem[] {
+  const result: FilterItem[] = [];
+  const seenSlugs = new Set<string>();
+  if (filters !== undefined) {
+    for (const item of filters) {
+      if (!seenSlugs.has(item.slug)) {
+        seenSlugs.add(item.slug);
+        result.push(item);
+      }
+    }
+  }
+  if (filter !== undefined && filter !== null && !seenSlugs.has(filter.slug)) {
+    seenSlugs.add(filter.slug);
+    result.push(filter);
+  }
+  return result;
 }
 
 function findBestBackfocusOverride(
@@ -152,6 +177,28 @@ export function resolveCameraFlangeDistanceMm(
   };
 }
 
+export function resolveCameraFrontPortId(
+  camera: CameraItem,
+  removeTiltPlate = false,
+): { readonly frontPortId: string; readonly portChanged: boolean } {
+  if (
+    removeTiltPlate &&
+    camera.specs.hasRemovableTiltPlate &&
+    camera.specs.frontPortWithoutTiltId !== undefined &&
+    camera.specs.frontPortWithoutTiltId !== null &&
+    camera.specs.frontPortWithoutTiltId !== camera.specs.frontPortId
+  ) {
+    return {
+      frontPortId: camera.specs.frontPortWithoutTiltId,
+      portChanged: true,
+    };
+  }
+  return {
+    frontPortId: camera.specs.frontPortId,
+    portChanged: false,
+  };
+}
+
 export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBackfocusTarget {
   const { ota, camera } = input;
   const reducer = input.reducerOrFlattener ?? null;
@@ -173,13 +220,13 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
     notes.push(matchedOverride.reason);
   } else {
     const mode = ota.specs.backfocusMode;
-    const reducerMatchesConditional =
-      reducer !== null &&
-      (ota.specs.conditionalReducerSlugs.includes(reducer.slug) ||
-        (reducer.specs.targetBackfocusOverrideMm !== undefined && reducer.specs.targetBackfocusOverrideMm !== null));
+    const isPetzval = ota.specs.opticalDesign === "refractor_petzval";
+    const isPairedReducer = reducer !== null && ota.specs.conditionalReducerSlugs.includes(reducer.slug);
+    const hasReducerOverride = reducer?.specs.targetBackfocusOverrideMm != null;
+    const reducerMatchesConditional = isPairedReducer || hasReducerOverride;
 
     if (mode === "none_petzval") {
-      if (reducer?.specs.targetBackfocusOverrideMm != null) {
+      if (hasReducerOverride && reducer.specs.targetBackfocusOverrideMm != null) {
         isStrict = true;
         baseTargetMm = roundTo(reducer.specs.targetBackfocusOverrideMm, 2);
         resolutionReason = "reducer_override";
@@ -188,16 +235,35 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
         baseTargetMm = null;
         resolutionReason = "petzval_exempt";
       }
+    } else if (mode === "requires_corrector") {
+      if (isPairedReducer) {
+        const target = ota.specs.reducedBackfocusMm ?? reducer.specs.targetBackfocusOverrideMm ?? null;
+        isStrict = target !== null;
+        baseTargetMm = target !== null ? roundTo(target, 2) : null;
+        resolutionReason = target !== null ? "conditional_reducer_active" : "needs_flattener_or_reducer";
+      } else if (hasReducerOverride && reducer.specs.targetBackfocusOverrideMm != null) {
+        isStrict = true;
+        baseTargetMm = roundTo(reducer.specs.targetBackfocusOverrideMm, 2);
+        resolutionReason = "reducer_override";
+      } else {
+        isStrict = false;
+        baseTargetMm = null;
+        resolutionReason = "needs_flattener_or_reducer";
+      }
     } else if (mode === "conditional_reducer") {
       if (reducerMatchesConditional) {
-        const target = reducer.specs.targetBackfocusOverrideMm ?? ota.specs.reducedBackfocusMm ?? null;
+        // When using a paired conditional reducer (e.g. GT71 64.1mm / GT81 62.1mm with Flat6AIII),
+        // prefer the OTA's body-specific reducedBackfocusMm before falling back to generic reducer override.
+        const target = isPairedReducer
+          ? (ota.specs.reducedBackfocusMm ?? reducer.specs.targetBackfocusOverrideMm ?? null)
+          : (reducer.specs.targetBackfocusOverrideMm ?? ota.specs.reducedBackfocusMm ?? null);
         isStrict = target !== null;
         baseTargetMm = target !== null ? roundTo(target, 2) : null;
         resolutionReason = "conditional_reducer_active";
       } else {
         isStrict = false;
         baseTargetMm = null;
-        resolutionReason = "conditional_reducer_exempt";
+        resolutionReason = isPetzval ? "conditional_reducer_exempt" : "needs_flattener_or_reducer";
       }
     } else if (mode === "strict_fixed") {
       const target = reducer?.specs.targetBackfocusOverrideMm ?? ota.specs.nativeBackfocusMm ?? null;
@@ -207,11 +273,15 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
     } else {
       // sct_native_or_reduced
       if (reducerMatchesConditional) {
-        const target =
-          reducer.specs.targetBackfocusOverrideMm ??
-          ota.specs.reducedBackfocusMm ??
-          ota.specs.nativeBackfocusMm ??
-          null;
+        const target = isPairedReducer
+          ? (ota.specs.reducedBackfocusMm ??
+            reducer.specs.targetBackfocusOverrideMm ??
+            ota.specs.nativeBackfocusMm ??
+            null)
+          : (reducer.specs.targetBackfocusOverrideMm ??
+            ota.specs.reducedBackfocusMm ??
+            ota.specs.nativeBackfocusMm ??
+            null);
         isStrict = target !== null;
         baseTargetMm = target !== null ? roundTo(target, 2) : null;
         resolutionReason = "sct_reduced";
@@ -224,13 +294,7 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
     }
   }
 
-  const filterList: FilterItem[] = [];
-  if (input.filters !== undefined) {
-    filterList.push(...input.filters);
-  }
-  if (input.filter !== undefined && input.filter !== null) {
-    filterList.push(input.filter);
-  }
+  const filterList = deduplicateFilters(input.filters, input.filter);
 
   const filterBreakdown: FilterShiftBreakdown[] = filterList.map((filterItem) => {
     const exactOffsetMm = calculateFilterBackfocusOffsetExactMm(
@@ -267,6 +331,8 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
     camera,
     input.removeTiltPlate === true,
   );
+  const { frontPortId: effectiveCameraFrontPortId, portChanged: cameraFrontPortChangedByTiltRemoval } =
+    resolveCameraFrontPortId(camera, input.removeTiltPlate === true);
 
   const effectiveTargetMm = isStrict && baseTargetMm !== null ? roundTo(baseTargetMm + filterOffsetExactMm, 2) : null;
   const availableForTrainBeforeCameraMm =
@@ -287,6 +353,8 @@ export function resolveBackfocusTarget(input: ResolveBackfocusInput): ResolvedBa
     effectiveTargetMm,
     cameraFlangeMm,
     tiltPlateRemoved,
+    effectiveCameraFrontPortId,
+    cameraFrontPortChangedByTiltRemoval,
     availableForTrainBeforeCameraMm,
     notes,
   };

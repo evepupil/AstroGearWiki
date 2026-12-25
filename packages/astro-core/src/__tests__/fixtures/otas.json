@@ -1,0 +1,167 @@
+{
+  "items": [
+    {
+      "id": "william-optics-redcat-51-wifd",
+      "slug": "william-optics-redcat-51-wifd",
+      "brandId": "william-optics",
+      "category": "ota",
+      "name": "RedCat 51 WIFD",
+      "weightKg": 2.38,
+      "priceUsd": 898,
+      "priceEur": 1049,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://williamoptics.com/products/redcat-51-wifd",
+      "provenance": {
+        "sourceUrl": "https://williamoptics.com/products/redcat-51-wifd",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "4-element Petzval astrograph; exempt from fixed backfocus spacing as long as the camera reaches focus.",
+      "specs": {
+        "opticalDesign": "refractor_petzval",
+        "apertureMm": 51,
+        "focalLengthMm": 250,
+        "focalRatio": 4.9,
+        "imageCircleMm": 45,
+        "tubeLengthMm": 298,
+        "backfocusMode": "none_petzval",
+        "nativeBackfocusMm": null,
+        "conditionalReducerSlugs": [],
+        "reducedBackfocusMm": null,
+        "rearPortId": "m48x075-male",
+        "focuserSizeIn": 2.0
+      }
+    },
+    {
+      "id": "askar-fra400",
+      "slug": "askar-fra400",
+      "brandId": "askar-sharpstar",
+      "category": "ota",
+      "name": "FRA400 f/5.6 Quintuplet Petzval",
+      "weightKg": 2.56,
+      "priceUsd": 1199,
+      "priceEur": 1299,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.sharpstar-optics.com/Products_1/36.html",
+      "provenance": {
+        "sourceUrl": "https://www.sharpstar-optics.com/Products_1/36.html",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Quintuplet Petzval exempt from fixed backfocus natively, switching to strict 55.0mm backfocus when paired with the FRA400 0.7x reducer.",
+      "specs": {
+        "opticalDesign": "refractor_petzval",
+        "apertureMm": 72,
+        "focalLengthMm": 400,
+        "focalRatio": 5.6,
+        "imageCircleMm": 44,
+        "tubeLengthMm": 317,
+        "backfocusMode": "conditional_reducer",
+        "nativeBackfocusMm": null,
+        "conditionalReducerSlugs": ["askar-fra400-07x-reducer"],
+        "reducedBackfocusMm": 55.0,
+        "rearPortId": "m48x075-male",
+        "focuserSizeIn": 3.0
+      }
+    },
+    {
+      "id": "celestron-edgehd-8",
+      "slug": "celestron-edgehd-8",
+      "brandId": "celestron",
+      "category": "ota",
+      "name": "EdgeHD 8\" Optical Tube Assembly",
+      "weightKg": 6.35,
+      "priceUsd": 1599,
+      "priceEur": 1999,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.celestron.com/products/edgehd-8-optical-tube-assembly-cge-dovetail",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/edgehd-8-optical-tube-assembly-cge-dovetail",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "EdgeHD 8-inch native backfocus is 133.35mm from the 2-inch SCT rear cell; drops to 105.0mm with the dedicated 0.7x reducer.",
+      "specs": {
+        "opticalDesign": "edgehd",
+        "apertureMm": 203.2,
+        "focalLengthMm": 2032,
+        "focalRatio": 10.0,
+        "imageCircleMm": 42,
+        "tubeLengthMm": 432,
+        "backfocusMode": "sct_native_or_reduced",
+        "nativeBackfocusMm": 133.35,
+        "conditionalReducerSlugs": ["celestron-07x-reducer-edgehd-8"],
+        "reducedBackfocusMm": 105.0,
+        "rearPortId": "sct-2in-male",
+        "focuserSizeIn": 2.0
+      }
+    },
+    {
+      "id": "celestron-edgehd-925",
+      "slug": "celestron-edgehd-925",
+      "brandId": "celestron",
+      "category": "ota",
+      "name": "EdgeHD 9.25\" Optical Tube Assembly",
+      "weightKg": 9.53,
+      "priceUsd": 2999,
+      "priceEur": 3699,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/edgehd-925-optical-tube-assembly",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "EdgeHD 9.25-inch uses the large 3.29-inch rear thread and 146.05mm optimal backfocus.",
+      "specs": {
+        "opticalDesign": "edgehd",
+        "apertureMm": 235,
+        "focalLengthMm": 2350,
+        "focalRatio": 10.0,
+        "imageCircleMm": 42,
+        "tubeLengthMm": 559,
+        "backfocusMode": "sct_native_or_reduced",
+        "nativeBackfocusMm": 146.05,
+        "conditionalReducerSlugs": [],
+        "reducedBackfocusMm": 146.05,
+        "rearPortId": "sct-329in-male",
+        "focuserSizeIn": 3.29
+      }
+    },
+    {
+      "id": "meade-lx90-8-acf",
+      "slug": "meade-lx90-8-acf",
+      "brandId": "meade",
+      "category": "ota",
+      "name": "Meade LX90 8\" ACF (Legacy Archive)",
+      "weightKg": 6.4,
+      "lifecycleStatus": "bankrupt_legacy",
+      "replacementSlugs": ["celestron-edgehd-8"],
+      "provenance": {
+        "sourceUrl": "https://www.meade.com/meade-lx90-acf-manual-archive",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "medium"
+      },
+      "notes": "Archived legacy Meade 8-inch ACF optical tube (brand closed in 2024); retains standard 2-inch SCT rear cell compatibility.",
+      "specs": {
+        "opticalDesign": "sct",
+        "apertureMm": 203.2,
+        "focalLengthMm": 2000,
+        "focalRatio": 10.0,
+        "imageCircleMm": 28,
+        "tubeLengthMm": 430,
+        "backfocusMode": "sct_native_or_reduced",
+        "nativeBackfocusMm": 105.0,
+        "conditionalReducerSlugs": [],
+        "reducedBackfocusMm": null,
+        "rearPortId": "sct-2in-male",
+        "focuserSizeIn": 2.0
+      }
+    }
+  ]
+}

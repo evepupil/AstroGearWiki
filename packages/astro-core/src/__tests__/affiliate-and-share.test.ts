@@ -303,5 +303,32 @@ describe("L2 Share URL codec & clean CloudyNights/Reddit Markdown export", () =>
     expect(rigMd).toContain("#### Bill of Materials");
     expect(rigMd).toContain("56.00 mm");
     expect(rigMd).not.toMatch(/https?:\/\/|affiliate|rfsn=|ref=|tag=|sponsored/i);
+
+    // Ensure ZERO raw internal enum keys leak into Markdown exports
+    const leakedEnums = [
+      "fits_comfortably",
+      "too_wide_small_target",
+      "cropped_use_mosaic",
+      "cropped_even_in_mosaic",
+      "german_worm",
+      "no_counterweight",
+      "with_counterweight",
+      "solved_exact",
+      "solved_within_tolerance",
+      "LONG_FOCAL_GUIDING_SENSITIVITY",
+      "HARMONIC_TRIPOD_TIP_OVER_RISK",
+      "bayonet_body",
+      "bayonet_lens",
+      "SCT_2in",
+      "COMPATIBLE",
+    ];
+    for (const rawEnum of leakedEnums) {
+      expect(smartMd).not.toContain(rawEnum);
+      expect(opticalMd).not.toContain(rawEnum);
+      expect(rigMd).not.toContain(rawEnum);
+    }
+    expect(smartMd).toContain("Fits comfortably");
+    expect(rigMd).toContain("Harmonic (Strain-Wave)");
+    expect(rigMd).toContain("Exact backfocus match");
   });
 });

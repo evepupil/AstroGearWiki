@@ -174,13 +174,27 @@ export function validateCatalogDatasetIntegrity(dataset: CatalogDataset): Datase
       });
     }
 
-    if (item.category === "camera" && !portIds.has(item.specs.frontPortId)) {
-      issues.push({
-        severity: "error",
-        code: "UNKNOWN_PORT_ID",
-        path: `items.${item.slug}.specs.frontPortId`,
-        message: `Camera "${item.slug}" references unknown frontPortId "${item.specs.frontPortId}"`,
-      });
+    if (item.category === "camera") {
+      if (!portIds.has(item.specs.frontPortId)) {
+        issues.push({
+          severity: "error",
+          code: "UNKNOWN_PORT_ID",
+          path: `items.${item.slug}.specs.frontPortId`,
+          message: `Camera "${item.slug}" references unknown frontPortId "${item.specs.frontPortId}"`,
+        });
+      }
+      if (
+        item.specs.frontPortWithoutTiltId !== undefined &&
+        item.specs.frontPortWithoutTiltId !== null &&
+        !portIds.has(item.specs.frontPortWithoutTiltId)
+      ) {
+        issues.push({
+          severity: "error",
+          code: "UNKNOWN_PORT_ID",
+          path: `items.${item.slug}.specs.frontPortWithoutTiltId`,
+          message: `Camera "${item.slug}" references unknown frontPortWithoutTiltId "${item.specs.frontPortWithoutTiltId}"`,
+        });
+      }
     }
 
     if (item.category === "optical_accessory") {

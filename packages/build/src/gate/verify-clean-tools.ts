@@ -144,6 +144,101 @@ export function scanToolHtmlContent(html: string, filePath: string, relativePath
   return violations;
 }
 
+const FORBIDDEN_TOOL_CHUNK_PATTERNS: readonly ForbiddenPatternRule[] = [
+  {
+    name: "js_affiliate_router",
+    regex: /\brouteAffiliateLinks\b/g,
+  },
+  {
+    name: "js_rel_sponsored_string",
+    regex: /sponsored\s+nofollow\s+noopener/gi,
+  },
+  {
+    name: "js_affiliate_domain_astroshop",
+    regex: /astroshop\.eu/gi,
+  },
+  {
+    name: "js_affiliate_domain_agenaastro",
+    regex: /agenaastro\.com/gi,
+  },
+  {
+    name: "js_affiliate_domain_highpointscientific",
+    regex: /highpointscientific\.com/gi,
+  },
+  {
+    name: "js_affiliate_network_awin",
+    regex: /awin1\.com/gi,
+  },
+  {
+    name: "js_affiliate_network_refersion",
+    regex: /\brefersion\b/gi,
+  },
+  {
+    name: "js_affiliate_domain_amzn_short",
+    regex: /amzn\.to/gi,
+  },
+  {
+    name: "js_ad_script_adsbygoogle",
+    regex: /adsbygoogle/gi,
+  },
+  {
+    name: "js_ad_script_googlesyndication",
+    regex: /googlesyndication/gi,
+  },
+  {
+    name: "js_ad_script_raptive",
+    regex: /\braptive\b/gi,
+  },
+  {
+    name: "js_ad_script_adthrive",
+    regex: /\badthrive\b/gi,
+  },
+];
+
+function extractReferencedChunkRelPaths(html: string): string[] {
+  const results = new Set<string>();
+  const scriptSrcRegex = /<script\b[^>]*\bsrc\s*=\s*["'](\/?_next\/static\/chunks\/[^"'?#]+\.js)(?:[?#][^"']*)?["']/gi;
+  let match = scriptSrcRegex.exec(html);
+  while (match !== null) {
+    const rawSrc = match[1];
+    if (rawSrc !== undefined) {
+      results.add(rawSrc.replace(/^\/+/, ""));
+    }
+    match = scriptSrcRegex.exec(html);
+  }
+  return Array.from(results);
+}
+
+export function scanToolJsChunkContent(
+  jsContent: string,
+  filePath: string,
+  relativePath: string,
+): CleanToolViolation[] {
+  const violations: CleanToolViolation[] = [];
+
+  for (const rule of FORBIDDEN_TOOL_CHUNK_PATTERNS) {
+    rule.regex.lastIndex = 0;
+    let match = rule.regex.exec(jsContent);
+    while (match !== null) {
+      const matchedText = match[0];
+      const index = match.index;
+      const { line, column } = computeLineAndColumn(jsContent, index);
+      violations.push({
+        filePath,
+        relativePath,
+        rule: rule.name,
+        match: matchedText,
+        line,
+        column,
+        snippet: extractSnippet(jsContent, index, matchedText.length),
+      });
+      match = rule.regex.exec(jsContent);
+    }
+  }
+
+  return violations;
+}
+
 export function expectedToolHtmlRelativePaths(locales: readonly Locale[] = SUPPORTED_LOCALES): string[] {
   const paths: string[] = [];
   for (const locale of locales) {
@@ -166,6 +261,7 @@ export async function verifyCleanTools(options: VerifyCleanToolsOptions): Promis
   const checkedFiles: string[] = [];
   const missingFiles: string[] = [];
   const violations: CleanToolViolation[] = [];
+  const referencedChunkRelPaths = new Set<string>();
 
   for (const relPath of relPaths) {
     const fullPath = join(options.outDir, relPath);
@@ -177,6 +273,21 @@ export async function verifyCleanTools(options: VerifyCleanToolsOptions): Promis
     const normalizedRel = relative(options.outDir, fullPath).replace(/\\/g, "/");
     checkedFiles.push(normalizedRel);
     violations.push(...scanToolHtmlContent(html, fullPath, normalizedRel));
+
+    for (const chunkRel of extractReferencedChunkRelPaths(html)) {
+      referencedChunkRelPaths.add(chunkRel);
+    }
+  }
+
+  for (const chunkRel of referencedChunkRelPaths) {
+    const chunkFullPath = join(options.outDir, chunkRel);
+    if (!existsSync(chunkFullPath)) {
+      continue;
+    }
+    const jsContent = await readFile(chunkFullPath, "utf8");
+    const normalizedRel = relative(options.outDir, chunkFullPath).replace(/\\/g, "/");
+    checkedFiles.push(normalizedRel);
+    violations.push(...scanToolJsChunkContent(jsContent, chunkFullPath, normalizedRel));
   }
 
   const passed = violations.length === 0 && (!requireAll || missingFiles.length === 0);

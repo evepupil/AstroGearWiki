@@ -1,0 +1,171 @@
+{
+  "items": [
+    {
+      "id": "sky-watcher-eq6-r-pro",
+      "slug": "sky-watcher-eq6-r-pro",
+      "brandId": "sky-watcher",
+      "category": "mount",
+      "name": "EQ6-R Pro",
+      "weightKg": 17.3,
+      "priceUsd": 1995,
+      "priceEur": 1999,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.skywatcherusa.com/products/eq6-r-pro",
+      "provenance": {
+        "sourceUrl": "https://www.skywatcherusa.com/products/eq6-r-pro",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Belt-driven German equatorial worm mount; deep-sky imaging recommended payload is 50%-60% of 20 kg visual rating.",
+      "specs": {
+        "driveType": "german_worm",
+        "mountHeadWeightKg": 17.3,
+        "ratedPayloadKg": 20.0,
+        "recommendedPhotoRatioMin": 0.5,
+        "recommendedPhotoRatioMax": 0.6,
+        "harmonicNoCwKg": null,
+        "harmonicWithCwKg": null,
+        "maxCounterweightKg": 15.0,
+        "maxTorqueNm": null,
+        "tripodRequired": true,
+        "periodicErrorArcsec": 15.0,
+        "gotoSupported": true
+      }
+    },
+    {
+      "id": "celestron-avx",
+      "slug": "celestron-avx",
+      "brandId": "celestron",
+      "category": "mount",
+      "name": "Advanced VX (AVX)",
+      "weightKg": 7.71,
+      "priceUsd": 1199,
+      "priceEur": 1349,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.celestron.com/products/advanced-vx-mount",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/advanced-vx-mount",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Entry-level German equatorial mount rated at 13.6 kg visual; deep-sky photographic comfort zone is ~6.8-8.2 kg.",
+      "specs": {
+        "driveType": "german_worm",
+        "mountHeadWeightKg": 7.71,
+        "ratedPayloadKg": 13.6,
+        "recommendedPhotoRatioMin": 0.5,
+        "recommendedPhotoRatioMax": 0.6,
+        "harmonicNoCwKg": null,
+        "harmonicWithCwKg": null,
+        "maxCounterweightKg": 10.9,
+        "maxTorqueNm": null,
+        "tripodRequired": true,
+        "periodicErrorArcsec": 25.0,
+        "gotoSupported": true
+      }
+    },
+    {
+      "id": "zwo-am5n",
+      "slug": "zwo-am5n",
+      "brandId": "zwo",
+      "category": "mount",
+      "name": "AM5N Harmonic Equatorial Mount",
+      "weightKg": 5.5,
+      "priceUsd": 1999,
+      "priceEur": 2499,
+      "priceJpy": 330000,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/zwo-am5n/",
+      "skuHints": {
+        "high-point-scientific": "ZWO-AM5N"
+      },
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/zwo-am5n/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Strain-wave harmonic mount: 15 kg max without counterweight, 20 kg max with counterweight (max 5 kg counterweight).",
+      "specs": {
+        "driveType": "harmonic",
+        "mountHeadWeightKg": 5.5,
+        "ratedPayloadKg": null,
+        "recommendedPhotoRatioMin": null,
+        "recommendedPhotoRatioMax": null,
+        "harmonicNoCwKg": 15.0,
+        "harmonicWithCwKg": 20.0,
+        "maxCounterweightKg": 5.0,
+        "maxTorqueNm": 30.0,
+        "tripodRequired": true,
+        "periodicErrorArcsec": 10.0,
+        "gotoSupported": true
+      }
+    },
+    {
+      "id": "sky-watcher-wave-150i",
+      "slug": "sky-watcher-wave-150i",
+      "brandId": "sky-watcher",
+      "category": "mount",
+      "name": "Wave 150i Strain Wave Mount",
+      "weightKg": 5.8,
+      "priceUsd": 2195,
+      "priceEur": 2399,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.skywatcherusa.com/products/wave-150i",
+      "provenance": {
+        "sourceUrl": "https://www.skywatcherusa.com/products/wave-150i",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Strain-wave harmonic mount rated for 15 kg without counterweight and 25 kg with optional counterweight kit.",
+      "specs": {
+        "driveType": "harmonic",
+        "mountHeadWeightKg": 5.8,
+        "ratedPayloadKg": null,
+        "recommendedPhotoRatioMin": null,
+        "recommendedPhotoRatioMax": null,
+        "harmonicNoCwKg": 15.0,
+        "harmonicWithCwKg": 25.0,
+        "maxCounterweightKg": 10.0,
+        "maxTorqueNm": 35.0,
+        "tripodRequired": true,
+        "periodicErrorArcsec": 12.0,
+        "gotoSupported": true
+      }
+    },
+    {
+      "id": "orion-sirius-eq-g",
+      "slug": "orion-sirius-eq-g",
+      "brandId": "orion",
+      "category": "mount",
+      "name": "Orion Sirius EQ-G (Legacy Archive)",
+      "weightKg": 9.1,
+      "lifecycleStatus": "bankrupt_legacy",
+      "replacementSlugs": ["sky-watcher-eq6-r-pro"],
+      "provenance": {
+        "sourceUrl": "https://www.telescope.com/orion-sirius-eq-g-archive",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Archived legacy Orion mount (brand closed in 2024); shares Synta HEQ5 mechanical ecosystem and dovetail/EQMOD interfaces with Sky-Watcher.",
+      "specs": {
+        "driveType": "german_worm",
+        "mountHeadWeightKg": 9.1,
+        "ratedPayloadKg": 13.6,
+        "recommendedPhotoRatioMin": 0.5,
+        "recommendedPhotoRatioMax": 0.6,
+        "harmonicNoCwKg": null,
+        "harmonicWithCwKg": null,
+        "maxCounterweightKg": 10.2,
+        "maxTorqueNm": null,
+        "tripodRequired": true,
+        "periodicErrorArcsec": 20.0,
+        "gotoSupported": true
+      }
+    }
+  ]
+}

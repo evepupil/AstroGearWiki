@@ -4,7 +4,7 @@ import {
   type InterfacePort,
   type PortGender,
   type ThreadStandard,
-} from "@astrogear/catalog";
+} from "@astrogear/catalog/runtime";
 
 export type PortConnectionCode =
   | "COMPATIBLE"

@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "zwo-seestar-s50",
+      "slug": "zwo-seestar-s50",
+      "brandId": "zwo",
+      "category": "smart_telescope",
+      "name": "Seestar S50",
+      "weightKg": 2.5,
+      "priceUsd": 499,
+      "priceEur": 599,
+      "priceJpy": 84900,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/seestar-s50/",
+      "skuHints": {
+        "high-point-scientific": "ZWO-SEESTAR-S50"
+      },
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/seestar-s50/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "apertureMm": 50,
+        "focalLengthMm": 250,
+        "focalRatio": 5.0,
+        "sensorName": "Sony IMX462",
+        "sensorWidthMm": 3.13,
+        "sensorHeightMm": 5.57,
+        "pixelSizeUm": 2.9,
+        "resolutionW": 1080,
+        "resolutionH": 1920,
+        "nativeFovWdeg": 0.73,
+        "nativeFovHdeg": 1.29,
+        "supportsMosaic": true,
+        "maxMosaicFovWdeg": 1.46,
+        "maxMosaicFovHdeg": 2.58,
+        "batteryHours": 6.0,
+        "builtInFilters": ["UV/IR Cut", "Dual-Band LP (OIII 30nm / Ha 20nm)", "Dark Frame"],
+        "eqModeSupported": true,
+        "totalWeightKg": 2.5
+      }
+    },
+    {
+      "id": "dwarflab-dwarf-3",
+      "slug": "dwarflab-dwarf-3",
+      "brandId": "dwarflab",
+      "category": "smart_telescope",
+      "name": "DWARF 3",
+      "weightKg": 1.35,
+      "priceUsd": 549,
+      "priceEur": 549,
+      "priceJpy": 82000,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://dwarflab.com/products/dwarf-3-smart-telescope",
+      "provenance": {
+        "sourceUrl": "https://dwarflab.com/products/dwarf-3-smart-telescope",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "apertureMm": 35,
+        "focalLengthMm": 150,
+        "focalRatio": 4.3,
+        "sensorName": "Sony IMX678",
+        "sensorWidthMm": 7.68,
+        "sensorHeightMm": 4.32,
+        "pixelSizeUm": 2.0,
+        "resolutionW": 3840,
+        "resolutionH": 2160,
+        "nativeFovWdeg": 2.93,
+        "nativeFovHdeg": 1.65,
+        "supportsMosaic": true,
+        "maxMosaicFovWdeg": 5.86,
+        "maxMosaicFovHdeg": 3.3,
+        "batteryHours": 4.0,
+        "builtInFilters": ["VIS", "Astro", "Dual-Band (OIII / Ha / SII)"],
+        "eqModeSupported": true,
+        "totalWeightKg": 1.35
+      }
+    },
+    {
+      "id": "vaonis-vespera-ii",
+      "slug": "vaonis-vespera-ii",
+      "brandId": "vaonis",
+      "category": "smart_telescope",
+      "name": "Vespera II",
+      "weightKg": 5.0,
+      "priceUsd": 1590,
+      "priceEur": 1590,
+      "priceJpy": 258000,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://vaonis.com/products/vespera-ii",
+      "provenance": {
+        "sourceUrl": "https://vaonis.com/products/vespera-ii",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "apertureMm": 50,
+        "focalLengthMm": 250,
+        "focalRatio": 5.0,
+        "sensorName": "Sony IMX585",
+        "sensorWidthMm": 11.13,
+        "sensorHeightMm": 6.26,
+        "pixelSizeUm": 2.9,
+        "resolutionW": 3840,
+        "resolutionH": 2160,
+        "nativeFovWdeg": 2.5,
+        "nativeFovHdeg": 1.4,
+        "supportsMosaic": true,
+        "maxMosaicFovWdeg": 4.33,
+        "maxMosaicFovHdeg": 2.43,
+        "batteryHours": 4.0,
+        "builtInFilters": ["UV/IR Cut"],
+        "eqModeSupported": false,
+        "totalWeightKg": 5.0
+      }
+    }
+  ]
+}

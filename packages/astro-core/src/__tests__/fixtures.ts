@@ -22,14 +22,14 @@ import {
 } from "@astrogear/catalog";
 import brandsJson from "../../../../content/brands.json" with { type: "json" };
 import retailersJson from "../../../../content/retailers.json" with { type: "json" };
-import accessoriesFiltersJson from "../../../../workspace-data/inbox/seed-pitfalls/accessories-filters.json" with { type: "json" };
-import camerasJson from "../../../../workspace-data/inbox/seed-pitfalls/cameras.json" with { type: "json" };
-import interfacePortsJson from "../../../../workspace-data/inbox/seed-pitfalls/interface-ports.json" with { type: "json" };
-import mountsJson from "../../../../workspace-data/inbox/seed-pitfalls/mounts.json" with { type: "json" };
-import otasJson from "../../../../workspace-data/inbox/seed-pitfalls/otas.json" with { type: "json" };
-import referenceBrandsJson from "../../../../workspace-data/inbox/seed-pitfalls/reference-brands.json" with { type: "json" };
-import ruleOverridesJson from "../../../../workspace-data/inbox/seed-pitfalls/rule-overrides.json" with { type: "json" };
-import smartTelescopesJson from "../../../../workspace-data/inbox/seed-pitfalls/smart-telescopes.json" with { type: "json" };
+import accessoriesFiltersJson from "./fixtures/accessories-filters.json" with { type: "json" };
+import camerasJson from "./fixtures/cameras.json" with { type: "json" };
+import interfacePortsJson from "./fixtures/interface-ports.json" with { type: "json" };
+import mountsJson from "./fixtures/mounts.json" with { type: "json" };
+import otasJson from "./fixtures/otas.json" with { type: "json" };
+import referenceBrandsJson from "./fixtures/reference-brands.json" with { type: "json" };
+import ruleOverridesJson from "./fixtures/rule-overrides.json" with { type: "json" };
+import smartTelescopesJson from "./fixtures/smart-telescopes.json" with { type: "json" };
 
 export const SEED_BRANDS: readonly Brand[] = [
   ...brandsJson.brands.map((b) => BrandSchema.parse(b)),

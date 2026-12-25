@@ -24,6 +24,7 @@ export const CameraSpecsSchema = z
     hasRemovableTiltPlate: z.boolean(),
     flangeWithoutTiltMm: z.number().positive().max(100).nullable().optional(),
     frontPortId: SlugIdSchema,
+    frontPortWithoutTiltId: SlugIdSchema.nullable().optional(),
     backfocusNotes: z.string().max(600).optional(),
   })
   .superRefine((specs, ctx) => {

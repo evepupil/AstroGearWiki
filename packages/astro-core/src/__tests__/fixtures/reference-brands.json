@@ -1,0 +1,54 @@
+{
+  "brands": [
+    {
+      "id": "canon",
+      "slug": "canon",
+      "name": "Canon",
+      "countryCode": "JP",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.canon.com",
+      "notes": "Reference DSLR/mirrorless camera body brand for EF/RF flange distance and FOV calculations."
+    },
+    {
+      "id": "sony",
+      "slug": "sony",
+      "name": "Sony",
+      "countryCode": "JP",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.sony.com",
+      "notes": "Reference mirrorless camera body brand for Sony E-mount flange distance and FOV calculations."
+    },
+    {
+      "id": "optolong",
+      "slug": "optolong",
+      "name": "Optolong",
+      "countryCode": "CN",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.optolong.com",
+      "notes": "Astronomical dual-narrowband and light pollution filter manufacturer (typical 2.0mm substrate thickness)."
+    },
+    {
+      "id": "chroma",
+      "slug": "chroma",
+      "name": "Chroma Technology",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.chroma.com",
+      "notes": "Reference fused-silica astronomical narrowband filter manufacturer (3.0mm substrate thickness)."
+    },
+    {
+      "id": "baader",
+      "slug": "baader",
+      "name": "Baader Planetarium",
+      "countryCode": "DE",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "active",
+      "websiteUrl": "https://www.baader-planetarium.com",
+      "notes": "German precision astronomical adapter, M68/T2/M42 thread system, and optical accessory maker."
+    }
+  ]
+}

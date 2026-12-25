@@ -85,7 +85,9 @@ const BRAND_DIRECT_RETAILER_MAP: Readonly<Record<string, string>> = {
   "svbony-direct": "svbony",
 };
 
-const HIGH_TICKET_CATEGORIES = new Set<EquipmentCategory>(["smart_telescope", "ota", "mount"]);
+function isHighTicketCategory(category: EquipmentCategory): boolean {
+  return category === "smart_telescope" || category === "ota" || category === "mount";
+}
 
 function buildRetailerUrl(
   retailer: RetailerProgram,
@@ -94,10 +96,20 @@ function buildRetailerUrl(
   productUrlsByRetailer?: Readonly<Record<string, string>>,
 ): string {
   const explicitUrl = productUrlsByRetailer?.[retailer.id];
-  const baseTargetUrl =
-    explicitUrl !== undefined && explicitUrl.trim() !== ""
-      ? explicitUrl.trim()
-      : `${retailer.baseUrl.replace(/\/+$/, "")}/search?q=${encodeURIComponent(item.name)}`;
+  const encodedQuery = encodeURIComponent(item.name);
+  const cleanBaseUrl = retailer.baseUrl.replace(/\/+$/, "");
+
+  let baseTargetUrl: string;
+  if (explicitUrl !== undefined && explicitUrl.trim() !== "") {
+    baseTargetUrl = explicitUrl.trim();
+  } else if (retailer.searchUrlTemplate !== undefined && retailer.searchUrlTemplate.trim() !== "") {
+    baseTargetUrl = retailer.searchUrlTemplate
+      .trim()
+      .replace("{baseUrl}", cleanBaseUrl)
+      .replace("{query}", encodedQuery);
+  } else {
+    baseTargetUrl = `${cleanBaseUrl}/search?q=${encodedQuery}`;
+  }
 
   const affiliateId = affiliateIds?.[retailer.id];
   if (affiliateId === undefined || affiliateId.trim() === "" || retailer.affiliateParamTemplate === undefined) {
@@ -348,7 +360,7 @@ export function routeAffiliateLinks(input: RouteAffiliateLinksInput): RoutedAffi
     if (!retailer.supportedCategories.includes(item.category)) {
       return false;
     }
-    if (retailer.blockedForHighTicketOta && HIGH_TICKET_CATEGORIES.has(item.category)) {
+    if (retailer.blockedForHighTicketOta && isHighTicketCategory(item.category)) {
       return false;
     }
     if (!isRetailerMatchingItemBrand(retailer.id, item.brandId)) {

@@ -1,14 +1,10 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import { LOCALE_META, SUPPORTED_LOCALES, SiteConfigSchema } from "@astrogear/catalog";
-import { loadFullDataset, openCatalogDatabase } from "@astrogear/storage";
 import { buildShardedSitemaps, loadCuratedContentFromDir } from "../index.js";
-
-const WORKSPACE_ROOT = resolve(import.meta.dirname, "..", "..", "..", "..");
-const CONTENT_DIR = join(WORKSPACE_ROOT, "content");
-const DB_PATH = join(WORKSPACE_ROOT, "workspace-data", "astrogear.sqlite");
+import { createSelfContainedBuildFixture } from "./fixtures/build-test-fixture.js";
 
 describe("sitemap-builder", () => {
   const tempDirs: string[] = [];
@@ -19,20 +15,20 @@ describe("sitemap-builder", () => {
     }
   });
 
-  it("generates sitemap index + 5 shards with strict 6-language bidirectional hreflang symmetry", async () => {
-    const db = openCatalogDatabase(DB_PATH, { readonly: true, runMigrations: false });
-    const dataset = loadFullDataset(db);
-    db.close();
+  it("generates sitemap index + 5 shards with strict 6-language bidirectional hreflang symmetry without workspace-data", async () => {
+    const tempRoot = await mkdtemp(join(tmpdir(), "astrogear-sitemap-test-"));
+    tempDirs.push(tempRoot);
 
-    const site = SiteConfigSchema.parse(JSON.parse(await readFile(join(CONTENT_DIR, "site.json"), "utf8")) as unknown);
-    const curated = await loadCuratedContentFromDir(CONTENT_DIR);
+    const fixture = await createSelfContainedBuildFixture(tempRoot);
+    const site = SiteConfigSchema.parse(
+      JSON.parse(await readFile(join(fixture.contentDir, "site.json"), "utf8")) as unknown,
+    );
+    const curated = await loadCuratedContentFromDir(fixture.contentDir);
 
-    const outDir = await mkdtemp(join(tmpdir(), "astrogear-sitemap-test-"));
-    tempDirs.push(outDir);
-
+    const outDir = join(tempRoot, "public");
     const report = await buildShardedSitemaps({
       site,
-      dataset,
+      dataset: fixture.dataset,
       curated,
       publicDir: outDir,
       lastmod: "2026-12-24T00:00:00.000Z",

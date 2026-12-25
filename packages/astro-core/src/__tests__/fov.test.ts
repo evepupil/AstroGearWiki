@@ -165,4 +165,44 @@ describe("L2 Track B: optical FOV, sampling diagnosis, and vignetting", () => {
     expect(vig.vignetting?.status).toBe("danger");
     expect(vig.vignetting?.code).toBe("IMAGE_CIRCLE_EXCEEDED_VIGNETTING");
   });
+
+  it("computes custom_mosaic with overlap percentage, respects maxMosaic bounds, and guards against NaN/Infinity", () => {
+    const s50 = getSeedSmart("zwo-seestar-s50"); // native 0.73 x 1.29, maxMosaic 1.46 x 2.58
+    const dwarf3 = getSeedSmart("dwarflab-dwarf-3");
+
+    // 2x2 mosaic with 20% overlap -> factor = 2 - 1 * 0.2 = 1.8x native (below 2.0x maxMosaic cap)
+    const custom20 = compareSmartTelescopes([s50, dwarf3], "m31", {
+      mode: "custom_mosaic",
+      mosaicCols: 2,
+      mosaicRows: 2,
+      mosaicOverlapPct: 20,
+    });
+    expect(custom20.entries[0]?.activeModeApplied).toBe("custom_mosaic");
+    expect(custom20.entries[0]?.activeFrame.widthDeg).toBeCloseTo(s50.specs.nativeFovWdeg * 1.8, 2);
+    expect(custom20.entries[0]?.activeFrame.heightDeg).toBeCloseTo(s50.specs.nativeFovHdeg * 1.8, 2);
+
+    // 3x3 mosaic with 0% overlap clamps to maxMosaicFovWdeg/Hdeg
+    const clamped = compareSmartTelescopes([s50], "m31", {
+      mode: "custom_mosaic",
+      mosaicCols: 3,
+      mosaicRows: 3,
+      mosaicOverlapPct: 0,
+    });
+    expect(clamped.entries[0]?.activeFrame.widthDeg).toBeCloseTo(s50.specs.maxMosaicFovWdeg ?? 0, 2);
+    expect(clamped.entries[0]?.activeFrame.heightDeg).toBeCloseTo(s50.specs.maxMosaicFovHdeg ?? 0, 2);
+
+    // Non-finite numeric inputs throw RangeError instead of propagating NaN
+    expect(() => compareSmartTelescopes([s50], "m31", { mode: "custom_mosaic", mosaicOverlapPct: Number.NaN })).toThrow(
+      RangeError,
+    );
+    expect(() => diagnoseSampling(Number.NaN, 2.5)).toThrow(RangeError);
+    expect(() => diagnoseSampling(1.2, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+    expect(() => diagnoseImageCircleVignetting(Number.NaN, 44)).toThrow(RangeError);
+    expect(() =>
+      calculateOpticalFov({
+        ota: { apertureMm: Number.NaN, focalLengthMm: 500 },
+        camera: { sensorWidthMm: 23.5, sensorHeightMm: 15.7, pixelSizeUm: 3.76 },
+      }),
+    ).toThrow(RangeError);
+  });
 });

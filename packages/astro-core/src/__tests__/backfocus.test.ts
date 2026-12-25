@@ -379,6 +379,379 @@ describe("L2 Minimum-piece spacer solver & BOM generator", () => {
       ports: SEED_PORTS,
     });
     expect(tooLong.status).toBe("insufficient_backfocus");
+    expect(tooLong.blockReason).toBe("insufficient_backfocus");
     expect(tooLong.hints).toContain("backfocus.hint.try_removing_camera_tilt_plate");
+  });
+
+  it('solves EdgeHD 9.25" to exact 146.05mm (0.01mm precision) and sums 0.25mm fine shims without rounding inflation', () => {
+    const edgehd925 = getSeedOta("celestron-edgehd-925");
+    const asi2600 = getSeedCamera("zwo-asi2600mc-pro");
+    const celestronSct329ToM48: OpticalAccessoryItem = {
+      ...getSeedAccessory("zwo-spacer-m48-16-5mm"),
+      id: "celestron-sct-329in-to-m48-adapter",
+      slug: "celestron-sct-329in-to-m48-adapter",
+      name: 'Celestron EdgeHD 9.25"/11"/14" T-Adapter (91.05mm)',
+      specs: {
+        accessoryType: "adapter",
+        opticalLengthMm: 91.05,
+        frontPortId: "sct-329in-female",
+        rearPortId: "m48x075-male",
+        compatibleOtaSlugs: ["celestron-edgehd-925"],
+        isSpacerLibraryItem: true,
+      },
+    };
+
+    // 91.05 + 16.5 + 21.0 + 17.5 = 146.05mm EXACT (previously rounded to 146.10mm with 0.1mm scale)
+    const edge925Sol = solveBackfocusRig({
+      ota: edgehd925,
+      camera: asi2600,
+      spacerLibrary: [...SEED_SPACER_LIBRARY, celestronSct329ToM48],
+      ports: SEED_PORTS,
+    });
+    expect(edge925Sol.status).toBe("solved_exact");
+    expect(edge925Sol.achievedBackfocusMm).toBe(146.05);
+    expect(edge925Sol.residualMm).toBe(0);
+    expect(edge925Sol.shortfallMm).toBe(0);
+    expect(edge925Sol.shimRecommendation.action).toBe("none");
+
+    // 0.25mm spacer: two 0.25mm spacers sum to 0.50mm (not 0.60mm)
+    const fra400 = getSeedOta("askar-fra400");
+    const reducer = getSeedAccessory("askar-fra400-07x-reducer");
+    const fine025: OpticalAccessoryItem = {
+      ...getSeedAccessory("svbony-spacer-m42-1mm"),
+      id: "fine-m42-0-25mm",
+      slug: "fine-m42-0-25mm",
+      name: "M42 0.25mm Fine Shim",
+      specs: {
+        ...getSeedAccessory("svbony-spacer-m42-1mm").specs,
+        opticalLengthMm: 0.25,
+      },
+    };
+    const exact5550 = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      camera: asi2600,
+      customFilterThicknessMm: 1.5, // +0.50mm -> 55.50mm exact target
+      spacerLibrary: [...SEED_SPACER_LIBRARY, fine025],
+      ports: SEED_PORTS,
+    });
+    expect(exact5550.status).toBe("solved_exact");
+    expect(exact5550.target.effectiveTargetMm).toBe(55.5);
+    expect(exact5550.achievedBackfocusMm).toBe(55.5);
+    expect(exact5550.residualMm).toBe(0);
+  });
+
+  it("auto-inserts transition and M42M->M42M gender-changer adapters for ZWO EFW + ZWO cooled camera", () => {
+    const fra400 = getSeedOta("askar-fra400");
+    const reducer = getSeedAccessory("askar-fra400-07x-reducer");
+    const asi2600 = getSeedCamera("zwo-asi2600mc-pro");
+    const chroma3mm = getSeedFilter("chroma-ha-3nm-36mm");
+
+    const zwoEfw7x36: OpticalAccessoryItem = {
+      ...getSeedAccessory("zwo-oag-l"),
+      id: "zwo-efw-7x36mm",
+      slug: "zwo-efw-7x36mm",
+      name: "ZWO EFW 7x36mm",
+      specs: {
+        accessoryType: "filter_wheel",
+        opticalLengthMm: 20,
+        frontPortId: "m42x075-female",
+        rearPortId: "m42x075-female",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: false,
+      },
+    };
+    const m42GenderChanger: OpticalAccessoryItem = {
+      ...getSeedAccessory("svbony-spacer-m42-2mm"),
+      id: "zwo-m42m-to-m42m-2mm",
+      slug: "zwo-m42m-to-m42m-2mm",
+      name: "ZWO M42M-M42M 2mm Gender Changer",
+      specs: {
+        accessoryType: "adapter",
+        opticalLengthMm: 2,
+        frontPortId: "m42x075-male",
+        rearPortId: "m42x075-male",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: true,
+      },
+    };
+
+    // FRA400 + 0.7x (56mm w/ 3mm filter) -> [16.5mm M48F->M42M] -> EFW (20mm, M42F->M42F) -> [2mm M42M->M42M] -> ASI2600 (17.5mm, M42F) = 56.00mm EXACT!
+    const efwSolved = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      fixedAccessories: [zwoEfw7x36],
+      camera: asi2600,
+      filters: [chroma3mm],
+      spacerLibrary: [...SEED_SPACER_LIBRARY, m42GenderChanger],
+      ports: SEED_PORTS,
+    });
+    expect(efwSolved.status).toBe("solved_exact");
+    expect(efwSolved.blockReason).toBeNull();
+    expect(efwSolved.threadIssues).toHaveLength(0);
+    expect(efwSolved.achievedBackfocusMm).toBe(56.0);
+    expect(efwSolved.solvedSpacers.map((s) => s.slug)).toEqual(["zwo-spacer-m48-16-5mm", "zwo-m42m-to-m42m-2mm"]);
+    expect(efwSolved.bom.items.some((b) => b.slug === "zwo-m42m-to-m42m-2mm")).toBe(true);
+  });
+
+  it("switches camera front port to frontPortWithoutTiltId when removeTiltPlate is true", () => {
+    const fra400 = getSeedOta("askar-fra400");
+    const reducer = getSeedAccessory("askar-fra400-07x-reducer");
+    const asi2600WithM54NoTilt = {
+      ...getSeedCamera("zwo-asi2600mc-pro"),
+      specs: {
+        ...getSeedCamera("zwo-asi2600mc-pro").specs,
+        frontPortWithoutTiltId: "m54x075-female",
+      },
+    };
+    const m48ToM54: OpticalAccessoryItem = {
+      ...getSeedAccessory("zwo-spacer-m48-16-5mm"),
+      id: "zwo-m48f-to-m54m-2mm",
+      slug: "zwo-m48f-to-m54m-2mm",
+      name: "ZWO M48F-M54M 2mm Adapter",
+      specs: {
+        accessoryType: "adapter",
+        opticalLengthMm: 2,
+        frontPortId: "m48x075-female",
+        rearPortId: "m54x075-male",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: true,
+      },
+    };
+    const m54Spacer10: OpticalAccessoryItem = {
+      ...m48ToM54,
+      id: "baader-m54-spacer-10mm",
+      slug: "baader-m54-spacer-10mm",
+      name: "Baader M54 10mm Spacer",
+      specs: {
+        accessoryType: "spacer",
+        opticalLengthMm: 10,
+        frontPortId: "m54x075-female",
+        rearPortId: "m54x075-male",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: true,
+      },
+    };
+    const m48Spacer20: OpticalAccessoryItem = {
+      ...getSeedAccessory("zwo-spacer-m48-16-5mm"),
+      id: "svbony-m48-spacer-20mm",
+      slug: "svbony-m48-spacer-20mm",
+      name: "SVBONY M48 20mm Spacer",
+      specs: {
+        accessoryType: "spacer",
+        opticalLengthMm: 20,
+        frontPortId: "m48x075-female",
+        rearPortId: "m48x075-male",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: true,
+      },
+    };
+    const m54Spacer10Half: OpticalAccessoryItem = {
+      ...m54Spacer10,
+      id: "baader-m54-spacer-10-5mm",
+      slug: "baader-m54-spacer-10-5mm",
+      name: "M54 10.5mm Spacer",
+      specs: {
+        ...m54Spacer10.specs,
+        opticalLengthMm: 10.5,
+      },
+    };
+
+    const solvedNoTilt = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      camera: asi2600WithM54NoTilt,
+      removeTiltPlate: true,
+      spacerLibrary: [...SEED_SPACER_LIBRARY, m48ToM54, m54Spacer10, m54Spacer10Half, m48Spacer20],
+      ports: SEED_PORTS,
+    });
+    expect(solvedNoTilt.cameraFrontPortChangedByTiltRemoval).toBe(true);
+    expect(solvedNoTilt.effectiveCameraFrontPortId).toBe("m54x075-female");
+    expect(solvedNoTilt.nodes[solvedNoTilt.nodes.length - 1]?.frontPort?.id).toBe("m54x075-female");
+    expect(solvedNoTilt.status === "solved_exact" || solvedNoTilt.status === "solved_within_tolerance").toBe(true);
+  });
+
+  it("returns needs_flattener_or_reducer for non-Petzval bare OTAs and preserves GT71/GT81 body-specific reducedBackfocusMm", () => {
+    const fra400 = getSeedOta("askar-fra400");
+    const asi2600 = getSeedCamera("zwo-asi2600mc-pro");
+    const genericReducer55: OpticalAccessoryItem = {
+      ...getSeedAccessory("askar-fra400-07x-reducer"),
+      id: "william-optics-flat6aiii-08x",
+      slug: "william-optics-flat6aiii-08x",
+      name: "William Optics Flat6AIII 0.8x",
+      specs: {
+        ...getSeedAccessory("askar-fra400-07x-reducer").specs,
+        magnificationFactor: 0.8,
+        targetBackfocusOverrideMm: 55.0,
+        compatibleOtaSlugs: ["william-optics-gt71", "william-optics-gt81"],
+      },
+    };
+
+    const bareTripletRequiresCorrector = {
+      ...fra400,
+      id: "sky-watcher-esprit-100ed",
+      slug: "sky-watcher-esprit-100ed",
+      specs: {
+        ...fra400.specs,
+        opticalDesign: "refractor_triplet" as const,
+        backfocusMode: "requires_corrector" as const,
+        nativeBackfocusMm: null,
+        conditionalReducerSlugs: [],
+        reducedBackfocusMm: null,
+      },
+    };
+    const bareRes = resolveBackfocusTarget({ ota: bareTripletRequiresCorrector, camera: asi2600 });
+    expect(bareRes.isStrict).toBe(false);
+    expect(bareRes.resolutionReason).toBe("needs_flattener_or_reducer");
+
+    const gt71 = {
+      ...fra400,
+      id: "william-optics-gt71",
+      slug: "william-optics-gt71",
+      specs: {
+        ...fra400.specs,
+        opticalDesign: "refractor_triplet" as const,
+        backfocusMode: "conditional_reducer" as const,
+        nativeBackfocusMm: null,
+        conditionalReducerSlugs: ["william-optics-flat6aiii-08x"],
+        reducedBackfocusMm: 64.1,
+      },
+    };
+    // Without reducer, non-Petzval GT71 MUST return needs_flattener_or_reducer (never petzval_exempt!)
+    const gt71Bare = resolveBackfocusTarget({ ota: gt71, camera: asi2600 });
+    expect(gt71Bare.isStrict).toBe(false);
+    expect(gt71Bare.resolutionReason).toBe("needs_flattener_or_reducer");
+
+    // With paired Flat6AIII, GT71 keeps body-specific 64.1mm instead of generic 55mm override!
+    const gt71WithFlat = resolveBackfocusTarget({
+      ota: gt71,
+      camera: asi2600,
+      reducerOrFlattener: genericReducer55,
+    });
+    expect(gt71WithFlat.isStrict).toBe(true);
+    expect(gt71WithFlat.effectiveTargetMm).toBe(64.1);
+    expect(gt71WithFlat.resolutionReason).toBe("conditional_reducer_active");
+  });
+
+  it("classifies blockReason accurately, suppresses absurd shims on failure, preserves threadIssues on insufficient_backfocus, excludes trap items, and deduplicates filters", () => {
+    const fra400 = getSeedOta("askar-fra400");
+    const reducer = getSeedAccessory("askar-fra400-07x-reducer");
+    const asi2600 = getSeedCamera("zwo-asi2600mc-pro");
+    const oagL = getSeedAccessory("zwo-oag-l");
+    const vintageTrap = getSeedAccessory("baader-vintage-m42x1-adapter-trap");
+    const optolong2mm = getSeedFilter("optolong-l-extreme-2in");
+
+    // 1. Filter deduplication when both filter and filters contain the same slug
+    const dedupTarget = resolveBackfocusTarget({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      camera: asi2600,
+      filter: optolong2mm,
+      filters: [optolong2mm],
+    });
+    expect(dedupTarget.filterBreakdown).toHaveLength(1);
+    expect(dedupTarget.filterOffsetMm).toBe(0.67);
+
+    // 2. Thread-blocked gender conflict reports blockReason="gender_conflict" and NEVER outputs huge shim
+    const m54FemaleCam = {
+      ...asi2600,
+      specs: { ...asi2600.specs, frontPortId: "m54x075-female" },
+    };
+    const genderBlocked = solveBackfocusRig({
+      ota: {
+        ...fra400,
+        specs: {
+          ...fra400.specs,
+          backfocusMode: "strict_fixed",
+          nativeBackfocusMm: 56.2,
+          rearPortId: "m54x075-female",
+        },
+      },
+      camera: m54FemaleCam,
+      spacerLibrary: SEED_SPACER_LIBRARY, // lacks M54M->M54M
+      ports: SEED_PORTS,
+    });
+    expect(genderBlocked.status).toBe("thread_blocked");
+    expect(genderBlocked.blockReason).toBe("gender_conflict");
+    expect(genderBlocked.shimRecommendation.action).toBe("none");
+    expect(genderBlocked.shimRecommendation.suggestedShimMm).toBeNull();
+
+    // 3. Passing vintage M42x1.0 trap inside spacerLibrary must NOT allow auto-solver to pick it
+    const m42x1Cam = {
+      ...asi2600,
+      specs: { ...asi2600.specs, frontPortId: "m42x100-male" },
+    };
+    const trapExcluded = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      camera: m42x1Cam,
+      spacerLibrary: [...SEED_SPACER_LIBRARY, vintageTrap],
+      ports: SEED_PORTS,
+    });
+    expect(trapExcluded.status).toBe("thread_blocked");
+    expect(trapExcluded.solvedSpacers.some((s) => s.slug === vintageTrap.slug)).toBe(false);
+
+    // 4. insufficient_backfocus MUST still run full thread check and retain pitch mismatch warnings
+    const thickPitchConflictAcc: OpticalAccessoryItem = {
+      ...oagL,
+      id: "thick-m42x1-acc",
+      slug: "thick-m42x1-acc",
+      name: "Thick M42x1.0 Pitch Trap",
+      specs: {
+        ...oagL.specs,
+        opticalLengthMm: 45.0,
+        rearPortId: "m42x100-male", // clashes with ASI2600 m42x075-female!
+      },
+    };
+    const insufficientWithPitchTrap = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      fixedAccessories: [thickPitchConflictAcc],
+      camera: asi2600,
+      spacerLibrary: SEED_SPACER_LIBRARY,
+      ports: SEED_PORTS,
+    });
+    expect(insufficientWithPitchTrap.status).toBe("insufficient_backfocus");
+    expect(insufficientWithPitchTrap.threadIssues.some((i) => i.code === "THREAD_PITCH_MISMATCH")).toBe(true);
+
+    // 5. allowReuseSameSpacer: false finds exact solution without DP mis-pruning
+    const sA1: OpticalAccessoryItem = {
+      ...getSeedAccessory("svbony-spacer-m42-10mm"),
+      id: "m48-10a",
+      slug: "m48-10a",
+      priceUsd: 10,
+      specs: {
+        accessoryType: "spacer",
+        opticalLengthMm: 10,
+        frontPortId: "m48x075-female",
+        rearPortId: "m48x075-male",
+        compatibleOtaSlugs: [],
+        isSpacerLibraryItem: true,
+      },
+    };
+    const sA2: OpticalAccessoryItem = {
+      ...sA1,
+      id: "m48-10b",
+      slug: "m48-10b",
+      priceUsd: 50,
+      specs: { ...sA1.specs, opticalLengthMm: 10 },
+    };
+    const sStep: OpticalAccessoryItem = {
+      ...getSeedAccessory("zwo-spacer-m48-16-5mm"),
+      id: "m48-to-m42-27-5",
+      slug: "m48-to-m42-27-5",
+      priceUsd: 20,
+      specs: { ...getSeedAccessory("zwo-spacer-m48-16-5mm").specs, opticalLengthMm: 27.5 },
+    };
+    const noReuseSol = solveBackfocusRig({
+      ota: fra400,
+      reducerOrFlattener: reducer,
+      camera: asi2600, // needs 37.5mm -> 10 + 27.5
+      spacerLibrary: [sA1, sA2, sStep],
+      ports: SEED_PORTS,
+      allowReuseSameSpacer: false,
+    });
+    expect(noReuseSol.status).toBe("solved_exact");
+    expect(noReuseSol.achievedBackfocusMm).toBe(55.0);
   });
 });

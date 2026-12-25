@@ -1,4 +1,4 @@
-import { roundTo, type MountDriveType, type MountItem, type MountSpecs } from "@astrogear/catalog";
+import { roundTo, type MountDriveType, type MountItem, type MountSpecs } from "@astrogear/catalog/runtime";
 
 export type PayloadSafetyStatus = "safe" | "caution" | "tight" | "danger";
 
@@ -14,8 +14,10 @@ export type PayloadWarningCode =
   | "HARMONIC_OVER_CAPACITY"
   | "HARMONIC_REQUIRES_COUNTERWEIGHT_KIT"
   | "COUNTERWEIGHT_EXCEEDS_MAX"
+  | "HARMONIC_OVER_COUNTERWEIGHTED"
   | "HARMONIC_TORQUE_NEAR_LIMIT"
   | "HARMONIC_TORQUE_LIMIT_EXCEEDED"
+  | "HARMONIC_TORQUE_LIMIT_UNKNOWN"
   | "HARMONIC_TRIPOD_TIP_OVER_RISK"
   | "ALT_AZ_FIELD_ROTATION_LIMIT"
   | "ALT_AZ_OVER_CAPACITY";
@@ -37,7 +39,12 @@ export interface HarmonicCounterweightCheck {
 export interface HarmonicTorqueEstimate {
   readonly momentArmM: number;
   readonly payloadTorqueNm: number;
+  /** Signed net torque (payload torque minus counterweight counter-torque). Negative indicates over-counterweighting. */
+  readonly signedNetTorqueNm: number;
+  /** Absolute net torque magnitude acting on the strain-wave drive. */
   readonly netTorqueNm: number;
+  readonly overCounterweighted: boolean;
+  readonly maxTorqueKnown: boolean;
   readonly maxTorqueNm: number | null;
   readonly referenceSafeTorqueNm: number;
   readonly exceedsTorqueLimit: boolean;
@@ -75,6 +82,19 @@ const DEFAULT_CW_MOMENT_ARM_M = 0.25;
 const LONG_TUBE_THRESHOLD_MM = 700;
 const LONG_FOCAL_THRESHOLD_MM = 1000;
 const HARMONIC_REFERENCE_TORQUE_NM = 15.0;
+const OVER_COUNTERWEIGHT_THRESHOLD_NM = -0.5;
+const WORM_HARD_PHOTO_CEILING_RATIO = 0.65;
+
+const STATUS_SEVERITY_RANK: Readonly<Record<PayloadSafetyStatus, number>> = {
+  safe: 0,
+  caution: 1,
+  tight: 2,
+  danger: 3,
+};
+
+function escalateStatus(current: PayloadSafetyStatus, target: PayloadSafetyStatus): PayloadSafetyStatus {
+  return STATUS_SEVERITY_RANK[target] > STATUS_SEVERITY_RANK[current] ? target : current;
+}
 
 function extractMountSpecs(mount: MountItem | MountSpecs): MountSpecs {
   return "specs" in mount ? mount.specs : mount;
@@ -85,14 +105,24 @@ function evaluateLongTubeWarnings(
   focalLengthMm: number | null | undefined,
 ): { readonly warnings: PayloadWarning[]; readonly applied: boolean } {
   const warnings: PayloadWarning[] = [];
-  if (tubeLengthMm !== undefined && tubeLengthMm !== null && tubeLengthMm >= LONG_TUBE_THRESHOLD_MM) {
+  if (
+    tubeLengthMm !== undefined &&
+    tubeLengthMm !== null &&
+    Number.isFinite(tubeLengthMm) &&
+    tubeLengthMm >= LONG_TUBE_THRESHOLD_MM
+  ) {
     warnings.push({
       code: "LONG_TUBE_WIND_AND_MOMENT_ARM",
       severity: "caution",
       params: { tubeLengthMm, thresholdMm: LONG_TUBE_THRESHOLD_MM },
     });
   }
-  if (focalLengthMm !== undefined && focalLengthMm !== null && focalLengthMm >= LONG_FOCAL_THRESHOLD_MM) {
+  if (
+    focalLengthMm !== undefined &&
+    focalLengthMm !== null &&
+    Number.isFinite(focalLengthMm) &&
+    focalLengthMm >= LONG_FOCAL_THRESHOLD_MM
+  ) {
     warnings.push({
       code: "LONG_FOCAL_GUIDING_SENSITIVITY",
       severity: "caution",
@@ -129,27 +159,31 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
 
     const ratio = payloadKg / ratedPayloadKg;
     const utilizationPct = roundTo(ratio * 100, 1);
-    const recommendedMaxRatio = specs.recommendedPhotoRatioMax ?? 0.6;
+    const safeThreshold = Math.min(0.55, Math.max(0.4, specs.recommendedPhotoRatioMin ?? 0.5));
+    const recommendedMaxRatio = Math.min(
+      WORM_HARD_PHOTO_CEILING_RATIO,
+      Math.max(safeThreshold, specs.recommendedPhotoRatioMax ?? 0.6),
+    );
     const recommendedPhotoMaxKg = roundTo(ratedPayloadKg * recommendedMaxRatio, 2);
 
     const warnings: PayloadWarning[] = [...longTube.warnings];
     let status: PayloadSafetyStatus;
 
-    if (ratio <= 0.5) {
+    if (ratio <= safeThreshold + 1e-9) {
       status = "safe";
-    } else if (ratio <= 0.6) {
+    } else if (ratio <= recommendedMaxRatio + 1e-9) {
       status = "caution";
       warnings.push({
         code: "WORM_PHOTO_CAUTION_ZONE",
         severity: "caution",
-        params: { utilizationPct, ratedPayloadKg },
+        params: { utilizationPct, ratedPayloadKg, recommendedPhotoMaxKg },
       });
-    } else if (ratio <= 0.65) {
+    } else if (ratio <= WORM_HARD_PHOTO_CEILING_RATIO + 1e-9) {
       status = "tight";
       warnings.push({
         code: "WORM_PHOTO_TIGHT_ZONE",
         severity: "caution",
-        params: { utilizationPct, ratedPayloadKg },
+        params: { utilizationPct, ratedPayloadKg, recommendedPhotoMaxKg },
       });
     } else {
       status = "danger";
@@ -183,10 +217,14 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
       throw new Error("harmonic mount requires both harmonicNoCwKg and harmonicWithCwKg");
     }
 
-    const useCounterweight = input.useCounterweight === true;
-    const counterweightKg = useCounterweight ? Math.max(0, input.counterweightKg ?? 0) : 0;
+    const rawCwKg =
+      input.counterweightKg !== undefined && Number.isFinite(input.counterweightKg) ? input.counterweightKg : 0;
+    const requestedCounterweight = input.useCounterweight === true;
+    const counterweightKg = requestedCounterweight ? Math.max(0, rawCwKg) : 0;
+    // Counterweight capacity bonus ONLY applies when counterweight kit is enabled AND weight > 0 kg.
+    const counterweightActive = requestedCounterweight && counterweightKg > 0;
     const maxCounterweightKg = specs.maxCounterweightKg ?? null;
-    const effectiveLimitKg = useCounterweight ? withCwKg : noCwKg;
+    const effectiveLimitKg = counterweightActive ? withCwKg : noCwKg;
 
     const ratio = payloadKg / effectiveLimitKg;
     const utilizationPct = roundTo(ratio * 100, 1);
@@ -198,9 +236,9 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
       warnings.push({
         code: "HARMONIC_OVER_CAPACITY",
         severity: "danger",
-        params: { payloadKg, effectiveLimitKg, useCounterweight },
+        params: { payloadKg, effectiveLimitKg, useCounterweight: counterweightActive },
       });
-      if (!useCounterweight && payloadKg <= withCwKg) {
+      if (!counterweightActive && payloadKg <= withCwKg) {
         warnings.push({
           code: "HARMONIC_REQUIRES_COUNTERWEIGHT_KIT",
           severity: "info",
@@ -219,7 +257,7 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
     }
 
     const exceedsMaxCounterweight =
-      useCounterweight && maxCounterweightKg !== null && counterweightKg > maxCounterweightKg;
+      counterweightActive && maxCounterweightKg !== null && counterweightKg > maxCounterweightKg;
     if (exceedsMaxCounterweight) {
       status = "danger";
       warnings.push({
@@ -230,22 +268,61 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
     }
 
     const momentArmM =
-      input.momentArmM !== undefined && input.momentArmM > 0 ? input.momentArmM : DEFAULT_PAYLOAD_MOMENT_ARM_M;
+      input.momentArmM !== undefined && Number.isFinite(input.momentArmM) && input.momentArmM > 0
+        ? input.momentArmM
+        : DEFAULT_PAYLOAD_MOMENT_ARM_M;
     const payloadTorqueNm = roundTo(payloadKg * GRAVITY_M_S2 * momentArmM, 2);
-    const cwCounterTorqueNm = useCounterweight ? counterweightKg * GRAVITY_M_S2 * DEFAULT_CW_MOMENT_ARM_M : 0;
-    const netTorqueNm = roundTo(Math.max(0, payloadTorqueNm - cwCounterTorqueNm), 2);
+    const cwCounterTorqueNm = counterweightActive ? counterweightKg * GRAVITY_M_S2 * DEFAULT_CW_MOMENT_ARM_M : 0;
+    const signedNetTorqueNm = roundTo(payloadTorqueNm - cwCounterTorqueNm, 2);
+    const netTorqueNm = roundTo(Math.abs(signedNetTorqueNm), 2);
+    const overCounterweighted = counterweightActive && signedNetTorqueNm < OVER_COUNTERWEIGHT_THRESHOLD_NM;
+
     const maxTorqueNm = specs.maxTorqueNm ?? null;
+    const maxTorqueKnown = maxTorqueNm !== null;
     const torqueThresholdNm = maxTorqueNm ?? HARMONIC_REFERENCE_TORQUE_NM;
     const exceedsTorqueLimit = maxTorqueNm !== null && netTorqueNm > maxTorqueNm;
 
-    if (exceedsTorqueLimit) {
+    if (overCounterweighted) {
+      status = escalateStatus(status, "caution");
+      warnings.push({
+        code: "HARMONIC_OVER_COUNTERWEIGHTED",
+        severity: exceedsTorqueLimit ? "danger" : "caution",
+        params: { signedNetTorqueNm, netTorqueNm, counterweightKg },
+      });
+    }
+
+    if (!maxTorqueKnown) {
+      const aboveRef = netTorqueNm >= HARMONIC_REFERENCE_TORQUE_NM;
+      const nearRef = netTorqueNm >= HARMONIC_REFERENCE_TORQUE_NM * 0.8;
+      warnings.push({
+        code: "HARMONIC_TORQUE_LIMIT_UNKNOWN",
+        severity: nearRef ? "caution" : "info",
+        params: { netTorqueNm, referenceSafeTorqueNm: HARMONIC_REFERENCE_TORQUE_NM },
+      });
+      if (aboveRef) {
+        status = escalateStatus(status, "tight");
+        warnings.push({
+          code: "HARMONIC_TORQUE_NEAR_LIMIT",
+          severity: "caution",
+          params: { netTorqueNm, torqueThresholdNm },
+        });
+      } else if (nearRef) {
+        status = escalateStatus(status, "caution");
+        warnings.push({
+          code: "HARMONIC_TORQUE_NEAR_LIMIT",
+          severity: "caution",
+          params: { netTorqueNm, torqueThresholdNm },
+        });
+      }
+    } else if (exceedsTorqueLimit) {
       status = "danger";
       warnings.push({
         code: "HARMONIC_TORQUE_LIMIT_EXCEEDED",
         severity: "danger",
         params: { netTorqueNm, maxTorqueNm },
       });
-    } else if (netTorqueNm >= torqueThresholdNm * 0.8) {
+    } else if (netTorqueNm >= maxTorqueNm * 0.8) {
+      status = escalateStatus(status, netTorqueNm >= maxTorqueNm * 0.9 ? "tight" : "caution");
       warnings.push({
         code: "HARMONIC_TORQUE_NEAR_LIMIT",
         severity: "caution",
@@ -253,14 +330,14 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
       });
     }
 
-    const highTipRisk = payloadKg >= specs.mountHeadWeightKg * 1.5 || (!useCounterweight && ratio >= 0.7);
+    const highTipRisk = payloadKg >= specs.mountHeadWeightKg * 1.5 || (!counterweightActive && ratio >= 0.7);
     warnings.push({
       code: "HARMONIC_TRIPOD_TIP_OVER_RISK",
       severity: highTipRisk ? "caution" : "info",
       params: {
         mountHeadWeightKg: specs.mountHeadWeightKg,
         payloadKg,
-        useCounterweight,
+        useCounterweight: counterweightActive,
       },
     });
 
@@ -275,16 +352,19 @@ export function evaluateMountPayload(input: MountPayloadInput): MountPayloadEval
       supportsLongExposureEq: true,
       longTubePenaltyApplied: longTube.applied,
       counterweightCheck: {
-        useCounterweight,
+        useCounterweight: counterweightActive,
         counterweightKg: roundTo(counterweightKg, 2),
         maxCounterweightKg,
         exceedsMaxCounterweight,
-        appliedLimitMode: useCounterweight ? "with_counterweight" : "no_counterweight",
+        appliedLimitMode: counterweightActive ? "with_counterweight" : "no_counterweight",
       },
       torqueEstimate: {
         momentArmM: roundTo(momentArmM, 3),
         payloadTorqueNm,
+        signedNetTorqueNm,
         netTorqueNm,
+        overCounterweighted,
+        maxTorqueKnown,
         maxTorqueNm,
         referenceSafeTorqueNm: HARMONIC_REFERENCE_TORQUE_NM,
         exceedsTorqueLimit,

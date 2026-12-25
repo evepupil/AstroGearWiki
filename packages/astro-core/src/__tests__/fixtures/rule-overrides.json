@@ -1,0 +1,36 @@
+{
+  "ruleOverrides": [
+    {
+      "id": "override-fra400-07x-bf55",
+      "otaSlug": "askar-fra400",
+      "accessorySlug": "askar-fra400-07x-reducer",
+      "cameraSlug": null,
+      "overrideType": "backfocus_target",
+      "targetBackfocusMm": 55.0,
+      "allowConnection": null,
+      "reason": "Askar FRA400 switches from Petzval free-focus natively to strict 55.0mm backfocus measured from the rear M48 shoulder once the 0.7x reducer is attached.",
+      "provenance": {
+        "sourceUrl": "https://www.sharpstar-optics.com/Products_1/37.html",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "override-edgehd8-07x-bf105",
+      "otaSlug": "celestron-edgehd-8",
+      "accessorySlug": "celestron-07x-reducer-edgehd-8",
+      "cameraSlug": null,
+      "overrideType": "backfocus_target",
+      "targetBackfocusMm": 105.0,
+      "allowConnection": null,
+      "reason": "Celestron EdgeHD 8\" backfocus shifts from 133.35mm native to 105.0mm with the dedicated 0.7x EdgeHD 8\" reducer.",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-800",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      }
+    }
+  ]
+}

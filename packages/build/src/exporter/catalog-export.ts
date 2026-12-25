@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import {
+  isLegacyOrClosed,
   MessageCatalogSchema,
   RetailersConfigSchema,
   SiteConfigSchema,
@@ -287,6 +288,53 @@ export async function runCatalogExport(options: CatalogExportOptions = {}): Prom
     await writeFile(editorialPath, editorialBuf);
     editorialFiles.push({ filePath: editorialPath, sizeBytes: editorialBuf.byteLength });
   }
+
+  // 8b. Export compact locale-agnostic search-index.json to public/ for on-demand Header quick search
+  await mkdir(publicDir, { recursive: true });
+  const brandByIdForSearch = new Map(exportedBrands.map((brand) => [brand.id, brand]));
+  const portByIdForSearch = new Map(dataset.interfacePorts.map((port) => [port.id, port]));
+  const staticSearchIndex = {
+    items: exportedItems.map((item) => {
+      const brandName = brandByIdForSearch.get(item.brandId)?.name ?? "";
+      const portTokens: string[] = [];
+      if (item.category === "ota") {
+        const port = portByIdForSearch.get(item.specs.rearPortId);
+        if (port !== undefined) {
+          portTokens.push(port.threadStandard, port.label);
+        }
+      } else if (item.category === "camera") {
+        const port = portByIdForSearch.get(item.specs.frontPortId);
+        if (port !== undefined) {
+          portTokens.push(port.threadStandard, port.label);
+        }
+      } else if (item.category === "optical_accessory") {
+        const front = portByIdForSearch.get(item.specs.frontPortId);
+        const rear = portByIdForSearch.get(item.specs.rearPortId);
+        if (front !== undefined) portTokens.push(front.threadStandard);
+        if (rear !== undefined) portTokens.push(rear.threadStandard);
+      }
+      return {
+        kind: "item" as const,
+        slug: item.slug,
+        name: item.name,
+        brandName,
+        category: item.category,
+        isLegacy: isLegacyOrClosed(item.lifecycleStatus),
+        searchText: `${brandName} ${item.name} ${item.slug} ${item.category} ${portTokens.join(" ")}`.toLowerCase(),
+        ...(item.image !== undefined ? { image: item.image } : {}),
+      };
+    }),
+    brands: exportedBrands.map((brand) => ({
+      kind: "brand" as const,
+      slug: brand.slug,
+      name: brand.name,
+      countryCode: brand.countryCode,
+      isLegacy: isLegacyOrClosed(brand.lifecycleStatus),
+      searchText: `${brand.name} ${brand.slug} ${brand.countryCode}`.toLowerCase(),
+      ...(brand.icon !== undefined ? { icon: brand.icon } : {}),
+    })),
+  };
+  await writeFile(join(publicDir, "search-index.json"), `${JSON.stringify(staticSearchIndex)}\n`, "utf8");
 
   // 9. Export 8 deep-sky target WebP images (real aspect-preserved photos <=1200px, synthetic fallback if missing)
   const targetImages =

@@ -1,13 +1,10 @@
 import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { loadFullDataset, openCatalogDatabase } from "@astrogear/storage";
 import { exportOpenDataBundle } from "../index.js";
-
-const WORKSPACE_ROOT = resolve(import.meta.dirname, "..", "..", "..", "..");
-const DB_PATH = join(WORKSPACE_ROOT, "workspace-data", "astrogear.sqlite");
+import { buildTrackedFixtureDataset } from "./fixtures/build-test-fixture.js";
 
 const FORBIDDEN_AFFILIATE_PATTERNS = [
   /astroshop\.eu/i,
@@ -33,10 +30,8 @@ describe("open-data-export", () => {
     }
   });
 
-  it("exports all 10 open-astro-gear-db files with valid row counts and zero affiliate links", async () => {
-    const db = openCatalogDatabase(DB_PATH, { readonly: true, runMigrations: false });
-    const dataset = loadFullDataset(db);
-    db.close();
+  it("exports all 10 open-astro-gear-db files with valid row counts and zero affiliate links without workspace-data", async () => {
+    const dataset = buildTrackedFixtureDataset();
 
     const outDir = await mkdtemp(join(tmpdir(), "astrogear-opendata-test-"));
     tempDirs.push(outDir);

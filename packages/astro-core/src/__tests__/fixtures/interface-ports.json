@@ -1,0 +1,213 @@
+{
+  "interfacePorts": [
+    {
+      "id": "m42x075-male",
+      "label": "M42×0.75 (T2) Male",
+      "threadStandard": "M42x0.75",
+      "diameterMm": 42,
+      "pitchMm": 0.75,
+      "gender": "male",
+      "notes": "Standard astronomical T2 male thread (0.75mm pitch)."
+    },
+    {
+      "id": "m42x075-female",
+      "label": "M42×0.75 (T2) Female",
+      "threadStandard": "M42x0.75",
+      "diameterMm": 42,
+      "pitchMm": 0.75,
+      "gender": "female",
+      "notes": "Standard astronomical T2 female thread (0.75mm pitch)."
+    },
+    {
+      "id": "m42x100-male",
+      "label": "M42×1.0 (Vintage Lens) Male",
+      "threadStandard": "M42x1.0",
+      "diameterMm": 42,
+      "pitchMm": 1.0,
+      "gender": "male",
+      "notes": "Vintage Pentax/Praktica M42×1.0 screw mount; incompatible with astronomical T2 M42×0.75."
+    },
+    {
+      "id": "m42x100-female",
+      "label": "M42×1.0 (Vintage Lens) Female",
+      "threadStandard": "M42x1.0",
+      "diameterMm": 42,
+      "pitchMm": 1.0,
+      "gender": "female",
+      "notes": "Vintage M42×1.0 female thread; forcing onto T2 M42×0.75 strips threads."
+    },
+    {
+      "id": "m48x075-male",
+      "label": "M48×0.75 Male",
+      "threadStandard": "M48x0.75",
+      "diameterMm": 48,
+      "pitchMm": 0.75,
+      "gender": "male",
+      "notes": "Common 2-inch astrograph flattener/reducer output male thread."
+    },
+    {
+      "id": "m48x075-female",
+      "label": "M48×0.75 Female",
+      "threadStandard": "M48x0.75",
+      "diameterMm": 48,
+      "pitchMm": 0.75,
+      "gender": "female",
+      "notes": "Common M48×0.75 female thread."
+    },
+    {
+      "id": "m54x075-male",
+      "label": "M54×0.75 Male",
+      "threadStandard": "M54x0.75",
+      "diameterMm": 54,
+      "pitchMm": 0.75,
+      "gender": "male",
+      "notes": "Full-frame imaging train M54×0.75 male thread."
+    },
+    {
+      "id": "m54x075-female",
+      "label": "M54×0.75 Female",
+      "threadStandard": "M54x0.75",
+      "diameterMm": 54,
+      "pitchMm": 0.75,
+      "gender": "female",
+      "notes": "Full-frame imaging train M54×0.75 female thread."
+    },
+    {
+      "id": "m68x100-male",
+      "label": "M68×1.0 (Zeiss) Male",
+      "threadStandard": "M68x1.0",
+      "diameterMm": 68,
+      "pitchMm": 1.0,
+      "gender": "male",
+      "notes": "Large-format M68×1.0 male thread (1.0mm pitch)."
+    },
+    {
+      "id": "m68x100-female",
+      "label": "M68×1.0 (Zeiss) Female",
+      "threadStandard": "M68x1.0",
+      "diameterMm": 68,
+      "pitchMm": 1.0,
+      "gender": "female",
+      "notes": "Large-format M68×1.0 female thread (1.0mm pitch)."
+    },
+    {
+      "id": "m72x100-male",
+      "label": "M72×1.0 Male",
+      "threadStandard": "M72x1.0",
+      "diameterMm": 72,
+      "pitchMm": 1.0,
+      "gender": "male"
+    },
+    {
+      "id": "m72x100-female",
+      "label": "M72×1.0 Female",
+      "threadStandard": "M72x1.0",
+      "diameterMm": 72,
+      "pitchMm": 1.0,
+      "gender": "female"
+    },
+    {
+      "id": "m82x100-male",
+      "label": "M82×1.0 Male",
+      "threadStandard": "M82x1.0",
+      "diameterMm": 82,
+      "pitchMm": 1.0,
+      "gender": "male"
+    },
+    {
+      "id": "m82x100-female",
+      "label": "M82×1.0 Female",
+      "threadStandard": "M82x1.0",
+      "diameterMm": 82,
+      "pitchMm": 1.0,
+      "gender": "female"
+    },
+    {
+      "id": "sct-2in-male",
+      "label": "SCT 2\"-24 TPI Male",
+      "threadStandard": "SCT_2in",
+      "diameterMm": 50.8,
+      "pitchMm": 1.058,
+      "gender": "male",
+      "notes": "Standard Celestron/Meade 8-inch SCT rear cell thread (2-inch 24 TPI)."
+    },
+    {
+      "id": "sct-2in-female",
+      "label": "SCT 2\"-24 TPI Female",
+      "threadStandard": "SCT_2in",
+      "diameterMm": 50.8,
+      "pitchMm": 1.058,
+      "gender": "female"
+    },
+    {
+      "id": "sct-329in-male",
+      "label": "Large SCT 3.29\"-16 TPI Male",
+      "threadStandard": "SCT_3.29in",
+      "diameterMm": 83.57,
+      "pitchMm": 1.588,
+      "gender": "male",
+      "notes": "Large-format Celestron EdgeHD 9.25\"/11\"/14\" rear cell thread."
+    },
+    {
+      "id": "sct-329in-female",
+      "label": "Large SCT 3.29\"-16 TPI Female",
+      "threadStandard": "SCT_3.29in",
+      "diameterMm": 83.57,
+      "pitchMm": 1.588,
+      "gender": "female"
+    },
+    {
+      "id": "canon-ef-body",
+      "label": "Canon EF Body Bayonet",
+      "threadStandard": "Canon_EF",
+      "gender": "bayonet_body",
+      "notes": "Canon EF camera body bayonet (44.0mm flange focal distance)."
+    },
+    {
+      "id": "canon-ef-lens",
+      "label": "Canon EF Lens Bayonet",
+      "threadStandard": "Canon_EF",
+      "gender": "bayonet_lens"
+    },
+    {
+      "id": "sony-e-body",
+      "label": "Sony E Body Bayonet",
+      "threadStandard": "Sony_E",
+      "gender": "bayonet_body",
+      "notes": "Sony E-mount camera body bayonet (18.0mm flange focal distance)."
+    },
+    {
+      "id": "sony-e-lens",
+      "label": "Sony E Lens Bayonet",
+      "threadStandard": "Sony_E",
+      "gender": "bayonet_lens"
+    },
+    {
+      "id": "barrel-2in-male",
+      "label": "2-inch Nosepiece Barrel",
+      "threadStandard": "2in_barrel",
+      "diameterMm": 50.8,
+      "gender": "male"
+    },
+    {
+      "id": "barrel-2in-clamp",
+      "label": "2-inch Eyepiece Clamp",
+      "threadStandard": "2in_barrel",
+      "diameterMm": 50.8,
+      "gender": "clamp"
+    },
+    {
+      "id": "barrel-125in-male",
+      "label": "1.25-inch Nosepiece Barrel",
+      "threadStandard": "1.25in_barrel",
+      "diameterMm": 31.75,
+      "gender": "male"
+    },
+    {
+      "id": "port-none",
+      "label": "No Threaded Interface",
+      "threadStandard": "none",
+      "gender": "none"
+    }
+  ]
+}

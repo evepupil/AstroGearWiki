@@ -1,8 +1,10 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import Database from "better-sqlite3";
 import type { CatalogDataset } from "@astrogear/catalog";
 import { describe, expect, it } from "vitest";
+import { INITIAL_MIGRATION } from "../migrations/001-initial.js";
 import {
   backupCatalogDatabase,
   deleteAssetByKey,
@@ -456,6 +458,86 @@ describe("L3 SQLite storage migrations, transactions, idempotency, and backup", 
     } finally {
       db.close();
       await rm(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it("upgrades legacy v1 SQLite database idempotently with migration 002 and round-trips frontPortWithoutTiltId + requires_corrector", () => {
+    // Simulate a pre-migration v1 database that only ran 001_initial_astrogear_schema
+    const legacyDb = new Database(":memory:");
+    try {
+      legacyDb.pragma("foreign_keys = ON");
+      legacyDb.exec(`
+        CREATE TABLE schema_migrations (
+          version INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          applied_at TEXT NOT NULL
+        );
+      `);
+      legacyDb.exec(INITIAL_MIGRATION.sql);
+      legacyDb
+        .prepare("INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)")
+        .run(1, INITIAL_MIGRATION.name, "2026-12-24T00:00:00.000Z");
+
+      // Applying migrations upgrades legacy v1 DB cleanly to v2
+      expect(runMigrations(legacyDb)).toEqual([2]);
+      expect(runMigrations(legacyDb)).toEqual([]);
+      verifyDatabaseIntegrity(legacyDb);
+
+      const fixture = createFixtureDataset();
+      const upgradedFixture: CatalogDataset = {
+        ...fixture,
+        interfacePorts: [
+          ...fixture.interfacePorts,
+          {
+            id: "m54x075-female",
+            label: "M54x0.75 Female",
+            threadStandard: "M54x0.75",
+            diameterMm: 54,
+            pitchMm: 0.75,
+            gender: "female",
+          },
+        ],
+        items: fixture.items.map((item) => {
+          if (item.category === "camera" && item.slug === "zwo-asi2600mc-pro") {
+            return {
+              ...item,
+              specs: {
+                ...item.specs,
+                frontPortWithoutTiltId: "m54x075-female",
+              },
+            };
+          }
+          if (item.category === "ota" && item.slug === "askar-fra400") {
+            return {
+              ...item,
+              specs: {
+                ...item.specs,
+                opticalDesign: "refractor_triplet",
+                backfocusMode: "requires_corrector",
+                nativeBackfocusMm: null,
+                conditionalReducerSlugs: [],
+                reducedBackfocusMm: null,
+              },
+            };
+          }
+          return item;
+        }),
+      };
+
+      ingestCatalogDataset(legacyDb, upgradedFixture);
+      const reloaded = loadFullDataset(legacyDb);
+      const cam = reloaded.items.find((i) => i.slug === "zwo-asi2600mc-pro");
+      expect(cam?.category).toBe("camera");
+      if (cam?.category === "camera") {
+        expect(cam.specs.frontPortWithoutTiltId).toBe("m54x075-female");
+      }
+      const ota = reloaded.items.find((i) => i.slug === "askar-fra400");
+      expect(ota?.category).toBe("ota");
+      if (ota?.category === "ota") {
+        expect(ota.specs.backfocusMode).toBe("requires_corrector");
+      }
+    } finally {
+      legacyDb.close();
     }
   });
 });

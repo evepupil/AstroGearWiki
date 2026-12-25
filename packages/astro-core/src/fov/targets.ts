@@ -1,4 +1,4 @@
-import { arcminToDeg, roundTo } from "@astrogear/catalog";
+import { arcminToDeg, roundTo } from "@astrogear/catalog/runtime";
 
 export type DeepSkyTargetCategory =
   | "galaxy"

@@ -1,7 +1,10 @@
+import type Database from "better-sqlite3";
+
 export interface SqlMigration {
   readonly version: number;
   readonly name: string;
   readonly sql: string;
+  readonly apply?: (db: Database.Database) => void;
 }
 
 export const INITIAL_MIGRATION: SqlMigration = {

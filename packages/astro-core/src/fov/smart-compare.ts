@@ -1,4 +1,4 @@
-import { degToArcmin, roundTo, type SmartTelescopeItem } from "@astrogear/catalog";
+import { degToArcmin, roundTo, type SmartTelescopeItem } from "@astrogear/catalog/runtime";
 import { DEFAULT_TARGET_ID, getDeepSkyTargetById, type DeepSkyTarget } from "./targets";
 
 export type SmartMosaicMode = "native" | "mosaic_2x2" | "custom_mosaic";
@@ -35,13 +35,7 @@ export interface SmartCompareEntry {
 }
 
 export interface SmartCompareSummaryPoint {
-  readonly code:
-    | "BEST_FRAMING"
-    | "MOST_PORTABLE"
-    | "LONGEST_BATTERY"
-    | "WIDEST_NATIVE_FOV"
-    | "MOSAIC_REQUIRED"
-    | "EQ_MODE_ADVANTAGE";
+  readonly code: "BEST_FRAMING" | "MOST_PORTABLE" | "LONGEST_BATTERY" | "WIDEST_NATIVE_FOV" | "MOSAIC_REQUIRED";
   readonly messageKey: string;
   readonly telescopeSlug: string;
   readonly params: Readonly<Record<string, string | number | boolean>>;
@@ -166,6 +160,15 @@ export function compareSmartTelescopes(
 
   const target = resolveTarget(targetOrId);
   const requestedMode: SmartMosaicMode = options.mode ?? "native";
+  if (options.mosaicCols !== undefined && !Number.isFinite(options.mosaicCols)) {
+    throw new RangeError("mosaicCols must be a finite number");
+  }
+  if (options.mosaicRows !== undefined && !Number.isFinite(options.mosaicRows)) {
+    throw new RangeError("mosaicRows must be a finite number");
+  }
+  if (options.mosaicOverlapPct !== undefined && !Number.isFinite(options.mosaicOverlapPct)) {
+    throw new RangeError("mosaicOverlapPct must be a finite number");
+  }
   const mosaicCols = Math.max(1, Math.min(4, Math.round(options.mosaicCols ?? 2)));
   const mosaicRows = Math.max(1, Math.min(4, Math.round(options.mosaicRows ?? 2)));
   const overlapFraction = Math.max(0, Math.min(0.4, (options.mosaicOverlapPct ?? 10) / 100));

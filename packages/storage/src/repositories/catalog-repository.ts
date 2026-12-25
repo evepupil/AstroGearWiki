@@ -356,8 +356,8 @@ function writeCatalogItemRow(db: SqliteDatabase, item: CatalogItem, timestamp: s
           item_id, camera_type, color_type, sensor_name, sensor_width_mm,
           sensor_height_mm, diagonal_mm, resolution_w, resolution_h, pixel_size_um,
           bit_depth, qe_peak_pct, flange_distance_mm, has_removable_tilt_plate,
-          flange_without_tilt_mm, front_port_id, backfocus_notes
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          flange_without_tilt_mm, front_port_id, front_port_without_tilt_id, backfocus_notes
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(item_id) DO UPDATE SET
           camera_type = excluded.camera_type,
           color_type = excluded.color_type,
@@ -374,6 +374,7 @@ function writeCatalogItemRow(db: SqliteDatabase, item: CatalogItem, timestamp: s
           has_removable_tilt_plate = excluded.has_removable_tilt_plate,
           flange_without_tilt_mm = excluded.flange_without_tilt_mm,
           front_port_id = excluded.front_port_id,
+          front_port_without_tilt_id = excluded.front_port_without_tilt_id,
           backfocus_notes = excluded.backfocus_notes
       `,
       ).run(
@@ -393,6 +394,7 @@ function writeCatalogItemRow(db: SqliteDatabase, item: CatalogItem, timestamp: s
         s.hasRemovableTiltPlate ? 1 : 0,
         s.flangeWithoutTiltMm ?? null,
         s.frontPortId,
+        s.frontPortWithoutTiltId ?? null,
         s.backfocusNotes ?? null,
       );
       break;
@@ -735,6 +737,7 @@ interface CameraSpecRow {
   has_removable_tilt_plate: number;
   flange_without_tilt_mm: number | null;
   front_port_id: string;
+  front_port_without_tilt_id: string | null;
   backfocus_notes: string | null;
 }
 
@@ -935,6 +938,7 @@ export function loadFullDataset(db: SqliteDatabase): CatalogDataset {
             hasRemovableTiltPlate: s.has_removable_tilt_plate === 1,
             flangeWithoutTiltMm: s.flange_without_tilt_mm,
             frontPortId: s.front_port_id,
+            ...(s.front_port_without_tilt_id !== null ? { frontPortWithoutTiltId: s.front_port_without_tilt_id } : {}),
             ...(s.backfocus_notes !== null ? { backfocusNotes: s.backfocus_notes } : {}),
           },
         };

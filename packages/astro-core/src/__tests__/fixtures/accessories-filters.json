@@ -1,0 +1,385 @@
+{
+  "items": [
+    {
+      "id": "askar-fra400-07x-reducer",
+      "slug": "askar-fra400-07x-reducer",
+      "brandId": "askar-sharpstar",
+      "category": "optical_accessory",
+      "name": "Askar FRA400 0.7x Full-Frame Reducer",
+      "weightKg": 0.35,
+      "priceUsd": 269,
+      "priceEur": 299,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.sharpstar-optics.com/Products_1/37.html",
+      "provenance": {
+        "sourceUrl": "https://www.sharpstar-optics.com/Products_1/37.html",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Reduces FRA400 from 400mm f/5.6 to 280mm f/3.9 and activates strict 55.0mm backfocus from rear M48×0.75 shoulder.",
+      "specs": {
+        "accessoryType": "reducer_flattener",
+        "magnificationFactor": 0.7,
+        "targetBackfocusOverrideMm": 55.0,
+        "opticalLengthMm": 0,
+        "frontPortId": "m68x100-female",
+        "rearPortId": "m48x075-male",
+        "compatibleOtaSlugs": ["askar-fra400"],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "celestron-07x-reducer-edgehd-8",
+      "slug": "celestron-07x-reducer-edgehd-8",
+      "brandId": "celestron",
+      "category": "optical_accessory",
+      "name": "Celestron 0.7x Reducer Lens for EdgeHD 8\"",
+      "weightKg": 0.45,
+      "priceUsd": 399,
+      "priceEur": 469,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-800",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-800",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Reduces EdgeHD 8\" to 1422mm f/7 and sets optimal backfocus to 105.0mm.",
+      "specs": {
+        "accessoryType": "reducer_flattener",
+        "magnificationFactor": 0.7,
+        "targetBackfocusOverrideMm": 105.0,
+        "opticalLengthMm": 0,
+        "frontPortId": "sct-2in-female",
+        "rearPortId": "sct-2in-male",
+        "compatibleOtaSlugs": ["celestron-edgehd-8"],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "zwo-oag-l",
+      "slug": "zwo-oag-l",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO OAG-L Large Off-Axis Guider",
+      "weightKg": 0.19,
+      "priceUsd": 199,
+      "priceEur": 249,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/zwo-oag-l/",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/zwo-oag-l/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "oag",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 17.5,
+        "frontPortId": "m48x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "zwo-efw-7x36mm",
+      "slug": "zwo-efw-7x36mm",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO EFW 7×36mm Electronic Filter Wheel",
+      "weightKg": 0.4,
+      "priceUsd": 299,
+      "priceEur": 359,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/zwo-efw-7x36mm/",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/zwo-efw-7x36mm/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "filter_wheel",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 20.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-female",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "optolong-l-extreme-2in",
+      "slug": "optolong-l-extreme-2in",
+      "brandId": "optolong",
+      "category": "filter",
+      "name": "Optolong L-eXtreme 2\" Dual-Band (7nm)",
+      "weightKg": 0.03,
+      "priceUsd": 309,
+      "priceEur": 329,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.optolong.com/cms/document/detail/id/100.html",
+      "provenance": {
+        "sourceUrl": "https://www.optolong.com/cms/document/detail/id/100.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "2.0mm substrate adds approximately +0.67mm mechanical backfocus shift.",
+      "specs": {
+        "filterType": "dual_narrowband",
+        "sizeSpec": "2in_mounted",
+        "thicknessMm": 2.0,
+        "refractiveIndex": 1.5
+      }
+    },
+    {
+      "id": "chroma-ha-3nm-36mm",
+      "slug": "chroma-ha-3nm-36mm",
+      "brandId": "chroma",
+      "category": "filter",
+      "name": "Chroma H-alpha 3nm 36mm Unmounted",
+      "weightKg": 0.02,
+      "priceUsd": 725,
+      "priceEur": 790,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.chroma.com/products/parts/h-alpha-3nm-bandpass",
+      "provenance": {
+        "sourceUrl": "https://www.chroma.com/products/parts/h-alpha-3nm-bandpass",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "3.0mm fused silica substrate adds +1.00mm mechanical backfocus shift.",
+      "specs": {
+        "filterType": "narrowband_ha",
+        "sizeSpec": "36mm_unmounted",
+        "thicknessMm": 3.0,
+        "refractiveIndex": 1.5
+      }
+    },
+    {
+      "id": "zwo-spacer-m48-16-5mm",
+      "slug": "zwo-spacer-m48-16-5mm",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO M48F-M42M 16.5mm Extender",
+      "weightKg": 0.04,
+      "priceUsd": 19,
+      "priceEur": 24,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/m48-t2-16-5mm-extender/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 16.5,
+        "frontPortId": "m48x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "zwo-spacer-m42-21mm",
+      "slug": "zwo-spacer-m42-21mm",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO T2 (M42×0.75) 21mm Extender",
+      "weightKg": 0.04,
+      "priceUsd": 19,
+      "priceEur": 24,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/t2-21mm-extender/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 21.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "zwo-spacer-m42-11mm",
+      "slug": "zwo-spacer-m42-11mm",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO T2 (M42×0.75) 11mm Extender",
+      "weightKg": 0.025,
+      "priceUsd": 15,
+      "priceEur": 19,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/t2-11mm-extender/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 11.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "svbony-spacer-m42-10mm",
+      "slug": "svbony-spacer-m42-10mm",
+      "brandId": "svbony",
+      "category": "optical_accessory",
+      "name": "SVBONY M42×0.75 10mm Extension Tube",
+      "weightKg": 0.02,
+      "priceUsd": 12,
+      "priceEur": 14,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.svbony.com/m42-extension-tube-kit/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 10.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "svbony-spacer-m42-5mm",
+      "slug": "svbony-spacer-m42-5mm",
+      "brandId": "svbony",
+      "category": "optical_accessory",
+      "name": "SVBONY M42×0.75 5mm Extension Tube",
+      "weightKg": 0.015,
+      "priceUsd": 10,
+      "priceEur": 12,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.svbony.com/m42-extension-tube-kit/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 5.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "svbony-spacer-m42-2mm",
+      "slug": "svbony-spacer-m42-2mm",
+      "brandId": "svbony",
+      "category": "optical_accessory",
+      "name": "SVBONY M42×0.75 2mm Fine Spacer Ring",
+      "weightKg": 0.01,
+      "priceUsd": 8,
+      "priceEur": 10,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.svbony.com/m42-extension-tube-kit/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 2.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "svbony-spacer-m42-1mm",
+      "slug": "svbony-spacer-m42-1mm",
+      "brandId": "svbony",
+      "category": "optical_accessory",
+      "name": "SVBONY M42×0.75 1mm Fine Spacer Ring",
+      "weightKg": 0.008,
+      "priceUsd": 7,
+      "priceEur": 9,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.svbony.com/m42-extension-tube-kit/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 1.0,
+        "frontPortId": "m42x075-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "baader-vintage-m42x1-adapter-trap",
+      "slug": "baader-vintage-m42x1-adapter-trap",
+      "brandId": "baader",
+      "category": "optical_accessory",
+      "name": "Vintage M42×1.0 to T2 (M42×0.75) Lens Adapter",
+      "weightKg": 0.03,
+      "priceUsd": 35,
+      "priceEur": 32,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/t-2-system.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "notes": "Thread-pitch pitfall fixture: front port is vintage M42×1.0 (incompatible with astronomical T2 M42×0.75 male threads).",
+      "specs": {
+        "accessoryType": "adapter",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 10.0,
+        "frontPortId": "m42x100-female",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": false
+      }
+    }
+  ]
+}

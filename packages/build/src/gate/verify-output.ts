@@ -75,6 +75,17 @@ export interface VerifyOutputOptions {
   readonly enforceRealImageGate?: boolean;
 }
 
+export interface HeadersWildcardIssue {
+  readonly line: number;
+  readonly rule: string;
+  readonly wildcardCount: number;
+}
+
+export interface CssTextTokenIssue {
+  readonly file: string;
+  readonly match: string;
+}
+
 export interface VerifyOutputReport {
   readonly passed: boolean;
   readonly outDir: string;
@@ -86,7 +97,9 @@ export interface VerifyOutputReport {
   readonly headersCheck: {
     readonly exists: boolean;
     readonly hasWorkersDevNoindex: boolean;
+    readonly wildcardIssues: readonly HeadersWildcardIssue[];
   };
+  readonly cssTextTokenIssues: readonly CssTextTokenIssue[];
   readonly brokenLinks: readonly BrokenLinkIssue[];
   readonly hreflangIssues: readonly HreflangIssue[];
   readonly legacySponsoredIssues: readonly LegacySponsoredIssue[];
@@ -309,6 +322,31 @@ function verifyWorkersDevNoindexHeaders(headersContent: string): boolean {
   return false;
 }
 
+function findHeadersWildcardIssues(headersContent: string): HeadersWildcardIssue[] {
+  const issues: HeadersWildcardIssue[] = [];
+  const lines = headersContent.split(/\r?\n/);
+  for (let idx = 0; idx < lines.length; idx += 1) {
+    const rawLine = lines[idx] ?? "";
+    const trimmed = rawLine.trim();
+    if (trimmed === "" || trimmed.startsWith("#")) {
+      continue;
+    }
+    // Only non-indented lines are Cloudflare _headers URL match patterns
+    if (rawLine.startsWith(" ") || rawLine.startsWith("\t")) {
+      continue;
+    }
+    const wildcardCount = (trimmed.match(/\*/g) ?? []).length;
+    if (wildcardCount > 1) {
+      issues.push({
+        line: idx + 1,
+        rule: trimmed,
+        wildcardCount,
+      });
+    }
+  }
+  return issues;
+}
+
 async function validateDeclaredWebpAsset(
   assetsRootDir: string,
   kind: DeclaredImageAssetIssue["kind"],
@@ -525,7 +563,8 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       htmlFileCount: 0,
       catalogCoreBytes: null,
       maxCatalogCoreBytes,
-      headersCheck: { exists: false, hasWorkersDevNoindex: false },
+      headersCheck: { exists: false, hasWorkersDevNoindex: false, wildcardIssues: [] },
+      cssTextTokenIssues: [],
       brokenLinks: [],
       hreflangIssues: [],
       legacySponsoredIssues: [],
@@ -537,7 +576,7 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
 
   let siteOrigin = options.siteOrigin ?? "https://astrogearwiki.com";
   let catalogCoreBytes: number | null = null;
-  let bankruptLegacySlugs = new Set<string>(options.bankruptLegacySlugs ?? []);
+  let restrictedSponsoredSlugs = new Set<string>(options.bankruptLegacySlugs ?? []);
   let coreBundle: Partial<CatalogCoreBundle> | null = null;
 
   if (options.catalogCorePath !== undefined && existsSync(options.catalogCorePath)) {
@@ -554,8 +593,15 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       siteOrigin = coreBundle.site.siteOrigin;
     }
     if (options.bankruptLegacySlugs === undefined && coreBundle.items !== undefined) {
-      bankruptLegacySlugs = new Set<string>(
-        coreBundle.items.filter((item) => item.lifecycleStatus === "bankrupt_legacy").map((item) => item.slug),
+      restrictedSponsoredSlugs = new Set<string>(
+        coreBundle.items
+          .filter(
+            (item) =>
+              item.lifecycleStatus === "bankrupt_legacy" ||
+              item.lifecycleStatus === "closed_acquired" ||
+              item.lifecycleStatus === "discontinued",
+          )
+          .map((item) => item.slug),
       );
     }
   } else if (options.catalogCorePath !== undefined) {
@@ -603,18 +649,49 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
   const allRelFiles = new Set<string>(allFiles.map((file) => normalizePosixRelPath(file, outDir)));
   const htmlFiles = allFiles.filter((file) => file.toLowerCase().endsWith(".html"));
 
-  // _headers check
+  // _headers check (Cloudflare single-wildcard + *.workers.dev noindex)
   const headersPath = join(outDir, "_headers");
   const headersExists = existsSync(headersPath);
   let hasWorkersDevNoindex = false;
+  let wildcardIssues: HeadersWildcardIssue[] = [];
   if (!headersExists) {
     errors.push(`Missing _headers file in static output (${headersPath})`);
   } else {
     const headersText = await readFile(headersPath, "utf8");
+    wildcardIssues = findHeadersWildcardIssues(headersText);
+    if (wildcardIssues.length > 0) {
+      const details = wildcardIssues
+        .map((issue) => `line ${String(issue.line)} ("${issue.rule}", ${String(issue.wildcardCount)} wildcards)`)
+        .join("; ");
+      errors.push(`_headers rules must contain at most 1 "*" wildcard per URL pattern: ${details}`);
+    }
     hasWorkersDevNoindex = verifyWorkersDevNoindexHeaders(headersText);
     if (!hasWorkersDevNoindex) {
       errors.push("_headers must inject X-Robots-Tag: noindex, nofollow for *.workers.dev");
     }
+  }
+
+  // Compiled CSS check: forbid Tailwind v4 text-[var(--text-*)] miscompiled as color:var(--text-*)
+  const cssTextTokenIssues: CssTextTokenIssue[] = [];
+  const cssChunkFiles = allFiles.filter((file) => {
+    const rel = normalizePosixRelPath(file, outDir);
+    return rel.startsWith("_next/static/chunks/") && rel.toLowerCase().endsWith(".css");
+  });
+  const badCssTextVarRegex = /color\s*:\s*var\(--text-[a-z0-9-]+\)/gi;
+  for (const cssFile of cssChunkFiles) {
+    const cssRel = normalizePosixRelPath(cssFile, outDir);
+    const cssText = await readFile(cssFile, "utf8");
+    badCssTextVarRegex.lastIndex = 0;
+    let cssMatch = badCssTextVarRegex.exec(cssText);
+    while (cssMatch !== null) {
+      cssTextTokenIssues.push({ file: cssRel, match: cssMatch[0] });
+      cssMatch = badCssTextVarRegex.exec(cssText);
+    }
+  }
+  if (cssTextTokenIssues.length > 0) {
+    errors.push(
+      `Found ${String(cssTextTokenIssues.length)} Tailwind v4 color:var(--text-*) misparsed font-size rule(s) in compiled CSS chunks`,
+    );
   }
 
   // Scan HTML pages: broken links, hreflang symmetry, and bankrupt_legacy sponsored check
@@ -665,8 +742,8 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
       }
     }
 
-    // 3. Bankrupt legacy zero rel="sponsored" check
-    const legacySlug = extractLegacySlugFromGearRelPath(relPath, bankruptLegacySlugs, categorySegments);
+    // 3. Bankrupt/closed/discontinued zero rel="sponsored" check
+    const legacySlug = extractLegacySlugFromGearRelPath(relPath, restrictedSponsoredSlugs, categorySegments);
     if (legacySlug !== null) {
       sponsoredRegex.lastIndex = 0;
       let match = sponsoredRegex.exec(html);
@@ -731,7 +808,9 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
     errors.push(`Found ${String(hreflangIssues.length)} hreflang completeness/symmetry issue(s)`);
   }
   if (legacySponsoredIssues.length > 0) {
-    errors.push(`Found ${String(legacySponsoredIssues.length)} sponsored link(s) on bankrupt_legacy gear pages`);
+    errors.push(
+      `Found ${String(legacySponsoredIssues.length)} sponsored link(s) on bankrupt_legacy/closed_acquired/discontinued gear pages`,
+    );
   }
   if (!cleanTools.passed) {
     errors.push(
@@ -753,7 +832,9 @@ export async function verifyStaticOutput(options: VerifyOutputOptions): Promise<
     headersCheck: {
       exists: headersExists,
       hasWorkersDevNoindex,
+      wildcardIssues,
     },
+    cssTextTokenIssues,
     brokenLinks,
     hreflangIssues,
     legacySponsoredIssues,

@@ -86,12 +86,23 @@ export function buildRobotsTxt(siteOrigin: string): string {
 
 export function buildCloudflareHeaders(): string {
   return `# Prevent preview *.workers.dev deployments from competing with the production domain
-https://*.workers.dev/*
+https://:project.:subdomain.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalog-images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand-marks/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /images/targets/*
   Cache-Control: public, max-age=31536000, immutable

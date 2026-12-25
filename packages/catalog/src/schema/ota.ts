@@ -16,6 +16,7 @@ export type OpticalDesign = z.infer<typeof OpticalDesignSchema>;
 
 export const BackfocusModeSchema = z.enum([
   "none_petzval",
+  "requires_corrector",
   "strict_fixed",
   "conditional_reducer",
   "sct_native_or_reduced",

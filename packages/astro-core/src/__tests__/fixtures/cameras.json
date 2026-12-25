@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "id": "zwo-asi2600mc-pro",
+      "slug": "zwo-asi2600mc-pro",
+      "brandId": "zwo",
+      "category": "camera",
+      "name": "ASI2600MC Pro",
+      "weightKg": 0.7,
+      "priceUsd": 1499,
+      "priceEur": 1849,
+      "priceJpy": 248000,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/asi2600mc-pro/",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/asi2600mc-pro/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "cameraType": "cooled_cmos",
+        "colorType": "osc",
+        "sensorName": "Sony IMX571",
+        "sensorWidthMm": 23.5,
+        "sensorHeightMm": 15.7,
+        "diagonalMm": 28.3,
+        "resolutionW": 6248,
+        "resolutionH": 4176,
+        "pixelSizeUm": 3.76,
+        "bitDepth": 16,
+        "qePeakPct": 80,
+        "flangeDistanceMm": 17.5,
+        "hasRemovableTiltPlate": true,
+        "flangeWithoutTiltMm": 12.5,
+        "frontPortId": "m42x075-female",
+        "backfocusNotes": "17.5mm with factory 5mm M42 tilt plate installed; 12.5mm when tilt plate is removed for direct bolting to EFW/OAG-L."
+      }
+    },
+    {
+      "id": "zwo-asi533mc-pro",
+      "slug": "zwo-asi533mc-pro",
+      "brandId": "zwo",
+      "category": "camera",
+      "name": "ASI533MC Pro",
+      "weightKg": 0.47,
+      "priceUsd": 799,
+      "priceEur": 999,
+      "priceJpy": 135000,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.zwoastro.com/product/asi533mc-pro/",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/asi533mc-pro/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "cameraType": "cooled_cmos",
+        "colorType": "osc",
+        "sensorName": "Sony IMX533",
+        "sensorWidthMm": 11.31,
+        "sensorHeightMm": 11.31,
+        "diagonalMm": 16.0,
+        "resolutionW": 3008,
+        "resolutionH": 3008,
+        "pixelSizeUm": 3.76,
+        "bitDepth": 14,
+        "qePeakPct": 80,
+        "flangeDistanceMm": 17.5,
+        "hasRemovableTiltPlate": true,
+        "flangeWithoutTiltMm": 6.5,
+        "frontPortId": "m42x075-female",
+        "backfocusNotes": "17.5mm with factory 11mm T2 extender ring installed; 6.5mm directly at camera body M42×0.75 female thread."
+      }
+    },
+    {
+      "id": "canon-eos-r6-ef-ref",
+      "slug": "canon-eos-r6-ef-ref",
+      "brandId": "canon",
+      "category": "camera",
+      "name": "Canon EOS R6 (EF Adapter 44mm Ref)",
+      "weightKg": 0.68,
+      "priceUsd": 1999,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://www.canon.com/eos-r6",
+      "provenance": {
+        "sourceUrl": "https://www.canon.com/eos-r6",
+        "sourceType": "manual_verified",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "cameraType": "dslr",
+        "colorType": "osc",
+        "sensorName": "Canon 20.1MP Full-Frame CMOS",
+        "sensorWidthMm": 36.0,
+        "sensorHeightMm": 24.0,
+        "diagonalMm": 43.27,
+        "resolutionW": 5472,
+        "resolutionH": 3648,
+        "pixelSizeUm": 6.54,
+        "bitDepth": 14,
+        "qePeakPct": 60,
+        "flangeDistanceMm": 44.0,
+        "hasRemovableTiltPlate": false,
+        "flangeWithoutTiltMm": null,
+        "frontPortId": "canon-ef-body",
+        "backfocusNotes": "44.0mm Canon EF flange focal distance (standard 11mm EF T-ring yields exact 55.0mm total backfocus)."
+      }
+    },
+    {
+      "id": "sony-a7-iv-e-ref",
+      "slug": "sony-a7-iv-e-ref",
+      "brandId": "sony",
+      "category": "camera",
+      "name": "Sony A7 IV (E-Mount 18mm Ref)",
+      "weightKg": 0.658,
+      "priceUsd": 2498,
+      "lifecycleStatus": "active",
+      "officialUrl": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m4-b",
+      "provenance": {
+        "sourceUrl": "https://electronics.sony.com/imaging/interchangeable-lens-cameras/all-interchangeable-lens-cameras/p/ilce7m4-b",
+        "sourceType": "manual_verified",
+        "verifiedAt": "2026-12-24",
+        "confidence": "high"
+      },
+      "specs": {
+        "cameraType": "mirrorless",
+        "colorType": "osc",
+        "sensorName": "Sony 33MP Full-Frame Exmor R",
+        "sensorWidthMm": 35.9,
+        "sensorHeightMm": 23.9,
+        "diagonalMm": 43.13,
+        "resolutionW": 7008,
+        "resolutionH": 4672,
+        "pixelSizeUm": 5.1,
+        "bitDepth": 14,
+        "qePeakPct": 65,
+        "flangeDistanceMm": 18.0,
+        "hasRemovableTiltPlate": false,
+        "flangeWithoutTiltMm": null,
+        "frontPortId": "sony-e-body",
+        "backfocusNotes": "18.0mm Sony E-mount short flange distance leaves 37.0mm available to reach a 55.0mm target."
+      }
+    }
+  ]
+}
