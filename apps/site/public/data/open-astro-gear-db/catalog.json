@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "CC-BY-4.0",
   "source": "https://astrogearwiki.com/data/",
-  "generatedAt": "2026-12-24T08:11:05.661Z",
+  "generatedAt": "2026-12-25T04:44:13.280Z",
   "brands": [
     {
       "id": "antlia",
@@ -23,7 +23,7 @@
       "crawlTrack": "public_html",
       "lifecycleStatus": "active",
       "websiteUrl": "https://www.sharpstar-optics.com",
-      "notes": "Apocromatic refractors, Petzval astrographs (FRA/PHQ/SQAs), and dedicated reducers; use sharpstar-optics.com public pages."
+      "notes": "Apochromatic refractors, Petzval astrographs (FRA/PHQ/SQAs), and dedicated reducers; use sharpstar-optics.com public pages."
     },
     {
       "id": "baader",
@@ -65,6 +65,16 @@
       "lifecycleStatus": "active",
       "websiteUrl": "https://www.chroma.com",
       "notes": "Reference fused-silica astronomical narrowband filter manufacturer (3.0mm substrate thickness)."
+    },
+    {
+      "id": "coronado",
+      "slug": "coronado",
+      "name": "Coronado Solar",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "bankrupt_legacy",
+      "parentGroup": "Meade",
+      "notes": "Hydrogen-alpha solar telescope brand under Meade Instruments; ceased operations in 2024 and archived for legacy optical reference."
     },
     {
       "id": "dwarflab",
@@ -114,6 +124,15 @@
       "lifecycleStatus": "active",
       "websiteUrl": "https://www.nikon.com",
       "notes": "Reference DSLR/mirrorless camera body brand for Nikon F (46.5mm) and Nikon Z (16.0mm) flange distance and FOV calculations."
+    },
+    {
+      "id": "opt-corp",
+      "slug": "opt-corp",
+      "name": "OPT Corp (Oceanside Photo & Telescope)",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "closed_acquired",
+      "notes": "Historic US astronomy retailer and house-brand filter distributor (Radian); ceased retail operations in 2023 and retained for compatibility lookup."
     },
     {
       "id": "optolong",
@@ -980,6 +999,7 @@
       "officialUrl": "https://player-one-astronomy.com/product/poseidon-c-pro-imx571-usb3-0-color-cooled-camera/",
       "imageKey": "item:player-one-poseidon-c-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the 5mm sensor tilt plate reduces flange distance to 12.5mm and exposes the internal M54×0.75 female body thread.",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "osc",
@@ -996,6 +1016,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m42x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "17.5mm with 5mm removable 4-point tilt plate installed; 12.5mm with tilt plate removed."
       }
     },
@@ -1019,6 +1040,7 @@
       "officialUrl": "https://player-one-astronomy.com/product/poseidon-m-pro-imx571-usb3-0-mono-cooled-camera/",
       "imageKey": "item:player-one-poseidon-m-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the 5mm sensor tilt plate reduces flange distance to 12.5mm and exposes the internal M54×0.75 female body thread.",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "mono",
@@ -1035,6 +1057,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m42x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "17.5mm with 5mm removable tilt plate installed; 12.5mm when removed for direct bolting to Phoenix filter wheel and OAG."
       }
     },
@@ -1089,12 +1112,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.qhyccd.com/qhy268m-c/",
+        "sourceUrl": "https://www.qhyccd.com/astronomical-camera-qhy268/",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.qhyccd.com/qhy268m-c/",
+      "officialUrl": "https://www.qhyccd.com/astronomical-camera-qhy268/",
       "imageKey": "item:qhy-268c:main",
       "replacementSlugs": [],
       "specs": {
@@ -1206,14 +1229,15 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.qhyccd.com/qhy600m-c/",
+        "sourceUrl": "https://www.qhyccd.com/astronomical-camera-qhy600/",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.qhyccd.com/qhy600m-c/",
+      "officialUrl": "https://www.qhyccd.com/astronomical-camera-qhy600/",
       "imageKey": "item:qhy-600m-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the front 3mm dovetail/tilt adapter lowers flange distance to 14.5mm for direct CFW3L or low-profile M54×0.75F coupling.",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "mono",
@@ -1230,6 +1254,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 14.5,
         "frontPortId": "m54x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "Standard Pro body uses 17.5mm flange distance (+6mm with CAA); SBFL variant achieves 14.5mm direct distance."
       }
     },
@@ -1575,6 +1600,7 @@
       "skuHints": {
         "zwo": "ZWO ASI2600MC/MM Air"
       },
+      "notes": "Removing the 5mm M54 tilt plate reduces flange distance to 12.5mm (4× M2.5 bolt circle; M54×0.75F tilt interface modeled).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "osc",
@@ -1591,6 +1617,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m54x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "All-in-one imaging camera with built-in SC2210 guide sensor and ASIAIR controller; 17.5mm with factory M54 tilt plate, 12.5mm bare."
       }
     },
@@ -1617,6 +1644,7 @@
       "skuHints": {
         "zwo": "ZWO ASI2600MC/MM-Duo"
       },
+      "notes": "Removing the 5mm M54 tilt plate reduces flange distance to 12.5mm (4× M2.5 bolt circle; M54×0.75F tilt interface modeled).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "osc",
@@ -1633,6 +1661,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m54x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "Integrated SC2210 guide sensor shares the main optical path (requires >= 36mm image circle); 17.5mm with M54 tilt plate, 12.5mm without."
       }
     },
@@ -1648,14 +1677,15 @@
       "priceJpy": 248000,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.zwoastro.com/product/asi2600mc-pro/",
+        "sourceUrl": "https://www.zwoastro.com/product/new-asi2600mm-mc-pro/",
         "sourceType": "official_api",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.zwoastro.com/product/asi2600mc-pro/",
+      "officialUrl": "https://www.zwoastro.com/product/new-asi2600mm-mc-pro/",
       "imageKey": "item:zwo-asi2600mc-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the stock 5mm M42 tilt plate lowers flange distance to 12.5mm; bare faceplate uses 4× M2.5 bolt circle (62mm) for EFW/OAG-L or an M54 tilt adapter ring (modeled as M54×0.75F).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "osc",
@@ -1672,6 +1702,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m42x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "17.5mm with factory 5mm M42 tilt plate installed; 12.5mm when tilt plate is removed for direct bolting to EFW/OAG-L."
       }
     },
@@ -1695,6 +1726,7 @@
       "officialUrl": "https://www.zwoastro.com/product/new-asi2600mm-mc-pro/",
       "imageKey": "item:zwo-asi2600mm-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the stock 5mm M42 tilt plate lowers flange distance to 12.5mm; bare faceplate uses 4× M2.5 bolt circle (62mm) for EFW/OAG-L or an M54 tilt adapter ring (modeled as M54×0.75F).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "mono",
@@ -1711,6 +1743,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m42x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "17.5mm with factory 5mm M42 tilt plate; 12.5mm when removed for direct bolting to EFW 7x36mm or OAG-L."
       }
     },
@@ -1974,6 +2007,7 @@
       "officialUrl": "https://www.zwoastro.com/product/asi6200/",
       "imageKey": "item:zwo-asi6200mc-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the 5mm M54 tilt plate reduces flange distance to 12.5mm (6× M2.5 bolt circle for ZWO 2\" EFW / OAG-L; M54×0.75F interface modeled).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "osc",
@@ -1990,6 +2024,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m54x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "Full-frame 36x24mm sensor; 17.5mm with factory 5mm M54 tilt plate, 12.5mm when tilt plate is removed."
       }
     },
@@ -2013,6 +2048,7 @@
       "officialUrl": "https://www.zwoastro.com/product/asi6200/",
       "imageKey": "item:zwo-asi6200mm-pro:main",
       "replacementSlugs": [],
+      "notes": "Removing the 5mm M54 tilt plate reduces flange distance to 12.5mm (6× M2.5 bolt circle for ZWO 2\" EFW / OAG-L; M54×0.75F interface modeled).",
       "specs": {
         "cameraType": "cooled_cmos",
         "colorType": "mono",
@@ -2029,6 +2065,7 @@
         "hasRemovableTiltPlate": true,
         "flangeWithoutTiltMm": 12.5,
         "frontPortId": "m54x075-female",
+        "frontPortWithoutTiltId": "m54x075-female",
         "backfocusNotes": "Full-frame mono CMOS; 17.5mm with M54 tilt plate, 12.5mm bare body. Pair with 2-inch or 50mm unmounted filters."
       }
     },
@@ -2044,12 +2081,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.antliafilter.com/pd.jsp?id=75",
+        "sourceUrl": "http://www.antliafilter.com/pd.jsp?id=52",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.antliafilter.com/pd.jsp?id=75",
+      "officialUrl": "http://www.antliafilter.com/pd.jsp?id=52",
       "imageKey": "item:antlia-3nm-pro-ha-36mm:main",
       "replacementSlugs": [],
       "notes": "3.0mm Pro narrowband H-alpha filter adds +1.00mm mechanical backfocus shift.",
@@ -2169,6 +2206,36 @@
         "filterType": "narrowband_ha",
         "sizeSpec": "36mm_unmounted",
         "thicknessMm": 3,
+        "refractiveIndex": 1.5
+      }
+    },
+    {
+      "id": "opt-corp-radian-triad-ultra-2in",
+      "slug": "opt-corp-radian-triad-ultra-2in",
+      "brandId": "opt-corp",
+      "category": "filter",
+      "name": "Radian Triad Ultra Quad-Band 2\" (Archived / Closed)",
+      "weightKg": 0.045,
+      "priceUsd": null,
+      "priceEur": null,
+      "priceJpy": null,
+      "lifecycleStatus": "closed_acquired",
+      "provenance": {
+        "sourceUrl": "https://www.cloudynights.com/",
+        "sourceType": "manual_verified",
+        "verifiedAt": "2026-12-25",
+        "confidence": "medium"
+      },
+      "imageKey": "item:opt-corp-radian-triad-ultra-2in:main",
+      "replacementSlugs": [
+        "optolong-l-ultimate-2in",
+        "antlia-alp-t-5nm-2in"
+      ],
+      "notes": "Former OPT Corp house-brand quad-band narrowband filter (Ha, OIII, SII, Hb). OPT Corp ceased retail operations in 2023; retained for backfocus (+0.67mm est.) compatibility reference.",
+      "specs": {
+        "filterType": "dual_narrowband",
+        "sizeSpec": "2in_mounted",
+        "thicknessMm": 2,
         "refractiveIndex": 1.5
       }
     },
@@ -2648,12 +2715,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.ioptron.com/product-p/h432a.htm",
+        "sourceUrl": "https://www.ioptron.com/product-p/he432c.htm",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.ioptron.com/product-p/h432a.htm",
+      "officialUrl": "https://www.ioptron.com/product-p/he432c.htm",
       "imageKey": "item:ioptron-hae43:main",
       "replacementSlugs": [],
       "notes": "Mid-heavy dual strain-wave mount: 20.0 kg payload without counterweight, 25.0 kg payload with optional counterweight kit.",
@@ -2828,9 +2895,9 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.meade.com/meade-lx85-mount-manual-archive",
+        "sourceUrl": "https://www.meadeuk.com/Meade-LX85-Mount-Tripod.html",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "medium"
       },
       "imageKey": "item:meade-lx85-eq:main",
@@ -2865,11 +2932,12 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.telescope.com/orion-atlas-eq-g-archive",
+        "sourceUrl": "https://archive.org/details/manualzilla-id-6999488",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
+      "imageKey": "item:orion-atlas-eq-g:main",
       "replacementSlugs": [
         "sky-watcher-eq6-r-pro"
       ],
@@ -2901,15 +2969,16 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.telescope.com/orion-sirius-eq-g-archive",
+        "sourceUrl": "https://www.skywatcherusa.com/products/heq5-mount",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
+      "imageKey": "item:orion-sirius-eq-g:main",
       "replacementSlugs": [
         "sky-watcher-eq6-r-pro"
       ],
-      "notes": "Archived legacy Orion mount (brand closed in 2024); shares Synta HEQ5 mechanical ecosystem and dovetail/EQMOD interfaces with Sky-Watcher.",
+      "notes": "Archived legacy Orion mount (brand closed in 2024); shares Synta HEQ5 mechanical ecosystem and dovetail/EQMOD interfaces with Sky-Watcher. Provenance references the active Synta mechanical twin (Sky-Watcher HEQ5).",
       "specs": {
         "driveType": "german_worm",
         "mountHeadWeightKg": 9.1,
@@ -3225,12 +3294,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.skywatcherusa.com/products/wave-150i",
+        "sourceUrl": "https://www.skywatcherusa.com/products/wave-150i-strainwave-mount",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.skywatcherusa.com/products/wave-150i",
+      "officialUrl": "https://www.skywatcherusa.com/products/wave-150i-strainwave-mount",
       "imageKey": "item:sky-watcher-wave-150i:main",
       "replacementSlugs": [],
       "notes": "Strain-wave harmonic mount rated for 15 kg without counterweight and 25 kg with optional counterweight kit.",
@@ -3559,7 +3628,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.sharpstar-optics.com/Products_1/67.html",
-      "imageKey": "item:askar-fra400-07x-reducer:main",
+      "imageKey": "item:askar-fra500-07x-reducer:main",
       "replacementSlugs": [],
       "notes": "Reduces FRA500 from 500mm f/5.6 to 350mm f/3.9 and activates strict 55.0mm backfocus from rear M48x0.75 shoulder (shared optical family with FRA400 0.7x).",
       "specs": {
@@ -3627,6 +3696,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m48-system.html",
+      "imageKey": "item:baader-m48-spacer-10mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -3657,6 +3727,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m48-system.html",
+      "imageKey": "item:baader-m48-spacer-1mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -3687,6 +3758,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m48-system.html",
+      "imageKey": "item:baader-m48-spacer-2mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -3717,6 +3789,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m48-system.html",
+      "imageKey": "item:baader-m48-spacer-5mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -3842,12 +3915,106 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+      "imageKey": "item:baader-m54-spacer-10mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
         "magnificationFactor": null,
         "targetBackfocusOverrideMm": null,
         "opticalLengthMm": 10,
+        "frontPortId": "m54x075-female",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "baader-m54-spacer-1mm",
+      "slug": "baader-m54-spacer-1mm",
+      "brandId": "baader",
+      "category": "optical_accessory",
+      "name": "Baader M54×0.75 1mm Fine Extension Ring",
+      "weightKg": 0.008,
+      "priceUsd": 16,
+      "priceEur": 15,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+      "imageKey": "item:baader-m54-spacer-1mm:main",
+      "replacementSlugs": [],
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 1,
+        "frontPortId": "m54x075-female",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "baader-m54-spacer-20mm",
+      "slug": "baader-m54-spacer-20mm",
+      "brandId": "baader",
+      "category": "optical_accessory",
+      "name": "Baader M54×0.75 20mm Extension Tube",
+      "weightKg": 0.048,
+      "priceUsd": 38,
+      "priceEur": 35,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+      "imageKey": "item:baader-m54-spacer-20mm:main",
+      "replacementSlugs": [],
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 20,
+        "frontPortId": "m54x075-female",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "baader-m54-spacer-2mm",
+      "slug": "baader-m54-spacer-2mm",
+      "brandId": "baader",
+      "category": "optical_accessory",
+      "name": "Baader M54×0.75 2mm Extension Ring",
+      "weightKg": 0.012,
+      "priceUsd": 19,
+      "priceEur": 18,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+      "imageKey": "item:baader-m54-spacer-2mm:main",
+      "replacementSlugs": [],
+      "specs": {
+        "accessoryType": "spacer",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 2,
         "frontPortId": "m54x075-female",
         "rearPortId": "m54x075-male",
         "compatibleOtaSlugs": [],
@@ -3872,6 +4039,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m54-system.html",
+      "imageKey": "item:baader-m54-spacer-5mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -3902,6 +4070,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m48-system.html",
+      "imageKey": "item:baader-m54-to-m48-adapter:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "adapter",
@@ -3910,6 +4079,38 @@
         "opticalLengthMm": 3,
         "frontPortId": "m54x075-female",
         "rearPortId": "m48x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "baader-m54-to-sony-e-tring",
+      "slug": "baader-m54-to-sony-e-tring",
+      "brandId": "baader",
+      "category": "optical_accessory",
+      "name": "Baader Wide-T Ring M54×0.75F to Sony E-Mount (10mm)",
+      "weightKg": 0.062,
+      "priceUsd": 75,
+      "priceEur": 69,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.baader-planetarium.com/en/baader-wide-t-ring-sony-e-nex-with-d52i-to-t-2-and-s52.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.baader-planetarium.com/en/baader-wide-t-ring-sony-e-nex-with-d52i-to-t-2-and-s52.html",
+      "imageKey": "item:baader-m54-to-sony-e-tring:main",
+      "replacementSlugs": [],
+      "notes": "Full-frame clear-aperture 10.0mm M54×0.75 female to Sony E-mount bayonet T-ring avoiding vignetting on fast M54 astrographs.",
+      "specs": {
+        "accessoryType": "t_ring",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 10,
+        "frontPortId": "m54x075-female",
+        "rearPortId": "sony-e-lens",
         "compatibleOtaSlugs": [],
         "isSpacerLibraryItem": true
       }
@@ -3932,6 +4133,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.baader-planetarium.com/en/accessories/adapters-imaging-accessories/m68-system.html",
+      "imageKey": "item:baader-m68-to-m54-adapter:main",
       "replacementSlugs": [],
       "notes": "Precision Zeiss M68×1.0 female to M54×0.75 male adapter; explicitly enforces 1.0mm pitch on M68 side.",
       "specs": {
@@ -3962,6 +4164,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:baader-vintage-m42x1-adapter-trap:main",
       "replacementSlugs": [],
       "notes": "Thread-pitch pitfall fixture: front port is vintage M42×1.0 (incompatible with astronomical T2 M42×0.75 male threads).",
       "specs": {
@@ -4010,6 +4213,40 @@
       }
     },
     {
+      "id": "celestron-07x-reducer-edgehd-14",
+      "slug": "celestron-07x-reducer-edgehd-14",
+      "brandId": "celestron",
+      "category": "optical_accessory",
+      "name": "Celestron 0.7x Reducer Lens for EdgeHD 14\"",
+      "weightKg": 1.05,
+      "priceUsd": 899,
+      "priceEur": 1099,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-1400",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-1400",
+      "imageKey": "item:celestron-07x-reducer-edgehd-14:main",
+      "replacementSlugs": [],
+      "notes": "Reduces EdgeHD 14\" to 2737mm f/7.7 while maintaining the 146.05mm optimal backfocus distance from the 3.29-inch rear thread.",
+      "specs": {
+        "accessoryType": "reducer_flattener",
+        "magnificationFactor": 0.7,
+        "targetBackfocusOverrideMm": 146.05,
+        "opticalLengthMm": 0,
+        "frontPortId": "sct-329in-female",
+        "rearPortId": "sct-329in-male",
+        "compatibleOtaSlugs": [
+          "celestron-edgehd-14"
+        ],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
       "id": "celestron-07x-reducer-edgehd-8",
       "slug": "celestron-07x-reducer-edgehd-8",
       "brandId": "celestron",
@@ -4039,6 +4276,40 @@
         "rearPortId": "sct-2in-male",
         "compatibleOtaSlugs": [
           "celestron-edgehd-8"
+        ],
+        "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "celestron-07x-reducer-edgehd-925",
+      "slug": "celestron-07x-reducer-edgehd-925",
+      "brandId": "celestron",
+      "category": "optical_accessory",
+      "name": "Celestron 0.7x Reducer Lens for EdgeHD 9.25\"",
+      "weightKg": 0.86,
+      "priceUsd": 599,
+      "priceEur": 719,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-925",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.celestron.com/products/reducer-lens-7x-edgehd-925",
+      "imageKey": "item:celestron-07x-reducer-edgehd-925:main",
+      "replacementSlugs": [],
+      "notes": "Reduces EdgeHD 9.25\" to 1645mm f/7 while retaining the 146.05mm optimal backfocus distance from the 3.29-inch rear thread.",
+      "specs": {
+        "accessoryType": "reducer_flattener",
+        "magnificationFactor": 0.7,
+        "targetBackfocusOverrideMm": 146.05,
+        "opticalLengthMm": 0,
+        "frontPortId": "sct-329in-female",
+        "rearPortId": "sct-329in-male",
+        "compatibleOtaSlugs": [
+          "celestron-edgehd-925"
         ],
         "isSpacerLibraryItem": false
       }
@@ -4196,12 +4467,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
+        "sourceUrl": "https://www.svbony.com/products/svbony-extension-tube-m48-thread",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
+      "officialUrl": "https://www.svbony.com/products/svbony-extension-tube-m48-thread",
       "imageKey": "item:svbony-m48-spacer-15mm:main",
       "replacementSlugs": [],
       "notes": "Individual 15.0mm spacer from the SV119 M48x0.75 extension tube kit (F9190A).",
@@ -4234,6 +4505,7 @@
         "confidence": "high"
       },
       "officialUrl": "https://www.svbony.com/m48-extension-tube/",
+      "imageKey": "item:svbony-m48-spacer-20mm:main",
       "replacementSlugs": [],
       "notes": "20.0mm M48x0.75 spacer ring for 2-inch full-frame backfocus trains.",
       "specs": {
@@ -4259,13 +4531,13 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
+        "sourceUrl": "https://www.svbony.com/products/svbony-extension-tube-m48-thread",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.svbony.com/sv119-m48-extension-tube-kit/",
-      "imageKey": "item:svbony-m48-spacer-15mm:main",
+      "officialUrl": "https://www.svbony.com/products/svbony-extension-tube-m48-thread",
+      "imageKey": "item:svbony-m48-spacer-30mm:main",
       "replacementSlugs": [],
       "notes": "Individual 30.0mm spacer from the SV119 M48x0.75 extension tube kit (F9190A).",
       "specs": {
@@ -4326,6 +4598,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:svbony-spacer-m42-1mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4355,6 +4628,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
+      "imageKey": "item:svbony-spacer-m42-2mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4384,7 +4658,7 @@
         "verifiedAt": "2026-12-24",
         "confidence": "high"
       },
-      "imageKey": "item:svbony-spacer-m42-10mm:main",
+      "imageKey": "item:svbony-spacer-m42-5mm:main",
       "replacementSlugs": [],
       "specs": {
         "accessoryType": "spacer",
@@ -4561,6 +4835,41 @@
           "takahashi-fsq-106edx4"
         ],
         "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "takahashi-m72m-to-m54m-adapter",
+      "slug": "takahashi-m72m-to-m54m-adapter",
+      "brandId": "takahashi",
+      "category": "optical_accessory",
+      "name": "Takahashi M72M×1.0 to M54M×0.75 Wide-Throat Adapter (5mm)",
+      "weightKg": 0.055,
+      "priceUsd": 79,
+      "priceEur": 85,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
+      "imageKey": "item:takahashi-m72m-to-m54m-adapter:main",
+      "replacementSlugs": [],
+      "notes": "Low-profile 5.0mm M72×1.0 male to M54×0.75 male adapter connecting native Takahashi FSQ-85EDX/FSQ-106EDX4 M72F drawtubes to M54 imaging trains.",
+      "specs": {
+        "accessoryType": "adapter",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 5,
+        "frontPortId": "m72x100-male",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [
+          "takahashi-fsq-85edx",
+          "takahashi-fsq-106edx4"
+        ],
+        "isSpacerLibraryItem": true
       }
     },
     {
@@ -4761,6 +5070,70 @@
       }
     },
     {
+      "id": "zwo-m42m-to-m42m-coupler",
+      "slug": "zwo-m42m-to-m42m-coupler",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO T2-T2 M42M-M42M Male-to-Male Coupler (2mm)",
+      "weightKg": 0.011,
+      "priceUsd": 12,
+      "priceEur": 14,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product-category/accessories/adapters/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.zwoastro.com/product-category/accessories/adapters/",
+      "imageKey": "item:zwo-m42m-to-m42m-coupler:main",
+      "replacementSlugs": [],
+      "notes": "2.0mm optical path M42×0.75 (T2) male-to-male gender changer enabling direct coupling between ZWO EFW 7×36mm / 8×1.25\" filter wheels and M42F cooled cameras.",
+      "specs": {
+        "accessoryType": "adapter",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 2,
+        "frontPortId": "m42x075-male",
+        "rearPortId": "m42x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
+      "id": "zwo-m48f-to-m54m-adapter",
+      "slug": "zwo-m48f-to-m54m-adapter",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO M48F to M54M Step-Up Adapter (2mm)",
+      "weightKg": 0.018,
+      "priceUsd": 24,
+      "priceEur": 26,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product-category/accessories/adapters/",
+        "sourceType": "official_html",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.zwoastro.com/product-category/accessories/adapters/",
+      "imageKey": "item:zwo-m48f-to-m54m-adapter:main",
+      "replacementSlugs": [],
+      "notes": "Compact 2.0mm M48×0.75 female to M54×0.75 male step-up ring for coupling M48 reducers to M54 cameras and 2-inch filter wheels.",
+      "specs": {
+        "accessoryType": "adapter",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 2,
+        "frontPortId": "m48x075-female",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
+      }
+    },
+    {
       "id": "zwo-m54-filter-drawer",
       "slug": "zwo-m54-filter-drawer",
       "brandId": "zwo",
@@ -4790,6 +5163,38 @@
         "rearPortId": "m54x075-male",
         "compatibleOtaSlugs": [],
         "isSpacerLibraryItem": false
+      }
+    },
+    {
+      "id": "zwo-m54m-to-m54m-coupler",
+      "slug": "zwo-m54m-to-m54m-coupler",
+      "brandId": "zwo",
+      "category": "optical_accessory",
+      "name": "ZWO M54M-M54M Male-to-Male Coupler (2mm)",
+      "weightKg": 0.014,
+      "priceUsd": 19,
+      "priceEur": 22,
+      "priceJpy": null,
+      "lifecycleStatus": "active",
+      "provenance": {
+        "sourceUrl": "https://www.zwoastro.com/product/m54-m54-adapter/",
+        "sourceType": "official_api",
+        "verifiedAt": "2026-12-25",
+        "confidence": "high"
+      },
+      "officialUrl": "https://www.zwoastro.com/product/m54-m54-adapter/",
+      "imageKey": "item:zwo-m54m-to-m54m-coupler:main",
+      "replacementSlugs": [],
+      "notes": "2.0mm optical path M54×0.75 male-to-male gender changer for linking female-to-female components such as 2-inch EFWs and M54 cooled cameras or reducers.",
+      "specs": {
+        "accessoryType": "adapter",
+        "magnificationFactor": null,
+        "targetBackfocusOverrideMm": null,
+        "opticalLengthMm": 2,
+        "frontPortId": "m54x075-male",
+        "rearPortId": "m54x075-male",
+        "compatibleOtaSlugs": [],
+        "isSpacerLibraryItem": true
       }
     },
     {
@@ -5535,7 +5940,9 @@
         "tubeLengthMm": 787,
         "backfocusMode": "sct_native_or_reduced",
         "nativeBackfocusMm": 146.05,
-        "conditionalReducerSlugs": [],
+        "conditionalReducerSlugs": [
+          "celestron-07x-reducer-edgehd-14"
+        ],
         "reducedBackfocusMm": 146.05,
         "rearPortId": "sct-329in-male",
         "focuserSizeIn": 3.29
@@ -5609,7 +6016,9 @@
         "tubeLengthMm": 559,
         "backfocusMode": "sct_native_or_reduced",
         "nativeBackfocusMm": 146.05,
-        "conditionalReducerSlugs": [],
+        "conditionalReducerSlugs": [
+          "celestron-07x-reducer-edgehd-925"
+        ],
         "reducedBackfocusMm": 146.05,
         "rearPortId": "sct-329in-male",
         "focuserSizeIn": 3.29
@@ -5652,6 +6061,76 @@
       }
     },
     {
+      "id": "coronado-pst-40",
+      "slug": "coronado-pst-40",
+      "brandId": "coronado",
+      "category": "ota",
+      "name": "Coronado PST 40mm H-alpha Solar Telescope (Legacy Archive)",
+      "weightKg": 1.36,
+      "priceUsd": null,
+      "priceEur": null,
+      "priceJpy": null,
+      "lifecycleStatus": "bankrupt_legacy",
+      "provenance": {
+        "sourceUrl": "https://www.meadeuk.com/Coronado-Solar-Telescopes.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "medium"
+      },
+      "imageKey": "item:coronado-pst-40:main",
+      "replacementSlugs": [],
+      "notes": "Archived legacy Coronado Personal Solar Telescope (40mm f/10, 400mm FL, <1.0 Å H-alpha etalon). Brand closed with Meade Instruments in 2024; solar safety reference only.",
+      "specs": {
+        "opticalDesign": "refractor_doublet",
+        "apertureMm": 40,
+        "focalLengthMm": 400,
+        "focalRatio": 10,
+        "imageCircleMm": 10,
+        "tubeLengthMm": 380,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
+        "conditionalReducerSlugs": [],
+        "reducedBackfocusMm": null,
+        "rearPortId": "barrel-125in-clamp",
+        "focuserSizeIn": 1.25
+      }
+    },
+    {
+      "id": "coronado-solarmax-iii-70",
+      "slug": "coronado-solarmax-iii-70",
+      "brandId": "coronado",
+      "category": "ota",
+      "name": "Coronado SolarMax III 70mm H-alpha (Legacy Archive)",
+      "weightKg": 3.45,
+      "priceUsd": null,
+      "priceEur": null,
+      "priceJpy": null,
+      "lifecycleStatus": "bankrupt_legacy",
+      "provenance": {
+        "sourceUrl": "https://www.meadeuk.com/Coronado-Solar-Telescopes.html",
+        "sourceType": "official_pdf",
+        "verifiedAt": "2026-12-25",
+        "confidence": "medium"
+      },
+      "imageKey": "item:coronado-solarmax-iii-70:main",
+      "replacementSlugs": [],
+      "notes": "Archived legacy Coronado SolarMax III 70mm (70mm f/5.7, 400mm FL, external 60mm etalon <0.7 Å single-stack). Brand closed with Meade Instruments in 2024.",
+      "specs": {
+        "opticalDesign": "refractor_doublet",
+        "apertureMm": 70,
+        "focalLengthMm": 400,
+        "focalRatio": 5.7,
+        "imageCircleMm": 15,
+        "tubeLengthMm": 495,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
+        "conditionalReducerSlugs": [],
+        "reducedBackfocusMm": null,
+        "rearPortId": "barrel-2in-clamp",
+        "focuserSizeIn": 2
+      }
+    },
+    {
       "id": "meade-lx90-8-acf",
       "slug": "meade-lx90-8-acf",
       "brandId": "meade",
@@ -5663,9 +6142,9 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.meade.com/meade-lx90-acf-manual-archive",
+        "sourceUrl": "https://www.meadeuk.com/Meade-LX90-8-inch-ACF.html",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "medium"
       },
       "imageKey": "item:meade-lx90-8-acf:main",
@@ -5700,9 +6179,9 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.meade.com/series-6000-80mm-apo-manual-archive",
+        "sourceUrl": "https://www.meadeuk.com/Meade-LX85-80mm-APO-Triplet.html",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "medium"
       },
       "imageKey": "item:meade-series-6000-80mm-apo:main",
@@ -5710,7 +6189,7 @@
         "william-optics-gt81",
         "sky-watcher-esprit-80ed"
       ],
-      "notes": "Archived legacy 80mm f/6 FPL-53 triplet (Meade Instruments closed in 2024). Uses standard 2-inch focuser compatible with universal 55.0mm flatteners.",
+      "notes": "Archived legacy 80mm f/6 FPL-53 triplet (Meade Instruments closed in 2024). Uses standard 2-inch focuser compatible with universal 55.0mm flatteners. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_triplet",
         "apertureMm": 80,
@@ -5718,8 +6197,8 @@
         "focalRatio": 6,
         "imageCircleMm": 30,
         "tubeLengthMm": 410,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -5738,9 +6217,9 @@
       "priceJpy": null,
       "lifecycleStatus": "bankrupt_legacy",
       "provenance": {
-        "sourceUrl": "https://www.telescope.com/orion-ed80t-cf-manual-archive",
+        "sourceUrl": "https://archive.org/details/manualzilla-id-6999481",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
       "imageKey": "item:orion-ed80t-cf:main",
@@ -5748,7 +6227,7 @@
         "william-optics-gt81",
         "sky-watcher-evostar-80ed"
       ],
-      "notes": "Archived legacy carbon-fiber 80mm f/6 FPL-53 triplet refractor (Orion ceased operations in 2024). Compatible with universal 2-inch field flatteners requiring 55.0mm backfocus.",
+      "notes": "Archived legacy carbon-fiber 80mm f/6 FPL-53 triplet refractor (Orion ceased operations in 2024). Compatible with universal 2-inch field flatteners requiring 55.0mm backfocus. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_triplet",
         "apertureMm": 80,
@@ -5756,8 +6235,8 @@
         "focalRatio": 6,
         "imageCircleMm": 28,
         "tubeLengthMm": 381,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -5856,7 +6335,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-100mm-ed-triplet-apo-refractor",
       "imageKey": "item:sky-watcher-esprit-100ed:main",
       "replacementSlugs": [],
-      "notes": "100mm f/5.5 FPL-53 triplet with included 1.0x field flattener delivering a 40mm corrected image circle at 55.0mm backfocus (63.0mm from raw M65x1.0 flattener thread).",
+      "notes": "100mm f/5.5 FPL-53 triplet with included 1.0x field flattener delivering a 40mm corrected image circle at 55.0mm backfocus (63.0mm from raw M65x1.0 flattener thread). Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_triplet",
         "apertureMm": 100,
@@ -5864,8 +6343,8 @@
         "focalRatio": 5.5,
         "imageCircleMm": 40,
         "tubeLengthMm": 510,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "m48x075-male",
@@ -5892,7 +6371,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-120mm-ed-triplet-apo-refractor",
       "imageKey": "item:sky-watcher-esprit-120ed:main",
       "replacementSlugs": [],
-      "notes": "120mm f/7 FPL-53 triplet astrograph with 3-inch focuser and dedicated 1.0x field flattener (44mm image circle, 55.0mm backfocus with camera adapter).",
+      "notes": "120mm f/7 FPL-53 triplet astrograph with 3-inch focuser and dedicated 1.0x field flattener (44mm image circle, 55.0mm backfocus with camera adapter). Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_triplet",
         "apertureMm": 120,
@@ -5900,8 +6379,8 @@
         "focalRatio": 7,
         "imageCircleMm": 44,
         "tubeLengthMm": 780,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "m48x075-male",
@@ -5928,7 +6407,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/esprit-80mm-ed-triplet-apo-refractor",
       "imageKey": "item:sky-watcher-esprit-80ed:main",
       "replacementSlugs": [],
-      "notes": "FPL-53 triplet refractor supplied with dedicated 1.0x field flattener (61.0mm backfocus from flattener shoulder; 55.0mm standard with included adapters).",
+      "notes": "FPL-53 triplet refractor supplied with dedicated 1.0x field flattener (61.0mm backfocus from flattener shoulder; 55.0mm standard with included adapters). Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_triplet",
         "apertureMm": 80,
@@ -5936,8 +6415,8 @@
         "focalRatio": 5,
         "imageCircleMm": 33,
         "tubeLengthMm": 406,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "m48x075-male",
@@ -5964,7 +6443,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/evostar-72ed",
       "imageKey": "item:sky-watcher-evostar-72ed:main",
       "replacementSlugs": [],
-      "notes": "Compact FPL-53 ED doublet refractor; requires optional 0.85x reducer/corrector (55.0mm backfocus) for flat-field imaging.",
+      "notes": "Compact FPL-53 ED doublet refractor; requires optional 0.85x reducer/corrector (55.0mm backfocus) for flat-field imaging. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_doublet",
         "apertureMm": 72,
@@ -5972,8 +6451,8 @@
         "focalRatio": 5.8,
         "imageCircleMm": 28,
         "tubeLengthMm": 420,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -6038,7 +6517,7 @@
       "officialUrl": "https://www.skywatcher.com/product/bk-p13065-ds/",
       "imageKey": "item:sky-watcher-explorer-130pds:main",
       "replacementSlugs": [],
-      "notes": "Budget 130mm f/5 imaging Newtonian with shortened tube for prime focus DSLR/CMOS reach and 2-inch dual-speed Crayford focuser (55.0mm with standard coma corrector).",
+      "notes": "Budget 130mm f/5 imaging Newtonian with shortened tube for prime focus DSLR/CMOS reach and 2-inch dual-speed Crayford focuser (55.0mm with standard coma corrector). Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "newtonian",
         "apertureMm": 130,
@@ -6046,8 +6525,8 @@
         "focalRatio": 5,
         "imageCircleMm": 28,
         "tubeLengthMm": 615,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -6074,7 +6553,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/quattro-150p-imaging-newtonian",
       "imageKey": "item:sky-watcher-quattro-150p:main",
       "replacementSlugs": [],
-      "notes": "Fast 150mm f/4 Newtonian supplied with matched 0.86x aplanatic coma corrector reducing effective optics to 518mm f/3.45 with 55.0mm backfocus.",
+      "notes": "Fast 150mm f/4 Newtonian supplied with matched 0.86x aplanatic coma corrector reducing effective optics to 518mm f/3.45 with 55.0mm backfocus. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "newtonian",
         "apertureMm": 150,
@@ -6082,8 +6561,8 @@
         "focalRatio": 4,
         "imageCircleMm": 28,
         "tubeLengthMm": 580,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "m48x075-male",
@@ -6110,7 +6589,7 @@
       "officialUrl": "https://www.skywatcherusa.com/products/quattro-200p-imaging-newtonian",
       "imageKey": "item:sky-watcher-quattro-200p:main",
       "replacementSlugs": [],
-      "notes": "8-inch f/4 imaging Newtonian requiring an optional coma corrector (55.0mm backfocus) for sharp corner stars across APS-C/full-frame sensors.",
+      "notes": "8-inch f/4 imaging Newtonian requiring an optional coma corrector (55.0mm backfocus) for sharp corner stars across APS-C/full-frame sensors. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "newtonian",
         "apertureMm": 200,
@@ -6118,8 +6597,8 @@
         "focalRatio": 4,
         "imageCircleMm": 44,
         "tubeLengthMm": 720,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -6358,12 +6837,12 @@
       "priceJpy": 214500,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fc-76dcu/",
+        "sourceUrl": "https://takahashi-europe.com/catalog/refractors/multi-purpose/fc-76dcu",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fc-76dcu/",
+      "officialUrl": "https://takahashi-europe.com/catalog/refractors/multi-purpose/fc-76dcu",
       "imageKey": "item:takahashi-fc-76dcu:main",
       "replacementSlugs": [],
       "notes": "Ultra-light modular 2-part fluorite apochromatic doublet. Requires optional 1.04x flattener (85.2mm backfocus) or 76D-RD reducer (56.2mm backfocus) for flat-field imaging.",
@@ -6394,12 +6873,12 @@
       "priceJpy": 737000,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fsq-106edx4/",
+        "sourceUrl": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.takahashijapan.com/ct-products/bn-refractors/fsq-106edx4/",
+      "officialUrl": "https://takahashi-europe.com/catalog/refractors/wide-field-astrograph-refractors/fsq-106edx4/fsq-106edx4",
       "imageKey": "item:takahashi-fsq-106edx4:main",
       "replacementSlugs": [],
       "notes": "Legendary 4-element Petzval medium-format astrograph with massive 88mm native image circle. Switches to strict 56.2mm metal back distance when paired with the 645RD 0.72x reducer (60mm image circle).",
@@ -6580,12 +7059,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://williamoptics.com/products/redcat-51-wifd",
+        "sourceUrl": "https://williamoptics.com/products/cat-51",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://williamoptics.com/products/redcat-51-wifd",
+      "officialUrl": "https://williamoptics.com/products/cat-51",
       "imageKey": "item:william-optics-redcat-51-wifd:main",
       "replacementSlugs": [],
       "notes": "4-element Petzval astrograph; exempt from fixed backfocus spacing as long as the camera reaches focus.",
@@ -6696,7 +7175,7 @@
       "officialUrl": "https://williamoptics.com/products/zenithstar-61-ii",
       "imageKey": "item:william-optics-zenithstar-61-ii:main",
       "replacementSlugs": [],
-      "notes": "Ultra-portable 61mm f/5.9 FPL-53 doublet designed for travel rigs; pairs with the Flat61A adjustable 1.0x flattener at 67.7mm total spacing.",
+      "notes": "Ultra-portable 61mm f/5.9 FPL-53 doublet designed for travel rigs; pairs with the Flat61A adjustable 1.0x flattener at 67.7mm total spacing. Non-Petzval bare optical tube: requires an appropriate flattener, coma corrector, or reducer to establish a fixed backfocus distance.",
       "specs": {
         "opticalDesign": "refractor_doublet",
         "apertureMm": 61,
@@ -6704,8 +7183,8 @@
         "focalRatio": 5.9,
         "imageCircleMm": 44,
         "tubeLengthMm": 245,
-        "backfocusMode": "strict_fixed",
-        "nativeBackfocusMm": 55,
+        "backfocusMode": "requires_corrector",
+        "nativeBackfocusMm": null,
         "conditionalReducerSlugs": [],
         "reducedBackfocusMm": null,
         "rearPortId": "barrel-2in-clamp",
@@ -6841,12 +7320,12 @@
       "priceJpy": 680000,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.celestron.com/products/origin-intelligent-home-observatory",
+        "sourceUrl": "https://www.celestron.com/products/celestron-origin-intelligent-home-observatory-12099-old-version",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.celestron.com/products/origin-intelligent-home-observatory",
+      "officialUrl": "https://www.celestron.com/products/celestron-origin-intelligent-home-observatory-12099-old-version",
       "imageKey": "item:celestron-origin:main",
       "replacementSlugs": [
         "celestron-origin-mark-ii"
@@ -6887,12 +7366,12 @@
       "priceJpy": null,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://www.celestron.com/products/origin-mark-ii-intelligent-home-observatory",
+        "sourceUrl": "https://www.celestron.com/products/celestron-origin-intelligent-home-observatory",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://www.celestron.com/products/origin-mark-ii-intelligent-home-observatory",
+      "officialUrl": "https://www.celestron.com/products/celestron-origin-intelligent-home-observatory",
       "imageKey": "item:celestron-origin-mark-ii:main",
       "replacementSlugs": [],
       "notes": "Upgraded 6-inch f/2.2 RASA smart observatory featuring the Origin 678C camera (Sony IMX678 STARVIS 2, 16:9 8.4MP sensor). OTA weighs ~4.8 kg and fork mount ~7.7 kg (plus tripod ~6.4 kg).",
@@ -7073,24 +7552,24 @@
       "provenance": {
         "sourceUrl": "https://www.unistellar.com/equinox2/",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high",
         "notes": "OTA 7.0 kg + tripod 2.0 kg = 9.0 kg total; 114mm f/4 (450mm FL), app-only control, 6.2MP Enhanced Vision output."
       },
       "officialUrl": "https://www.unistellar.com/equinox2/",
       "imageKey": "item:unistellar-equinox-2:main",
       "replacementSlugs": [],
-      "notes": "App-controlled 114mm f/4 smart Newtonian sharing eVscope 2 optics with 11-hour battery and 34.2' x 45.6' FOV (no electronic eyepiece).",
+      "notes": "Physical Sony IMX347 array is 2688×1520 (7.80×4.41mm, 2.9μm). Modeled as 2048×1536 (5.94×4.45mm) 4:3 imaging crop to match Unistellar's published 45.6'×34.2' (0.76°×0.57°) FOV; app outputs upscaled 6.2MP stacks.",
       "specs": {
         "apertureMm": 114,
         "focalLengthMm": 450,
         "focalRatio": 4,
-        "sensorName": "Sony IMX347",
-        "sensorWidthMm": 7.8,
-        "sensorHeightMm": 4.38,
+        "sensorName": "Sony IMX347 (4:3 active crop)",
+        "sensorWidthMm": 5.94,
+        "sensorHeightMm": 4.45,
         "pixelSizeUm": 2.9,
-        "resolutionW": 2880,
-        "resolutionH": 2160,
+        "resolutionW": 2048,
+        "resolutionH": 1536,
         "nativeFovWdeg": 0.76,
         "nativeFovHdeg": 0.57,
         "supportsMosaic": false,
@@ -7118,24 +7597,24 @@
       "provenance": {
         "sourceUrl": "https://www.unistellar.com/evscope2/",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high",
         "notes": "OTA 7.0 kg + tripod 2.0 kg = 9.0 kg total; 114mm f/4 Newtonian (450mm FL), Nikon OLED eyepiece, 7.7MP Enhanced Vision output."
       },
       "officialUrl": "https://www.unistellar.com/evscope2/",
       "imageKey": "item:unistellar-evscope-2:main",
       "replacementSlugs": [],
-      "notes": "Flagship 114mm f/4 smart Newtonian with Nikon electronic OLED eyepiece and 34.2' x 45.6' FOV (Sony IMX347 sensor, 2.9um pixel pitch).",
+      "notes": "Physical Sony IMX347 array is 2688×1520 (7.80×4.41mm, 2.9μm). Modeled as 2048×1536 (5.94×4.45mm) 4:3 imaging crop to match Unistellar's published 45.6'×34.2' (0.76°×0.57°) FOV; app outputs upscaled 7.7MP stacks.",
       "specs": {
         "apertureMm": 114,
         "focalLengthMm": 450,
         "focalRatio": 4,
-        "sensorName": "Sony IMX347",
-        "sensorWidthMm": 7.8,
-        "sensorHeightMm": 4.38,
+        "sensorName": "Sony IMX347 (4:3 active crop)",
+        "sensorWidthMm": 5.94,
+        "sensorHeightMm": 4.45,
         "pixelSizeUm": 2.9,
-        "resolutionW": 3200,
-        "resolutionH": 2400,
+        "resolutionW": 2048,
+        "resolutionH": 1536,
         "nativeFovWdeg": 0.76,
         "nativeFovHdeg": 0.57,
         "supportsMosaic": false,
@@ -7163,24 +7642,24 @@
       "provenance": {
         "sourceUrl": "https://www.unistellar.com/odyssey/",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high",
         "notes": "OTA ~4.0 kg + tripod ~2.5 kg = 6.5 kg total; 85mm f/3.9 (320mm FL), 33.6' x 45' (0.56 x 0.75 deg) published FOV."
       },
       "officialUrl": "https://www.unistellar.com/odyssey/",
       "imageKey": "item:unistellar-odyssey:main",
       "replacementSlugs": [],
-      "notes": "App-only collimation-free Nikon-optics 85mm reflector smart telescope (4.0 kg OTA + 2.5 kg tripod). Active 4:3 crop uses 2344x1758 from IMX415 sensor (1.45um).",
+      "notes": "Physical Sony IMX415 array is 3840×2160 (5.57×3.13mm, 1.45μm). Modeled as 2880×2160 (4.18×3.13mm) 4:3 imaging crop matching Unistellar's published 45'×33.6' (0.75°×0.56°) FOV.",
       "specs": {
         "apertureMm": 85,
         "focalLengthMm": 320,
         "focalRatio": 3.9,
-        "sensorName": "Sony IMX415",
-        "sensorWidthMm": 5.57,
+        "sensorName": "Sony IMX415 (4:3 active crop)",
+        "sensorWidthMm": 4.18,
         "sensorHeightMm": 3.13,
         "pixelSizeUm": 1.45,
-        "resolutionW": 2344,
-        "resolutionH": 1758,
+        "resolutionW": 2880,
+        "resolutionH": 2160,
         "nativeFovWdeg": 0.75,
         "nativeFovHdeg": 0.56,
         "supportsMosaic": false,
@@ -7208,24 +7687,24 @@
       "provenance": {
         "sourceUrl": "https://www.unistellar.com/odyssey-pro/",
         "sourceType": "official_html",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high",
         "notes": "Same optical core as Odyssey with added Nikon Eyepiece Technology OLED viewer; 4.0 kg OTA + 2.5 kg tripod."
       },
       "officialUrl": "https://www.unistellar.com/odyssey-pro/",
       "imageKey": "item:unistellar-odyssey-pro:main",
       "replacementSlugs": [],
-      "notes": "Collimation-free 85mm f/3.9 smart telescope adding Unistellar's Nikon electronic OLED eyepiece. Published FOV 33.6' x 45'.",
+      "notes": "Physical Sony IMX415 array is 3840×2160 (5.57×3.13mm, 1.45μm). Modeled as 2880×2160 (4.18×3.13mm) 4:3 imaging crop matching Unistellar's published 45'×33.6' (0.75°×0.56°) FOV.",
       "specs": {
         "apertureMm": 85,
         "focalLengthMm": 320,
         "focalRatio": 3.9,
-        "sensorName": "Sony IMX415",
-        "sensorWidthMm": 5.57,
+        "sensorName": "Sony IMX415 (4:3 active crop)",
+        "sensorWidthMm": 4.18,
         "sensorHeightMm": 3.13,
         "pixelSizeUm": 1.45,
-        "resolutionW": 2344,
-        "resolutionH": 1758,
+        "resolutionW": 2880,
+        "resolutionH": 2160,
         "nativeFovWdeg": 0.75,
         "nativeFovHdeg": 0.56,
         "supportsMosaic": false,
@@ -7339,12 +7818,12 @@
       "priceJpy": 258000,
       "lifecycleStatus": "active",
       "provenance": {
-        "sourceUrl": "https://vaonis.com/products/vespera-ii",
+        "sourceUrl": "https://vaonis.com/products/vespera-2",
         "sourceType": "official_pdf",
-        "verifiedAt": "2026-12-24",
+        "verifiedAt": "2026-12-25",
         "confidence": "high"
       },
-      "officialUrl": "https://vaonis.com/products/vespera-ii",
+      "officialUrl": "https://vaonis.com/products/vespera-2",
       "imageKey": "item:vaonis-vespera-ii:main",
       "replacementSlugs": [],
       "specs": {

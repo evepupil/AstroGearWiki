@@ -48,7 +48,7 @@
       "crawlTrack": "public_html",
       "lifecycleStatus": "active",
       "websiteUrl": "https://www.sharpstar-optics.com",
-      "notes": "Apocromatic refractors, Petzval astrographs (FRA/PHQ/SQAs), and dedicated reducers; use sharpstar-optics.com public pages."
+      "notes": "Apochromatic refractors, Petzval astrographs (FRA/PHQ/SQAs), and dedicated reducers; use sharpstar-optics.com public pages."
     },
     {
       "id": "sky-watcher",
@@ -151,6 +151,25 @@
       "crawlTrack": "pdf_curated",
       "lifecycleStatus": "bankrupt_legacy",
       "notes": "Ceased operations in 2024 alongside Coronado; archived for legacy ACF/SCT backfocus and thread reference."
+    },
+    {
+      "id": "coronado",
+      "slug": "coronado",
+      "name": "Coronado Solar",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "bankrupt_legacy",
+      "parentGroup": "Meade",
+      "notes": "Hydrogen-alpha solar telescope brand under Meade Instruments; ceased operations in 2024 and archived for legacy optical reference."
+    },
+    {
+      "id": "opt-corp",
+      "slug": "opt-corp",
+      "name": "OPT Corp (Oceanside Photo & Telescope)",
+      "countryCode": "US",
+      "crawlTrack": "pdf_curated",
+      "lifecycleStatus": "closed_acquired",
+      "notes": "Historic US astronomy retailer and house-brand filter distributor (Radian); ceased retail operations in 2023 and retained for compatibility lookup."
     }
   ]
 }

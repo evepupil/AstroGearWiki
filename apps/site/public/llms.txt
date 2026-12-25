@@ -1,11 +1,11 @@
 # AstroGearWiki
 
-> Neutral, six-language astrophotography equipment encyclopedia covering 190 verified hardware items across 23 brands, paired with a dual-track FOV simulator, mount payload calculator, and backfocus spacer solver.
+> Neutral, six-language astrophotography equipment encyclopedia covering 203 verified hardware items across 25 brands, paired with a dual-track FOV simulator, mount payload calculator, and backfocus spacer solver.
 
 - Canonical Origin: https://astrogearwiki.com/
 - Languages: en, de, fr, es, ja, zh (English at root, localized prefixes /de/, /fr/, /es/, /ja/, /zh/)
 - Open Dataset License: CC-BY-4.0 (strictly affiliate-free)
-- Generated At: 2026-12-24T08:11:05.661Z
+- Generated At: 2026-12-25T04:44:13.280Z
 
 ## Interactive Engineering Workbenches (Zero-Affiliate Community Tools)
 - [Dual-Track FOV Simulator](https://astrogearwiki.com/fov-simulator/): Compare smart telescope native & mosaic FOV or OTA + camera sampling and vignetting over calibrated deep-sky targets (M31, M42, M45, NGC 7000, NGC 2244, Full Moon, IC 1805, M51).
@@ -33,7 +33,7 @@
 - [Unistellar Odyssey vs eVscope 2](https://astrogearwiki.com/vs/unistellar-odyssey-vs-evscope-2/): eVscope 2 delivers larger 114mm aperture and a Nikon electronic eyepiece for immersive viewing; Odyssey cuts weight and eliminates manual collimation.
 - [Celestron Origin vs Vespera Pro](https://astrogearwiki.com/vs/celestron-origin-vs-vespera-pro/): Celestron Origin uses fast 6-inch f/2.2 RASA optics for rapid light gathering, whereas Vespera Pro is dramatically more portable and supports sleek mosaic automation.
 - [ZWO AM5N vs Sky-Watcher Wave 150i](https://astrogearwiki.com/vs/zwo-am5n-vs-sky-watcher-wave-150i/): Both carry 15 kg counterweight-free, while Wave 150i expands to 25 kg with counterweight versus AM5N's 20 kg and tight ASIAIR ecosystem integration.
-- [ZWO AM3 vs Sky-Watcher Wave 100i](https://astrogearwiki.com/vs/zwo-am3-vs-sky-watcher-wave-100i/): Wave 100i offers higher rated payload margins in the compact strain-wave class, while AM3 excels in ultralight travel builds and ASIAIR pairing.
+- [ZWO AM3N vs Sky-Watcher Wave 100i](https://astrogearwiki.com/vs/zwo-am3n-vs-sky-watcher-wave-100i/): Wave 100i offers higher rated payload margins in the compact strain-wave class, while AM3N updates the travel-friendly AM3 platform with refined connectivity and ASIAIR pairing.
 - [Sky-Watcher EQ6-R Pro vs ZWO AM5N](https://astrogearwiki.com/vs/sky-watcher-eq6-r-pro-vs-zwo-am5n/): EQ6-R Pro provides rock-solid worm stability for permanent piers at lower head cost, while AM5N cuts mount head weight by 68% and works without counterweights.
 - [ZWO AM5N vs iOptron HEM27](https://astrogearwiki.com/vs/zwo-am5n-vs-ioptron-hem27/): AM5N runs strain-wave gears on both axes for higher load capacity; HEM27 pairs a harmonic RA axis with a worm Dec axis to trim head weight.
 - [Sky-Watcher Wave 150i vs iOptron HAE43](https://astrogearwiki.com/vs/sky-watcher-wave-150i-vs-ioptron-hae43/): Both serve mid-heavy harmonic imaging setups; evaluate counterweight-free vs counterweight-assisted limits alongside saddle hardware and software control.
@@ -66,13 +66,13 @@
 
 ## Open Data & Full Machine Summary
 - [Open Data Hub (open-astro-gear-db)](https://astrogearwiki.com/data/): Download affiliate-free JSON and CSV hardware tables under CC-BY-4.0.
-- [catalog.json](https://astrogearwiki.com/data/open-astro-gear-db/catalog.json) (json, 190 rows)
+- [catalog.json](https://astrogearwiki.com/data/open-astro-gear-db/catalog.json) (json, 203 rows)
 - [smart-telescopes.csv](https://astrogearwiki.com/data/open-astro-gear-db/smart-telescopes.csv) (csv, 18 rows)
-- [otas.csv](https://astrogearwiki.com/data/open-astro-gear-db/otas.csv) (csv, 52 rows)
+- [otas.csv](https://astrogearwiki.com/data/open-astro-gear-db/otas.csv) (csv, 54 rows)
 - [mounts.csv](https://astrogearwiki.com/data/open-astro-gear-db/mounts.csv) (csv, 31 rows)
 - [cameras.csv](https://astrogearwiki.com/data/open-astro-gear-db/cameras.csv) (csv, 33 rows)
-- [accessories.csv](https://astrogearwiki.com/data/open-astro-gear-db/accessories.csv) (csv, 46 rows)
-- [filters.csv](https://astrogearwiki.com/data/open-astro-gear-db/filters.csv) (csv, 10 rows)
+- [accessories.csv](https://astrogearwiki.com/data/open-astro-gear-db/accessories.csv) (csv, 56 rows)
+- [filters.csv](https://astrogearwiki.com/data/open-astro-gear-db/filters.csv) (csv, 11 rows)
 - [schema.json](https://astrogearwiki.com/data/open-astro-gear-db/schema.json) (json-schema, 1 rows)
 - [LICENSE-CC-BY-4.0.txt](https://astrogearwiki.com/data/open-astro-gear-db/LICENSE-CC-BY-4.0.txt) (text, 1 rows)
 - [manifest.json](https://astrogearwiki.com/data/open-astro-gear-db/manifest.json) (json, 9 rows)

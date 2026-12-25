@@ -14,3 +14,4 @@ apps/site/public/catalog-images
 apps/site/public/data
 apps/site/public/sitemap*.xml
 apps/site/public/llms*.txt
+apps/site/public/search-index.json
