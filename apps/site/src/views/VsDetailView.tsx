@@ -38,6 +38,15 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { Locale } from "@/lib/types";
 import { EditorialBuyCard, type EditorialBuyCardLabels } from "./EditorialBuyCard";
 
+const VS_TITLE_SUFFIXES: Readonly<Record<Locale, string>> = {
+  en: "Specs & Optical Comparison",
+  de: "Technischer Optik-Vergleich",
+  fr: "Comparatif Optique & Fiches",
+  es: "Comparativa Técnica y Óptica",
+  ja: "スペック・光学比較",
+  zh: "参数与光学对比",
+};
+
 export function buildVsDetailMetadata(locale: Locale, pairSlug: string): Metadata {
   const { t } = getTranslator(locale);
   const editorial = getEditorial(locale);
@@ -55,7 +64,7 @@ export function buildVsDetailMetadata(locale: Locale, pairSlug: string): Metadat
   return buildPageMetadata({
     locale,
     pathname: `/vs/${entry.slug}`,
-    title: entry.title,
+    title: `${entry.title} — ${VS_TITLE_SUFFIXES[locale]}`,
     description: entry.verdict,
   });
 }

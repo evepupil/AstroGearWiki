@@ -42,6 +42,15 @@ import type { CatalogItem, FilterItem, Locale, OpticalAccessoryItem } from "@/li
 import { BackfocusKitBuyCard, type EditorialBuyCardLabels, type KitBuyItemEntry } from "./EditorialBuyCard";
 import { StaticOpticalChainDiagram } from "./StaticOpticalChainDiagram";
 
+const BACKFOCUS_TITLE_SUFFIXES: Readonly<Record<Locale, string>> = {
+  en: "Backfocus & Spacer Stack",
+  de: "Arbeitsabstand & Adapter-Lösung",
+  fr: "Backfocus & Bagues Allonges",
+  es: "Backfocus y Espaciadores",
+  ja: "バックフォーカス接続レシピ",
+  zh: "后截距配环方案",
+};
+
 export function buildBackfocusDetailMetadata(locale: Locale, comboSlug: string): Metadata {
   const { t } = getTranslator(locale);
   const editorial = getEditorial(locale);
@@ -59,7 +68,7 @@ export function buildBackfocusDetailMetadata(locale: Locale, comboSlug: string):
   return buildPageMetadata({
     locale,
     pathname: `/backfocus/${entry.slug}`,
-    title: entry.title,
+    title: `${entry.title} — ${BACKFOCUS_TITLE_SUFFIXES[locale]}`,
     description: entry.summary,
   });
 }

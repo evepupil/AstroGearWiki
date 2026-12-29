@@ -1,4 +1,5 @@
 export { Footer, type FooterProps } from "./Footer";
+export { FooterLocaleLinks, type FooterLocaleLinksProps } from "./FooterLocaleLinks";
 export { Header, type HeaderLabels, type HeaderProps } from "./Header";
 export { JsonLd, type JsonLdProps } from "./JsonLd";
 export { RootDocument, buildRootMetadata, type RootDocumentProps } from "./RootDocument";

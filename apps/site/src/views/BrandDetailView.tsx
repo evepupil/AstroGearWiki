@@ -20,6 +20,15 @@ import {
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { CatalogItem, EquipmentCategory, Locale } from "@/lib/types";
 
+const BRAND_TITLE_SUFFIXES: Readonly<Record<Locale, string>> = {
+  en: "Optical Gear & Specs",
+  de: "Ausrüstung & Optik-Daten",
+  fr: "Matériel & Fiches Optiques",
+  es: "Equipos y Especificaciones",
+  ja: "機材・光学スペック一覧",
+  zh: "器材与光学参数库",
+};
+
 export function buildBrandDetailMetadata(locale: Locale, brandSlug: string): Metadata {
   const translator = getTranslator(locale);
   const { t } = translator;
@@ -38,13 +47,14 @@ export function buildBrandDetailMetadata(locale: Locale, brandSlug: string): Met
   const items = getItemsByBrandSlug(brand.slug);
   const brandNoteKey = `brandNotes.${brand.slug}`;
   const localizedNote = translator.has(brandNoteKey) ? t(brandNoteKey) : brand.notes;
+  const suffix = BRAND_TITLE_SUFFIXES[locale];
   return buildPageMetadata({
     locale,
     pathname: `/brands/${brand.slug}`,
-    title: `${brand.name} — ${countryName}`,
+    title: `${brand.name} — ${countryName} · ${suffix}`,
     description:
       localizedNote ??
-      `${brand.name} (${countryName}) — ${t("summary.itemCount", { count: items.length })}. ${t("site.shortTagline")}`,
+      `${brand.name} (${countryName}) — ${suffix}: ${t("summary.itemCount", { count: items.length })}.`,
   });
 }
 

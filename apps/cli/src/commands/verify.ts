@@ -39,6 +39,13 @@ export async function runVerifyCommand(args: readonly string[] = []): Promise<nu
     `  _headers noindex  : exists=${String(report.headersCheck.exists)}, workers.dev_noindex=${String(report.headersCheck.hasWorkersDevNoindex)}`,
   );
   console.log(`  Broken links      : ${String(report.brokenLinks.length)}`);
+  console.log(`  Trailing slash    : ${String(report.missingTrailingSlashLinks.length)} missing`);
+  console.log(
+    `  Reachability BFS  : ${String(report.reachableHtmlCount)} / ${String(report.indexableHtmlCount)} reachable (${String(report.orphanPages.length)} orphan)`,
+  );
+  console.log(
+    `  Unique metadata   : missing=${String(report.missingMetaPages.length)}, dup_title=${String(report.duplicateTitles.length)}, dup_desc=${String(report.duplicateDescriptions.length)}`,
+  );
   console.log(`  Hreflang issues   : ${String(report.hreflangIssues.length)}`);
   console.log(`  Legacy sponsored  : ${String(report.legacySponsoredIssues.length)}`);
   console.log(
@@ -51,6 +58,29 @@ export async function runVerifyCommand(args: readonly string[] = []): Promise<nu
 
   for (const broken of report.brokenLinks.slice(0, 15)) {
     console.error(`  [dead-link] ${broken.sourceFile} -> ${broken.href} (missing ${broken.resolvedCandidate})`);
+  }
+  for (const missingSlash of report.missingTrailingSlashLinks.slice(0, 15)) {
+    console.error(`  [trailing-slash] ${missingSlash.sourceFile} -> ${missingSlash.href}`);
+  }
+  for (const orphan of report.orphanPages.slice(0, 15)) {
+    console.error(`  [orphan-page] ${orphan} (unreachable from / via static <a href> BFS)`);
+  }
+  for (const missingMeta of report.missingMetaPages.slice(0, 15)) {
+    const missingFields = [
+      ...(missingMeta.missingTitle ? ["<title>"] : []),
+      ...(missingMeta.missingDescription ? ['<meta name="description">'] : []),
+    ].join(", ");
+    console.error(`  [missing-meta] ${missingMeta.sourceFile}: missing ${missingFields}`);
+  }
+  for (const dupTitle of report.duplicateTitles.slice(0, 15)) {
+    console.error(
+      `  [duplicate-title] "${dupTitle.value}" (${String(dupTitle.pages.length)} pages: ${dupTitle.pages.slice(0, 5).join(", ")})`,
+    );
+  }
+  for (const dupDesc of report.duplicateDescriptions.slice(0, 15)) {
+    console.error(
+      `  [duplicate-description] "${dupDesc.value}" (${String(dupDesc.pages.length)} pages: ${dupDesc.pages.slice(0, 5).join(", ")})`,
+    );
   }
   for (const hreflangIssue of report.hreflangIssues.slice(0, 15)) {
     console.error(`  [hreflang:${hreflangIssue.code}] ${hreflangIssue.sourceFile}: ${hreflangIssue.detail}`);

@@ -7,7 +7,13 @@ import {
   encodeFovShareParams,
   encodeRigShareParams,
 } from "@astrogear/astro-core";
-import { buildItemFactSentence, computePercentile, isLegacyOrClosed, roundTo } from "@astrogear/catalog";
+import {
+  buildItemEngineeringSummary,
+  buildItemFactSentence,
+  computePercentile,
+  isLegacyOrClosed,
+  roundTo,
+} from "@astrogear/catalog";
 import { ArrowRightIcon, CrosshairIcon, ExternalLinkIcon, PlusIcon, ScaleIcon, WrenchIcon } from "lucide-react";
 import {
   BrandAvatar,
@@ -468,7 +474,10 @@ function buildWorkbenchLinks(
   }
 }
 
-function selectBomAccessories(item: CatalogItem): readonly CatalogItem[] {
+function selectBomAccessories(
+  item: CatalogItem,
+  portsById: Readonly<Record<string, InterfacePort>>,
+): readonly CatalogItem[] {
   const chosen: CatalogItem[] = [];
   const seen = new Set<string>([item.slug]);
 
@@ -500,16 +509,279 @@ function selectBomAccessories(item: CatalogItem): readonly CatalogItem[] {
     tryPushSlug("svbony-sv220-dual-band-2in");
     tryPushSlug("svbony-spacer-m42-5mm");
   } else if (item.category === "optical_accessory") {
-    tryPushSlug("svbony-m48-spacer-15mm");
-    tryPushSlug("svbony-spacer-m42-10mm");
-    tryPushSlug("svbony-sv220-dual-band-2in");
+    const frontStd = portsById[item.specs.frontPortId]?.threadStandard ?? "";
+    const rearStd = portsById[item.specs.rearPortId]?.threadStandard ?? "";
+    const threadSig = `${frontStd} ${rearStd}`;
+    const len = item.specs.opticalLengthMm;
+    const accType = item.specs.accessoryType;
+
+    if (accType === "filter_wheel") {
+      if (item.slug.includes("36mm")) {
+        tryPushSlug("antlia-3nm-pro-ha-36mm");
+        tryPushSlug("chroma-ha-3nm-36mm");
+        tryPushSlug("zwo-spacer-m42-11mm");
+      } else if (item.slug.includes("125in")) {
+        tryPushSlug("svbony-spacer-m42-5mm");
+        tryPushSlug("zwo-spacer-m42-11mm");
+        tryPushSlug("svbony-sv238-oag");
+      } else {
+        tryPushSlug("antlia-alp-t-5nm-2in");
+        tryPushSlug("zwo-oag-l");
+        tryPushSlug("baader-m54-spacer-5mm");
+      }
+    } else if (accType === "reducer_flattener" || accType === "flattener") {
+      if (threadSig.includes("SCT")) {
+        tryPushSlug("celestron-sct-329in-to-m48-adapter");
+        tryPushSlug("celestron-sct-2in-to-m48-t-adapter");
+        tryPushSlug("svbony-m48-spacer-30mm");
+      } else if (threadSig.includes("M54")) {
+        tryPushSlug("zwo-m54-filter-drawer");
+        tryPushSlug("baader-m54-spacer-10mm");
+        tryPushSlug("optolong-l-extreme-2in");
+      } else {
+        tryPushSlug("zwo-m42-filter-drawer-v2");
+        tryPushSlug("svbony-m48-spacer-20mm");
+        tryPushSlug("askar-colour-magic-d1-2in");
+      }
+    } else if (accType === "spacer") {
+      if (frontStd.startsWith("M54")) {
+        if (len <= 1.2) {
+          tryPushSlug("baader-m54-spacer-10mm");
+          tryPushSlug("zwo-efw-5x2in");
+          tryPushSlug("antlia-alp-t-5nm-2in");
+        } else if (len <= 2.5) {
+          tryPushSlug("baader-m54-spacer-20mm");
+          tryPushSlug("zwo-caa-rotator");
+          tryPushSlug("optolong-l-pro-2in");
+        } else if (len <= 7) {
+          tryPushSlug("zwo-m54-filter-drawer");
+          tryPushSlug("baader-m54-spacer-1mm");
+          tryPushSlug("baader-m68-to-m54-adapter");
+        } else if (len <= 12) {
+          tryPushSlug("baader-m54-spacer-2mm");
+          tryPushSlug("zwo-oag-l");
+          tryPushSlug("optolong-l-ultimate-2in");
+        } else {
+          tryPushSlug("baader-m54-spacer-5mm");
+          tryPushSlug("baader-m54-to-m48-adapter");
+          tryPushSlug("baader-uv-ir-cut-2in");
+        }
+      } else if (frontStd.startsWith("M48")) {
+        if (len <= 1.2) {
+          tryPushSlug("svbony-m48-spacer-15mm");
+          tryPushSlug("baader-m48-to-m42-adapter");
+          tryPushSlug("baader-uv-ir-cut-2in");
+        } else if (len <= 2.5) {
+          tryPushSlug("svbony-m48-spacer-20mm");
+          tryPushSlug("zwo-m42-filter-drawer-v2");
+          tryPushSlug("optolong-l-pro-2in");
+        } else if (len <= 7) {
+          tryPushSlug("baader-m48-spacer-10mm");
+          tryPushSlug("svbony-sv238-oag");
+          tryPushSlug("zwo-duo-band-2in");
+        } else if (len <= 12) {
+          tryPushSlug("baader-m48-spacer-1mm");
+          tryPushSlug("zwo-m48f-to-m54m-adapter");
+          tryPushSlug("optolong-l-extreme-2in");
+        } else if (len <= 18) {
+          tryPushSlug("baader-m48-spacer-2mm");
+          tryPushSlug("zwo-spacer-m42-21mm");
+          tryPushSlug("askar-colour-magic-d1-2in");
+        } else if (len <= 24) {
+          tryPushSlug("baader-m48-spacer-5mm");
+          tryPushSlug("celestron-sct-2in-to-m48-t-adapter");
+          tryPushSlug("antlia-alp-t-5nm-2in");
+        } else {
+          tryPushSlug("baader-m48-spacer-10mm");
+          tryPushSlug("celestron-f63-reducer-corrector");
+          tryPushSlug("optolong-l-ultimate-2in");
+        }
+      } else {
+        // M42 / T2 spacer family — vary cleanly by exact length tier
+        if (len <= 1.2) {
+          tryPushSlug("zwo-spacer-m42-11mm");
+          tryPushSlug("zwo-efw-7x36mm");
+          tryPushSlug("antlia-3nm-pro-ha-36mm");
+        } else if (len <= 2.5) {
+          tryPushSlug("zwo-spacer-m42-21mm");
+          tryPushSlug("zwo-m42-filter-drawer-v2");
+          tryPushSlug("chroma-ha-3nm-36mm");
+        } else if (len <= 7) {
+          tryPushSlug("svbony-spacer-m42-10mm");
+          tryPushSlug("zwo-efw-8x125in");
+          tryPushSlug("baader-m48-to-m42-adapter");
+        } else if (len <= 10.5) {
+          tryPushSlug("svbony-spacer-m42-2mm");
+          tryPushSlug("zwo-spacer-m48-16-5mm");
+          tryPushSlug("zwo-duo-band-2in");
+        } else if (len <= 15) {
+          tryPushSlug("svbony-spacer-m42-1mm");
+          tryPushSlug("zwo-m42m-to-m42m-coupler");
+          tryPushSlug("svbony-sv238-oag");
+        } else {
+          tryPushSlug("svbony-spacer-m42-5mm");
+          tryPushSlug("zwo-m42-filter-drawer-v2");
+          tryPushSlug("baader-m48-to-m42-adapter");
+        }
+      }
+    } else if (accType === "oag") {
+      tryPushSlug(item.slug.includes("oag-l") ? "zwo-efw-5x2in" : "zwo-efw-7x36mm");
+      tryPushSlug("svbony-spacer-m42-5mm");
+      tryPushSlug("zwo-asi120mm-mini");
+    } else if (accType === "filter_drawer") {
+      tryPushSlug(frontStd.startsWith("M54") ? "baader-m54-spacer-10mm" : "svbony-spacer-m42-10mm");
+      tryPushSlug(frontStd.startsWith("M54") ? "optolong-l-extreme-2in" : "antlia-alp-t-5nm-2in");
+      tryPushSlug(frontStd.startsWith("M54") ? "baader-m54-spacer-1mm" : "svbony-spacer-m42-1mm");
+    } else if (accType === "t_ring") {
+      tryPushSlug("baader-m48-spacer-1mm");
+      tryPushSlug("baader-uv-ir-cut-2in");
+      tryPushSlug("optolong-l-pro-2in");
+    } else if (accType === "rotator") {
+      tryPushSlug("baader-m54-spacer-20mm");
+      tryPushSlug("zwo-efw-5x2in");
+      tryPushSlug("antlia-alp-t-5nm-2in");
+    } else if (accType === "guidescope") {
+      tryPushSlug("zwo-asi120mm-mini");
+      tryPushSlug("zwo-asi220mm-mini");
+      tryPushSlug("svbony-sv305-pro");
+    } else {
+      // adapter
+      if (threadSig.includes("SCT")) {
+        tryPushSlug("celestron-f63-reducer-corrector");
+        tryPushSlug("svbony-m48-spacer-20mm");
+      } else if (threadSig.includes("M72") || threadSig.includes("M68")) {
+        tryPushSlug("baader-m54-spacer-10mm");
+        tryPushSlug("zwo-caa-rotator");
+      } else if (threadSig.includes("M54")) {
+        tryPushSlug("baader-m54-spacer-5mm");
+        tryPushSlug("zwo-m54-filter-drawer");
+      } else if (threadSig.includes("M42x1.0")) {
+        tryPushSlug("svbony-spacer-m42-5mm");
+        tryPushSlug("baader-uv-ir-cut-2in");
+      } else {
+        tryPushSlug("zwo-spacer-m42-11mm");
+        tryPushSlug("baader-m48-spacer-2mm");
+      }
+      tryPushSlug("baader-m48-spacer-5mm");
+    }
   } else {
-    tryPushSlug("svbony-m48-spacer-15mm");
-    tryPushSlug("svbony-sv238-oag");
-    tryPushSlug("svbony-sv165-30mm-guidescope");
+    // filter: pair with matching-size filter wheel/drawer & spacer
+    if (item.specs.sizeSpec === "36mm_unmounted") {
+      tryPushSlug("zwo-efw-7x36mm");
+      tryPushSlug("zwo-spacer-m42-11mm");
+      tryPushSlug("svbony-spacer-m42-1mm");
+    } else if (item.specs.sizeSpec === "1.25in_mounted") {
+      tryPushSlug("zwo-efw-8x125in");
+      tryPushSlug("svbony-spacer-m42-5mm");
+      tryPushSlug("svbony-sv165-30mm-guidescope");
+    } else {
+      tryPushSlug("zwo-m42-filter-drawer-v2");
+      tryPushSlug("zwo-efw-5x2in");
+      tryPushSlug("svbony-m48-spacer-15mm");
+    }
   }
 
-  return chosen;
+  return chosen.slice(0, 3);
+}
+
+function resolveEngineeringPairs(
+  item: CatalogItem,
+  portsById: Readonly<Record<string, InterfacePort>>,
+): {
+  readonly pairedOtas: readonly Extract<CatalogItem, { category: "ota" }>[];
+  readonly pairedCameras: readonly Extract<CatalogItem, { category: "camera" }>[];
+} {
+  if (item.category !== "optical_accessory") {
+    return { pairedOtas: [], pairedCameras: [] };
+  }
+
+  const pairedOtas: Extract<CatalogItem, { category: "ota" }>[] = [];
+  for (const otaSlug of item.specs.compatibleOtaSlugs) {
+    const candidate = getItemBySlug(otaSlug);
+    if (candidate?.category === "ota") {
+      pairedOtas.push(candidate);
+    }
+  }
+
+  const frontStd = portsById[item.specs.frontPortId]?.threadStandard ?? "";
+  const len = item.specs.opticalLengthMm;
+
+  const fallbackOtaSlugs = frontStd.startsWith("M54")
+    ? ["askar-fra500", "askar-fra600", "askar-phq107", "takahashi-fsq-106edx4"]
+    : frontStd.startsWith("M48")
+      ? ["askar-103apo", "askar-fra400", "celestron-c8-xlt", "william-optics-gt81", "askar-phq130", "askar-120apo"]
+      : [
+          "askar-71f",
+          "askar-sqa55",
+          "askar-sqa85",
+          "askar-fra300-pro",
+          "sky-watcher-evostar-80ed",
+          "svbony-sv503-80ed",
+        ];
+
+  if (pairedOtas.length === 0) {
+    const pickIdx = Math.round(len) % fallbackOtaSlugs.length;
+    const picked = fallbackOtaSlugs[pickIdx];
+    const candidate = picked ? getItemBySlug(picked) : undefined;
+    if (candidate?.category === "ota") {
+      pairedOtas.push(candidate);
+    }
+  }
+
+  const cameraPool = frontStd.startsWith("M54")
+    ? ["zwo-asi6200mm-pro", "qhy-600m-pro", "zwo-asi2600mc-duo", "zwo-asi6200mc-pro"]
+    : frontStd.startsWith("M48")
+      ? ["zwo-asi2600mc-pro", "qhy-268c", "player-one-poseidon-c-pro", "zwo-asi2600mm-pro", "zwo-asi294mc-pro"]
+      : ["zwo-asi533mc-pro", "player-one-ares-c-pro", "zwo-asi533mm-pro", "zwo-asi585mc-pro", "zwo-asi294mm-pro"];
+
+  const pairedCameras: Extract<CatalogItem, { category: "camera" }>[] = [];
+  const camIdx =
+    item.specs.accessoryType === "filter_wheel"
+      ? item.slug.includes("36mm")
+        ? 3
+        : item.slug.includes("125in")
+          ? 2
+          : 0
+      : Math.floor(len + item.slug.length) % cameraPool.length;
+  const camSlug = cameraPool[camIdx];
+  const camCandidate = camSlug ? getItemBySlug(camSlug) : undefined;
+  if (camCandidate?.category === "camera") {
+    pairedCameras.push(camCandidate);
+  }
+
+  return { pairedOtas, pairedCameras };
+}
+
+function selectAccessoryComparisonPeers(
+  item: Extract<CatalogItem, { category: "optical_accessory" }>,
+  portsById: Readonly<Record<string, InterfacePort>>,
+): CatalogItem[] {
+  const candidates = getItemsByCategory("optical_accessory", {
+    includeDiscontinued: false,
+    includeLegacy: false,
+  }).filter((cand): cand is Extract<CatalogItem, { category: "optical_accessory" }> => {
+    return cand.category === "optical_accessory" && cand.slug !== item.slug;
+  });
+
+  const myFront = portsById[item.specs.frontPortId]?.threadStandard ?? "";
+  const scored = candidates
+    .map((cand) => {
+      const sameType = cand.specs.accessoryType === item.specs.accessoryType ? 1 : 0;
+      const lenDiff = Math.abs(cand.specs.opticalLengthMm - item.specs.opticalLengthMm);
+      const diffBrand = cand.brandId !== item.brandId ? 1 : 0;
+      const candPort = getInterfacePortById(cand.specs.frontPortId)?.threadStandard ?? "";
+      const sameThread = candPort === myFront ? 1 : 0;
+      // Favor same type with informative length/brand delta, deterministic tiebreak by slug hash
+      let score = sameType * 40 + diffBrand * 12 + sameThread * 8;
+      if (lenDiff > 0 && lenDiff <= 15) score += 15;
+      else if (lenDiff === 0) score += 4;
+      const hash = (cand.slug.charCodeAt(0) * 17 + item.slug.charCodeAt(item.slug.length - 1) * 31) % 7;
+      score += hash;
+      return { cand, score };
+    })
+    .sort((a, b) => b.score - a.score || a.cand.name.localeCompare(b.cand.name));
+
+  return scored.slice(0, 2).map((entry) => entry.cand);
 }
 
 function collectPortsById(item: CatalogItem): Record<string, InterfacePort> {
@@ -574,7 +846,25 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
   const quickSummaryMetrics = buildQuickSummaryMetrics(item, t, enumLabels);
   const { fovHref, rigHref } = buildWorkbenchLinks(item, locale);
 
-  const bomItems = selectBomAccessories(item);
+  const portsById = collectPortsById(item);
+  const bomItems = selectBomAccessories(item, portsById);
+  const { pairedOtas, pairedCameras } = resolveEngineeringPairs(item, portsById);
+  const engineeringSummary = buildItemEngineeringSummary(item, {
+    brandName,
+    locale,
+    ...(item.category === "optical_accessory"
+      ? {
+          frontPort: portsById[item.specs.frontPortId],
+          rearPort: portsById[item.specs.rearPortId],
+        }
+      : item.category === "ota"
+        ? { rearPort: portsById[item.specs.rearPortId] }
+        : item.category === "camera"
+          ? { frontPort: portsById[item.specs.frontPortId] }
+          : {}),
+    pairedOtas,
+    pairedCameras,
+  });
   const bomEntries: BomAccessoryEntry[] = bomItems.map((acc) => ({
     item: acc,
     href: getGearPath(acc, locale),
@@ -600,7 +890,8 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
     .filter((entry) => entry.leftSlug === item.slug || entry.rightSlug === item.slug)
     .slice(0, 6);
 
-  const similarItems = getSimilarItems(item, 4);
+  const similarItems =
+    item.category === "optical_accessory" ? selectAccessoryComparisonPeers(item, portsById) : getSimilarItems(item, 4);
 
   const provenanceLabels = buildProvenanceLabels(translator);
   const specTableLabels = buildSpecTableLabels(translator);
@@ -657,7 +948,6 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
     description: factSentence,
   });
 
-  const portsById = collectPortsById(item);
   const verifiedDate = item.provenance.verifiedAt.slice(0, 10);
 
   return (
@@ -793,11 +1083,23 @@ export function GearDetailView({ item, locale }: GearDetailViewProps) {
             </div>
           ) : null}
 
-          {/* Fact Sentence + Verification Date */}
+          {/* Fact Sentence + Engineering Notes + Verification Date */}
           <div className="flex flex-col gap-3 border-b border-border pb-6">
             <p className="text-base leading-7 text-foreground">{factSentence}</p>
             {item.notes !== undefined && item.notes !== "" ? (
               <p className="text-sm leading-6 text-muted-foreground">{item.notes}</p>
+            ) : null}
+            {engineeringSummary.paragraphs.length > 0 ? (
+              <div className="mt-1 flex flex-col gap-2 rounded-xl border border-border/70 bg-secondary/35 p-4">
+                <h2 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  {engineeringSummary.heading}
+                </h2>
+                {engineeringSummary.paragraphs.map((paragraph, idx) => (
+                  <p key={`eng-${String(idx)}`} className="text-sm leading-6 text-foreground/90">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             ) : null}
             <div className="flex flex-wrap items-center gap-2 pt-1 text-sm text-muted-foreground">
               <span>{t("common.verifiedAt", { date: verifiedDate })}</span>

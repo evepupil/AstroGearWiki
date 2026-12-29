@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { CatalogDataset, Locale, SiteConfig } from "@astrogear/catalog";
 import type { LoadedCuratedContent } from "../types.js";
@@ -6,6 +6,7 @@ import {
   CORE_STATIC_ROUTES,
   buildAbsoluteLocalizedUrl,
   buildTrailingHreflangAlternates,
+  ensureTrailingSlash,
   getBrandPath,
   getCountryPath,
   getCuratedBackfocusPath,
@@ -14,7 +15,16 @@ import {
   getGuidePath,
 } from "./routes.js";
 
+export const LEGACY_CATEGORY_SITEMAP_SHARDS = [
+  "sitemap-core.xml",
+  "sitemap-gear.xml",
+  "sitemap-comparisons.xml",
+  "sitemap-backfocus.xml",
+  "sitemap-editorial.xml",
+] as const;
+
 export interface SitemapShardResult {
+  readonly locale: Locale;
   readonly filename: string;
   readonly filePath: string;
   readonly logicalRouteCount: number;
@@ -48,6 +58,44 @@ function escapeXml(value: string): string {
 
 function formatDateOnly(isoTimestamp: string): string {
   return isoTimestamp.slice(0, 10);
+}
+
+function compareAscii(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+export function renderLocaleUrlSetXml(
+  siteOrigin: string,
+  locale: Locale,
+  logicalPaths: readonly string[],
+  allLocales: readonly Locale[],
+  lastmodDate: string,
+): string {
+  const lines: string[] = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ];
+
+  for (const pathname of logicalPaths) {
+    const alternates = buildTrailingHreflangAlternates(siteOrigin, pathname, allLocales);
+    const alternateXml = alternates
+      .map(
+        (alt) =>
+          `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`,
+      )
+      .join("\n");
+
+    const loc = buildAbsoluteLocalizedUrl(siteOrigin, locale, pathname);
+    lines.push("  <url>");
+    lines.push(`    <loc>${escapeXml(loc)}</loc>`);
+    lines.push(`    <lastmod>${escapeXml(lastmodDate)}</lastmod>`);
+    lines.push(alternateXml);
+    lines.push("  </url>");
+  }
+
+  lines.push("</urlset>");
+  lines.push("");
+  return lines.join("\n");
 }
 
 export function renderUrlSetXml(
@@ -108,61 +156,55 @@ export function renderSitemapIndexXml(
   return lines.join("\n");
 }
 
+export function collectCanonicalLogicalRoutes(dataset: CatalogDataset, curated: LoadedCuratedContent): string[] {
+  const uniqueCountries = Array.from(new Set(dataset.brands.map((brand) => brand.countryCode.toLowerCase()))).sort(
+    compareAscii,
+  );
+  const brandPaths = dataset.brands.map((brand) => getBrandPath(brand.slug));
+  const countryPaths = uniqueCountries.map((code) => getCountryPath(code));
+  const gearPaths = dataset.items.map((item) => getGearDetailPath(item.category, item.slug));
+  const vsPaths = curated.curatedVs.pairs.map((pair) => getCuratedVsPath(pair.slug));
+  const backfocusPaths = curated.curatedBackfocus.combos.map((combo) => getCuratedBackfocusPath(combo.slug));
+  const guidePaths = curated.guides.guides.map((guide) => getGuidePath(guide.slug));
+
+  const normalized = [
+    ...CORE_STATIC_ROUTES,
+    ...brandPaths,
+    ...countryPaths,
+    ...gearPaths,
+    ...vsPaths,
+    ...backfocusPaths,
+    ...guidePaths,
+  ].map((route) => ensureTrailingSlash(route));
+
+  return Array.from(new Set(normalized)).sort(compareAscii);
+}
+
 export async function buildShardedSitemaps(options: BuildSitemapsOptions): Promise<SitemapBuildReport> {
   const { site, dataset, curated, publicDir, lastmod } = options;
   await mkdir(publicDir, { recursive: true });
 
   const locales = site.supportedLocales;
   const lastmodDate = formatDateOnly(lastmod);
-
-  const uniqueCountries = Array.from(new Set(dataset.brands.map((brand) => brand.countryCode.toLowerCase()))).sort();
-  const brandPaths = [...dataset.brands]
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map((brand) => getBrandPath(brand.slug));
-  const countryPaths = uniqueCountries.map((code) => getCountryPath(code));
-
-  const shardSpecs: readonly { readonly filename: string; readonly routes: readonly string[] }[] = [
-    {
-      filename: "sitemap-core.xml",
-      routes: [...CORE_STATIC_ROUTES, ...brandPaths, ...countryPaths],
-    },
-    {
-      filename: "sitemap-gear.xml",
-      routes: [...dataset.items]
-        .sort((a, b) => a.slug.localeCompare(b.slug))
-        .map((item) => getGearDetailPath(item.category, item.slug)),
-    },
-    {
-      filename: "sitemap-comparisons.xml",
-      routes: curated.curatedVs.pairs.map((pair) => getCuratedVsPath(pair.slug)),
-    },
-    {
-      filename: "sitemap-backfocus.xml",
-      routes: curated.curatedBackfocus.combos.map((combo) => getCuratedBackfocusPath(combo.slug)),
-    },
-    {
-      filename: "sitemap-editorial.xml",
-      routes: curated.guides.guides.map((guide) => getGuidePath(guide.slug)),
-    },
-  ];
+  const canonicalRoutes = collectCanonicalLogicalRoutes(dataset, curated);
 
   const shards: SitemapShardResult[] = [];
-  let totalLogicalRoutes = 0;
   let totalUrlEntries = 0;
 
-  for (const spec of shardSpecs) {
-    const xml = renderUrlSetXml(site.siteOrigin, spec.routes, locales, lastmodDate);
+  for (const locale of locales) {
+    const filename = `sitemap-${locale}.xml`;
+    const xml = renderLocaleUrlSetXml(site.siteOrigin, locale, canonicalRoutes, locales, lastmodDate);
     const buffer = Buffer.from(xml, "utf8");
-    const filePath = join(publicDir, spec.filename);
+    const filePath = join(publicDir, filename);
     await writeFile(filePath, buffer);
 
-    const urlEntryCount = spec.routes.length * locales.length;
-    totalLogicalRoutes += spec.routes.length;
+    const urlEntryCount = canonicalRoutes.length;
     totalUrlEntries += urlEntryCount;
     shards.push({
-      filename: spec.filename,
+      locale,
+      filename,
       filePath,
-      logicalRouteCount: spec.routes.length,
+      logicalRouteCount: canonicalRoutes.length,
       urlEntryCount,
       sizeBytes: buffer.byteLength,
     });
@@ -170,16 +212,24 @@ export async function buildShardedSitemaps(options: BuildSitemapsOptions): Promi
 
   const indexXml = renderSitemapIndexXml(
     site.siteOrigin,
-    shardSpecs.map((s) => s.filename),
+    shards.map((s) => s.filename),
     lastmodDate,
   );
   const indexFilePath = join(publicDir, "sitemap.xml");
   await writeFile(indexFilePath, indexXml, "utf8");
 
+  // Clean up legacy category-based sitemap shards so stale files cannot coexist with locale shards
+  const activeFilenames = new Set(shards.map((s) => s.filename));
+  await Promise.all(
+    LEGACY_CATEGORY_SITEMAP_SHARDS.filter((legacyFilename) => !activeFilenames.has(legacyFilename)).map(
+      (legacyFilename) => rm(join(publicDir, legacyFilename), { force: true }),
+    ),
+  );
+
   return {
     indexFilePath,
     shards,
-    totalLogicalRoutes,
+    totalLogicalRoutes: canonicalRoutes.length,
     totalUrlEntries,
   };
 }

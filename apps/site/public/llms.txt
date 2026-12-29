@@ -5,7 +5,7 @@
 - Canonical Origin: https://astrogearwiki.com/
 - Languages: en, de, fr, es, ja, zh (English at root, localized prefixes /de/, /fr/, /es/, /ja/, /zh/)
 - Open Dataset License: CC-BY-4.0 (strictly affiliate-free)
-- Generated At: 2026-12-25T04:44:13.280Z
+- Generated At: 2026-12-29T02:30:26.927Z
 
 ## Interactive Engineering Workbenches (Zero-Affiliate Community Tools)
 - [Dual-Track FOV Simulator](https://astrogearwiki.com/fov-simulator/): Compare smart telescope native & mosaic FOV or OTA + camera sampling and vignetting over calibrated deep-sky targets (M31, M42, M45, NGC 7000, NGC 2244, Full Moon, IC 1805, M51).

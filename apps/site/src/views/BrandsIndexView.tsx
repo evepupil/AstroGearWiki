@@ -17,13 +17,39 @@ import {
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import type { Brand, CatalogItem, Locale } from "@/lib/types";
 
+function buildBrandsIndexDescription(
+  locale: Locale,
+  brandCount: number,
+  countryCount: number,
+  itemCount: number,
+): string {
+  switch (locale) {
+    case "de":
+      return `Markenverzeichnis mit ${String(brandCount)} Astrofotografie- und Teleskop-Herstellern aus ${String(countryCount)} Ländern sowie ${String(itemCount)} verifizierten Optiken, Montierungen, Kameras, Filtern und Adaptern.`;
+    case "fr":
+      return `Répertoire de ${String(brandCount)} marques d'astrophotographie et de télescopes réparties dans ${String(countryCount)} pays : ${String(itemCount)} tubes optiques, montures, caméras, filtres et bagues vérifiés.`;
+    case "es":
+      return `Directorio con ${String(brandCount)} marcas de astrofotografía y telescopios de ${String(countryCount)} países, abarcando ${String(itemCount)} tubos ópticos, monturas, cámaras, filtros y adaptadores verificados.`;
+    case "ja":
+      return `${String(countryCount)}か国・${String(brandCount)}ブランドの天体望遠鏡・天体撮影メーカー一覧。鏡筒・赤道儀・カメラ・フィルター・接続リング計${String(itemCount)}製品の実測スペックと対応規格を網羅しています。`;
+    case "zh":
+      return `涵盖 ${String(countryCount)} 个国家与地区的 ${String(brandCount)} 个天文摄影与望远镜品牌目录，汇总 ${String(itemCount)} 款经核验的光学镜筒、赤道仪、相机、滤镜及转接配件参数。`;
+    case "en":
+    default:
+      return `Browse ${String(brandCount)} astrophotography and telescope brands across ${String(countryCount)} countries, covering ${String(itemCount)} optical tubes, mounts, cameras, filters, and adapters with verified specs.`;
+  }
+}
+
 export function buildBrandsIndexMetadata(locale: Locale): Metadata {
   const { t } = getTranslator(locale);
+  const brandCount = getAllBrands().length;
+  const countryCount = getAvailableCountryCodes().length;
+  const itemCount = getAllItems().length;
   return buildPageMetadata({
     locale,
     pathname: "/brands",
     title: t("nav.brands"),
-    description: t("country.pageSubtitle"),
+    description: buildBrandsIndexDescription(locale, brandCount, countryCount, itemCount),
   });
 }
 
@@ -134,7 +160,9 @@ export function BrandsIndexView({ locale }: BrandsIndexViewProps) {
         <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em] text-foreground sm:text-[28px]">
           {t("nav.brands")}
         </h1>
-        <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">{t("country.pageSubtitle")}</p>
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
+          {buildBrandsIndexDescription(locale, allBrands.length, countries.length, allItems.length)}
+        </p>
       </header>
 
       {/* Active Manufacturers Grouped by Country (wiki-tpl ImageStrip + BrandAvatar grid) */}

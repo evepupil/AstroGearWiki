@@ -21,16 +21,37 @@ import {
 
 const ORIGIN = "https://astrogearwiki.com";
 
-function renderSyntheticPage(pathname: string, locale: (typeof SUPPORTED_LOCALES)[number], bodyHtml: string): string {
+function renderSyntheticPage(
+  pathname: string,
+  locale: (typeof SUPPORTED_LOCALES)[number],
+  bodyHtml: string,
+  metaOverrides?: {
+    readonly title?: string | null;
+    readonly description?: string | null;
+    readonly reversedMetaAttrs?: boolean;
+  },
+): string {
   const canonical = buildAbsoluteLocalizedUrl(ORIGIN, locale, pathname);
   const alternates = buildTrailingHreflangAlternates(ORIGIN, pathname, SUPPORTED_LOCALES)
     .map((alt) => `  <link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />`)
     .join("\n");
+  const title = metaOverrides?.title !== undefined ? metaOverrides.title : `AstroGearWiki [${locale}] ${pathname}`;
+  const description =
+    metaOverrides?.description !== undefined
+      ? metaOverrides.description
+      : `Unique localized description for ${locale} route ${pathname}`;
+  const titleTag = title !== null ? `  <title>${title}</title>\n` : "";
+  const descriptionTag =
+    description !== null
+      ? metaOverrides?.reversedMetaAttrs === true
+        ? `  <meta content='${description}' name='description' />\n`
+        : `  <meta name="description" content="${description}" />\n`
+      : "";
 
   return `<!doctype html>
 <html lang="${locale}">
 <head>
-  <link rel="canonical" href="${canonical}" />
+${titleTag}${descriptionTag}  <link rel="canonical" href="${canonical}" />
 ${alternates}
 </head>
 <body>
@@ -87,11 +108,15 @@ describe("verify-output & deploy helpers", () => {
     await writeFile(join(outDir, "llms.txt"), "# AstroGearWiki\n", "utf8");
     await writeFile(join(outDir, "404.html"), "<html><body>404</body></html>", "utf8");
 
+    const localeSwitcherHtml = SUPPORTED_LOCALES.map(
+      (targetLocale) => `<a href="${localizeRoutePath(targetLocale, "/")}">${targetLocale}</a>`,
+    ).join("");
+
     await writeLocalizedRouteSet(
       outDir,
       "/",
       (loc) =>
-        `<a href="${localizeRoutePath(loc, "/fov-simulator/")}">FOV</a><a href="${localizeRoutePath(loc, "/rig-builder/")}">Rig</a><a href="${localizeRoutePath(loc, "/gear/telescopes/orion-ed80/")}">Orion</a><a href="/llms.txt">LLMs</a>`,
+        `${localeSwitcherHtml}<a href="${localizeRoutePath(loc, "/fov-simulator/")}">FOV</a><a href="${localizeRoutePath(loc, "/rig-builder/")}">Rig</a><a href="${localizeRoutePath(loc, "/gear/telescopes/orion-ed80/")}">Orion</a><a href="/llms.txt">LLMs</a>`,
     );
     await writeLocalizedRouteSet(outDir, "/fov-simulator/");
     await writeLocalizedRouteSet(outDir, "/rig-builder/");
@@ -113,11 +138,199 @@ describe("verify-output & deploy helpers", () => {
     });
     expect(report.passed).toBe(true);
     expect(report.brokenLinks).toHaveLength(0);
+    expect(report.missingTrailingSlashLinks).toHaveLength(0);
+    expect(report.orphanPages).toHaveLength(0);
+    expect(report.reachableHtmlCount).toBe(report.indexableHtmlCount);
+    expect(report.duplicateTitles).toHaveLength(0);
+    expect(report.duplicateDescriptions).toHaveLength(0);
+    expect(report.missingMetaPages).toHaveLength(0);
     expect(report.hreflangIssues).toHaveLength(0);
     expect(report.legacySponsoredIssues).toHaveLength(0);
     expect(report.headersCheck.exists).toBe(true);
     expect(report.headersCheck.hasWorkersDevNoindex).toBe(true);
     expect(report.cleanTools.passed).toBe(true);
+  });
+
+  describe("static reachability, trailing-slash, and unique metadata hard gates", () => {
+    it("blocks build when a localized page is unreachable via static <a href> BFS from / while ignoring error pages", async () => {
+      const { outDir, corePath } = await buildValidSyntheticSite();
+
+      // Add an unreachable foreign-language page and an error page (which should be ignored)
+      await writeFile(join(outDir, "_not-found.html"), "<html><body>404</body></html>", "utf8");
+      await writeFile(join(outDir, "global-not-found.html"), "<html><body>404</body></html>", "utf8");
+      await writeLocalizedRouteSet(outDir, "/orphan-guide/");
+
+      // Link only English /orphan-guide/ from / so non-English locales remain orphans
+      const enHomeHtml = renderSyntheticPage(
+        "/",
+        "en",
+        `${SUPPORTED_LOCALES.map((targetLocale) => `<a href="${localizeRoutePath(targetLocale, "/")}">${targetLocale}</a>`).join("")}<a href="/fov-simulator/">FOV</a><a href="/rig-builder/">Rig</a><a href="/gear/telescopes/orion-ed80/">Orion</a><a href="/orphan-guide/">Orphan Guide</a><a href="/llms.txt">LLMs</a>`,
+      );
+      await writeFile(join(outDir, "index.html"), enHomeHtml, "utf8");
+
+      const report = await verifyStaticOutput({
+        outDir,
+        catalogCorePath: corePath,
+        enforceRealImageGate: false,
+      });
+
+      expect(report.passed).toBe(false);
+      expect(report.orphanPages).toEqual([
+        "de/orphan-guide/index.html",
+        "es/orphan-guide/index.html",
+        "fr/orphan-guide/index.html",
+        "ja/orphan-guide/index.html",
+        "zh/orphan-guide/index.html",
+      ]);
+      expect(report.errors.some((e) => e.includes("Static reachability gate"))).toBe(true);
+      expect(report.errors.some((e) => e.includes("de/orphan-guide/index.html"))).toBe(true);
+    });
+
+    it("blocks build when internal route <a href> links miss a trailing slash while allowing root and static files", async () => {
+      const { outDir, corePath } = await buildValidSyntheticSite();
+
+      await writeFile(
+        join(outDir, "fov-simulator", "index.html"),
+        renderSyntheticPage(
+          "/fov-simulator/",
+          "en",
+          [
+            '<a href="/">Root</a>',
+            '<a href="/llms.txt">LLMs</a>',
+            '<a href="https://example.com/external-no-slash">External</a>',
+            '<a href="#section">Hash</a>',
+            '<a href="mailto:test@astrogearwiki.com">Mail</a>',
+            '<a href="/rig-builder">Missing Slash Route</a>',
+            '<a href="/de/rig-builder?tab=1#top">Missing Slash With Query</a>',
+          ].join(""),
+        ),
+        "utf8",
+      );
+
+      const report = await verifyStaticOutput({
+        outDir,
+        catalogCorePath: corePath,
+        enforceRealImageGate: false,
+      });
+
+      expect(report.passed).toBe(false);
+      expect(report.missingTrailingSlashLinks).toEqual([
+        { sourceFile: "fov-simulator/index.html", href: "/rig-builder" },
+        { sourceFile: "fov-simulator/index.html", href: "/de/rig-builder?tab=1#top" },
+      ]);
+      expect(report.errors.some((e) => e.includes("Trailing slash gate"))).toBe(true);
+    });
+
+    it("blocks build on duplicate <title>, duplicate <meta name='description'>, or missing/blank metadata", async () => {
+      const { outDir, corePath } = await buildValidSyntheticSite();
+
+      // 1. Duplicate title via HTML entity equivalence ("&amp;" vs "&") across two pages
+      await writeFile(
+        join(outDir, "fov-simulator", "index.html"),
+        renderSyntheticPage("/fov-simulator/", "en", '<a href="/">Home</a>', {
+          title: "Shared Optical &amp; FOV Title",
+          description: "Unique description for en fov simulator",
+        }),
+        "utf8",
+      );
+      await writeFile(
+        join(outDir, "de", "fov-simulator", "index.html"),
+        renderSyntheticPage("/fov-simulator/", "de", '<a href="/de/">Home</a>', {
+          title: "Shared Optical & FOV Title",
+          description: "Shared meta description across pages",
+          reversedMetaAttrs: true,
+        }),
+        "utf8",
+      );
+
+      // 2. Duplicate description with fr page
+      await writeFile(
+        join(outDir, "fr", "fov-simulator", "index.html"),
+        renderSyntheticPage("/fov-simulator/", "fr", '<a href="/fr/">Home</a>', {
+          title: "Unique French FOV Title",
+          description: "Shared meta description across pages",
+        }),
+        "utf8",
+      );
+
+      // 3. Missing <head><title> (with an inline <svg><title> decoy in body) and blank description on es page
+      await writeFile(
+        join(outDir, "es", "fov-simulator", "index.html"),
+        renderSyntheticPage(
+          "/fov-simulator/",
+          "es",
+          '<svg><title>SVG Decoy Title</title></svg><a href="/es/">Home</a>',
+          {
+            title: null,
+            description: "   ",
+          },
+        ),
+        "utf8",
+      );
+
+      const report = await verifyStaticOutput({
+        outDir,
+        catalogCorePath: corePath,
+        enforceRealImageGate: false,
+      });
+
+      expect(report.passed).toBe(false);
+      expect(report.duplicateTitles).toEqual([
+        {
+          value: "Shared Optical & FOV Title",
+          pages: ["de/fov-simulator/index.html", "fov-simulator/index.html"],
+        },
+      ]);
+      expect(report.duplicateDescriptions).toEqual([
+        {
+          value: "Shared meta description across pages",
+          pages: ["de/fov-simulator/index.html", "fr/fov-simulator/index.html"],
+        },
+      ]);
+      expect(report.missingMetaPages).toEqual([
+        {
+          sourceFile: "es/fov-simulator/index.html",
+          missingTitle: true,
+          missingDescription: true,
+        },
+      ]);
+      expect(report.errors.some((e) => e.includes("duplicate <title>"))).toBe(true);
+      expect(report.errors.some((e) => e.includes('duplicate <meta name="description">'))).toBe(true);
+      expect(report.errors.some((e) => e.includes("missing or blank"))).toBe(true);
+    });
+
+    it("passes all new gates including relative-path BFS traversal and reversed single-quote meta attributes", async () => {
+      const { outDir, corePath } = await buildValidSyntheticSite();
+
+      await writeLocalizedRouteSet(outDir, "/deep-guide/");
+      for (const loc of SUPPORTED_LOCALES) {
+        const relRoute = localizeRoutePath(loc, "/rig-builder/").replace(/^\/+/, "");
+        const targetPath = join(outDir, relRoute, "index.html");
+        await writeFile(
+          targetPath,
+          renderSyntheticPage(
+            "/rig-builder/",
+            loc,
+            `<a href="../deep-guide/">Deep Guide</a><a href="${localizeRoutePath(loc, "/")}">Home</a>`,
+            { reversedMetaAttrs: true },
+          ),
+          "utf8",
+        );
+      }
+
+      const report = await verifyStaticOutput({
+        outDir,
+        catalogCorePath: corePath,
+        enforceRealImageGate: false,
+      });
+
+      expect(report.passed).toBe(true);
+      expect(report.orphanPages).toHaveLength(0);
+      expect(report.missingTrailingSlashLinks).toHaveLength(0);
+      expect(report.duplicateTitles).toHaveLength(0);
+      expect(report.duplicateDescriptions).toHaveLength(0);
+      expect(report.missingMetaPages).toHaveLength(0);
+    });
   });
 
   it("fails on broken internal links, broken hreflang symmetry, file cap, missing _headers noindex, and sponsored links on bankrupt_legacy pages", async () => {

@@ -2,7 +2,7 @@
   "dataset": "open-astro-gear-db",
   "version": "1.0.0",
   "license": "CC-BY-4.0",
-  "generatedAt": "2026-12-25T04:44:13.280Z",
+  "generatedAt": "2026-12-29T02:30:26.927Z",
   "totalItems": 203,
   "totalBrands": 25,
   "countsByCategory": {
@@ -20,7 +20,7 @@
       "urlPath": "/data/open-astro-gear-db/catalog.json",
       "sizeBytes": 288373,
       "rowCount": 203,
-      "sha256": "7d18f8a2c03145c1d5c915996eb5cf6d0e26e87167f44399c97f1bb4e098c4f4"
+      "sha256": "a8b3a0ac82d28cad19481f4d2ac2d4e0510f728dcbab59a25f3cee4aacb52bfd"
     },
     {
       "name": "smart-telescopes.csv",
